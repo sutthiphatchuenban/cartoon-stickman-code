@@ -1,0 +1,175 @@
+# -*- coding: utf-8 -*-
+"""Build the visual catalog: contact sheets (PNG) + catalog/index.md for every category.
+
+    py -m stickman.catalog                 # everything
+    py -m stickman.catalog characters props  # only some categories
+Sheets: catalog/<category>_<n>.png  (25 assets per sheet, ID printed under each cell)
+"""
+import os, sys, math, importlib
+import cairo
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from .core import *
+
+ROOT = os.path.abspath(os.path.join(PKG, ".."))
+OUT = os.path.join(ROOT, "catalog")
+CATS = ["characters", "acting", "creatures", "props", "scenery", "locations", "effects", "sounds"]
+
+def _font(size):
+    for f in (r"C:\Windows\Fonts\tahoma.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+
+def _bg(c, w, h, night=False, ground=True):
+    vgrad(c, (0, 0, w, h), [(0,(37,58,66) if night else (100,132,133)),
+          (.68,(84,100,104) if night else (203,209,193)),(1,(49,65,72) if night else (161,159,141))])
+    glow(c,w*.24,h*.24,w*.79,(249,222,173),.13 if night else .34)
+    if not ground:
+        return
+    c.save(); c.translate(w*.51,h*.89); c.scale(w*.32,h*.036)
+    g=cairo.RadialGradient(0,0,0,0,0,1)
+    g.add_color_stop_rgba(0,.055,.077,.08,.33); g.add_color_stop_rgba(1,.055,.077,.08,0)
+    c.set_source(g); c.arc(0,0,1,0,TAU); c.fill(); c.restore()
+
+def sheet(cat, items, draw_cell, cell=(384, 384), cols=5, per=25, night=False):
+    os.makedirs(OUT, exist_ok=True)
+    fnt = _font(18); small = _font(15); display = _font(32)
+    files = []
+    for si in range(0, len(items), per):
+        chunk = items[si:si + per]
+        rows = math.ceil(len(chunk) / cols)
+        cw, ch = cell
+        pad, header, footer = 16, 80, 38
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, cw * cols+2*pad, header+(ch+footer)*rows+pad)
+        c = cairo.Context(surf)
+        src(c, (24, 35, 40)); c.paint()
+        for i, it in enumerate(chunk):
+            x0, y0 = pad+(i % cols)*cw, header+(i // cols)*(ch+footer)
+            c.save(); c.rectangle(x0 + 2, y0 + 2, cw - 4, ch - 4); c.clip(); c.translate(x0, y0)
+            try:
+                draw_cell(c, it, cw, ch)
+            except Exception as e:
+                raise RuntimeError(f"Could not draw {cat}/{it.id}") from e
+            c.restore()
+        arr = surf_np(surf)[..., :3][..., ::-1].copy()
+        im = Image.fromarray(arr); d = ImageDraw.Draw(im)
+        gold = (233,192,124)
+        d.text((pad+2,9),"STICKMAN   /   ASSET STUDIES",font=small,fill=gold)
+        d.text((pad,28),cat.capitalize(),font=display,fill=(247,241,223))
+        d.text((im.width-pad,42),f"PLATE  {si//per+1:02d}  /  {math.ceil(len(items)/per):02d}",
+               anchor="ra",font=fnt,fill=gold)
+        for i, it in enumerate(chunk):
+            x0, y0 = pad+(i % cols)*cw, header+(i // cols)*(ch+footer)
+            d.text((x0+5,y0+ch+5),f"{si+i+1:03d}",fill=gold,font=small)
+            d.text((x0+45,y0+ch+3),it.id,fill=(235,235,225),font=fnt)
+        fn = os.path.join(OUT, f"{cat}_{si // per + 1}.png")
+        im.save(fn, optimize=True); files.append(fn)
+    return files
+
+# ----------------------------------------------------------------- per category cell painters
+def cell_character(c, a, w, h):
+    _bg(c, w, h)
+    from . import characters as ch
+    a.draw(c, w / 2, h * .9, h * .8, t=1.3, look=Look(t=1.3))
+
+def cell_acting(c, a, w, h):
+    _bg(c, w, h)
+    from . import characters as ch, acting
+    spec = a.params.get("demo", "teen_boy_spiky")
+    acting.draw(c, spec, a.id, w / 2, h * .9, h * .78, t=1.3)
+
+def cell_generic(c, a, w, h, night=False):
+    sky="sky" in a.tags
+    _bg(c, w, h, night or (sky and ("night" in a.tags or "storm" in a.tags)),ground=not sky)
+    hh = min(h * .78, w * .86 / max(a.aspect, .2))
+    a.draw(c, w / 2, h * .9, hh, t=.04 if a.id=="lightning_bolt" else 1.3)
+
+_MOUNTED = set(("flashlight bulb_hanging fluorescent lantern_paper curtain wall_clock calendar photo_frame "
+                "window_wood window_bars sacred_thread sarong_hanging chain_hanging amulet garland "
+                "key_old lottery_ticket talisman_paper blackboard bloody_handprint").split())
+
+def cell_prop(c, a, w, h):
+    # Catalog only: register the solid drawing, not the glow radius or nominal height.
+    probe=cairo.ImageSurface(cairo.FORMAT_ARGB32,640,400)
+    a.draw(cairo.Context(probe),320,286,128,t=1.3)
+    ys,xs=np.nonzero(surf_np(probe)[...,3]>112)
+    l,r=(xs.min()-320)/128,(xs.max()+1-320)/128
+    top,bottom=(ys.min()-286)/128,(ys.max()+1-286)/128
+    hh=min(.84*w/(r-l),.78*h/(bottom-top))
+    mounted=a.id in _MOUNTED
+    _bg(c,w,h,ground=not mounted)
+    anchor=h*.5-(top+bottom)*hh*.5 if mounted else h*.89-bottom*hh
+    a.draw(c,w*.5-(l+r)*hh*.5,anchor,hh,t=1.3)
+
+def location_scout(items, files):
+    layouts = [(i,a) for i,a in enumerate(items) if a.params["mood"]=="day"]
+    im = Image.new("RGB",(1440,182*math.ceil(len(layouts)/4)),(24,37,38))
+    d = ImageDraw.Draw(im); fnt = _font(17)
+    for slot,(i,a) in enumerate(layouts):
+        x=18+(i%4)*480; y=82+(i%20//4)*238
+        with Image.open(files[i//20]) as sheet_image:
+            tile=sheet_image.crop((x,y,x+476,y+196)).resize((360,150),Image.Resampling.LANCZOS)
+        xx,yy=slot%4*360,slot//4*182
+        im.paste(tile,(xx,yy));d.text((xx+6,yy+154),a.params["layout"],font=fnt,fill=(237,201,153))
+    im.save(os.path.join(OUT,"location_scout.jpg"),quality=94)
+
+def build(cats=None):
+    cats = cats or CATS
+    index = ["# Stickman asset catalog", "",
+             "Every asset is drawn by code. Open the PNG sheets to SEE them; IDs are printed under each picture.",
+             "Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/04-assets.md).", "",
+             "[เลือกชุดจากพล็อตเรื่อง / Story starters](../references/04-assets.md#story-starters)", ""]
+    for cat in cats:
+        mod = importlib.import_module("stickman." + cat)
+        reg = mod.REG
+        items = list(reg.values())
+        if cat == "characters":
+            files = sheet(cat, items, cell_character)
+        elif cat == "acting":
+            files = sheet(cat, items, cell_acting)
+        elif cat == "props":
+            files = sheet(cat, items, cell_prop)
+        elif cat in ("creatures", "scenery"):
+            night = cat == "creatures"
+            files = sheet(cat, items, lambda c, a, w, h: cell_generic(c, a, w, h, night))
+        elif cat == "locations":
+            def location_cell(c, a, w, h):
+                a.thumb(c,w,h)
+                mod.get(a.id).free()
+            files = sheet(cat, items, location_cell, cell=(480, 200), cols=4, per=20)
+            location_scout(items,files)
+        elif cat == "effects":
+            files = sheet(cat, items, lambda c, a, w, h: a.thumb(c, w, h), cell=(480, 200), cols=4, per=20)
+        else:
+            files = []
+            if cat == "sounds":
+                import subprocess
+                subprocess.run([sys.executable, "-m", "stickman.sounds", "--all-mp3", os.path.join(OUT, "sounds_all_preview.mp3")],
+                               check=True, cwd=ROOT)
+                index.append("Listen to every sound in order: [sounds_all_preview.mp3](sounds_all_preview.mp3) (same order as the table).")
+        index.append(f"## {cat} ({len(items)})")
+        index.append("")
+        for f in files:
+            index.append(f"![{os.path.basename(f)}]({os.path.basename(f)})")
+        index.append("")
+        if cat == "sounds":
+            index.append("| # | id | ชื่อไทย | default sec | loop | tags |")
+            index.append("|---|---|---|---|---|---|")
+            for i, a in enumerate(items):
+                index.append(f"| {i + 1} | `{a.id}` | {a.th} | {a.dur} | {'yes' if a.loop else ''} | {', '.join(a.tags)} |")
+            index.append("")
+            print(cat, len(items), "assets")
+            continue
+        index.append("| # | id | ชื่อไทย | tags |")
+        index.append("|---|---|---|---|")
+        for i, a in enumerate(items):
+            index.append(f"| {i + 1} | `{a.id}` | {a.th} | {', '.join(a.tags)} |")
+        index.append("")
+        print(cat, len(items), "assets ->", len(files), "sheets")
+    if set(cats) == set(CATS):
+        open(os.path.join(OUT, "index.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
+    return index
+
+if __name__ == "__main__":
+    build(sys.argv[1:] or None)

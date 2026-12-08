@@ -1,0 +1,130 @@
+# 05: Making NEW assets in the same style
+
+Only do this when the catalog has nothing usable. First try: recolour/variant of an existing asset
+(e.g. a character spec dict, `col=` on props, `silhouette=` on scenery).
+
+Use the [illustrated sampler](../catalog/illustrated_selection.jpg) to match the finish.
+Keep detail anchored to the moving shape: scales follow the body, folds follow the hem,
+and highlights follow the lit edge. Seed procedural marks once per asset, not per frame.
+For intermittent effects, choose a thumbnail time during the action without changing
+its timing in the film. Check transparent materials against an actual set.
+
+## 1. New character: just write a spec dict (no code)
+
+```python
+MONK_NOVICE_SAD = dict(age="child", hair="shaved", top="robe", top_col="saffron", bottom="none", shoes="bare")
+actors=[dict(who=MONK_NOVICE_SAD, x=900, y=720, act="sad")]
+```
+Spec keys (all optional):
+| key | values |
+|---|---|
+| `age` | `baby child teen adult elder` |
+| `build` | `thin normal chubby big` |
+| `skin` | `porcelain pale light wheat tan brown dark ghost gold grey` or (r,g,b) |
+| `hair` | `spiky short messy crew side long long_fringe wavy bob ponytail pigtails bun grey_bun braid curly afro mohawk shaved topknot bald` |
+| `hair_col` | `black dark brown grey white blonde red blue` or (r,g,b); `hair_len` 1.2..2.6 for long hair; `cover` 0..1 hair over face |
+| `hat` | `cap straw conical beanie helmet police nurse headband mongkol headlamp flower cloth bandana crown hood` (+ `hat_col`) |
+| `top` | `shirt tee tank jacket suit coat cardigan hoodie blouse sabai farmer singlet uniform police dress robe bare` (+ `top_col`, `inner_col`, `tie_col`, `sash_col`) |
+| `bottom` | `pants shorts skirt sarong longskirt none` (+ `bottom_col`, `pattern_col`) |
+| `shoes` | `black white sandal bare` or colour name |
+| extras | `glasses="round"/"square"`, `beard`, `mustache`, `stubble`, `mole`, `earrings`, `necklace`, `beads`, `scarf="red"`, `apron="mustard"`, `pakoma="red"`, `belt`, `tie`, `strap`, `backpack`, `badge`, `blush`, `redface`, `lips=(r,g,b)`, `tattoo_face`, `headless=True` |
+Colour names: see `COL` in `characters.py` (olive slate brick mustard teal plum cream grey navy maroon khaki
+indigo white black saffron pink green brown sky red orange purple beige denim mint yellow police army lilac rose).
+
+## 2. New prop / scenery / creature: write a small function in story.py or a module
+
+Rules of the style (follow ALL):
+1. **Unit space**: draw around `(0,0)` = bottom-centre; top of the asset at `y=-1`; width ≈ aspect.
+   Use `asset_frame(ctx, x, y, h, flip)` ... `ctx.restore()`.
+2. **Use `Pen`** (`P = Pen(ctx, k, ol=.014)`): it applies the light tint `k` and the dark outline `INK`.
+   `P.rect / P.ell / P.circ / P.poly / P.curve (smooth closed shape) / P.line / P.taper / P.flame / P.glow`.
+   Add `shade=.5` for soft volume. Outline width `ol` ≈ 0.012-0.016 of the height.
+3. **Flat colours, muted palette** (`WOOD (130,88,56)`, `METAL (150,154,160)`, greens `(60,110,60)`), plus 1-2 small details.
+   No photo textures, no gradients except soft shading.
+4. **Animate with `t`**: sway `math.sin(t*1.2)*0.02`, flicker, bob. Keep it subtle.
+5. **Light sources**: `glow(ctx, x, y, r, (255,190,100), .4)` + `P.flame(...)`.
+6. Accept `**_` so unknown options do not crash.
+
+For built scenery, use [the architectural painters](../stickman/built_scenery.py)
+and [their plate](../catalog/scenery_2.png) as the reference. Build the front, side
+and top in the same projection; place roof courses, braces and steps on those planes.
+Leave openings transparent where the background should show through.
+
+For props and natural scenery, compare the [six before/after studies](../catalog/props_scenery_comparison.jpg).
+Draw the material on the form itself: woven strips narrow with a basket, bands
+curve around a jar, and veins and tears move with the banana leaf. Use `ObjectPen`
+for these assets and keep the original ground or hand anchor when adapting them.
+
+For full locations, start with the [20-layout location scout](../catalog/location_scout.jpg).
+Place landmarks at the named interaction spots. Draw distant ridges behind the set,
+floor-level detail before furniture, and only edge framing or intentional occluders
+in front of actors. [Set painting helpers](../stickman/set_paint.py) work in world
+pixels on cached layers; their seed should not vary between frames.
+
+Template (a ghost lantern; put it in story.py and register it):
+```python
+import math
+from stickman.core import Pen, asset_frame, glow, INK
+from stickman import props as PR
+
+def ghost_lantern(c, x, y, h, t=0.0, k=(1, 1, 1), flip=False, lit_=True, **_):
+    asset_frame(c, x, y, h, flip)
+    P = Pen(c, k, ol=.014)
+    sw = math.sin(t * 1.1) * .03
+    c.save(); c.rotate(sw)
+    P.line([(0, -1.0), (0, -.85)], INK, .012)
+    if lit_:
+        glow(c, 0, -.5, .9, (120, 255, 160), .45)
+    P.ell(0, -.5, .3, .36, (200, 240, 210), shade=.5)
+    P.rect(-.14, -.88, .28, .06, (90, 60, 40)); P.rect(-.14, -.16, .28, .06, (90, 60, 40))
+    c.restore(); c.restore()
+
+PR.REG.add("ghost_lantern", "โคมผี", ["light", "horror"], ghost_lantern, aspect=.7)
+# then use: things=[dict(id="ghost_lantern", x=900, y=600, h=120)]
+```
+Same for creatures (`creatures.REG.add`) and scenery (`scenery.REG.add`).
+A new effect: `effects.REG.add(id, th, tags, fn, aspect=W/H)` with `fn(ctx, x, y, h, t=0, ..., **_)` drawing in
+screen space 1920×800.
+
+A new location: copy a `@layout(...)` block from `locations.py` into your story (import `locations as LOC`,
+decorate your function with `LOC.layout("myplace", "ชื่อ", ["exterior"], floor=660, spots={...})`).
+It automatically gets all 10 moods (`myplace_day`, `myplace_night`, `myplace_firstlight`, ...).
+
+## 3. Check a new asset BEFORE using it in the film
+
+```powershell
+& $PY -c "import sys,cairo; sys.path.insert(0,r'$SK'); from stickman.core import *; import story; from stickman import props as PR
+s=cairo.ImageSurface(cairo.FORMAT_RGB24,800,500); c=cairo.Context(s); src(c,(90,90,96)); c.paint()
+PR.REG.draw(c,'ghost_lantern',400,460,400,t=1.0); s.write_to_png('asset_test.png')"
+```
+`view` the PNG. Checklist: outline present · colours match neighbours · sits on the ground (y) ·
+scale right next to a person (330 px) · looks OK at night tint `k=(.58,.68,.9)` · no crash with `flip=True`.
+# Matching the illustrated catalog
+
+Keep the stickman rig and ground anchors, but describe the material with shape:
+break a coat into a lit shoulder and tucked flank; taper leaf pairs toward the
+light; put reflected lines on glass and a darker edge beneath brass rims. Use
+the same upper-left light as `Pen`, tint highlights with the scene lighting, and
+anchor surface details to the asset so they do not flicker when it moves. Draw
+these details in the asset module, not on its catalog thumbnail.
+
+For plants, check the silhouette before adding leaf detail. Follow each branch
+from trunk to crown and each blade back to its own petiole; avoid straight beams
+under a hollow canopy or blades radiating from one point. Compare at the same
+scale in [the tamarind and banana study](../catalog/tamarind_banana_study.jpg).
+
+Inspect joins and material edges at catalog size: a blossom should meet its
+stem, ropes should meet a load-bearing branch, and broken masonry should not
+leave mortar lines in empty space. Keep sky previews free of ground shadows.
+See [sixteen scenery corrections](../catalog/scenery_audit_comparison.jpg).
+
+For paired props, measure the solid extents rather than using a preview aspect
+ratio as collision geometry. Place floor companions clear of doors, stair treads
+and wheels; specify a real bearing surface for items on desks, benches and
+cargo decks. Check the mirrored arrangement and inspect lit/open states
+separately. Prop catalog framing fits the solid painter, not its glow.
+
+For moving effects, inspect a short sequence over the intended background, not
+only the catalog tile. Keep particle identity between frames, check the onset
+and decay of bursts, and test zero opacity against an untouched background.
+See the [eight-effect motion study](../catalog/effects_motion_study.mp4).

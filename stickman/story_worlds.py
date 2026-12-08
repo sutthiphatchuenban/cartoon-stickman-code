@@ -1,0 +1,23 @@
+"""Story hooks shared by the cast, set pieces, overlays and sound libraries."""
+WORLDS = {
+    "museum": ("หอจัดแสดง",(147,99,74),"fossil ammonite", "รอยกระดูก ฟอสซิลก้นหอย",
+               "curator restorer archivist appraiser collector","ภัณฑารักษ์ นักบูรณะ เจ้าหน้าที่คลัง นักประเมิน นักสะสม"),
+    "rail": ("ชานชาลารถไฟ",(67,119,114),"signal ticket","สัญญาณราง ตั๋วโดยสาร",
+             "conductor dispatcher porter inspector passenger","นายตรวจรถ นายสถานี พนักงานสัมภาระ ผู้ตรวจทาง ผู้โดยสาร"),
+    "arena": ("สนามกรีฑา",(184,101,63),"medal stopwatch","เหรียญรางวัล นาฬิกาจับเวลา",
+              "sprinter coach referee announcer pacer","นักวิ่ง โค้ช กรรมการ ผู้บรรยายกีฬา นักวิ่งนำ"),
+    "orbital": ("สถานีวงโคจร",(77,111,148),"satellite capsule","ดาวเทียม ยานแคปซูล",
+                "pilot navigator engineer astronomer commander","นักบิน ผู้นำร่อง วิศวกรยาน นักดาราศาสตร์ ผู้บัญชาการ"),
+    "reef": ("ศูนย์สำรวจแนวปะการัง",(58,139,145),"shell coral","เปลือกหอย กิ่งปะการัง",
+             "diver skipper ecologist surveyor photographer","นักดำน้ำ กัปตันเรือ นักนิเวศ นักสำรวจแนวปะการัง ช่างภาพใต้น้ำ"),
+    "bakery": ("ครัวประกวดขนม",(184,129,89),"croissant cake","ครัวซองต์ เค้กชั้น",
+               "patisserie judge apprentice chocolatier caterer","เชฟขนม กรรมการชิม ผู้ช่วยครัว ช่างช็อกโกแลต ผู้จัดเลี้ยง"),
+    "theatre": ("โรงละคร",(154,72,94),"mask clapper","หน้ากากละคร สเลตฉาก",
+                "actor prompter director costumer puppeteer","นักแสดง คนบอกบท ผู้กำกับ ช่างเครื่องแต่งกาย นักเชิดหุ่น"),
+    "weather": ("สถานีอุตุนิยม",(81,130,157),"windsock gauge","ถุงลมบอกทิศ มาตรวัด",
+                "forecaster observer technician balloonist reporter","นักพยากรณ์ ผู้จดสภาพฟ้า ช่างสถานี นักปล่อยบอลลูน ผู้สื่อข่าว"),
+    "print": ("โรงพิมพ์ชุมชน",(87,116,107),"roller typeblock","ลูกกลิ้งหมึก ตัวพิมพ์",
+              "typesetter editor printer binder illustrator","ช่างเรียงพิมพ์ บรรณาธิการ ช่างพิมพ์ ช่างเย็บเล่ม นักวาดภาพ"),
+    "rescue": ("ฐานกู้ภัยภูเขา",(179,99,60),"compass beacon","เข็มทิศ ไฟสัญญาณ",
+               "climber medic tracker ranger coordinator","นักปีนเขา เจ้าหน้าที่แพทย์ นักแกะรอย ผู้พิทักษ์ป่า ผู้ประสานงาน"),
+}
