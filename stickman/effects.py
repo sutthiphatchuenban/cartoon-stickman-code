@@ -104,8 +104,9 @@ def _thumb(c, w, h, id):
     characters.draw(c,"teen_boy_spiky",705,724,410,t=1.3,k=loc.k)
     active_time={"lightning_flash":.05,"lamp_flicker":.22,"green_wisp_screen":9.5,
                  "birds_cross":6.4}
-    kw = dict(t=e.default_dur*.45 if e.default_dur else active_time.get(id,1.3),
-              u=.45, start=0.0)
+    phase=.24 if id.startswith("visual_") and "transition" in e.tags else .45
+    kw = dict(t=e.default_dur*phase if e.default_dur else active_time.get(id,1.3),
+              u=phase, start=0.0)
     if "positional" in e.tags:
         kw.update(x=820,y=322)
     if id in ("possession_aura","aura_gold","halo_light_beam"):kw.update(x=705,y=495)
@@ -885,9 +886,17 @@ def _story_marker(world,theme,col,icon,mode,label):
                 r=79+(j+u)*13;p.ell(0,0,r,r*.8,None,fg,a=.7-.17*j)
         c.pop_group_to_source();c.paint_with_alpha(a*min(1,u*9,(1-u)*8));c.restore()
 
-for world,(theme,col,icons,*_) in WORLDS.items():
+from .hero_pack import worlds as hero_worlds
+from .elemental_cues import elemental_cue
+
+for world,(theme,col,icons,*_) in (*WORLDS.items(), *hero_worlds()):
     for j,(mode,label) in enumerate((("scan","กวาดตรวจ"),("lock","จับจุดสำคัญ"),("progress","แสดงความคืบหน้า"),
         ("route","แสดงเส้นทาง"),("confirmed","ยืนยันสำเร็จ"),("question","ตั้งข้อสงสัย"),("compare","เทียบสองด้าน"),
         ("countdown","นับถอยหลัง"),("pin","หมุดจุดหมาย"),("pulse","เรียกความสนใจ"))):
-        _story_marker(world,theme,col,icons.split()[j%2],mode,label)
+        if world in WORLDS:
+            _story_marker(world,theme,col,icons.split()[j%2],mode,label)
+        else:
+            elemental_cue(effect,world,theme,col,mode,label)
+from .visual_scores import install as _install_visual_scores
+_install_visual_scores(REG, _thumb)
 REG_COUNT = len(REG)

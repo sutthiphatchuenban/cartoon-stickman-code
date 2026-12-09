@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-"""100 procedural sounds (no samples, no downloads). 48 kHz stereo float32 numpy arrays.
+"""Procedural sounds (no samples, no downloads). 48 kHz stereo float32 numpy arrays.
 
     from stickman import sounds
     x = sounds.make("door_creak")                 # default length
@@ -91,6 +91,8 @@ def reverb(x, size=.4, mix=.25):
     return y
 
 def norm(x, peak=.5):
+    if not x.size:
+        return x
     m = np.max(np.abs(x)) or 1
     return x / m * peak
 
@@ -123,7 +125,8 @@ def make(id, dur=None, seed=0, **kw):
     x = x[:n] if s.loop else x
     if s.loop:
         f = min(int(.4 * SR), len(x) // 4)
-        x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
+        if f:
+            x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
     return norm(x).astype(np.float32)
 
 def save(id_or_arr, path, **kw):
@@ -758,6 +761,15 @@ for spec in [
  ("press_stamp","แท่นพิมพ์กดกระดาษ",103,((1,1),(2.13,.54)),.063,.33,.61),
  ("trail_chime","กระดิ่งบอกทาง",1254,((1,1),(2.52,.47),(4.04,.18)),.32,.005,0),
 ]:_foley_bank(*spec)
+from .hero_pack import TEAMS
+from .hero_sounds import register as _register_hero_calls
+
+_register_hero_calls(sound, TEAMS, SR)
+from .audio_music import register as _register_audio_music
+from .audio_scenes import register as _register_audio_scenes
+
+_register_audio_music(sound, SR)
+_register_audio_scenes(sound, SR)
 REG_COUNT = len(REG)
 
 # ================================================================ CLI

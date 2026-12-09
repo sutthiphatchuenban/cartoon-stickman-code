@@ -1233,7 +1233,8 @@ from .story_worlds import WORLDS
 from .world_art import object_art
 
 def _world_prop(world,key,label,col,version,thai):
-    @prop(f"{world}_{key}_{version}",f"{label} — {thai}",[world,key,version],1.4)
+    stem = key if key.startswith(world+"_") else f"{world}_{key}"
+    @prop(f"{stem}_{version}",f"{label} — {thai}",[world,key,version],1.4)
     def paint(c,P,t,k,**kw):
         if version=="field":object_art(P,key,col,t);return
         if version=="exhibit":
@@ -1251,9 +1252,26 @@ def _world_prop(world,key,label,col,version,thai):
         c.save();c.translate(0,base);sc=.84 if version=="exhibit" else .62
         c.scale(sc,sc);object_art(P,key,col,t);c.restore()
 
-for world,(_,col,keys,labels,*_) in WORLDS.items():
+for world,(theme,col,keys,labels,*_) in WORLDS.items():
     for key,label in zip(keys.split(),labels.split()):
+        themed = key.startswith(world+"_")
         for version,thai in (("field","ชิ้นเดี่ยว"),("exhibit","บนแท่นจัดแสดง"),("packed","กล่องบุรอง"),
                              ("logged","บัตรบันทึกหลักฐาน"),("diagram","ป้ายสาธิต")):
-            _world_prop(world,key,label,col,version,thai)
+            _world_prop(world,key,label+theme if themed else label,col,version,thai)
+from . import field_instruments as instruments
+from .hero_pack import TEAMS
+
+def _instrument(team,kind,part,label,version,thai):
+    @prop(f"{team}_{kind}_{version}",f"{label} — {thai}",[team,kind,version,"instrument"],1.45)
+    def paint(c,p,t,k,**kw):
+        instruments.display(c,p,team,part,version,t)
+
+for team,(_,_,i,j) in TEAMS.items():
+    key,main,accessory=instruments.TOOLS[i*5+j]
+    for kind,part,label in (("core",False,main),("relay",True,accessory)):
+        for version,thai in (("field","พร้อมใช้"),("exhibit","บนขาตั้ง"),("packed","เก็บเดินทาง"),
+                             ("logged","ติดป้ายทะเบียน"),("diagram","เทียบชิ้นส่วน")):
+            _instrument(team,kind,part,label,version,thai)
+from .folio_objects import install as _install_folio
+_install_folio(prop)
 REG_COUNT = len(REG)

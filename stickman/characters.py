@@ -14,9 +14,11 @@ Head-unit space: head radius = 1, head centre = (0,0), y grows downward.
 import math, random
 import cairo
 from .core import *
+from . import portrait
+from . import ensemble_costume, ensemble_goods
 
 # ================================================================ palettes
-SKIN = dict(porcelain=(236, 232, 226), pale=(226, 226, 222), light=(232, 220, 204), wheat=(222, 200, 170),
+SKIN = dict(white=(255,255,255), porcelain=(236, 232, 226), pale=(226, 226, 222), light=(232, 220, 204), wheat=(222, 200, 170),
             tan=(204, 170, 134), brown=(176, 134, 100), dark=(140, 100, 74), ghost=(214, 228, 206),
             gold=(226, 190, 96), grey=(196, 200, 204))
 HAIRC = dict(black=(20, 20, 24), dark=(38, 32, 30), brown=(72, 52, 40), grey=(150, 150, 152), white=(212, 212, 206),
@@ -30,6 +32,15 @@ COL = dict(olive=(92, 101, 58), slate=(84, 96, 120), brick=(130, 70, 56), mustar
 
 def _c(v, table):
     return table.get(v, v) if isinstance(v, str) else v
+
+def _skin(s):
+    return _c(s.get("skin","white"),SKIN)
+
+class CharacterPen(Pen):
+    def surface(self,fill,strength):
+        if fill==SKIN["white"]:
+            return ((0,fill),(.63,fill),(1,(221,221,221)))
+        return super().surface(fill,strength)
 
 # ================================================================ proportions
 AGE = {  # hem = bottom of top garment, leg = leg length, sh = shoulder y, sw = half shoulder width, arm = bone length
@@ -46,13 +57,17 @@ def proportions(s):
     wf, belly = BUILD[s.get("build", "normal")]
     a["sw"] *= wf; a["wid"] = .68 * wf; a["belly"] = belly
     a["hem"] *= s.get("torso", 1.0); a["leg"] *= s.get("legs", 1.0)
+    if s.get("station"):
+        guardian_costume.fit(a, s)
     a["feet"] = a["hem"] + a["leg"]
     a["top"] = -1.18 - (.25 if s.get("hat") in ("conical", "police", "nurse", "crown", "helmet") else 0) \
         - (.3 if s.get("hair") in ("bun", "topknot", "afro") else 0)
+    if s.get("milliner"):
+        a["top"] = min(a["top"], min(y for _,y in ensemble_costume.HATS[s["ensemble"][1]])-.12)
     return a
 
 # ================================================================ face parts
-def draw_eyes(c, P, s, L, A):
+def draw_eyes(c, P, s, L, A, face=None):
     style = s.get("eyes", A["eye"])
     if style == "kid":
         sx, ey, rx, ry = .36, .2, .15, .19
@@ -60,6 +75,11 @@ def draw_eyes(c, P, s, L, A):
         sx, ey, rx, ry = .34, .2, .12, .15
     else:
         sx, ey, rx, ry = .33, .22, .1, .11
+    tilt,upper,lower,iris=0,1.10,1.0,.62
+    if face:
+        sx,ey=face.spacing,face.eye_y
+        wide,tall,tilt,upper,lower,iris=face.eyes
+        rx*=wide;ry*=tall
     gx, gy = L.eye
     k = P.k
     for side in (-1, 1):
@@ -88,14 +108,15 @@ def draw_eyes(c, P, s, L, A):
             fill_ellipse(c, ex + gx * rx * .45 + jx, ey + gy * ryy * .4, pr, pr * min(1.2, ryy / ry + .2), lit(INK, k))
             continue
         c.save(); c.translate(ex, ey); c.scale(rx*1.6, ryy)
-        c.move_to(-1, .04); c.curve_to(-.62,-1.1,.50,-1.27,1,-.06)
-        c.curve_to(.53,.85,-.55,1.05,-1,.04); c.close_path()
+        inner=.04-side*tilt; outer=-.06+side*tilt
+        c.move_to(-1,inner); c.curve_to(-.62,-upper,.50,-upper-.17,1,outer)
+        c.curve_to(.53,.85*lower,-.55,1.05*lower,-1,inner); c.close_path()
         c.save(); c.clip(); src(c, lit((241,228,208), k)); c.paint()
         ix = gx*.27 + jx/rx
-        P.ell(ix, gy*.16, .62, .93, (99,66,49), False, shade=1)
+        P.ell(ix, gy*.16, iris, .93, (99,66,49), False, shade=1)
         P.ell(ix, gy*.16, .34, .64, (26,26,31), False)
         c.restore()
-        c.move_to(-1,.04); c.curve_to(-.62,-1.1,.50,-1.27,1,-.06)
+        c.move_to(-1,inner); c.curve_to(-.62,-upper,.50,-upper-.17,1,outer)
         src(c, lit((60,43,43),k)); c.set_line_width(.13); c.stroke(); c.restore()
         px, py = ex + ix*rx*1.6, ey + gy*ryy*.16
         hl = (248, 248, 250)
@@ -106,10 +127,11 @@ def draw_eyes(c, P, s, L, A):
     # brows
     bc = lit(_c(s.get("hair_col", "black"), HAIRC) if s.get("hair") not in ("bald", "shaved") else (60, 56, 56), k)
     bw = .045 if style != "kid" else .035
+    if face:bw*=face.brow_weight
     for side in (-1, 1):
         ex = side * sx; by = ey - ry - .1
         b = L.brow
-        if b == "neutral" and style == "kid":
+        if b == "neutral" and style == "kid" and not face:
             continue
         if b == "up":
             pts = [(ex - .12, by - .02), (ex, by - .1), (ex + .12, by - .03)]
@@ -117,6 +139,10 @@ def draw_eyes(c, P, s, L, A):
             pts = [(ex - side * .14, by - .08), (ex + side * .12, by + .05)]
         elif b in ("sad", "worried"):
             pts = [(ex - side * .14, by + .03), (ex + side * .12, by - .08)]
+        elif face:
+            lift,peak,tail=((0,-.015,0),(.01,-.085,-.012),(-.035,-.010,.041),
+                            (.032,-.041,-.052),(-.034,-.071,.015))[face.brow]
+            pts=[(ex-side*.139,by+lift),(ex+side*.015,by+peak),(ex+side*.154,by+tail)]
         else:
             pts = [(ex - .13, by - .02), (ex + .13, by - .04)]
         round_line(c, pts if side < 0 or b in ("up", "neutral") else pts, bc, bw)
@@ -126,7 +152,7 @@ def draw_eyes(c, P, s, L, A):
                 round_line(c, [(side * (sx + .14), ey + j * .03), (side * (sx + .22), ey + j * .07)], lit((120, 104, 96), k), .015)
         round_line(c, [(-.2, -.55), (.2, -.55)], lit((150, 130, 120), k), .015, .7)
 
-def draw_mouth(c, P, s, L, y=.63, wd=.11):
+def draw_mouth(c, P, s, L, y=.63, wd=.11, shape=0):
     k = P.k; m = L.mouth; col = lit(INK, k)
     inner = lit((70, 26, 30), k)
     lip = s.get("lips")
@@ -165,6 +191,12 @@ def draw_mouth(c, P, s, L, y=.63, wd=.11):
         P.rect(-wd * 1.2, y - .04, wd * 2.4, .1, (236, 232, 222), True, r=.03)
         for i in range(-2, 3):
             round_line(c, [(i * wd * .45, y - .04), (i * wd * .45, y + .06)], col, .01)
+    elif shape:
+        corner,centre=((0,0),(-.025,.040),(.026,-.023),(-.042,.016),(.031,.050))[shape]
+        c.move_to(-wd,y+corner)
+        c.curve_to(-wd*.50,y+centre,-wd*.24,y+centre+.011,0,y+centre)
+        c.curve_to(wd*.39,y+centre-.013,wd*.64,y+corner,wd,y+corner*.45)
+        stroke(.025 if shape<3 else .039)
     else:
         round_line(c, [(-wd, y), (wd, y)], col, .028)
     if lip and m in ("line", "smile", "smirk"):
@@ -293,6 +325,7 @@ def _presenter_cut(c, P, hc, rear):
 
 def hair_front(c, P, s, L, view="front"):
     st = s.get("hair", "short"); hc = _c(s.get("hair_col", "black"), HAIRC); k = P.k
+    if st=="none":return
     t = L.t
     hl = lit(mix(hc, (150, 150, 170), .35), k)
     if st == "wave_part":
@@ -366,7 +399,7 @@ def hair_front(c, P, s, L, view="front"):
     elif st == "shaved":
         P.circ(0, -.05, .97, (90, 90, 96), False, a=.08)
         for side in (-1, 1):
-            P.ell(side * 1.0, .15, .14, .2, s.get("skin_col", (226, 220, 212)))
+            P.ell(side * 1.0, .15, .14, .2, s.get("skin_col", SKIN["white"]))
     elif st == "topknot":
         P.circ(0, 0, .99, hc, False, a=.15)
         P.circ(0, -1.12, .2, hc); round_line(c, [(-.12, -1.0), (.12, -1.0)], lit((200, 150, 60), k), .05)
@@ -378,6 +411,8 @@ def hair_front(c, P, s, L, view="front"):
         _hair_cap(c, P, hc, [(1.0, -.15), (.6, -.42), (0, -.5), (-.6, -.42), (-1.0, -.15)])
 
 def draw_hat(c, P, s, L):
+    if s.get("milliner"):
+        ensemble_costume.hat(P,s)
     hat = s.get("hat"); k = P.k
     if not hat:
         return
@@ -448,7 +483,8 @@ def draw_hat(c, P, s, L):
 
 # ================================================================ whole head
 def draw_head(c, P, s, L, view="front", back=True):
-    skin = _c(s.get("skin", "pale"), SKIN)
+    face=portrait.identity(s["face_id"]) if s.get("face_id") else None
+    skin = _skin(s)
     s = dict(s, skin_col=skin)
     if s.get("hat") == "hood":
         P.curve([(-1.25, .8), (-1.35, -.5), (0, -1.4), (1.35, -.5), (1.25, .8), (0, 1.0)], _c(s.get("hat_col", "slate"), COL), shade=.5)
@@ -457,32 +493,46 @@ def draw_head(c, P, s, L, view="front", back=True):
     for side in (-1, 1):
         P.ell(side*.91,.23,.145,.215,skin,True,shade=.8)
         P.line([(side*.99,.18),(side*.94,.21),(side*.95,.29)],mix(skin,(132,75,63),.58),.023,smooth_=True)
-    jaw = .74 if s.get("age") in ("baby","child") else .63
-    c.move_to(0,-1.02); c.curve_to(.69,-1.04,1.04,-.66,.98,.03)
-    c.curve_to(.95,.49,jaw,.78,.34,.92); c.curve_to(.11,1.03,-.16,1.01,-.35,.92)
-    c.curve_to(-jaw,.78,-.96,.51,-.98,.03); c.curve_to(-1.03,-.63,-.67,-1.03,0,-1.02)
-    c.close_path()
+    c.new_path();c.arc(0,0,1,0,TAU);c.close_path()
     g = cairo.RadialGradient(-.35,-.33,.07,-.13,-.13,1.24)
-    for pos,tone in ((0,mix(skin,(255,238,210),.46)),(.58,skin),(.83,mix(skin,(162,103,84),.25)),(1,mix(skin,(83,72,86),.46))):
+    shades=(((0,skin),(.62,skin),(.85,(242,242,242)),(1,(220,220,220))) if skin==SKIN["white"] else
+            ((0,mix(skin,(255,238,210),.46)),(.58,skin),(.83,mix(skin,(162,103,84),.25)),(1,mix(skin,(83,72,86),.46))))
+    for pos,tone in shades:
         g.add_color_stop_rgb(pos,*C(P.col(tone))[:3])
     c.set_source(g); c.fill_preserve(); P._finish(None,True,1,0)
     if view == "back":
         hair_front(c, P, s, L, "back"); draw_hat(c, P, s, L); return
     A = AGE[s.get("age", "adult")]
+    sx=face.spacing if face else (.36 if A["eye"]=="kid" else .34)
+    ey=face.eye_y if face else .20
     if s.get("blush") or L.blush > 0:
         for side in (-1, 1):
             fill_ellipse(c, side * .55, .45, .15, .08, lit((230, 130, 140), P.k), .35 + .4 * L.blush)
     if s.get("redface"):
         for side in (-1, 1):
             fill_ellipse(c, side * .5, .38, .25, .14, lit((220, 90, 90), P.k), .45)
-    draw_eyes(c, P, s, L, A)
-    P.curve([(.022,.20),(.068,.34),(.11,.42),(.047,.47),(-.066,.444),(.002,.39)],
-            mix(skin,(129,77,62),.34),False,shade=.65)
-    P.line([(-.065,.443),(-.016,.457),(.042,.46)],mix(skin,(91,54,49),.62),.019,smooth_=True)
-    draw_mouth(c, P, s, L)
+    if s.get("visor"):
+        tone=s["visor"]
+        P.poly([(-.96,-.13),(-.58,-.06),(0,.035),(.58,-.06),(.96,-.13),
+                (.83,.28),(.44,.40),(0,.26),(-.44,.40),(-.83,.28)],tone)
+        for side in (-1,1):
+            P.ell(side*(sx if face else .36),ey-.04,.245,.155,mix(tone,(241,240,214),.72),False)
+    draw_eyes(c,P,s,L,A,face)
+    if face:
+        portrait.cheeks(P,face,skin)
+        portrait.nose(c,P,face,skin)
+        if face.lip and L.mouth in ("line","smile","smirk"):
+            P.ell(0,face.mouth_y+.038,face.mouth_width*(.55+.09*face.lip),.014*face.lip,
+                  mix(skin,(154,96,88),.48),False)
+        draw_mouth(c,P,s,L,y=face.mouth_y,wd=face.mouth_width,shape=face.lip)
+    else:
+        P.curve([(.022,.20),(.068,.34),(.11,.42),(.047,.47),(-.066,.444),(.002,.39)],
+                mix(skin,(129,77,62),.34),False,shade=.65)
+        P.line([(-.065,.443),(-.016,.457),(.042,.46)],mix(skin,(91,54,49),.62),.019,smooth_=True)
+        draw_mouth(c,P,s,L)
     draw_facial_hair(c, P, s)
     if s.get("glasses"):
-        sx = .36 if A["eye"] == "kid" else .34
+        c.save();c.translate(0,ey-.20)
         radius=.30 if s["glasses"]=="wire" else .22
         for side in (-1, 1):
             if s["glasses"]=="wire":
@@ -494,6 +544,7 @@ def draw_head(c, P, s, L, view="front", back=True):
             src(c, lit((40, 34, 30), P.k)); c.set_line_width(.04); c.stroke()
             fill_ellipse(c, side * sx + .08, .12, .06, .03, (255, 255, 255), .5)
         round_line(c, [(-sx + radius, .2), (sx - radius, .2)], lit((40, 34, 30), P.k), .035)
+        c.restore()
     if s.get("earrings"):
         for side in (-1, 1):
             P.circ(side * .98, .45, .07, (220, 190, 80))
@@ -518,6 +569,7 @@ def torso_path(c, A, hem, wid):
 
 def draw_top(c, P, s, A, view="front"):
     top = s.get("top", "shirt"); col = _c(s.get("top_col", "olive"), COL); k = P.k
+    if top=="bare":col=_skin(s)
     sh = A["sh"]; hem = A["hem"]; wid = A["wid"]
     if top == "dress":
         hem2 = hem + A["leg"] * .55
@@ -536,7 +588,7 @@ def draw_top(c, P, s, A, view="front"):
             P.poly([(-A["sw"] * 1.05, sh + .05), (-.24, sh - .24), (.5, hem), (-.1, hem + .3)], shade(col, .85))
             for i in range(4):
                 round_line(c, [(-.4 + i * .3, sh + .4 + i * .2), (.2 + i * .25, hem + A["leg"] * .4)], lit(shade(col, .78), k), .025, .8)
-            P.circ(A["sw"] * .95, sh + .02, .16, _c(s.get("skin", "pale"), SKIN))
+            P.circ(A["sw"] * .95, sh + .02, .16, _skin(s))
         return
     torso_path(c, A, hem, wid)
     P._finish(col, True, 1, .8)
@@ -570,7 +622,7 @@ def draw_top(c, P, s, A, view="front"):
     elif top == "tank":
         for side in (-1, 1):
             P.poly([(side * .22, sh - .22), (side * A["sw"] * .95, sh - .05), (side * A["sw"] * .95, sh + .25), (side * .3, sh + .15)],
-                   _c(s.get("skin", "pale"), SKIN), False)
+                   _skin(s), False)
         c.arc(0, sh - .1, .3, 0, math.pi); src(c, lit(dark, k)); c.set_line_width(.03); c.stroke()
     elif top in ("jacket", "suit", "coat", "cardigan"):
         inner = _c(s.get("inner_col", "white"), COL)
@@ -610,7 +662,7 @@ def draw_top(c, P, s, A, view="front"):
     elif top == "singlet":
         for side in (-1, 1):
             P.poly([(side * .2, sh - .22), (side * A["sw"] * 1.05, sh - .05), (side * A["sw"] * 1.0, sh + .35), (side * .35, sh + .1)],
-                   _c(s.get("skin", "pale"), SKIN), False)
+                   _skin(s), False)
         c.arc(0, sh - .05, .32, 0, math.pi); src(c, lit(dark, k)); c.set_line_width(.03); c.stroke()
     elif top == "bare":
         round_line(c, [(-.3, sh + .4), (-.1, sh + .45)], lit(shade(col, .8), k), .03)
@@ -651,6 +703,10 @@ def draw_top(c, P, s, A, view="front"):
             P.taper([(dx, sh - .07), (dx + .04 + sw, sh - .07 + ln * .5), (dx + .02 + sw * 1.5, sh - .07 + ln)], .16, .12, scc)
     if s.get("badge"):
         P.rect(.25, sh + .2, .3, .14, _c(s["badge"], COL), True)
+    if s.get("power_core"):
+        c.save(); c.translate(0, sh+.86); c.scale(.69,.69)
+        core_art(Pen(c,k,ol=.024),s["power_core"])
+        c.restore()
     if s.get("lapel_pin"):
         P.line([(-.49,sh+.37),(-.49,sh+.24),(-.36,sh+.33)],s["lapel_pin"],.052)
         for y in (hem-.40,hem-.18): P.circ(-.24,y,.032,(47,47,54))
@@ -660,7 +716,7 @@ def draw_bottom(c, P, s, A, legs, view="front"):
     k = P.k
     bot = s.get("bottom", "pants"); bc = _c(s.get("bottom_col", "navy"), COL)
     shoe = s.get("shoes", "black")
-    skin = _c(s.get("skin", "pale"), SKIN)
+    skin = _skin(s)
     lw = .065 if A["eye"] == "kid" else .07
     for hip, knee, foot in legs:
         if bot == "pants":
@@ -1029,7 +1085,22 @@ def leg_chains(A, p, ph):
     out = []
     for s in (-1, 1):
         hip = (s * hx, hy); foot = (s * spread, feet)
-        out.append((hip, ((hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2), foot))
+        knee_shift = 0.
+        if "vignette_feet" in p:
+            left,right,flex = p["vignette_feet"]
+            width,lift = left if s < 0 else right
+            foot = (s*width,feet-lift)
+            knee_shift = s*flex
+        if "blocking" in p:
+            lane, w = p["blocking"]
+            left, right, flex = {"wide": (.66,.60,.09), "near": (.14,.21,.03),
+                                 "brace": (.72,.48,.23), "trail": (.43,.74,.15)}[lane]
+            step = min(1.,max(0., w*1.65-(.65 if s < 0 else 0.)))
+            target = left if s < 0 else right
+            foot = (s * (spread + (target-spread)*step),
+                    feet - abs(target-spread)*.43*math.sin(math.pi*step))
+            knee_shift = s*flex*w
+        out.append((hip, ((hip[0] + foot[0]) / 2 + knee_shift, (hip[1] + foot[1]) / 2), foot))
     return out
 
 LEG_DROP = {"sit": .5, "floor": .9, "squat": .45, "kneel": .5}
@@ -1046,17 +1117,28 @@ def height_units(spec):
     A = proportions(spec)
     return A["feet"] + .07 - A["top"]
 
+def _performance(s, A, pose, t, ph):
+    if pose == "stand" and "ensemble" in s:
+        return ensemble_costume.ready(A,s,t,ph)
+    if pose == "stand" and s.get("station"):
+        return guardian_costume.ready(A,s,t,ph)
+    if isinstance(pose, dict):
+        return pose
+    fn = POSES.get(pose) if isinstance(pose,str) else None
+    return (fn or POSES["stand"])(t,A,ph)
+
 def head_y(who, y, h, pose="stand", t=0.0, legs=None):
     """World y of the head centre for a character standing at ground y with height h in this pose (camera focus)."""
     s = resolve(who); A = proportions(s)
-    pfn = POSES.get(pose) if isinstance(pose, str) else None
-    p = pfn(t, A, t * 1.1) if pfn else (pose if isinstance(pose, dict) else {})
+    p = _performance(s,A,pose,t,t*1.1)
     if legs:
         p = dict(p, legs=legs)
     R = h / height_units(s)
     if p.get("lie"):
         return y - .95 * R
     drop = LEG_DROP.get(p.get("legs", "stand"), 0) * A["leg"] + p.get("bob", 0.0) + p.get("dy", 0.0) + p.get("head_dy", 0.0)
+    if "hip_roll" in p:
+        drop += (A["hem"]-.1-p.get("head_dy",0))*(1-math.cos(p["hip_roll"]))
     return y + (-(A["feet"] + .07) + drop) * R
 
 def seat_y(who, y, h):
@@ -1067,9 +1149,11 @@ def seat_y(who, y, h):
 def head_pos(who, x, y, h, pose="stand", t=0.0, flip=False, legs=None):
     """World (x, y) of the head centre (also correct for lying poses, where the head is beside x)."""
     s = resolve(who); A = proportions(s)
-    pfn = POSES.get(pose) if isinstance(pose, str) else None
-    p = pfn(t, A, t * 1.1) if pfn else (pose if isinstance(pose, dict) else {})
+    p = _performance(s,A,pose,t,t*1.1)
     hx = x
+    if "hip_roll" in p:
+        off=(A["hem"]-.1-p.get("head_dy",0))*math.sin(p["hip_roll"])*h/height_units(s)
+        hx = x-off if flip else x+off
     if p.get("lie"):
         off = (A["feet"] + .07 - (A["feet"] + 1.25) / 2) * h / height_units(s)
         hx = x + off if flip else x - off
@@ -1083,14 +1167,15 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
     if L.t == 0 and t:
         L = L.copy(t=t)
     ph = walk_phase if walk_phase is not None else t * 1.1
-    pfn = POSES.get(pose) if isinstance(pose, str) else None
-    p = pfn(t, A, ph) if pfn else (pose if isinstance(pose, dict) else POSES["stand"](t, A, ph))
+    p = _performance(s,A,pose,t,ph)
     presenting=s.get("presenter") and pose=="stand"
     if presenting:
         p=dict(p,l=(-.54,A["hem"]-.17),r=(1.37,A["sh"]+.14),bend=(1,1))
         if look is None: L=L.copy(mouth="smile")
     if legs:                   # any upper-body act while seated / kneeling: legs="sit" | "floor" | "kneel" | "squat" | "stand"
         p = dict(p, legs=legs)
+        p.pop("blocking",None)
+        p.pop("vignette_feet",None)
     units = height_units(s)
     R = h / units
     feet = A["feet"]
@@ -1099,23 +1184,49 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
         ctx.rotate(-math.pi / 2); ctx.translate(.95, (feet + 1.25) / 2)
     ctx.translate(0, -feet - .07)
     lean = p.get("lean", 0.0) + math.sin(t * 1.1 + s.get("phase", 0)) * .006
+    if "hip_roll" in p:
+        lean = 0
     ctx.translate(0, feet); ctx.rotate(lean); ctx.translate(0, -feet)
     drop = LEG_DROP.get(p.get("legs", "stand"), 0) * A["leg"]
     bob = p.get("bob", 0.0) + p.get("dy", 0.0)
     sh = p.get("shiver", 0) * math.sin(t * 41) * .012
-    P = Pen(ctx, k, ol=.03)
+    P = CharacterPen(ctx, k, ol=.03)
     # legs are drawn in "feet anchored" space; the upper body is dropped by `drop` + bob
     legs = leg_chains(A, p, ph)
     fb = bob if p.get("airborne") else 0.0          # jumping: the feet leave the ground too
     legs = [((hp[0], hp[1] + bob), (kn[0], kn[1] + (bob if fb else bob * .5)), (ft[0], ft[1] + fb)) for hp, kn, ft in legs]
+    def body_frame():
+        ctx.translate(sh,drop+bob)
+        if "hip_roll" in p:
+            pivot=A["hem"]-.1
+            ctx.translate(0,pivot);ctx.rotate(p["hip_roll"]);ctx.translate(0,-pivot)
     ctx.save()
+    if s.get("station"):
+        ctx.save(); body_frame()
+        guardian_costume.rig(ctx,P,A,s,t)
+        ctx.restore()
+    if "ensemble" in s:
+        ctx.save(); body_frame()
+        ensemble_costume.luggage(P,A,s)
+        ctx.restore()
+    if s.get("mantle"):
+        ctx.save();body_frame()
+        shoulder=A["sh"];tail=A["hem"]+A["leg"]*.52
+        drift=.16*math.sin(2*t);tone=s["mantle"]
+        for side in (-1,1):
+            hem=side*1.03+drift
+            P.poly([(side*.29,shoulder-.19),(side*A["sw"],shoulder),
+                    (hem,tail-.19),(hem-side*.21,tail-.03),(hem-side*.38,tail-.22),
+                    (side*.12,tail-.09)],shade(tone,.76),shade=.4)
+            P.line([(side*A["sw"]*.78,shoulder+.18),(hem-side*.19,tail-.27)],tone,.047)
+        ctx.restore()
     draw_bottom(ctx, P, s, A, legs, view)
     ctx.restore()
-    ctx.save(); ctx.translate(sh, drop + bob)
+    ctx.save(); body_frame()
     bend = p.get("bend", (1, -1))
     arm_l, arm_r = A["arm"], A["arm"]
     sw, shy = A["sw"], A["sh"]
-    skin = _c(s.get("skin", "pale"), SKIN)
+    skin = _skin(s)
     hands = {"l": p.get("l"), "r": p.get("r")}
     shoulders = {}
     elbows = {}
@@ -1195,6 +1306,11 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
         P.circ(hand[0], hand[1], hr, skin)
 
     def draw_held_for(side):
+        if "ensemble" in s and side=="r" and not any(item[0]==side for item in (held or ())):
+            other=hands["l"] if p.get("dual_grip") and not held else None
+            ensemble_goods.draw(ctx,P,s["ensemble"][0],s,t,hands[side],p.get("wrist_roll",0),other)
+        if s.get("station") and side == "r" and not any(item[0] == side for item in (held or ())):
+            guardian_costume.implement(ctx,P,s["station"],s["power_core"],t,hands[side])
         if not held:
             return
         from . import props as _props
@@ -1219,6 +1335,8 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
         ctx.save(); ctx.translate(0, p.get("head_dy", 0.0)); ctx.rotate(p.get("head_rot", 0.0))
         hair_back(ctx, P, s, L); ctx.restore()
     draw_top(ctx, P, s, A, view)
+    if "ensemble" in s:
+        ensemble_costume.garment(P,A,s,view)
 
     front = []
     if not p.get("arms_back"):
@@ -1258,6 +1376,8 @@ def draw_asset(ctx, x, y, h, t=0.0, k=(1, 1, 1), flip=False, spec=None, **kw):
 CHARACTERS = Registry()
 
 def _p(id, th, tags, **spec):
+    spec.setdefault("face_id",id)
+    spec.setdefault("skin","white")
     CHARACTERS.add(id, th, tags, draw_asset, dict(spec=spec), aspect=.55)
 
 # ---- children (20)
@@ -1272,14 +1392,14 @@ _p("kid_boy_messy", "เด็กชายผมยุ่ง เสื้อย�
 _p("kid_girl_flower", "เด็กหญิงทัดดอกไม้", ["child", "girl"], age="child", hair="long_fringe", hair_len=1.6, hat="flower", top="dress", top_col="cream", bottom="none", shoes="sandal")
 _p("kid_novice_monk", "สามเณร", ["child", "monk", "temple"], age="child", hair="shaved", top="robe", top_col="saffron", bottom="none", shoes="bare")
 _p("kid_glasses", "เด็กแว่น", ["child", "boy", "nerd"], age="child", hair="side", glasses="round", top="shirt", top_col="sky", bottom="shorts", bottom_col="navy")
-_p("kid_barefoot_village", "เด็กบ้านนอกเท้าเปล่า", ["child", "boy", "village"], age="child", hair="crew", top="singlet", top_col="white", bottom="shorts", bottom_col="olive", shoes="bare", skin="tan")
+_p("kid_barefoot_village", "เด็กบ้านนอกเท้าเปล่า", ["child", "boy", "village"], age="child", hair="crew", top="singlet", top_col="white", bottom="shorts", bottom_col="olive", shoes="bare")
 _p("kid_girl_braid", "เด็กหญิงผมเปีย", ["child", "girl"], age="child", hair="braid", top="blouse", top_col="lilac", bottom="skirt", bottom_col="navy", shoes="black")
 _p("kid_hoodie", "เด็กใส่ฮู้ด", ["child"], age="child", hair="short", top="hoodie", top_col="teal", bottom="pants", bottom_col="grey", shoes="black")
-_p("kid_boy_tan", "เด็กชายผิวคล้ำ", ["child", "boy"], age="child", hair="spiky", top="tee", top_col="green", bottom="shorts", bottom_col="brown", skin="brown", shoes="sandal")
-_p("kid_girl_dark", "เด็กหญิงผิวเข้ม ผมหยิก", ["child", "girl"], age="child", hair="curly", top="dress", top_col="mustard", bottom="none", skin="dark", shoes="sandal")
+_p("kid_boy_tan", "เด็กชายเสื้อยืดเขียว", ["child", "boy"], age="child", hair="spiky", top="tee", top_col="green", bottom="shorts", bottom_col="brown", shoes="sandal")
+_p("kid_girl_dark", "เด็กหญิงผมหยิก ชุดสีมัสตาร์ด", ["child", "girl"], age="child", hair="curly", top="dress", top_col="mustard", bottom="none", shoes="sandal")
 _p("kid_scout", "เด็กชุดสเก๊าต์ ผูกผ้าพันคอ", ["child", "boy", "school"], age="child", hair="short", top="shirt", top_col="khaki", bottom="shorts", bottom_col="khaki", scarf="red", shoes="black")
 _p("kid_girl_scout", "เด็กเนตรนารี", ["child", "girl", "school"], age="child", hair="bob", top="shirt", top_col="navy", bottom="skirt", bottom_col="navy", scarf="yellow", shoes="black")
-_p("kid_temple_boy", "เด็กวัด", ["child", "boy", "temple"], age="child", hair="crew", top="tee", top_col="white", bottom="shorts", bottom_col="black", shoes="bare", skin="wheat")
+_p("kid_temple_boy", "เด็กวัด", ["child", "boy", "temple"], age="child", hair="crew", top="tee", top_col="white", bottom="shorts", bottom_col="black", shoes="bare")
 _p("kid_baby_girl", "เด็กหญิงตัวเล็ก ผมจุก", ["baby", "girl"], age="baby", hair="topknot", top="dress", top_col="rose", bottom="none", shoes="bare")
 # ---- teens (15)
 _p("teen_boy_spiky", "วัยรุ่นชายผมชี้ (ตัวเอก)", ["teen", "boy", "hero"], age="teen", hair="spiky", top="shirt", top_col="slate", bottom="pants", bottom_col="navy", bags=True)
@@ -1293,35 +1413,35 @@ _p("teen_girl_sport", "วัยรุ่นหญิงชุดกีฬา", 
 _p("teen_boy_jacket", "วัยรุ่นชายแจ็กเก็ต", ["teen", "boy"], age="teen", hair="side", top="jacket", top_col="army", inner_col="black", bottom="pants", bottom_col="denim")
 _p("teen_explorer", "วัยรุ่นสายผจญภัย ไฟฉายคาดหัว", ["teen", "boy", "explorer"], age="teen", hair="spiky", hat="headlamp", top="shirt", top_col="olive", bottom="pants", bottom_col="brown", backpack="brick", strap="brown", bags=True)
 _p("teen_backpacker", "วัยรุ่นสะพายเป้", ["teen", "girl"], age="teen", hair="ponytail", top="tee", top_col="teal", bottom="pants", bottom_col="khaki", backpack="mustard")
-_p("teen_boy_tank", "วัยรุ่นชายเสื้อกล้าม", ["teen", "boy"], age="teen", hair="crew", top="tank", top_col="white", bottom="shorts", bottom_col="red", skin="tan", shoes="sandal")
+_p("teen_boy_tank", "วัยรุ่นชายเสื้อกล้าม", ["teen", "boy"], age="teen", hair="crew", top="tank", top_col="white", bottom="shorts", bottom_col="red", shoes="sandal")
 _p("teen_girl_cute", "วัยรุ่นหญิงหน้าม้า", ["teen", "girl"], age="teen", hair="long_fringe", top="blouse", top_col="pink", bottom="skirt", bottom_col="cream", blush=True)
 _p("teen_uni_girl", "นักศึกษาหญิง", ["teen", "girl", "university"], age="teen", hair="long", top="shirt", top_col="white", bottom="longskirt", bottom_col="black", shoes="black")
 _p("teen_uni_boy", "นักศึกษาชาย", ["teen", "boy", "university"], age="teen", hair="side", top="shirt", top_col="white", bottom="pants", bottom_col="black", tie="navy", belt=True)
 # ---- adult women (22)
-_p("woman_aunt_kaew", "น้าแก้ว (ผมยาว ผ้าพันคอแดง)", ["adult", "woman", "village", "mystery"], hair="long", hair_len=2.0, top="blouse", top_col="cream", bottom="sarong", bottom_col="purple", scarf="red", shoes="sandal", skin="light", lips=(176, 34, 46))
-_p("woman_mother_bun", "แม่บ้านมวยผม", ["adult", "woman", "mother"], hair="bun", top="blouse", top_col="sky", bottom="sarong", bottom_col="brown", shoes="sandal", skin="wheat")
+_p("woman_aunt_kaew", "น้าแก้ว (ผมยาว ผ้าพันคอแดง)", ["adult", "woman", "village", "mystery"], hair="long", hair_len=2.0, top="blouse", top_col="cream", bottom="sarong", bottom_col="purple", scarf="red", shoes="sandal", lips=(176, 34, 46))
+_p("woman_mother_bun", "แม่บ้านมวยผม", ["adult", "woman", "mother"], hair="bun", top="blouse", top_col="sky", bottom="sarong", bottom_col="brown", shoes="sandal")
 _p("woman_office", "พนักงานออฟฟิศหญิง", ["adult", "woman", "office"], hair="bob", top="jacket", top_col="navy", inner_col="white", bottom="skirt", bottom_col="navy", shoes="black")
 _p("woman_nurse", "พยาบาล", ["adult", "woman", "hospital"], hair="bun", hat="nurse", top="dress", top_col="white", bottom="none", shoes="white")
 _p("woman_doctor", "หมอหญิง", ["adult", "woman", "hospital"], hair="ponytail", glasses="square", top="coat", top_col="white", inner_col="sky", bottom="pants", bottom_col="grey")
-_p("woman_vendor", "แม่ค้าตลาด ผ้ากันเปื้อน", ["adult", "woman", "market"], hair="bun", top="tee", top_col="rose", apron="mustard", bottom="sarong", bottom_col="plum", shoes="sandal", skin="tan", build="chubby")
-_p("woman_farmer_conical", "ชาวนาหญิง งอบ", ["adult", "woman", "farmer"], hair="long", hat="conical", top="farmer", top_col="indigo", bottom="pants", bottom_col="indigo", pakoma="red", shoes="bare", skin="tan")
+_p("woman_vendor", "แม่ค้าตลาด ผ้ากันเปื้อน", ["adult", "woman", "market"], hair="bun", top="tee", top_col="rose", apron="mustard", bottom="sarong", bottom_col="plum", shoes="sandal", build="chubby")
+_p("woman_farmer_conical", "ชาวนาหญิง งอบ", ["adult", "woman", "farmer"], hair="long", hat="conical", top="farmer", top_col="indigo", bottom="pants", bottom_col="indigo", pakoma="red", shoes="bare")
 _p("woman_teacher", "ครูผู้หญิงใส่แว่น", ["adult", "woman", "school"], hair="bun", glasses="square", top="blouse", top_col="white", bottom="longskirt", bottom_col="navy", shoes="black")
 _p("woman_traditional", "หญิงชุดไทยสไบ", ["adult", "woman", "traditional"], hair="bun", top="sabai", top_col="mustard", sash_col="maroon", bottom="sarong", bottom_col="maroon", shoes="bare", necklace=True)
-_p("woman_white_dress", "หญิงชุดขาวผมยาว", ["adult", "woman", "ghost-ready"], hair="long", hair_len=2.3, top="dress", top_col="white", bottom="none", shoes="bare", skin="porcelain")
+_p("woman_white_dress", "หญิงชุดขาวผมยาว", ["adult", "woman", "ghost-ready"], hair="long", hair_len=2.3, top="dress", top_col="white", bottom="none", shoes="bare")
 _p("woman_jacket_jeans", "สาวแจ็กเก็ตยีนส์", ["adult", "woman"], hair="ponytail", top="jacket", top_col="denim", inner_col="white", bottom="pants", bottom_col="black", shoes="white")
-_p("woman_village_wife", "เมียชาวบ้าน ผ้าถุง", ["adult", "woman", "village"], hair="long_fringe", top="blouse", top_col="green", bottom="sarong", bottom_col="navy", shoes="sandal", skin="wheat")
+_p("woman_village_wife", "เมียชาวบ้าน ผ้าถุง", ["adult", "woman", "village"], hair="long_fringe", top="blouse", top_col="green", bottom="sarong", bottom_col="navy", shoes="sandal")
 _p("woman_rich", "คุณนายสร้อยมุก", ["adult", "woman", "rich"], hair="bob", top="dress", top_col="maroon", bottom="none", earrings=True, necklace=True, lips=(170, 40, 60), shoes="black", build="chubby")
 _p("woman_police", "ตำรวจหญิง", ["adult", "woman", "police"], hair="bun", hat="police", top="police", top_col="police", bottom="skirt", bottom_col="police", shoes="black")
 _p("woman_shaman", "แม่หมอ ชุดขาว ลูกประคำ", ["adult", "woman", "shaman", "spiritual"], hair="bun", hair_col="dark", top="blouse", top_col="white", bottom="sarong", bottom_col="white", beads=True, shoes="bare")
 _p("woman_cook", "แม่ครัว", ["adult", "woman", "cook"], hair="bun", hat="bandana", hat_col="red", top="tee", top_col="white", apron="slate", bottom="pants", bottom_col="black", build="chubby")
-_p("woman_headscarf", "หญิงคลุมผม (ภาคใต้)", ["adult", "woman", "south"], hair="bald", hat="hood", hat_col="teal", top="blouse", top_col="teal", bottom="longskirt", bottom_col="plum", shoes="sandal", skin="wheat")
+_p("woman_headscarf", "หญิงคลุมผม (ภาคใต้)", ["adult", "woman", "south"], hair="bald", hat="hood", hat_col="teal", top="blouse", top_col="teal", bottom="longskirt", bottom_col="plum", shoes="sandal")
 _p("woman_young_wife", "สาวผมยาวกระโปรงยาว", ["adult", "woman"], hair="wavy", top="blouse", top_col="rose", bottom="longskirt", bottom_col="cream", shoes="sandal")
 _p("woman_bride", "เจ้าสาว", ["adult", "woman", "wedding"], hair="bun", hat="crown", top="sabai", top_col="cream", sash_col="yellow", bottom="sarong", bottom_col="yellow", necklace=True, shoes="bare")
 _p("woman_mourner", "หญิงชุดดำงานศพ", ["adult", "woman", "funeral"], hair="bun", top="blouse", top_col="black", bottom="longskirt", bottom_col="black", shoes="black")
-_p("woman_dark_skin", "หญิงผิวเข้มผมหยิก", ["adult", "woman"], hair="curly", top="tee", top_col="orange", bottom="pants", bottom_col="denim", skin="dark")
-_p("woman_tourist", "นักท่องเที่ยวหญิงผมบลอนด์", ["adult", "woman", "foreigner"], hair="long", hair_col="blonde", top="tank", top_col="sky", bottom="shorts", bottom_col="khaki", skin="porcelain", hat="straw", shoes="sandal")
+_p("woman_dark_skin", "หญิงผมหยิก เสื้อสีส้ม", ["adult", "woman"], hair="curly", top="tee", top_col="orange", bottom="pants", bottom_col="denim")
+_p("woman_tourist", "นักท่องเที่ยวหญิงผมบลอนด์", ["adult", "woman", "foreigner"], hair="long", hair_col="blonde", top="tank", top_col="sky", bottom="shorts", bottom_col="khaki", hat="straw", shoes="sandal")
 # ---- adult men (28)
-_p("man_farmer", "ชาวนาชาย ม่อฮ่อม ผ้าขาวม้า", ["adult", "man", "farmer", "village"], hair="short", hat="straw", top="farmer", top_col="indigo", bottom="pants", bottom_col="indigo", pakoma="red", shoes="bare", skin="tan")
+_p("man_farmer", "ชาวนาชาย ม่อฮ่อม ผ้าขาวม้า", ["adult", "man", "farmer", "village"], hair="short", hat="straw", top="farmer", top_col="indigo", bottom="pants", bottom_col="indigo", pakoma="red", shoes="bare")
 _p("man_office", "พนักงานออฟฟิศชาย", ["adult", "man", "office"], hair="side", top="shirt", top_col="white", tie="maroon", bottom="pants", bottom_col="grey", belt=True)
 _p("man_police", "ตำรวจ", ["adult", "man", "police"], hair="crew", hat="police", top="police", top_col="police", bottom="pants", bottom_col="police", shoes="black")
 _p("man_soldier", "ทหาร", ["adult", "man", "army"], hair="crew", hat="cap", hat_col="army", top="shirt", top_col="army", bottom="pants", bottom_col="army", belt=True, shoes="black")
@@ -1329,37 +1449,37 @@ _p("man_doctor", "หมอชาย", ["adult", "man", "hospital"], hair="side"
 _p("man_monk", "พระสงฆ์", ["adult", "man", "monk", "temple"], hair="shaved", top="robe", top_col="saffron", bottom="none", shoes="bare")
 _p("man_shaman", "หมอผี ชุดขาว ลูกประคำ", ["adult", "man", "shaman", "spiritual"], hair="crew", hair_col="dark", top="singlet", top_col="white", bottom="pants", bottom_col="white", beads=True, tattoo_face=True, shoes="bare", stubble=True)
 _p("man_headman", "ผู้ใหญ่บ้าน", ["adult", "man", "village", "leader"], hair="short", top="shirt", top_col="khaki", pakoma="red", bottom="pants", bottom_col="black", build="chubby", mustache=True)
-_p("man_moto_taxi", "วินมอเตอร์ไซค์ เสื้อกั๊กส้ม", ["adult", "man", "city"], hair="short", hat="helmet", hat_col="orange", top="jacket", top_col="orange", inner_col="black", bottom="pants", bottom_col="denim", skin="tan")
-_p("man_fisherman", "ชาวประมง", ["adult", "man", "river", "sea"], hair="messy", hat="conical", top="singlet", top_col="white", bottom="shorts", bottom_col="maroon", shoes="bare", skin="brown")
-_p("man_builder", "คนงานก่อสร้าง", ["adult", "man", "worker"], hair="short", hat="helmet", top="tee", top_col="grey", bottom="pants", bottom_col="brown", shoes="black", skin="tan", stubble=True)
+_p("man_moto_taxi", "วินมอเตอร์ไซค์ เสื้อกั๊กส้ม", ["adult", "man", "city"], hair="short", hat="helmet", hat_col="orange", top="jacket", top_col="orange", inner_col="black", bottom="pants", bottom_col="denim")
+_p("man_fisherman", "ชาวประมง", ["adult", "man", "river", "sea"], hair="messy", hat="conical", top="singlet", top_col="white", bottom="shorts", bottom_col="maroon", shoes="bare")
+_p("man_builder", "คนงานก่อสร้าง", ["adult", "man", "worker"], hair="short", hat="helmet", top="tee", top_col="grey", bottom="pants", bottom_col="brown", shoes="black", stubble=True)
 _p("man_shopkeeper", "เถ้าแก่ร้านโชห่วย เสื้อกล้าม", ["adult", "man", "shop"], hair="bald", hair_col="dark", top="singlet", top_col="white", bottom="shorts", bottom_col="navy", build="big", shoes="sandal")
 _p("man_teacher", "ครูผู้ชายใส่แว่น", ["adult", "man", "school"], hair="side", glasses="square", top="shirt", top_col="sky", bottom="pants", bottom_col="navy", belt=True)
 _p("man_young_cap", "หนุ่มหมวกแก๊ป", ["adult", "man"], hair="short", hat="cap", hat_col="black", top="tee", top_col="olive", bottom="pants", bottom_col="denim", shoes="white")
 _p("man_hoodie", "หนุ่มฮู้ดดำ", ["adult", "man"], hair="messy", top="hoodie", top_col="black", bottom="pants", bottom_col="grey")
 _p("man_detective", "นักสืบ แจ็กเก็ต", ["adult", "man", "detective"], hair="side", top="coat", top_col="khaki", inner_col="white", tie="black", bottom="pants", bottom_col="brown", stubble=True)
-_p("man_tattoo", "หนุ่มเสื้อกล้าม รอยสัก", ["adult", "man"], hair="mohawk", top="tank", top_col="black", bottom="pants", bottom_col="denim", skin="tan", tattoo_face=True)
+_p("man_tattoo", "หนุ่มเสื้อกล้าม รอยสัก", ["adult", "man"], hair="mohawk", top="tank", top_col="black", bottom="pants", bottom_col="denim", tattoo_face=True)
 _p("man_drunk_uncle", "ลุงขี้เมา หน้าแดง", ["adult", "man", "village", "comic"], hair="messy", top="shirt", top_col="brick", bottom="shorts", bottom_col="khaki", redface=True, stubble=True, build="chubby", shoes="sandal")
 _p("man_guard", "ยามรักษาความปลอดภัย", ["adult", "man", "guard"], hair="crew", hat="police", hat_col="navy", top="police", top_col="navy", bottom="pants", bottom_col="navy", mustache=True)
 _p("man_chef", "พ่อครัว", ["adult", "man", "cook"], hair="short", hat="bandana", hat_col="white", top="shirt", top_col="white", apron="black", bottom="pants", bottom_col="black")
 _p("man_driver", "คนขับรถ", ["adult", "man"], hair="short", top="shirt", top_col="sky", bottom="pants", bottom_col="navy", mustache=True, build="chubby")
 _p("man_rich", "เศรษฐี สูทหรู", ["adult", "man", "rich"], hair="side", top="suit", top_col="black", inner_col="white", tie_col="maroon", bottom="pants", bottom_col="black", build="big", necklace=True)
 _p("man_mechanic", "ช่างซ่อมรถ", ["adult", "man", "worker"], hair="messy", hat="cap", hat_col="navy", top="shirt", top_col="navy", bottom="pants", bottom_col="navy", stubble=True)
-_p("man_father", "พ่อชาวบ้าน", ["adult", "man", "father", "village"], hair="short", top="shirt", top_col="grey", bottom="pants", bottom_col="black", mustache=True, skin="wheat")
-_p("man_muay_thai", "นักมวยไทย มงคล", ["adult", "man", "sport"], hair="crew", hat="mongkol", top="bare", top_col=(204, 170, 134), bottom="shorts", bottom_col="red", shoes="bare", skin="tan", sleeve=False)
+_p("man_father", "พ่อชาวบ้าน", ["adult", "man", "father", "village"], hair="short", top="shirt", top_col="grey", bottom="pants", bottom_col="black", mustache=True)
+_p("man_muay_thai", "นักมวยไทย มงคล", ["adult", "man", "sport"], hair="crew", hat="mongkol", top="bare", bottom="shorts", bottom_col="red", shoes="bare", sleeve=False)
 _p("man_groom", "เจ้าบ่าว", ["adult", "man", "wedding"], hair="side", top="suit", top_col="white", inner_col="white", tie_col="yellow", bottom="pants", bottom_col="white")
-_p("man_tourist", "นักท่องเที่ยวชายผมบลอนด์", ["adult", "man", "foreigner"], hair="short", hair_col="blonde", top="tee", top_col="red", bottom="shorts", bottom_col="khaki", skin="porcelain", backpack="green", shoes="sandal", beard=True, beard_col="blonde")
+_p("man_tourist", "นักท่องเที่ยวชายผมบลอนด์", ["adult", "man", "foreigner"], hair="short", hair_col="blonde", top="tee", top_col="red", bottom="shorts", bottom_col="khaki", backpack="green", shoes="sandal", beard=True, beard_col="blonde")
 _p("man_delivery", "ไรเดอร์ส่งอาหาร", ["adult", "man", "city"], hair="short", hat="helmet", hat_col="green", top="jacket", top_col="green", inner_col="black", bottom="pants", bottom_col="black", backpack="green")
 # ---- elders (15)
-_p("elder_grandma_bun", "ยายผมหงอกมวย ใส่แว่น", ["elder", "woman", "grandma"], age="elder", hair="grey_bun", hair_col="grey", glasses="round", top="blouse", top_col="plum", bottom="sarong", bottom_col="brown", shoes="sandal", skin="wheat")
+_p("elder_grandma_bun", "ยายผมหงอกมวย ใส่แว่น", ["elder", "woman", "grandma"], age="elder", hair="grey_bun", hair_col="grey", glasses="round", top="blouse", top_col="plum", bottom="sarong", bottom_col="brown", shoes="sandal")
 _p("elder_grandpa", "ตาผมขาว หนวด", ["elder", "man", "grandpa"], age="elder", hair="short", hair_col="white", mustache=True, beard_col="white", top="shirt", top_col="cream", bottom="pants", bottom_col="brown", shoes="sandal")
 _p("elder_betel_grandma", "ยายเคี้ยวหมาก ปากแดง", ["elder", "woman", "grandma"], age="elder", hair="crew", hair_col="grey", top="blouse", top_col="white", bottom="sarong", bottom_col="indigo", lips=(150, 30, 40), shoes="bare")
-_p("elder_grandpa_singlet", "ตาเสื้อกล้าม ผ้าขาวม้า", ["elder", "man", "grandpa", "village"], age="elder", hair="bald", hair_col="grey", top="singlet", top_col="white", bottom="sarong", bottom_col="green", pakoma="red", shoes="bare", skin="tan")
-_p("elder_grandma_sarong", "ยายผ้าถุง", ["elder", "woman", "grandma", "village"], age="elder", hair="grey_bun", hair_col="white", top="blouse", top_col="sky", bottom="sarong", bottom_col="plum", shoes="sandal", skin="tan")
+_p("elder_grandpa_singlet", "ตาเสื้อกล้าม ผ้าขาวม้า", ["elder", "man", "grandpa", "village"], age="elder", hair="bald", hair_col="grey", top="singlet", top_col="white", bottom="sarong", bottom_col="green", pakoma="red", shoes="bare")
+_p("elder_grandma_sarong", "ยายผ้าถุง", ["elder", "woman", "grandma", "village"], age="elder", hair="grey_bun", hair_col="white", top="blouse", top_col="sky", bottom="sarong", bottom_col="plum", shoes="sandal")
 _p("elder_grandpa_glasses", "ตาใส่แว่นเสื้อเชิ้ต", ["elder", "man", "grandpa"], age="elder", hair="side", hair_col="grey", glasses="square", top="shirt", top_col="khaki", bottom="pants", bottom_col="grey")
 _p("elder_monk", "หลวงพ่อ (พระชรา)", ["elder", "man", "monk", "temple"], age="elder", hair="shaved", hair_col="grey", top="robe", top_col=(190, 110, 50), bottom="none", shoes="bare", glasses="round")
 _p("elder_shaman", "ตาหมอผี", ["elder", "man", "shaman", "spiritual"], age="elder", hair="long", hair_col="grey", hair_len=1.4, beard=True, beard_col="white", top="singlet", top_col="white", bottom="pants", bottom_col="white", beads=True, shoes="bare")
-_p("elder_fisherman", "ตาชาวประมง", ["elder", "man", "river"], age="elder", hair="crew", hair_col="grey", hat="conical", top="singlet", top_col="cream", bottom="shorts", bottom_col="brown", skin="brown", shoes="bare")
-_p("elder_grandma_conical", "ยายงอบ", ["elder", "woman", "farmer"], age="elder", hair="grey_bun", hair_col="grey", hat="conical", top="farmer", top_col="indigo", bottom="sarong", bottom_col="indigo", skin="tan", shoes="bare")
+_p("elder_fisherman", "ตาชาวประมง", ["elder", "man", "river"], age="elder", hair="crew", hair_col="grey", hat="conical", top="singlet", top_col="cream", bottom="shorts", bottom_col="brown", shoes="bare")
+_p("elder_grandma_conical", "ยายงอบ", ["elder", "woman", "farmer"], age="elder", hair="grey_bun", hair_col="grey", hat="conical", top="farmer", top_col="indigo", bottom="sarong", bottom_col="indigo", shoes="bare")
 _p("elder_grandma_white", "ยายชุดขาว (นุ่งขาวห่มขาว)", ["elder", "woman", "temple", "spiritual"], age="elder", hair="crew", hair_col="white", top="sabai", top_col="white", sash_col="white", bottom="sarong", bottom_col="white", shoes="bare")
 _p("elder_village_chief", "กำนันชรา", ["elder", "man", "village", "leader"], age="elder", hair="short", hair_col="grey", top="shirt", top_col="khaki", bottom="pants", bottom_col="black", build="chubby", mustache=True, beard_col="grey", badge="red")
 _p("elder_grandpa_bald", "ตาหัวล้าน", ["elder", "man", "grandpa"], age="elder", hair="bald", hair_col="white", top="shirt", top_col="brick", bottom="pants", bottom_col="khaki", build="thin")
@@ -1411,8 +1531,36 @@ for wi,(world,(_,accent,_,_,roles,names)) in enumerate(WORLDS.items()):
             _p(f"{world}_{role}_{variant}",f"{name}{thai}",[world,role,variant],**spec)
 
 _p("chibi_blazer_host","nisio — มาสคอตพิธีกรแว่นกลม เสื้อเบลเซอร์ดำ",["mascot","host","presenter"],
-   age="teen",eyes="adult",hair="wave_part",hair_col=(28,25,30),skin=(239,182,145),
+   age="teen",eyes="adult",hair="wave_part",hair_col=(28,25,30),
    glasses="wire",top="jacket",top_col=(42,41,48),inner_col=(245,244,250),long_sleeves=True,
    bottom="pants",bottom_col=(46,45,53),shoes="blue_sole",lapel_pin=(37,144,251),presenter=True)
+
+from .hero_pack import TEAMS, core_art
+from . import guardian_costume
+
+for team,(title,col,i,j) in TEAMS.items():
+    for rank,(role,label,hair,top,gear) in enumerate((
+        ("warden","ผู้พิทักษ์","braid","coat",dict(belt=True)),
+        ("runner","นักวิ่งผลัดพลัง","spiky","tank",dict(hat="headband")),
+        ("seer","ผู้มองอนาคต","long","sabai",dict(earrings=True)),
+        ("pilot","นักร่อนเวหา","crew","jacket",dict(hat="helmet")),
+        ("mender","ผู้ประสานรอยร้าว","bob","cardigan",dict(glasses="round")),
+        ("scout","ผู้เปิดทาง","ponytail","hoodie",dict(backpack="olive")),
+        ("keeper","ผู้รักษาประตู","topknot","robe",dict(beads=True)),
+        ("diver","นักสำรวจใต้น้ำ","short","uniform",dict(glasses="square")),
+        ("caller","ผู้ส่งเสียง","curly","tee",dict(scarf="cream")),
+        ("weaver","ผู้ถักสนามพลัง","bun","blouse",dict(hat="flower")),
+    )):
+        _p(f"{team}_{role}",f"{label}แห่ง{title}",["superhero",team,role],
+           power_core=team,station=role,
+           hair=hair,top=top,top_col=mix(col,(44,47,63),.28+rank*.032),
+           hat_col=col,inner_col="cream",sash_col=col,
+           build=("normal","thin","big","chubby")[(rank+i)%4],age="elder" if role=="keeper" else "adult",
+           bottom="longskirt" if role in ("seer","weaver") else "pants",bottom_col=shade(col,.53),**gear)
+_p("lantern_stitch","ผู้เย็บแสงโคม",["superhero","host"],power_core="ember_loom",
+   station="stitch",hair="wave_part",top="sabai",top_col="indigo",sash_col="saffron",bottom="sarong",
+   bottom_col="plum",hat="headlamp",glasses="wire",age="teen")
+
+ensemble_costume.install(_p,CHARACTERS)
 
 

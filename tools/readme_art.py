@@ -78,13 +78,13 @@ def demo_clip(mp4, start=74.5, dur=7.0):
 # ---------------------------------------------------------------- category cards
 CW, CH, STRIP = 800, 440, 290
 CARDS = [  # (category, item numbers from catalog/index.md (1-based), EN, TH, count)
-    ("characters", (88, 301, 10), "Characters", "ตัวละคร รวมมาสคอต nisio", 301),
-    ("acting", (68, 22, 74), "Acting & expressions", "ท่าทางและสีหน้า", 300),
-    ("creatures", (63, 81, 95), "Creatures & animals", "ผี สัตว์ และฝูงนก", 300),
-    ("props", (1, 81, 98), "Story props", "ของประกอบเรื่องและเบาะแส", 300),
-    ("scenery", (1, 6, 13), "Scenery & set pieces", "ต้นไม้ บ้าน และองค์ประกอบฉาก", 300),
-    ("locations", (1, 4, 10, 15), "Locations", "30 สถานที่ × 10 บรรยากาศแสง", 300),
-    ("effects", (3, 8, 14, 96), "Visual effects", "ฝน หมอก สะเก็ดไฟ และพลุ", 300),
+    ("characters", (717, 301, 1114), "Characters", "ตัวละคร ทีมฮีโร่ และนักเล่าเรื่อง", 1204),
+    ("acting", (68, 724, 1086), "Acting & expressions", "ท่าทาง สีหน้า และจังหวะเข้าฉาก", 1200),
+    ("creatures", (63, 782, 1073), "Creatures & animals", "สัตว์ ผี และสิ่งมีชีวิตในโลกนิทาน", 1200),
+    ("props", (81, 778, 1127), "Story props", "ของใช้ เครื่องมือ และเบาะแส", 1200),
+    ("scenery", (6, 794, 1110), "Scenery & set pieces", "ชิ้นฉากและสิ่งปลูกสร้าง", 1200),
+    ("locations", (1, 606, 918, 1096), "Locations", "120 สถานที่ × 10 บรรยากาศแสง", 1200),
+    ("effects", (8, 705, 922, 1184), "Visual effects", "ปรากฏการณ์ แสง และเอฟเฟกต์เล่าเรื่อง", 1200),
 ]
 WIDE = {"locations", "effects"}  # 4 x 5 cells of 480 x 200; others are 5 x 5 cells of 384 x 384
 
@@ -125,7 +125,7 @@ def card(name, cells, title, sub, count):
     c.save(os.path.join(OUT, f"card_{name}.jpg"), quality=90)
 
 def sound_card():
-    c = _card_base("Sounds & music", "บรรยากาศ ดนตรี และเสียงประกอบสังเคราะห์", 300)
+    c = _card_base("Sounds & music", "บรรยากาศ ดนตรี และเสียงประกอบสังเคราะห์", 1200)
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(CAT, "sounds_all_preview.mp3"),
                           "-ac", "1", "-ar", "4000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
     s = np.frombuffer(raw, np.int16).astype(np.float32) / 32768

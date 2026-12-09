@@ -876,4 +876,22 @@ for entry in [
  ("wagtail","นกเด้าลม",(156,166,159),(70,76,78),.25,(.081,.026),"long",False),
  ("roller_bird","นกตะขาบทุ่ง",(87,155,170),(74,102,151),.18,(.12,.048),"short",False),
 ]:_field_bird(*entry)
+from .hero_pack import TEAMS
+from .familiar_anatomy import SPECIES, draw_familiar
+
+def _familiar(team,title,col,form,label):
+    power, crest = TEAMS[team][2:]
+    def draw(c,x,y,h,t=0,k=(1,1,1),flip=False,**kw):
+        asset_frame(c,x,y,h,flip)
+        draw_familiar(Pen(c,k,ol=.014),form,power,crest,col,t,kw.get("speed",1))
+        c.restore()
+    REG.add(f"{team}_{form}",f"{label}แห่ง{title}",["familiar",team,form],draw,aspect=SPECIES[form][1])
+
+for team,(title,col,*_) in TEAMS.items():
+    for form,label in (("moth","ผีเสื้อแก้ว"),("glider","ภูตร่อน"),("sprite","ภูตละออง"),
+                       ("crawler","แมงลาดตระเวน"),("beetle","ด้วงเกราะ"),("hopper","แมลงกระโดด"),
+                       ("snail","หอยส่งสาร"),("ray","กระเบนลอยฟ้า"),("coilworm","หนอนขด"),("imp","ภูตจิ๋ว")):
+        _familiar(team,title,col,form,label)
+from .fauna_atlas import install as _install_fauna
+_install_fauna(REG)
 REG_COUNT = len(REG)

@@ -1045,11 +1045,17 @@ from .world_art import station_art
 
 def _station(world,label,col,icon,fixture,thai):
     @scene(f"{world}_{fixture}",f"{thai} — {label}",[world,fixture,"set"],1.48)
-    def paint(c,P,t,k,**kw):station_art(c,P,fixture,icon,col,t)
+    def paint(c,P,t,k,**kw):
+        if world in TEAMS:structure(c,P,world,fixture,t)
+        else:station_art(c,P,fixture,icon,col,t)
 
-for world,(label,col,icons,*_) in WORLDS.items():
+from .hero_pack import TEAMS, worlds as hero_worlds
+from .workshop_sets import structure
+for world,(label,col,icons,*_) in (*WORLDS.items(), *hero_worlds()):
     for i,(fixture,thai) in enumerate((("gateway","ซุ้มทางเข้า"),("counter","เคาน์เตอร์"),("showcase","ตู้กระจก"),
         ("noticeboard","กระดานข่าว"),("flagpole","เสาธง"),("supply_rack","ชั้นเก็บอุปกรณ์"),("kiosk","เครื่องบริการ"),
         ("cart","รถเข็น"),("hanging_sign","ป้ายแขวน"),("workbench","โต๊ะปฏิบัติงาน"))):
         _station(world,label,col,icons.split()[i%2],fixture,thai)
+from .folio_sets import install as _install_folio
+_install_folio(scene)
 REG_COUNT = len(REG)

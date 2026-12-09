@@ -7,9 +7,18 @@
 2. Or search in Python:
 ```powershell
 & $PY -c "import sys; sys.path.insert(0, r'$SK'); from stickman import characters, creatures, props, scenery, locations, effects, acting; print(props.REG.find('lamp'), creatures.REG.find('ghost','thai'))"
-& $PY "$SK\stickman\sounds.py" --list
+Push-Location $SK
+try { & $PY -m stickman.sounds --list } finally { Pop-Location }
 ```
 3. Hear the sounds: `catalog/sounds_all_preview.mp3` (same order as the table in index.md).
+4. If the closest candidate has the wrong identity, silhouette, material or action for the shot,
+   [make the missing asset inside this project](05-new-assets.md). Keep the requested subject;
+   use existing assets that fit for the rest of the shot.
+
+Maintainers: from the skill root, run `python -m stickman.catalog` after changing the library,
+then `python -m tools.check_catalog`, `python -m tools.check_faces` and `python -m tools.check_vignettes`
+with the skill interpreter before publishing. Open the regenerated plates as well; these checks
+cannot judge whether a design reads well in a scene.
 
 ## 2. Ids and what they are
 
@@ -24,13 +33,39 @@
 | effect | `fx=` | `fog_low`, `rain_heavy`, `flash_white`, `peek_floor_gap`, `pinwheel_amber` |
 | sound | `sfx=`, `amb=`, `MUSIC` | `sting_boom`, `door_creak`, `heartbeat`, `amb_crickets_night`, `music_memory_pluck` |
 
-Locations: 30 layouts × 10 moods. Layouts: `village, rice_field, forest_path, deep_forest, under_house,
+Locations: 120 layouts × 10 moods. The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
 bedroom, kitchen, living_room, temple, cemetery, river, market, city_street, classroom, school_yard, hospital,
 rural_road, mountain_view, abandoned_house, beach, museum, rail, arena, orbital, reef,
 bakery, theatre, weather, print, rescue`. Moods: `day`, `dusk`, `night`, `horror` (green, foggy),
 `memory` (sepia), `firstlight`, `overcast`, `golden`, `bluehour`, `misty`.
 
 ### Story starters
+
+**Story Atlas:** [ดูตัวอย่างชุดใหม่ทั้ง 8 หมวด](../catalog/gallery/atlas.md)
+ในตาราง ID ให้ค้น `ensemble_` (ตัวละคร), `vignette_` (ท่าทาง), `fauna_` (สัตว์),
+`object_` (ของ), `setpiece_` (ชิ้นฉาก), `atlas_` (สถานที่), `visual_` (เอฟเฟกต์) หรือ `audio_` (เสียง)
+ตัวอย่างสถานที่: `atlas_balloon_post_firstlight` เปิดไปรษณีย์ลอยฟ้าตอนเช้า,
+`atlas_whale_fall_bluehour` สำรวจลานกระดูกวาฬ และ `atlas_puppet_screen_night` เปิดม่านโรงละครเงา
+ฉากใหม่เป็น **60 ผัง × 10 สภาพแสง** จึงมี 600 ID ไม่ใช่สถานที่คนละแห่ง 600 แห่ง
+เสียงมีทั้งดนตรี เหตุการณ์ในฉาก จังหวะ และเสียงวัตถุ ตัวละครใช้หัวกลมและผิวขาวเช่นเดิม
+
+**ชุดซูเปอร์ฮีโร่ออริจินัล:** 30 ทีม ตั้งชื่อจากพลัง (`tide`, `ember`, `grove`, `echo`, `dune`, `frost`)
+และกลไกประจำทีม (`loom`, `lens`, `reed`, `coil`, `vane`) เช่น `tide_loom` คือทีมกี่ทอคลื่น
+ใช้ชื่อทีมค้นในแค็ตตาล็อกเพื่อจับคู่ผู้พิทักษ์ ฐาน สัตว์คู่หู อุปกรณ์ เอฟเฟกต์ และเสียงสัญญาณ
+แต่ละทีมมี 10 บทบาท ส่วน `lantern_stitch` เป็นฮีโร่รับเชิญ เลือกจากของที่ต้องใช้ในช็อตก่อนเลือกสี:
+เช่น นักร่อนถ้ำสังข์มีครีบกางออก ส่วนคนส่งเสียงช่องเขาระฆังใช้ปากแตร
+ชื่อ ID เก่า `core` และ `relay` ยังใช้ได้ แต่ตอนนี้หมายถึง **เครื่องมือหลัก** และ **ชิ้นส่วนที่ใช้คู่กัน**
+เช่น `ember_lens_core_field` เป็นเบ้าหลอม และ `ember_lens_relay_field` เป็นคีมจับเบ้า
+แบบ `diagram` วางทั้งสองส่วนให้เทียบกัน; `packed` เป็นสภาพเก็บเดินทาง ไม่ใช่เครื่องมือชนิดใหม่
+สถานที่แต่ละแห่งยังมี 10 สภาพแสง ไม่ได้นับเป็น 10 ผังคนละแบบ
+
+[ดูหกตัวอย่างที่จัดเข้าฉากแล้ว](../catalog/workshop_preview.jpg) · [ฟังสัญญาณของทั้งหกทีมตามลำดับภาพ](../catalog/workshop_calls.mp3)
+
+| ตัวอย่างช็อต | ID |
+|---|---|
+| ผู้พิทักษ์มองหาเพื่อนที่อู่ชุนอวนยามรุ่ง | `tide_loom_warden` · `mission_look_around_reunited` · `tide_loom_firstlight` |
+| ศิษย์ช่างเก็บใบไม้เข้าแท่นทับก่อนพายุมา | `grove_lens_mender` · `grove_lens_relay_field` · `grove_lens_core_field` |
+| หน่วยสำรวจพบทางใหม่ผ่านธารน้ำแข็ง | `frost_vane_day` · `frost_vane_route` · `frost_vane_call_answer` |
 
 รายการ 201–300 ในแต่ละหมวดเป็นชุดเล่าเรื่อง ไม่ใช่ภาพวาดอิสระทุก ID:
 ตัวละคร 50 บทบาท × 2 รุ่น, ท่าทาง 50 เหตุการณ์ × 2 อารมณ์, นก 20 ชนิด × 5 แบบ,

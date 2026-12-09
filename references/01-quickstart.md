@@ -1,9 +1,9 @@
 # 01: Quickstart (commands, folders and timings)
 
-All commands are PowerShell. Replace `<SKILL>` with `C:\Users\gta12\.agents\skills\cartoon-stickman-code`.
+All commands are PowerShell. Replace `<SKILL>` with the directory containing `SKILL.md`.
 
 ```powershell
-$SK = "C:\Users\gta12\.agents\skills\cartoon-stickman-code"
+$SK = "$HOME\.agents\skills\cartoon-stickman-code"
 $PY = "$SK\.venv\Scripts\python.exe"
 ```
 

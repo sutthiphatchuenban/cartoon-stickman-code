@@ -11,11 +11,14 @@ Use `talk=True` to make the mouth move while a line is spoken.
 import math
 from .core import *
 from . import characters
+from .guardian_stage import stage
 
 ACT = Registry()
 
-def _a(id, th, tags, pose, **look):
-    ACT.add(id, th, tags, None, dict(pose=pose, look=look), aspect=.55)
+def _a(id, th, tags, pose, demo=None, **look):
+    params=dict(pose=pose, look=look)
+    if demo:params["demo"]=demo
+    ACT.add(id, th, tags, None, params, aspect=.55)
 
 def get(act_id, t=0.0, seed=0, talk=False, gaze=None):
     a = ACT[act_id]
@@ -191,3 +194,33 @@ for wi,(world,beats) in enumerate(_BEATS.items()):
             _a(f"{world}_{pose}_{variant}",label+thai,[world,variant],pose,eye=eye,
                mouth=("o" if n else "line"),mouth_amt=.35+.05*j,brow="worried" if n else "up",
                squint=.04*(j+1) if n else .025*(wi+1),sweat=.7 if n else 0)
+
+for pose,beat in (
+    ("wave","ส่งสัญญาณ"),("wai","ขอความร่วมมือ"),("bow","ขอบคุณทีม"),("walk","เดินตรวจพื้นที่"),
+    ("run","เร่งไปที่จุดนัด"),("sit","นั่งเฝ้ายาม"),("sit_floor","นั่งรอเพื่อน"),("read","อ่านแผน"),
+    ("offer","ส่งแกนพลัง"),("chin_think","ทบทวนเบาะแส"),("scratch_head","แก้ปริศนา"),
+    ("hands_hips","ยืนประเมิน"),("jump_joy","กระโดดรับข่าว"),("clap","ปรบมือให้ทีม"),
+    ("point_up","ชี้ไปบนฟ้า"),("salute","รายงานตัว"),("slump","พักหลังภารกิจ"),
+    ("kneel","ย่อตรวจพื้น"),("reach_forward","ยื่นมือประสานพลัง"),("listen","ฟังสัญญาณ"),
+    ("beckon","เรียกเพื่อน"),("shrug","ตอบคำถาม"),("guard","ตั้งหลัก"),("reach_up","เอื้อมรับแกน"),
+    ("push","เปิดทาง"),("stretch","ยืดตัวเตรียมพร้อม"),("squat","ย่อตั้งท่า"),
+    ("carry_box","ขนเสบียง"),("whisper","กระซิบแผน"),("look_around","สำรวจรอบตัว"),
+):
+    for mood,label,face in (
+        ("decipher","ขณะถอดรหัส",dict(eye=(-.8,.65),squint=.55,mouth="o")),
+        ("reunited","เมื่อพบเพื่อน",dict(eye=(.8,-.4),tear=.65,mouth="grin")),
+        ("outnumbered","เมื่อเสียเปรียบ",dict(dart=True,sweat=.9,brow="worried",mouth="teeth")),
+        ("uplift","เพื่อให้กำลังใจ",dict(brow="up",mouth="grin",blush=.6,eye=(.6,.4))),
+        ("vow","ขณะให้คำมั่น",dict(brow="angry",eye=(0,-.8),mouth="talk",mouth_amt=.8)),
+        ("dazzled","เมื่อแสงวาบ",dict(squint=.90,mouth="o",mouth_amt=.90)),
+        ("eavesdrop","เมื่อได้ยินเสียงไกล",dict(eye=(-.95,-.55),brow="up",mouth="line")),
+        ("chill","เมื่อพลังเย็นผ่าน",dict(mouth="tremble",squint=.3,eye=(.8,.8))),
+        ("betrayed","เมื่อรู้ความลับ",dict(brow="sad",tear=1,mouth="wail",mouth_amt=.8)),
+        ("wonder","เมื่อเห็นพลังใหม่",dict(brow="up",pupil=.57,eye=(.55,-.9),mouth="o")),
+    ):
+        score = f"mission_{pose}_{mood}"
+        characters.POSES[score] = stage(characters.POSES[pose], pose, mood)
+        _a(score,beat+label,["superhero",pose,mood],score,**face)
+
+from . import vignette_motion
+vignette_motion.install(_a,characters.POSES)

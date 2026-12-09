@@ -1,7 +1,19 @@
 # 05: Making NEW assets in the same style
 
-Only do this when the catalog has nothing usable. First try: recolour/variant of an existing asset
-(e.g. a character spec dict, `col=` on props, `silhouette=` on scenery).
+The catalog is a starting point, not a limit. Search by meaning as well as by ID and look at the
+closest image. If the scene requires a paper conservator lifting a wet folio, an office clerk in a
+different colour is not a match. Give the conservator a stable `face_id`, a washable apron and the
+right tool; if the lifting screen does not exist, draw and register it. Reuse the room or other
+pieces that already fit. Don't add a whole bank of variants to fill a single story need.
+See the [four-second working example](../examples/folio_rescue/story.py): the actor and tray are
+project originals, while the bookbindery and idle performance come from the catalog.
+
+Define project-only assets above `SHOTS` in `story.py`, outside `if __name__ == "__main__"`, so
+validation and rendering workers load the same definitions. Keep original IDs project-prefixed
+and check that they are unused before registering. Use the same `who` spec or ID in every shot.
+For original acting, pair a pose in `characters.POSES` with a Look/acting preset as in `acting.py`;
+for sound, register a tonal stereo cue as in `sounds.py` and listen to it under the narration.
+Do not silently edit the installed library while making a film.
 
 Use the [illustrated sampler](../catalog/illustrated_selection.jpg) to match the finish.
 Keep detail anchored to the moving shape: scales follow the body, folds follow the hem,
@@ -12,15 +24,16 @@ its timing in the film. Check transparent materials against an actual set.
 ## 1. New character: just write a spec dict (no code)
 
 ```python
-MONK_NOVICE_SAD = dict(age="child", hair="shaved", top="robe", top_col="saffron", bottom="none", shoes="bare")
+MONK_NOVICE_SAD = dict(face_id="temple_novice_pong", skin="white", age="child", hair="shaved", top="robe", top_col="saffron", bottom="none", shoes="bare")
 actors=[dict(who=MONK_NOVICE_SAD, x=900, y=720, act="sad")]
 ```
 Spec keys (all optional):
 | key | values |
 |---|---|
 | `age` | `baby child teen adult elder` |
+| `face_id` | Stable string identifying the eyes, brows, nose, cheeks and lips inside the same round head. Catalog presets use their character ID. For an original cast member, set this once (e.g. `"novice_pong"`) and keep it when changing costumes or acting presets. [Compare faces without hair or costume](../catalog/face_study.jpg). |
 | `build` | `thin normal chubby big` |
-| `skin` | `porcelain pale light wheat tan brown dark ghost gold grey` or (r,g,b) |
+| `skin` | `white` by default for stickmen, including all catalog characters. Scene lighting still tints the white surface. Custom specs can explicitly use `porcelain pale light wheat tan brown dark ghost gold grey` or (r,g,b). |
 | `hair` | `spiky short messy crew side long long_fringe wavy bob ponytail pigtails bun grey_bun braid curly afro mohawk shaved topknot bald` |
 | `hair_col` | `black dark brown grey white blonde red blue` or (r,g,b); `hair_len` 1.2..2.6 for long hair; `cover` 0..1 hair over face |
 | `hat` | `cap straw conical beanie helmet police nurse headband mongkol headlamp flower cloth bandana crown hood` (+ `hat_col`) |
@@ -55,7 +68,7 @@ Draw the material on the form itself: woven strips narrow with a basket, bands
 curve around a jar, and veins and tears move with the banana leaf. Use `ObjectPen`
 for these assets and keep the original ground or hand anchor when adapting them.
 
-For full locations, start with the [20-layout location scout](../catalog/location_scout.jpg).
+For full locations, start with the [location scout](../catalog/location_scout.jpg).
 Place landmarks at the named interaction spots. Draw distant ridges behind the set,
 floor-level detail before furniture, and only edge framing or intentional occluders
 in front of actors. [Set painting helpers](../stickman/set_paint.py) work in world
@@ -79,8 +92,8 @@ def ghost_lantern(c, x, y, h, t=0.0, k=(1, 1, 1), flip=False, lit_=True, **_):
     P.rect(-.14, -.88, .28, .06, (90, 60, 40)); P.rect(-.14, -.16, .28, .06, (90, 60, 40))
     c.restore(); c.restore()
 
-PR.REG.add("ghost_lantern", "โคมผี", ["light", "horror"], ghost_lantern, aspect=.7)
-# then use: things=[dict(id="ghost_lantern", x=900, y=600, h=120)]
+PR.REG.add("marsh_story_ghost_lantern", "โคมผี", ["light", "horror"], ghost_lantern, aspect=.7)
+# then use: things=[dict(id="marsh_story_ghost_lantern", x=900, y=600, h=120)]
 ```
 Same for creatures (`creatures.REG.add`) and scenery (`scenery.REG.add`).
 A new effect: `effects.REG.add(id, th, tags, fn, aspect=W/H)` with `fn(ctx, x, y, h, t=0, ..., **_)` drawing in
@@ -95,10 +108,15 @@ It automatically gets all 10 moods (`myplace_day`, `myplace_night`, `myplace_fir
 ```powershell
 & $PY -c "import sys,cairo; sys.path.insert(0,r'$SK'); from stickman.core import *; import story; from stickman import props as PR
 s=cairo.ImageSurface(cairo.FORMAT_RGB24,800,500); c=cairo.Context(s); src(c,(90,90,96)); c.paint()
-PR.REG.draw(c,'ghost_lantern',400,460,400,t=1.0); s.write_to_png('asset_test.png')"
+PR.REG.draw(c,'marsh_story_ghost_lantern',400,460,400,t=1.0); s.write_to_png('asset_test.png')"
 ```
 `view` the PNG. Checklist: outline present · colours match neighbours · sits on the ground (y) ·
 scale right next to a person (330 px) · looks OK at night tint `k=(.58,.68,.9)` · no crash with `flip=True`.
+Then run `make.py check` and inspect a frame of the intended action. Compare with an older asset in
+the same lighting: stickmen have a round white head and exposed white skin; distinguish them by
+eyes, eyebrows, hair, silhouette, garment construction and actual tools. Pick a main cloth, a
+different-value underlayer and a small accent; don't tint every surface the same colour. A handle
+must meet the palm and an apron or coat must still make sense from behind.
 # Matching the illustrated catalog
 
 Keep the stickman rig and ground anchors, but describe the material with shape:

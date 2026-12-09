@@ -63,9 +63,12 @@ def sheet(cat, items, draw_cell, cell=(384, 384), cols=5, per=25, night=False):
         for i, it in enumerate(chunk):
             x0, y0 = pad+(i % cols)*cw, header+(i // cols)*(ch+footer)
             d.text((x0+5,y0+ch+5),f"{si+i+1:03d}",fill=gold,font=small)
-            d.text((x0+45,y0+ch+3),it.id,fill=(235,235,225),font=fnt)
+            font=fnt
+            if d.textlength(it.id,font=font)>cw-53:
+                font=_font(max(8,int(18*(cw-53)/d.textlength(it.id,font=font))))
+            d.text((x0+45,y0+ch+3),it.id,fill=(235,235,225),font=font)
         fn = os.path.join(OUT, f"{cat}_{si // per + 1}.png")
-        im.save(fn, optimize=True); files.append(fn)
+        im.save(fn, compress_level=4); files.append(fn)
     return files
 
 # ----------------------------------------------------------------- per category cell painters
@@ -107,13 +110,21 @@ def location_scout(items, files):
     layouts = [(i,a) for i,a in enumerate(items) if a.params["mood"]=="day"]
     im = Image.new("RGB",(1440,182*math.ceil(len(layouts)/4)),(24,37,38))
     d = ImageDraw.Draw(im); fnt = _font(17)
+    atlas=[entry for entry in layouts if entry[1].id.startswith("atlas_")]
+    boards=[Image.new("RGB",(1400,900),(27,38,44)) for _ in range(math.ceil(len(atlas)/30))]
+    slots={a.id:i for i,(_,a) in enumerate(atlas)}
     for slot,(i,a) in enumerate(layouts):
         x=18+(i%4)*480; y=82+(i%20//4)*238
         with Image.open(files[i//20]) as sheet_image:
             tile=sheet_image.crop((x,y,x+476,y+196)).resize((360,150),Image.Resampling.LANCZOS)
         xx,yy=slot%4*360,slot//4*182
         im.paste(tile,(xx,yy));d.text((xx+6,yy+154),a.params["layout"],font=fnt,fill=(237,201,153))
+        if a.id in slots:
+            n=slots[a.id];board=boards[n//30];xx=n%5*280;yy=(n%30//5)*150
+            board.paste(tile.resize((280,117),Image.Resampling.LANCZOS),(xx,yy))
+            ImageDraw.Draw(board).text((xx+4,yy+121),a.th.split(" (")[0],font=_font(14),fill=(245,223,178))
     im.save(os.path.join(OUT,"location_scout.jpg"),quality=94)
+    for n,board in enumerate(boards,1):board.save(os.path.join(OUT,f"atlas_destinations_{n}.jpg"),quality=94)
 
 GALLERY = [  # (category, English title, Thai title, cover image)
     ("characters", "Characters", "ตัวละคร", "characters_1.png"),
@@ -126,6 +137,84 @@ GALLERY = [  # (category, English title, Thai title, cover image)
     ("sounds", "Procedural sounds and music", "เสียงประกอบและดนตรี", None),
 ]
 
+ATLAS_PREFIX=("ensemble_", "vignette_", "fauna_", "object_", "setpiece_", "atlas_", "visual_", "audio_")
+
+def atlas_gallery():
+    """Make a short route into the expansion without forcing artists through hundreds of plates."""
+    import subprocess
+    w,band=274,204
+    board=Image.new("RGB",(w*6,7*band),(27,38,44))
+    d=ImageDraw.Draw(board)
+    page=["# Story Atlas · ชุดขยายใหม่", "",
+          "[← กลับแกลเลอรี](README.md) · [ตาราง ID ทั้งหมด](../index.md)", "",
+          "![ตัวอย่าง 42 รายการจากเพลตจริง](../atlas_sampler.jpg)", "",
+          "[ฟังเสียงตัวอย่าง 6 แบบตามลำดับในหมวดเสียง](../atlas_sampler.mp3)", "",
+          "[แผนที่สถานที่ใหม่ 1–30](../atlas_destinations_1.jpg) · [แผนที่สถานที่ใหม่ 31–60](../atlas_destinations_2.jpg)", ""]
+    for row,((cat,en,th,_),prefix) in enumerate(zip(GALLERY,ATLAS_PREFIX)):
+        mod=importlib.import_module("stickman."+cat)
+        entries=[(i,a) for i,a in enumerate(mod.REG.values()) if a.id.startswith(prefix)]
+        if not entries:raise ValueError(f"No {prefix} entries in {cat}")
+        wide=cat in ("locations","effects")
+        cw,ch,cols=(480,200,4) if wide else (384,384,5);per=cols*5
+        page += [f"## {th} · {len(entries):,} รายการใหม่", "",
+                 f"ค้นด้วย `{prefix}` ใน [ตาราง {cat}](../index.md#{cat}-{len(mod.REG)})", ""]
+        if cat!="sounds":
+            first=entries[0][0]//per+1
+            page += [f"[เปิดเพลตแรกที่มีชุดใหม่](../{cat}_{first}.png) · [แผ่นทั้งหมด](./{cat}.md)", ""]
+            d.text((7,row*band+3),th+"  /  "+en,font=_font(18),fill=(245,214,155))
+        audio=[]
+        for col in range(6):
+            i,a=entries[col*len(entries)//6 + (7,63,29,81,48,93)[col]*len(entries)//600]
+            page += [f"- `{a.id}` — {a.th}"]
+            if cat=="sounds":
+                audio.extend((mod.make(a.id,dur=min(3,a.dur)).astype("<f4"),np.zeros((mod.SR//3,2),"<f4")));continue
+            x=16+i%cols*cw;y=80+i%per//cols*(ch+38)
+            with Image.open(os.path.join(OUT,f"{cat}_{i//per+1}.png")) as plate:
+                tile=plate.crop((x+3,y+3,x+cw-3,y+ch-3));tile.thumbnail((w-4,145),Image.Resampling.LANCZOS)
+            xx=col*w;yy=row*band+31;board.paste(tile,(xx+(w-tile.width)//2,yy+(145-tile.height)//2))
+            label=a.id[len(prefix):];font=_font(15)
+            if d.textlength(label,font=font)>w-10:font=_font(max(8,int(15*(w-10)/d.textlength(label,font=font))))
+            d.text((xx+5,yy+147),label,font=font,fill=(227,233,229))
+        page.append("")
+        if audio:
+            subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(mod.SR),"-ac","2",
+                            "-i","pipe:0","-b:a","160k",os.path.join(OUT,"atlas_sampler.mp3")],
+                           input=np.concatenate(audio).tobytes(),check=True)
+    board.save(os.path.join(OUT,"atlas_sampler.jpg"),quality=94)
+    with open(os.path.join(OUT,"gallery","atlas.md"),"w",encoding="utf-8") as f:f.write("\n".join(page))
+
+def workshop_preview():
+    """Stage six contrasting situations from the real registries rather than drawing promo art."""
+    import subprocess
+    from . import acting, creatures, locations, props, sounds
+    scenes=(
+        ("tide_reed","pilot","glider","firstlight","reach_up_wonder","เครื่องร่อนหน้าถ้ำสังข์","approach"),
+        ("ember_lens","mender","beetle","golden","read_decipher","ช่างตรวจเบ้าหลอมทองแดง","single"),
+        ("grove_coil","scout","hopper","day","beckon_reunited","นัดพบที่สะพานยอดไม้","answer"),
+        ("echo_vane","caller","moth","bluehour","listen_eavesdrop","เสียงจากช่องเขาระฆังลม","hesitate"),
+        ("dune_vane","runner","ray","dusk","run_uplift","แข่งกับเรือทรายยามเย็น","urgent"),
+        ("frost_lens","seer","snail","overcast","kneel_decipher","ตรวจปริซึมในโถงกระจก","finish"),
+    )
+    w,h=640,268; im=Image.new("RGB",(2*w,3*(h+65)),(28,38,44))
+    d=ImageDraw.Draw(im); samples=[]
+    for n,(team,role,pet,mood,act,title,cue) in enumerate(scenes):
+        x=n%2*w; y=n//2*(h+65);loc=locations.get(f"{team}_{mood}")
+        surf=cairo.ImageSurface(cairo.FORMAT_RGB24,w,h);c=cairo.Context(surf)
+        loc.thumb(c,w,h,ss=.5)
+        c.scale(w/W,h/H)
+        acting.draw(c,f"{team}_{role}","mission_"+act,790,745,487,t=.82,k=loc.k)
+        creatures.REG.draw(c,f"{team}_{pet}",1240,722,260,t=.82,k=loc.k)
+        props.REG.draw(c,f"{team}_core_field",1040,739,132,t=.82,k=loc.k)
+        loc.free()
+        im.paste(Image.fromarray(surf_np(surf)[:,:,:3][:,:,::-1]),(x,y))
+        d.text((x+13,y+h+3),title,font=_font(23),fill=(250,219,160))
+        d.text((x+13,y+h+35),f"{team}_{role}   /   {team}_{pet}",font=_font(17),fill=(226,228,223))
+        samples.extend((sounds.make(f"{team}_call_{cue}").astype("<f4"),np.zeros((sounds.SR//3,2),"<f4")))
+    im.save(os.path.join(OUT,"workshop_preview.jpg"),quality=93)
+    subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(sounds.SR),"-ac","2",
+                    "-i","pipe:0","-b:a","160k",os.path.join(OUT,"workshop_calls.mp3")],
+                   input=np.concatenate(samples).tobytes(),check=True)
+
 def _plates(cat):
     import re
     found = [(int(m.group(1)), f) for f in os.listdir(OUT) if (m := re.fullmatch(rf"{cat}_(\d+)\.png", f))]
@@ -137,6 +226,26 @@ def _index_counts():
     txt = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     return {m.group(1): int(m.group(2)) for m in re.finditer(r"^## (\w+) \((\d+)\)", txt, re.M)}
 
+def face_study():
+    """Keep styling, age, light and expression identical so anatomy can be judged alone."""
+    from . import characters as ch
+    names=("kid_boy_spiky","teen_boy_spiky","elder_grandma_bun","chibi_blazer_host",
+           "tide_reed_pilot","ember_lens_mender","grove_coil_scout","echo_vane_caller",
+           "dune_vane_runner","frost_lens_seer","man_monk","lantern_stitch")
+    w,h=228,200
+    im=Image.new("RGB",(4*w,3*(h+33)+64),(31,40,44));d=ImageDraw.Draw(im)
+    d.text((14,12),"หัวกลมเดียวกัน  /  สีผิว อายุ แสง และสีหน้าเหมือนกัน",font=_font(27),fill=(242,220,183))
+    for n,key in enumerate(names):
+        x=n%4*w;y=64+n//4*(h+33)
+        s=cairo.ImageSurface(cairo.FORMAT_RGB24,w,h);c=cairo.Context(s)
+        src(c,(202,207,202));c.paint();c.translate(w/2,h*.54);c.scale(81,81)
+        cast=ch.resolve(key)
+        spec=dict(face_id=cast["face_id"],skin=cast["skin"],age="adult",hair="none")
+        ch.draw_head(c,ch.CharacterPen(c,ol=.027),spec,Look())
+        im.paste(Image.fromarray(surf_np(s)[:,:,:3][:,:,::-1]),(x,y))
+        d.text((x+8,y+h+4),key,font=_font(16),fill=(240,235,222))
+    im.save(os.path.join(OUT,"face_study.jpg"),quality=94)
+
 def galleries():
     """Write catalog/gallery/: one page per category showing EVERY plate, plus a hub README.
     The hub uses the cards in docs/readme/ (tools/readme_art.py) when present, else the first plates."""
@@ -144,7 +253,10 @@ def galleries():
     counts = _index_counts()
     cards = os.path.join(ROOT, "docs", "readme")
     hub = ['<div align="center">', "", "# Visual catalog · แคตตาล็อกภาพ", "",
-           "**2,401 code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด 2,401 ชิ้นใน 8 หมวด**", "",
+           f"**{sum(counts.values()):,} code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด {sum(counts.values()):,} ชิ้นใน 8 หมวด**", "",
+           "[ดูชุดใหม่ Story Atlas ทั้งแปดหมวด](atlas.md)", "",
+           "![หกฉากจากชุดฮีโร่และเวิร์กช็อป](../workshop_preview.jpg)", "",
+           "[ฟังเสียงจากหกฉากตามลำดับภาพ](../workshop_calls.mp3) · [เลือกชุดจากเนื้อเรื่อง](../../references/04-assets.md#story-starters)", "",
            "Click a card to see every plate. IDs are printed under each picture.  ",
            "กดการ์ดเพื่อดูภาพทุกแผ่น รหัสพิมพ์อยู่ใต้ภาพแต่ละช่อง", "",
            "[← Back to README · กลับหน้าหลัก](../../README.md) · "
@@ -165,14 +277,20 @@ def galleries():
                 f"<sub>{nav}</sub>", ""]
         if os.path.exists(card):
             page[1:1] = ["", f'<img src="../../docs/readme/card_{cat}.jpg" alt="{en}" width="560">']
+        if cat=="characters":
+            page += ["[เทียบชุดตัวละครก่อน–หลัง ในท่าและแสงเดียวกัน](../wardrobe_comparison.jpg)", "",
+                     "## หัวกลมทรงเดียวกัน เทียบเฉพาะตา คิ้ว จมูก และปาก", "",
+                     "![Neutral casting study](../face_study.jpg)", ""]
+        page += ["[Story Atlas · โดดไปยังชุดใหม่](atlas.md)", ""]
         if cat == "locations":
-            page += ["## Overview: 30 layouts · ภาพรวม 30 แบบ", "",
-                     "![30 location layouts](../location_scout.jpg)", "",
+            from .locations import LAYOUTS
+            page += [f"## Overview: {len(LAYOUTS)} layouts · ภาพรวม {len(LAYOUTS)} แบบ", "",
+                     "![Location layouts](../location_scout.jpg)", "",
                      "Each layout comes in 10 lighting moods, shown below. · แต่ละแบบมีแสง 10 บรรยากาศ ดูด้านล่าง", ""]
         if cat == "sounds":
-            page += ["All 300 sounds play in table order in one preview file. GitHub cannot play audio inline: "
-                     "open the file, then choose **View raw** or **Download**.  ",
-                     "ไฟล์ตัวอย่างเดียวเล่นเสียงครบ 300 รายการตามลำดับตาราง GitHub เล่นเสียงในหน้าไม่ได้ "
+            page += [f"All {n} sounds play in table order in one preview file. GitHub cannot play audio inline: "
+                     "open the file, then choose **View raw** or **Download**.", "",
+                     f"ไฟล์ตัวอย่างเดียวเล่นเสียงครบ {n} รายการตามลำดับตาราง GitHub เล่นเสียงในหน้าไม่ได้ "
                      "ให้เปิดไฟล์แล้วกด **View raw** หรือ **Download**", "",
                      "[▶ sounds_all_preview.mp3](../sounds_all_preview.mp3)", "",
                      f"[Sound IDs, lengths and tags · รายการรหัสเสียง]({anchor})", ""]
@@ -204,6 +322,7 @@ def build(cats=None):
         items = list(reg.values())
         if cat == "characters":
             files = sheet(cat, items, cell_character)
+            face_study()
         elif cat == "acting":
             files = sheet(cat, items, cell_acting)
         elif cat == "props":
@@ -246,8 +365,10 @@ def build(cats=None):
         index.append("")
         print(cat, len(items), "assets ->", len(files), "sheets")
     if set(cats) == set(CATS):
+        workshop_preview()
         open(os.path.join(OUT, "index.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
     galleries()
+    if set(cats)==set(CATS):atlas_gallery()
     return index
 
 if __name__ == "__main__":

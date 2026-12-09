@@ -6,7 +6,10 @@ from .built_scenery import box
 INK=(53,58,61); PAPER=(237,225,193); GOLD=(218,166,70); BLUE=(91,144,160)
 
 def object_art(p,key,col,t):
-    if key=="fossil":
+    if key.endswith(("_core","_relay")):
+        from .hero_pack import tool_art
+        tool_art(p,key,t)
+    elif key=="fossil":
         p.poly([(-.49,-.02),(-.53,-.39),(-.30,-.61),(.37,-.56),(.51,-.29),(.40,-.025)],(155,136,109))
         p.line([(-.39,-.29),(-.16,-.34),(.13,-.32),(.32,-.40)],PAPER,.033, smooth_=True)
         for j in range(9):

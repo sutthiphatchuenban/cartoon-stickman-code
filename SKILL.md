@@ -1,6 +1,6 @@
 ---
 name: cartoon-stickman-code
-description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 2,401 selectable assets and presets across eight categories. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
+description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 9,604 selectable assets and presets across eight categories. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
 metadata:
   example-prompt: ทำการ์ตูนเรื่องกระสือ 3 นาที แบบเล่าเรื่องสยองขวัญ
 ---
@@ -15,7 +15,7 @@ The look: round white heads with big black eyes, stick arms/legs, clothes as sim
 dark-outlined props, layered parallax backgrounds, fog/dust, film grain, black cinema bars
 (picture 1920x800 inside 1920x1080), Thai subtitles in the bottom bar, first-person narrator.
 
-**Skill folder:** `C:\Users\gta12\.agents\skills\cartoon-stickman-code`  (below: `<SKILL>`)
+**Skill folder (`<SKILL>`):** the directory containing this file (normally `$HOME\.agents\skills\cartoon-stickman-code` on Windows).
 **Python to use for EVERYTHING:** `<SKILL>\.venv\Scripts\python.exe`  (below: `PY`)
 If that python does not exist, run `<SKILL>\setup.ps1` first.
 
@@ -44,8 +44,13 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
    If import or provider support is missing, explain what's needed; do not substitute another source without approval.
 2. **Original content only.** Write your own story and wording. Never copy a story/script from a video,
    book or the user's reference clip. **Never use tigers/big cats or the "เสือสมิง" story** (someone else's copyrighted work).
-3. **Use the asset library first.** Look at `catalog/index.md` and the PNG sheets. Only create a new asset
-   when nothing fits, and then follow `references/05-new-assets.md` so it matches the style.
+3. **Cast for the story, not for the catalog.** For each shot, identify who or what must be
+   recognizable and what action the viewer must understand. Search `catalog/index.md` by Thai name,
+   English ID and tags; open the closest plate. Reuse an asset if it reads correctly in the shot.
+   If a required character, object, location, creature, gesture, effect or sound is missing, **create
+   the original asset inside the film project**. Do not rewrite the story to fit the stock, pass off a
+   recolour as a missing subject, or wait for separate approval. Follow `references/05-new-assets.md`;
+   compare the result beside an older approved asset at shot size before moving on.
 4. **No hiss.** Never add continuous white noise. Ambience comes from `sounds.py` (tonal, filtered). QA checks it.
 5. **Verify by looking.** After `stills` and after `render`, open the contact sheets / frames with the `view`
    tool and fix what looks wrong (faces cut off, characters hidden behind objects, empty frames).
@@ -62,7 +67,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 | 1 | Collect missing story details and confirm the voice source | `ask_user` form | above |
 | 2 | Plan the story: logline, beats, shot list sized to the length | write in your head / session notes | `references/02-story-writing.md` |
 | 3 | Create the project folder | `& PY "<SKILL>\new_project.py" "<folder>" --title <ascii_name> --seconds <N>` | `references/01-quickstart.md` |
-| 4 | Pick assets for every shot (locations, cast, acts, things, fx, sounds) | open `catalog/index.md` + sheets | `references/04-assets.md` |
+| 4 | Match assets to shot requirements; design, register and proof what is missing | open the index + plates; put originals in the project's `story.py` | `references/04-assets.md`, `references/05-new-assets.md` |
 | 5 | Write `<folder>\story.py` (VOICES, LINES, SHOTS, MUSIC) | edit the file | `references/03-story-py-format.md` + `examples/krasue_3min/story.py` |
 | 6 | Validate | `cd <folder>; & PY make.py check` -> fix every ERROR, consider WARNs | `references/07-qa-troubleshooting.md` |
 | 7 | Voices + timeline + mix + subtitles | `& PY make.py tts` (cached; internet for first MakHam download or Edge fallback) | `references/06-sound-and-voice.md` |
@@ -79,14 +84,14 @@ finished parts if interrupted (parts are cached in `build\parts_100`).
 
 | Category | Count | Module | Sheets |
 |---|---|---|---|
-| Characters, including nisio, the presenter mascot (`chibi_blazer_host`) | 301 | `stickman/characters.py` | `catalog/characters_*.png` |
-| Acting presets (body gesture plus facial reaction) | 300 | `stickman/acting.py` | `catalog/acting_*.png` |
-| Creatures: ghosts, animals, groups and field birds | 300 | `stickman/creatures.py` | `catalog/creatures_*.png` |
-| Props: objects, arrangements and story clues | 300 | `stickman/props.py` | `catalog/props_*.png` |
-| Scenery: pieces, grounded combinations and workstations | 300 | `stickman/scenery.py` | `catalog/scenery_*.png` |
-| Locations: 30 layouts x 10 lighting moods | 300 | `stickman/locations.py` | `catalog/locations_*.png` |
-| Effects: weather, particles, transitions and story markers | 300 | `stickman/effects.py` | `catalog/effects_*.png` |
-| Sounds: ambience, score, event and rhythmic foley cues | 300 | `stickman/sounds.py` | `catalog/sounds_all_preview.mp3` |
+| Characters, including nisio, the presenter mascot (`chibi_blazer_host`) | 1204 | `stickman/characters.py` | `catalog/characters_*.png` |
+| Acting presets (body gesture plus facial reaction) | 1200 | `stickman/acting.py` | `catalog/acting_*.png` |
+| Creatures: ghosts, animals, groups and field birds | 1200 | `stickman/creatures.py` | `catalog/creatures_*.png` |
+| Props: objects, arrangements and story clues | 1200 | `stickman/props.py` | `catalog/props_*.png` |
+| Scenery: pieces, grounded combinations and workstations | 1200 | `stickman/scenery.py` | `catalog/scenery_*.png` |
+| Locations: 120 layouts x 10 lighting moods | 1200 | `stickman/locations.py` | `catalog/locations_*.png` |
+| Effects: weather, particles, transitions and story markers | 1200 | `stickman/effects.py` | `catalog/effects_*.png` |
+| Sounds: ambience, score, event and rhythmic foley cues | 1200 | `stickman/sounds.py` | `catalog/sounds_all_preview.mp3` |
 | Film engine (TTS, timeline, render, mix, subs, QA) | — | `stickman/engine.py` | — |
 
 ## Reference files (load the one you need)

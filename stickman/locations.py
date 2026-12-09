@@ -963,4 +963,44 @@ for world,(label,col,*_) in WORLDS.items():
     }[world]
     _world_layout(world,label,col,world in ("rail","arena","weather","rescue"),
                   list(zip(sequence,(272,1330,1860),(390,283,337),(626,658,675))))
+from .hero_pack import TEAMS
+from .workshop_sets import SITES, INDOORS, backdrop
+
+def _hero_base(team,title,col,i,j):
+    place,profile,main,side,mx,sx,mh,sh=SITES[i*5+j]
+    outdoor=profile not in INDOORS
+    floor=(650,615,670,640,620)[j]
+    horizon=(470,427,496,451,478)[j] if outdoor else floor-48
+    fixture=("workbench","showcase","hanging_sign","kiosk","cart")[(i+j)%5]
+    fx=(385 if mx<960 else 1490)+(j-2)*38
+    @layout(team,place+" — "+title,[team,profile,"superhero","exterior" if outdoor else "interior"],floor=floor,
+            interior=not outdoor,amb=AMB_EXT if outdoor else AMB_INT,
+            spots=dict(left=(445,floor+65),center=(938,floor+73),right=(1505,floor+68),station=(fx,floor+23)))
+    def layers(M):
+        def back(c):
+            if outdoor:
+                sky(c,M,horizon+155)
+                if profile in ("canopy","orchard","thicket","spring","mill"):
+                    treeline(c,M,horizon+23,200+j*20,41+i*5+j,n=18)
+                elif profile not in ("lagoon","canal","arcade","belfry","truss","dunes"):
+                    art.ridge(c,M,horizon-22,140+j*20,41+i*5+j)
+                ground(c,M,horizon-8,mix(col,((174,152,123),(170,130,94),(133,149,102),
+                                             (153,148,139),(214,181,125),(218,226,228))[i],.78),92+i*5+j)
+            elif profile in ("cavern","icecut"):
+                sky(c,M,horizon)
+                ground(c,M,horizon-12,shade(col,.82),92+i*5+j)
+            else:
+                room(c,M,mix(col,(174,175,161),.45),shade(col,.74),floor-43,
+                     {"boathouse":"planks","lodge":"planks","glasshall":"tiles"}.get(profile,"plaster"))
+            backdrop(Pen(c,M["k"],ol=3),profile,col,horizon)
+        def middle(c):
+            put(c,SC.REG,main,mx,floor-65,mh,M)
+            put(c,SC.REG,side,sx,floor-38,sh,M)
+        def fixtures(c):
+            put(c,SC.REG,f"{team}_{fixture}",fx,floor+3,198+j*18,M)
+        return [(.52,back),(.88,middle),(1.,fixtures)]
+
+for team,(title,col,i,j) in TEAMS.items(): _hero_base(team,title,col,i,j)
+from . import story_atlas
+story_atlas.register()
 REG_COUNT = len(REG)

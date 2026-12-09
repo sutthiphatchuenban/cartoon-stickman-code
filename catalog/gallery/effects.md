@@ -1,70 +1,252 @@
-# Animated visual effects · เอฟเฟกต์ภาพเคลื่อนไหว (300)
+# Animated visual effects · เอฟเฟกต์ภาพเคลื่อนไหว (1200)
 
 <img src="../../docs/readme/card_effects.jpg" alt="Animated visual effects" width="560">
 
-[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md#effects-300)
+[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md#effects-1200)
 
 <sub>[Characters](characters.md) · [Acting and expressions](acting.md) · [Creatures and animals](creatures.md) · [Story props](props.md) · [Scenery and set pieces](scenery.md) · [Locations and lighting moods](locations.md) · [Animated visual effects](effects.md) · [Procedural sounds and music](sounds.md)</sub>
 
-### Plate 1 / 15
+[Story Atlas · โดดไปยังชุดใหม่](atlas.md)
+
+### Plate 1 / 60
 
 ![Animated visual effects plate 1](../effects_1.png)
 
-### Plate 2 / 15
+### Plate 2 / 60
 
 ![Animated visual effects plate 2](../effects_2.png)
 
-### Plate 3 / 15
+### Plate 3 / 60
 
 ![Animated visual effects plate 3](../effects_3.png)
 
-### Plate 4 / 15
+### Plate 4 / 60
 
 ![Animated visual effects plate 4](../effects_4.png)
 
-### Plate 5 / 15
+### Plate 5 / 60
 
 ![Animated visual effects plate 5](../effects_5.png)
 
-### Plate 6 / 15
+### Plate 6 / 60
 
 ![Animated visual effects plate 6](../effects_6.png)
 
-### Plate 7 / 15
+### Plate 7 / 60
 
 ![Animated visual effects plate 7](../effects_7.png)
 
-### Plate 8 / 15
+### Plate 8 / 60
 
 ![Animated visual effects plate 8](../effects_8.png)
 
-### Plate 9 / 15
+### Plate 9 / 60
 
 ![Animated visual effects plate 9](../effects_9.png)
 
-### Plate 10 / 15
+### Plate 10 / 60
 
 ![Animated visual effects plate 10](../effects_10.png)
 
-### Plate 11 / 15
+### Plate 11 / 60
 
 ![Animated visual effects plate 11](../effects_11.png)
 
-### Plate 12 / 15
+### Plate 12 / 60
 
 ![Animated visual effects plate 12](../effects_12.png)
 
-### Plate 13 / 15
+### Plate 13 / 60
 
 ![Animated visual effects plate 13](../effects_13.png)
 
-### Plate 14 / 15
+### Plate 14 / 60
 
 ![Animated visual effects plate 14](../effects_14.png)
 
-### Plate 15 / 15
+### Plate 15 / 60
 
 ![Animated visual effects plate 15](../effects_15.png)
+
+### Plate 16 / 60
+
+![Animated visual effects plate 16](../effects_16.png)
+
+### Plate 17 / 60
+
+![Animated visual effects plate 17](../effects_17.png)
+
+### Plate 18 / 60
+
+![Animated visual effects plate 18](../effects_18.png)
+
+### Plate 19 / 60
+
+![Animated visual effects plate 19](../effects_19.png)
+
+### Plate 20 / 60
+
+![Animated visual effects plate 20](../effects_20.png)
+
+### Plate 21 / 60
+
+![Animated visual effects plate 21](../effects_21.png)
+
+### Plate 22 / 60
+
+![Animated visual effects plate 22](../effects_22.png)
+
+### Plate 23 / 60
+
+![Animated visual effects plate 23](../effects_23.png)
+
+### Plate 24 / 60
+
+![Animated visual effects plate 24](../effects_24.png)
+
+### Plate 25 / 60
+
+![Animated visual effects plate 25](../effects_25.png)
+
+### Plate 26 / 60
+
+![Animated visual effects plate 26](../effects_26.png)
+
+### Plate 27 / 60
+
+![Animated visual effects plate 27](../effects_27.png)
+
+### Plate 28 / 60
+
+![Animated visual effects plate 28](../effects_28.png)
+
+### Plate 29 / 60
+
+![Animated visual effects plate 29](../effects_29.png)
+
+### Plate 30 / 60
+
+![Animated visual effects plate 30](../effects_30.png)
+
+### Plate 31 / 60
+
+![Animated visual effects plate 31](../effects_31.png)
+
+### Plate 32 / 60
+
+![Animated visual effects plate 32](../effects_32.png)
+
+### Plate 33 / 60
+
+![Animated visual effects plate 33](../effects_33.png)
+
+### Plate 34 / 60
+
+![Animated visual effects plate 34](../effects_34.png)
+
+### Plate 35 / 60
+
+![Animated visual effects plate 35](../effects_35.png)
+
+### Plate 36 / 60
+
+![Animated visual effects plate 36](../effects_36.png)
+
+### Plate 37 / 60
+
+![Animated visual effects plate 37](../effects_37.png)
+
+### Plate 38 / 60
+
+![Animated visual effects plate 38](../effects_38.png)
+
+### Plate 39 / 60
+
+![Animated visual effects plate 39](../effects_39.png)
+
+### Plate 40 / 60
+
+![Animated visual effects plate 40](../effects_40.png)
+
+### Plate 41 / 60
+
+![Animated visual effects plate 41](../effects_41.png)
+
+### Plate 42 / 60
+
+![Animated visual effects plate 42](../effects_42.png)
+
+### Plate 43 / 60
+
+![Animated visual effects plate 43](../effects_43.png)
+
+### Plate 44 / 60
+
+![Animated visual effects plate 44](../effects_44.png)
+
+### Plate 45 / 60
+
+![Animated visual effects plate 45](../effects_45.png)
+
+### Plate 46 / 60
+
+![Animated visual effects plate 46](../effects_46.png)
+
+### Plate 47 / 60
+
+![Animated visual effects plate 47](../effects_47.png)
+
+### Plate 48 / 60
+
+![Animated visual effects plate 48](../effects_48.png)
+
+### Plate 49 / 60
+
+![Animated visual effects plate 49](../effects_49.png)
+
+### Plate 50 / 60
+
+![Animated visual effects plate 50](../effects_50.png)
+
+### Plate 51 / 60
+
+![Animated visual effects plate 51](../effects_51.png)
+
+### Plate 52 / 60
+
+![Animated visual effects plate 52](../effects_52.png)
+
+### Plate 53 / 60
+
+![Animated visual effects plate 53](../effects_53.png)
+
+### Plate 54 / 60
+
+![Animated visual effects plate 54](../effects_54.png)
+
+### Plate 55 / 60
+
+![Animated visual effects plate 55](../effects_55.png)
+
+### Plate 56 / 60
+
+![Animated visual effects plate 56](../effects_56.png)
+
+### Plate 57 / 60
+
+![Animated visual effects plate 57](../effects_57.png)
+
+### Plate 58 / 60
+
+![Animated visual effects plate 58](../effects_58.png)
+
+### Plate 59 / 60
+
+![Animated visual effects plate 59](../effects_59.png)
+
+### Plate 60 / 60
+
+![Animated visual effects plate 60](../effects_60.png)
 
 ---
 
