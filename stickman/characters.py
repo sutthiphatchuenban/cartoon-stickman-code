@@ -738,231 +738,266 @@ def _(t, A, ph):
 @pose("run")
 def _(t, A, ph):
     s = math.sin(ph * TAU)
-    return dict(l=(-A["sw"] - .12 - s * .12, A["sh"] + .55 + s * .18), r=(A["sw"] + .12 - s * .12, A["sh"] + .55 - s * .18),
-                bend=(1, -1), legs="run", bob=-abs(math.sin(ph * TAU)) * .12, lean=.06)
+    return dict(l=(-A["sw"] - .36, A["sh"] + .38 + s * .26), r=(A["sw"] + .36, A["sh"] + .38 - s * .26),
+                bend=(-1, 1), legs="run", bob=-abs(math.sin(ph * TAU)) * .12, lean=.06)
 @pose("run_panic")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .85, -.6 + math.sin(t * 13) * .15), r=(A["sw"] + .85, -.6 - math.sin(t * 13) * .15),
-                legs="run", bob=-abs(math.sin(ph * TAU)) * .14)
+    w = math.sin(t * 13) * .12
+    return dict(l=(-A["sw"] - A["arm"] * 1.05, A["sh"] - A["arm"] * 1.55 + w),
+                r=(A["sw"] + A["arm"] * 1.05, A["sh"] - A["arm"] * 1.55 - w),
+                bend=(-1, 1), legs="run", bob=-abs(math.sin(ph * TAU)) * .14)
 @pose("tiptoe")
 def _(t, A, ph):
-    return dict(l=(-.55, A["sh"] + .1), r=(.5, A["sh"] + .15), legs="walk", stride=.35, bob=-.05 - abs(math.sin(ph * TAU)) * .03)
+    return dict(l=(-A["sw"] - A["arm"] * .78, A["sh"] + .28), r=(A["sw"] + A["arm"] * .78, A["sh"] + .32),
+                bend=(-1, 1), legs="walk", stride=.35, bob=-.05 - abs(math.sin(ph * TAU)) * .03)
 @pose("sit")
 def _(t, A, ph):
-    return dict(l=(-.42, A["hem"] - .05), r=(.42, A["hem"] - .05), legs="sit")
+    return dict(l=(-A["sw"] * .55, A["hem"] - .18), r=(A["sw"] * .55, A["hem"] - .18), bend=(1, -1), legs="sit")
 @pose("sit_floor")
 def _(t, A, ph):
-    return dict(l=(-.5, A["hem"] - .02), r=(.5, A["hem"] - .02), legs="floor")
+    return dict(l=(-A["sw"] * .62, A["hem"] - .14), r=(A["sw"] * .62, A["hem"] - .14), bend=(1, -1), legs="floor")
 @pose("squat")
 def _(t, A, ph):
-    return dict(l=(-.55, A["hem"] + .1), r=(.55, A["hem"] + .1), legs="squat")
+    return dict(l=(-A["sw"] * .78, A["hem"] - .10), r=(A["sw"] * .78, A["hem"] - .10), bend=(1, -1), legs="squat")
 @pose("kneel")
 def _(t, A, ph):
-    return dict(l=(-.5, A["hem"]), r=(.5, A["hem"]), legs="kneel")
+    return dict(l=(-A["sw"] * .58, A["hem"] - .15), r=(A["sw"] * .58, A["hem"] - .15), bend=(1, -1), legs="kneel")
 @pose("kneel_pray")
 def _(t, A, ph):
-    return dict(l=(-.07, A["sh"] + .25), r=(.07, A["sh"] + .25), legs="kneel", bend=(-1, 1))
+    return dict(l=(-.07, A["sh"] + .35), r=(.07, A["sh"] + .35), legs="kneel", bend=(1, -1))
 @pose("wai")
 def _(t, A, ph):
-    return dict(l=(-.07, A["sh"] + .15), r=(.07, A["sh"] + .15), bend=(-1, 1))
+    return dict(l=(-.07, A["sh"] + .32), r=(.07, A["sh"] + .32), bend=(1, -1))
 @pose("bow")
 def _(t, A, ph):
-    return dict(l=(-.07, A["sh"] + .2), r=(.07, A["sh"] + .2), bend=(-1, 1), head_dy=.25, lean=0)
+    return dict(l=(-.07, A["sh"] + .42), r=(.07, A["sh"] + .42), bend=(1, -1), head_dy=.22, lean=0)
 @pose("point_left")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=(-A["sw"] - A["arm"] * 1.9, A["sh"] - .05), r=r, point="l")
+    l, r = _arms_down(A); return dict(l=(-A["sw"] - A["arm"] * 1.82, A["sh"] - .05), r=r, point="l", bend=(-1, -1))
 @pose("point_right")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * 1.9, A["sh"] - .05), point="r")
+    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * 1.82, A["sh"] - .05), point="r", bend=(1, 1))
 @pose("point_up")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .2, A["sh"] - A["arm"] * 1.9), point="r")
+    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * .92, A["sh"] - A["arm"] * 1.65), point="r", bend=(1, 1))
 @pose("point_forward")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.35, A["sh"] + .45), point="r", bend=(1, 1))
+    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * 1.28, A["sh"] + .04), point="r", bend=(1, 1))
 @pose("hands_hips")
 def _(t, A, ph):
-    return dict(l=(-A["wid"] - .1, A["hem"] - .35), r=(A["wid"] + .1, A["hem"] - .35), bend=(-1, 1))
+    return dict(l=(-A["wid"] - .1, A["hem"] - .35), r=(A["wid"] + .1, A["hem"] - .35), bend=(1, -1))
 @pose("arms_crossed")
 def _(t, A, ph):
-    return dict(l=(.3, A["sh"] + .55), r=(-.3, A["sh"] + .6), bend=(-1, 1))
+    return dict(l=(A["arm"] * .54, A["sh"] + A["arm"] * .78), r=(-A["arm"] * .54, A["sh"] + A["arm"] * .90), bend=(1, -1))
 @pose("hands_up")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .45, A["sh"] - A["arm"] * 1.7), r=(A["sw"] + .45, A["sh"] - A["arm"] * 1.7))
+    return dict(l=(-A["sw"] - A["arm"] * .98, A["sh"] - A["arm"] * 1.55),
+                r=(A["sw"] + A["arm"] * .98, A["sh"] - A["arm"] * 1.55), bend=(-1, 1))
 @pose("shock")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .55, A["sh"] - .6), r=(A["sw"] + .55, A["sh"] - .6), dy=-.04)
+    return dict(el_l=(-A["sw"] - .24, A["sh"] + .12), el_r=(A["sw"] + .24, A["sh"] + .12),
+                l=(-A["sw"] - A["arm"] * .95, A["sh"] - A["arm"] * .85),
+                r=(A["sw"] + A["arm"] * .95, A["sh"] - A["arm"] * .85), dy=-.04)
 @pose("cover_mouth")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.08, .62), bend=(1, 1))
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(max(.78, A["sw"] + .22), .86), r=(.14, .58), front_hands=True)
 @pose("cover_mouth2")
 def _(t, A, ph):
-    return dict(l=(-.1, .65), r=(.1, .6), bend=(-1, 1))
+    ex = max(.76, A["sw"] + .20)
+    return dict(el_l=(-ex, .86), el_r=(ex, .86), l=(-.09, .59), r=(.09, .59), front_hands=True)
 @pose("cover_face")
 def _(t, A, ph):
-    return dict(l=(-.32, .25), r=(.32, .25), bend=(-1, 1), head_dy=.08, front_hands=True)
+    return dict(el_l=(-A["sw"] - .24, A["sh"] - .06), el_r=(A["sw"] + .24, A["sh"] - .06),
+                l=(-.30, .30), r=(.30, .30), head_dy=.08, front_hands=True)
 @pose("cover_eyes")
 def _(t, A, ph):
-    return dict(l=(-.36, .18), r=(.36, .18), bend=(-1, 1), front_hands=True)
+    return dict(el_l=(-A["sw"] - .26, A["sh"] - .08), el_r=(A["sw"] + .26, A["sh"] - .08),
+                l=(-.33, .22), r=(.33, .22), front_hands=True)
 @pose("cover_ears")
 def _(t, A, ph):
-    return dict(l=(-1.02, .2), r=(1.02, .2))
+    return dict(el_l=(-A["sw"] - .42, .64), el_r=(A["sw"] + .42, .64),
+                l=(-1.02, .20), r=(1.02, .20), front_hands=True)
 @pose("hug_self")
 def _(t, A, ph):
     sv = math.sin(t * 40) * .015
-    return dict(l=(.45 + sv, A["sh"] + .35), r=(-.45 - sv, A["sh"] + .4), bend=(-1, 1), shiver=1)
+    return dict(l=(A["arm"] * .62 + sv, A["sh"] + A["arm"] * .70), r=(-A["arm"] * .62 - sv, A["sh"] + A["arm"] * .82), bend=(1, -1), shiver=1)
 @pose("cower")
 def _(t, A, ph):
-    return dict(l=(-.4, -.05), r=(.4, -.05), legs="squat", head_dy=.15, shiver=1, front_hands=True)
+    return dict(el_l=(-A["sw"] - .38, .54), el_r=(A["sw"] + .38, .54),
+                l=(-.78, -.06), r=(.78, -.06), legs="squat", head_dy=.15, shiver=1, front_hands=True)
 @pose("chin_think")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=(.25, A["sh"] + .55), r=(.12, .92), bend=(-1, 1))
+    return dict(l=(A["sw"] * .40, A["sh"] + .50), el_r=(A["sw"] * .52, A["sh"] + .42), r=(.10, .82),
+                bend=(1, -1), front_hands=True)
 @pose("scratch_head")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.75 + math.sin(t * 12) * .05, -.65))
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(A["sw"] + .48, .38), r=(.92 + math.sin(t * 12) * .04, -.16), front_hands=True)
 @pose("facepalm")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.15, .1), front_hands=True, head_dy=.08)
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(max(.98, A["sw"] + .42), .56), r=(.04, .18), front_hands=True, head_dy=.08)
 @pose("shrug")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .55, A["sh"] + .2), r=(A["sw"] + .55, A["sh"] + .2), bend=(-1, 1), dy=-.03)
+    return dict(l=(-A["sw"] - A["arm"] * .88, A["sh"] + .18), r=(A["sw"] + A["arm"] * .88, A["sh"] + .18), bend=(-1, 1), dy=-.03)
 @pose("wave")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .55 + math.sin(t * 9) * .25, A["sh"] - 1.0))
+    l, _ = _arms_down(A)
+    return dict(l=l, r=(A["sw"] + A["arm"] * 1.15 + math.sin(t * 9) * .18, A["sh"] - A["arm"] * 1.45), bend=(1, 1))
 @pose("beckon")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .3 + math.sin(t * 5) * .12, A["sh"] + .3), bend=(1, 1))
+    l, _ = _arms_down(A)
+    return dict(l=l, r=(A["sw"] + A["arm"] * .55 + math.sin(t * 5) * .10, A["sh"] + .26), bend=(1, 1))
 @pose("fist_shake")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .3, A["sh"] - .5 + math.sin(t * 15) * .08))
+    l, _ = _arms_down(A)
+    return dict(l=l, r=(A["sw"] + A["arm"] * .92, A["sh"] - A["arm"] * .75 + math.sin(t * 15) * .08), bend=(1, 1))
 @pose("fists")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .1, A["hem"] - .2), r=(A["sw"] + .1, A["hem"] - .2), shiver=.4)
+    return dict(l=(-A["sw"] - .12, A["hem"] - .22), r=(A["sw"] + .12, A["hem"] - .22), bend=(1, -1), shiver=.4)
 @pose("talk_gesture")
 def _(t, A, ph):
-    l, r = _arms_down(A)
-    return dict(l=l, r=(A["sw"] + .35 + math.sin(t * 2.6) * .12, A["sh"] + .6 + math.sin(t * 3.3) * .1), bend=(1, 1))
+    l, _ = _arms_down(A)
+    return dict(l=l, r=(A["sw"] + A["arm"] * .62 + math.sin(t * 2.6) * .10, A["sh"] + .46 + math.sin(t * 3.3) * .08), bend=(1, 1))
 @pose("explain")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .4 - math.sin(t * 2.2) * .1, A["sh"] + .55), r=(A["sw"] + .4 + math.sin(t * 2.6) * .1, A["sh"] + .5), bend=(1, -1))
+    return dict(l=(-A["sw"] - A["arm"] * .88 - math.sin(t * 2.2) * .07, A["sh"] + .30),
+                r=(A["sw"] + A["arm"] * .88 + math.sin(t * 2.6) * .07, A["sh"] + .28), bend=(-1, 1))
 @pose("whisper")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.5, .55), bend=(1, 1), lean=-.04)
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(max(.82, A["sw"] + .26), .84), r=(.32, .56), lean=-.04, front_hands=True)
 @pose("listen")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(1.0, .2), lean=.05)
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(A["sw"] + .44, .64), r=(1.05, .18), lean=.05, front_hands=True)
 @pose("peek")
 def _(t, A, ph):
-    return dict(l=(-.6, A["sh"] + .1), r=(.6, A["sh"] + .1), lean=.12, legs="stand")
+    return dict(l=(-A["sw"] - A["arm"] * .55, A["sh"] + .36), r=(A["sw"] + A["arm"] * .65, A["sh"] + .26),
+                bend=(-1, 1), lean=.14, legs="stand")
 @pose("look_around")
 def _(t, A, ph):
     l, r = _arms_down(A); return dict(l=l, r=r, head_rot=math.sin(t * 1.4) * .12)
 @pose("reach_forward")
 def _(t, A, ph):
-    return dict(l=(-.3, A["sh"] + .45), r=(.3, A["sh"] + .45), bend=(1, -1))
+    return dict(l=(-.30, A["sh"] + .45), r=(.30, A["sh"] + .45), bend=(1, -1))
 @pose("reach_up")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .1, A["sh"] - A["arm"] * 1.95), dy=-.05)
+    l, _ = _arms_down(A)
+    return dict(l=l, r=(max(1.04, A["sw"] + A["arm"] * .88), A["sh"] - A["arm"] * 1.68), dy=-.06, bend=(1, 1), front_hands=True)
 @pose("zombie")
 def _(t, A, ph):
-    return dict(l=(-.35, A["sh"] - .05), r=(.35, A["sh"] - .1), bend=(1, -1), head_rot=.18, legs="walk", stride=.4,
-                bob=-abs(math.sin(ph * TAU)) * .03)
+    return dict(l=(-A["sw"] * .95 + A["arm"] * 1.50, A["sh"] + .08),
+                r=(A["sw"] * .95 + A["arm"] * 1.38, A["sh"] + .20),
+                bend=(1, 1), head_rot=.18, legs="walk", stride=.4, bob=-abs(math.sin(ph * TAU)) * .03)
 @pose("ghost_float")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .15, A["sh"] + 1.2), r=(A["sw"] + .15, A["sh"] + 1.2), dy=math.sin(t * 1.6) * .1, legs="together")
+    return dict(l=(-A["sw"] - .15, A["sh"] + A["arm"] * 1.75), r=(A["sw"] + .15, A["sh"] + A["arm"] * 1.75),
+                dy=math.sin(t * 1.6) * .1, legs="together")
 @pose("possessed")
 def _(t, A, ph):
     l, r = _arms_down(A); return dict(l=(l[0] - .1, l[1]), r=(r[0] + .1, r[1]), head_rot=.35 + math.sin(t * .8) * .05)
 @pose("hold_front")
 def _(t, A, ph):
-    return dict(l=(-.28, A["sh"] + .7), r=(.28, A["sh"] + .7), bend=(-1, 1))
+    return dict(l=(-.28, A["sh"] + .62), r=(.28, A["sh"] + .62), bend=(1, -1))
 @pose("hold_lamp_up")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .3, A["sh"] - .25))
+    l, _ = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * .85, A["sh"] - .22), bend=(1, 1))
 @pose("hold_side")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(A["sw"] + .3, A["sh"] + .9))
+    l, _ = _arms_down(A); return dict(l=l, r=(A["sw"] + A["arm"] * .48, A["sh"] + A["arm"] * 1.35))
 @pose("carry_box")
 def _(t, A, ph):
-    return dict(l=(-.45, A["sh"] + .8), r=(.45, A["sh"] + .8), bend=(-1, 1), carry=True)
+    return dict(l=(-.36, A["sh"] + .64), r=(.36, A["sh"] + .64), bend=(1, -1), carry=True)
 @pose("phone")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.9, .3), bend=(1, 1))
+    l, _ = _arms_down(A); return dict(l=l, el_r=(A["sw"] + .42, .68), r=(.96, .28), front_hands=True)
 @pose("read")
 def _(t, A, ph):
-    return dict(l=(-.3, A["sh"] + .45), r=(.3, A["sh"] + .45), bend=(-1, 1))
+    return dict(l=(-.28, A["sh"] + .46), r=(.28, A["sh"] + .46), bend=(1, -1))
 @pose("eat")
 def _(t, A, ph):
     u = (t * .55) % 1.0; sp = smooth(min(1, u * 3)) * (1 - smooth(max(0, u * 3 - 1.5)))
-    return dict(l=(-.35, A["sh"] + .7), r=(.25 - .2 * sp, A["sh"] + .7 - (A["sh"] + .1) * sp), bend=(-1, 1))
+    return dict(l=(-.30, A["sh"] + .62), r=(.24 - .16 * sp, A["sh"] + .58 - (A["sh"] - .02) * sp), bend=(1, -1))
 @pose("stir")
 def _(t, A, ph):
     st = t * 2.2
-    return dict(l=(-A["sw"] - .1, A["hem"] - .1), r=(.85 + math.cos(st) * .12, A["sh"] + .9 + math.sin(st) * .05), bend=(1, 1))
+    return dict(l=(-.20, A["sh"] + .60), r=(.38 + math.cos(st) * .10, A["sh"] + .54 + math.sin(st) * .05), bend=(1, -1))
 @pose("sweep")
 def _(t, A, ph):
     s = math.sin(t * 3)
-    return dict(l=(.1 + s * .25, A["sh"] + .5), r=(.3 + s * .3, A["sh"] + 1.1), bend=(-1, 1))
+    return dict(l=(-.10 + s * .18, A["sh"] + .44), r=(.22 + s * .22, A["sh"] + .78), bend=(1, -1))
 @pose("comb_hair")
 def _(t, A, ph):
     cs = (t * .45) % 1
-    l, r = _arms_down(A); return dict(l=l, r=(1.15, .2 + 1.4 * smooth(cs)), bend=(1, 1))
+    l, _ = _arms_down(A); return dict(l=l, el_r=(A["sw"] + .48, .38), r=(.94, -.32 + .64 * smooth(cs)), front_hands=True)
 @pose("knock")
 def _(t, A, ph):
-    l, r = _arms_down(A); kk = max(0, math.sin(t * 9)) ** 4
-    return dict(l=l, r=(A["sw"] + .5 + kk * .25, A["sh"] + .1), bend=(1, 1))
+    l, _ = _arms_down(A); kk = max(0, math.sin(t * 9)) ** 4
+    return dict(l=l, r=(A["sw"] + A["arm"] * .82 + kk * .20, A["sh"] + .08), bend=(1, 1))
 @pose("push")
 def _(t, A, ph):
-    return dict(l=(A["sw"] + .7, A["sh"] + .15), r=(A["sw"] + .9, A["sh"] + .4), lean=.12, bend=(1, 1))
+    return dict(l=(-A["sw"] * .95 + A["arm"] * 1.55, A["sh"] + .16),
+                r=(A["sw"] * .95 + A["arm"] * 1.45, A["sh"] + .36), lean=.12, bend=(1, 1))
 @pose("pick_up")
 def _(t, A, ph):
-    return dict(l=(-.2, A["feet"] - .5), r=(.25, A["feet"] - .45), legs="squat", head_dy=.1)
+    return dict(l=(-.16, A["sh"] + A["arm"] * 1.88), r=(.18, A["sh"] + A["arm"] * 1.84),
+                legs="squat", dy=.30, head_dy=.16, bend=(1, -1))
 @pose("stretch")
 def _(t, A, ph):
-    return dict(l=(-A["sw"] - .75, -.85), r=(A["sw"] + .75, -.85), dy=-.03)
+    return dict(l=(-A["sw"] - A["arm"] * 1.0, A["sh"] - A["arm"] * 1.62),
+                r=(A["sw"] + A["arm"] * 1.0, A["sh"] - A["arm"] * 1.62), bend=(-1, 1), dy=-.03)
 @pose("yawn")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.15, .72), bend=(1, 1))
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(max(.78, A["sw"] + .22), .86), r=(.04, .58), front_hands=True)
 @pose("slump")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=(l[0] + .15, l[1] + .1), r=(r[0] - .15, r[1] + .1), head_dy=.12, lean=.0)
+    l, r = _arms_down(A); return dict(l=(l[0] + .14, l[1] + .06), r=(r[0] - .14, r[1] + .06), head_dy=.12, lean=.0)
 @pose("dance")
 def _(t, A, ph):
     s = math.sin(t * 5)
-    return dict(l=(-A["sw"] - .5, A["sh"] - .4 + s * .4), r=(A["sw"] + .5, A["sh"] - .4 - s * .4), dy=-abs(s) * .05, lean=s * .05)
+    return dict(l=(-A["sw"] - A["arm"] * 1.05, A["sh"] + .05 + s * .28),
+                r=(A["sw"] + A["arm"] * 1.05, A["sh"] + .05 - s * .28),
+                bend=(-1, 1), dy=-abs(s) * .05, lean=s * .05)
 @pose("jump_joy")
 def _(t, A, ph):
     j = abs(math.sin(t * 4)) ** 2
-    return dict(l=(-A["sw"] - .85, -.7), r=(A["sw"] + .85, -.7), dy=-j * .6, legs="together", airborne=True)
+    return dict(l=(-A["sw"] - A["arm"] * 1.05, A["sh"] - A["arm"] * 1.60),
+                r=(A["sw"] + A["arm"] * 1.05, A["sh"] - A["arm"] * 1.60),
+                bend=(-1, 1), dy=-j * .6, legs="together", airborne=True)
 @pose("salute")
 def _(t, A, ph):
-    l, r = _arms_down(A); return dict(l=l, r=(.62, -.35))
+    l, _ = _arms_down(A)
+    return dict(l=l, el_r=(max(1.26, A["sw"] + .68), .34), r=(.74, -.14), front_hands=True)
 @pose("clap")
 def _(t, A, ph):
     c_ = abs(math.sin(t * 7))
-    return dict(l=(-.05 - c_ * .3, A["sh"] + .5), r=(.05 + c_ * .3, A["sh"] + .5), bend=(-1, 1))
+    return dict(l=(-.08 - c_ * .24, A["sh"] + .48), r=(.08 + c_ * .24, A["sh"] + .48), bend=(1, -1))
 @pose("check_watch")
 def _(t, A, ph):
-    return dict(l=(.0, A["sh"] + .45), r=(A["sw"] + .1, A["hem"] - .1), bend=(-1, 1))
+    return dict(l=(-.02, A["sh"] + .48), r=(A["sw"] + .14, A["hem"] - .08), bend=(1, -1))
 @pose("stagger")
 def _(t, A, ph):
     l, r = _arms_down(A)
-    return dict(l=(l[0] - .3, l[1] - .4), r=(r[0] + .3, r[1] - .3), lean=math.sin(t * 2.2) * .1, legs="apart")
+    return dict(l=(l[0] - .32, A["sh"] + .35), r=(r[0] + .32, A["sh"] + .45), lean=math.sin(t * 2.2) * .1, legs="apart", bend=(-1, 1))
 @pose("lie_down")
 def _(t, A, ph):
     l, r = _arms_down(A); return dict(l=l, r=r, lie=True)
 @pose("scream")
 def _(t, A, ph):
-    return dict(l=(-.95, .3), r=(.95, .3), shiver=.8)
+    return dict(el_l=(-A["sw"] - .36, .76), el_r=(A["sw"] + .36, .76),
+                l=(-.86, .42), r=(.86, .42), shiver=.8, front_hands=True)
 @pose("hands_behind")
 def _(t, A, ph):
-    return dict(l=(-.2, A["hem"] - .1), r=(.2, A["hem"] - .1), arms_back=True)
+    return dict(l=(-A["sw"] * .36, A["hem"] - .22), r=(A["sw"] * .36, A["hem"] - .22), bend=(1, -1), arms_back=True)
 @pose("offer")
 def _(t, A, ph):
-    return dict(l=(-.25, A["sh"] + .65), r=(.25, A["sh"] + .65), bend=(-1, 1), lean=.04, head_dy=.05)
+    return dict(l=(-.25, A["sh"] + .58), r=(.25, A["sh"] + .58), bend=(1, -1), lean=.04, head_dy=.05)
 @pose("guard")
 def _(t, A, ph):
-    return dict(l=(-.4, A["sh"] - .05), r=(.4, A["sh"] - .05), legs="apart", bend=(-1, 1))
+    return dict(l=(-A["sw"] - A["arm"] * .60, A["sh"] + .14), r=(A["sw"] + A["arm"] * .60, A["sh"] + .14), legs="apart", bend=(-1, 1))
 
 def leg_chains(A, p, ph):
     """Final leg chains (hip, knee, foot) in head units. Feet ALWAYS end on the ground line (A['feet']),
@@ -1082,60 +1117,122 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
     sw, shy = A["sw"], A["sh"]
     skin = _c(s.get("skin", "pale"), SKIN)
     hands = {"l": p.get("l"), "r": p.get("r")}
-
-    def arm(side, hand, bnd):
+    shoulders = {}
+    elbows = {}
+    for side in ("l", "r"):
         sx = -sw if side == "l" else sw
-        shoulder = (sx * .95, shy + .02)
-        el = ik2(shoulder, hand, arm_l, arm_r, bnd)
-        round_line(ctx, [shoulder, el, hand], lit(INK, k), .065 if A["eye"] == "kid" else .07)
-        if s.get("long_sleeves"):
-            cuff=(hand[0]+(el[0]-hand[0])*.13,hand[1]+(el[1]-hand[1])*.13)
-            P.taper([shoulder,el,cuff],.28,.18,_c(s["top_col"],COL))
-            P.taper([cuff,hand],.18,.14,(185,206,245),outline=False)
-        elif s.get("sleeve", True) and s.get("top") not in ("tank", "singlet", "bare", "sabai", "robe"):
-            mid = (shoulder[0] + (el[0] - shoulder[0]) * .55, shoulder[1] + (el[1] - shoulder[1]) * .55)
-            P.taper([shoulder, mid], .2, .16, _c(s.get("top_col", "olive"), COL) if s.get("top") != "dress" else _c(s.get("top_col"), COL), outline=False)
-        return el
+        sh_pt = (sx * .95, shy + .02)
+        shoulders[side] = sh_pt
+        h_pt = hands[side]
+        el_ov = p.get("el_" + side)
+        bnd = bend[0 if side == "l" else 1]
+        if el_ov is not None:
+            elbows[side] = el_ov
+            hands[side] = h_pt
+        else:
+            if not (presenting and side == "r"):
+                dx, dy = h_pt[0] - sh_pt[0], h_pt[1] - sh_pt[1]
+                d = math.hypot(dx, dy)
+                max_d = arm_l + arm_r - 1e-3
+                if d > max_d:
+                    h_pt = (sh_pt[0] + dx * max_d / d, sh_pt[1] + dy * max_d / d)
+                    hands[side] = h_pt
+            elbows[side] = ik2(sh_pt, h_pt, arm_l, arm_r, bnd)
 
-    def hand_dot(hand, point=False):
-        if presenting and hand==hands["r"]:
-            xh,yh=hand
-            P.curve([(xh-.06,yh-.04),(xh+.005,yh-.13),(xh+.06,yh-.12),
-                     (xh+.05,yh-.05),(xh+.22,yh-.10),(xh+.25,yh-.06),
-                     (xh+.12,yh+.05),(xh-.045,yh+.065)],skin)
+    lw_arm = .065 if A["eye"] == "kid" else .07
+    has_short_sleeve = s.get("sleeve", True) and not s.get("long_sleeves") and s.get("top") not in ("tank", "singlet", "bare", "sabai", "robe")
+    sl_col = _c(s.get("top_col", "olive"), COL) if s.get("top") != "dress" else _c(s.get("top_col"), COL)
+
+    def draw_arm_full(side):
+        sh_pt, el, hand = shoulders[side], elbows[side], hands[side]
+        round_line(ctx, [sh_pt, el, hand], lit(INK, k), lw_arm)
+        if s.get("long_sleeves"):
+            cuff = (hand[0] + (el[0] - hand[0]) * .13, hand[1] + (el[1] - hand[1]) * .13)
+            P.taper([sh_pt, el, cuff], .28, .18, _c(s["top_col"], COL))
+            P.taper([cuff, hand], .18, .14, (185, 206, 245), outline=False)
+        elif has_short_sleeve:
+            mid = (sh_pt[0] + (el[0] - sh_pt[0]) * .55, sh_pt[1] + (el[1] - sh_pt[1]) * .55)
+            P.taper([sh_pt, mid], .2, .16, sl_col, outline=False)
+
+    def draw_arm_upper(side):
+        sh_pt, el = shoulders[side], elbows[side]
+        round_line(ctx, [sh_pt, el], lit(INK, k), lw_arm)
+        if s.get("long_sleeves"):
+            P.taper([sh_pt, el], .28, .22, _c(s["top_col"], COL))
+        elif has_short_sleeve:
+            mid = (sh_pt[0] + (el[0] - sh_pt[0]) * .55, sh_pt[1] + (el[1] - sh_pt[1]) * .55)
+            P.taper([sh_pt, mid], .2, .16, sl_col, outline=False)
+
+    def draw_arm_fore(side):
+        el, hand = elbows[side], hands[side]
+        round_line(ctx, [el, hand], lit(INK, k), lw_arm)
+        if s.get("long_sleeves"):
+            cuff = (hand[0] + (el[0] - hand[0]) * .13, hand[1] + (el[1] - hand[1]) * .13)
+            P.taper([el, cuff], .22, .18, _c(s["top_col"], COL))
+            P.taper([cuff, hand], .18, .14, (185, 206, 245), outline=False)
+
+    def hand_dot(side):
+        hand = hands[side]
+        if presenting and side == "r":
+            xh, yh = hand
+            P.curve([(xh - .06, yh - .04), (xh + .005, yh - .13), (xh + .06, yh - .12),
+                     (xh + .05, yh - .05), (xh + .22, yh - .10), (xh + .25, yh - .06),
+                     (xh + .12, yh + .05), (xh - .045, yh + .065)], skin)
             return
-        P.circ(hand[0], hand[1], .075 if A["eye"] != "kid" else .07, skin)
+        hr = .075 if A["eye"] != "kid" else .07
+        if p.get("point") == side:
+            el = elbows[side]
+            ang = math.atan2(hand[1] - el[1], hand[0] - el[0])
+            fx = hand[0] + math.cos(ang) * .125
+            fy = hand[1] + math.sin(ang) * .125
+            ctx.new_path()
+            ctx.arc(hand[0], hand[1], hr, ang + .46, ang + TAU - .46)
+            ctx.arc(fx, fy, .032, ang - 1.45, ang + 1.45)
+            ctx.close_path()
+            src(ctx, lit(skin, k)); ctx.fill_preserve()
+            src(ctx, lit(INK, k)); ctx.set_line_width(.03); ctx.stroke()
+            return
+        P.circ(hand[0], hand[1], hr, skin)
+
+    def draw_held_for(side):
+        if not held:
+            return
+        from . import props as _props
+        for hnd, pid, size, ang in held:
+            if hnd != side:
+                continue
+            hx, hy = hands[hnd]
+            ctx.save(); ctx.translate(hx, hy + size * .35); ctx.rotate(ang)
+            _props.REG.draw(ctx, pid, 0, 0, size, t=t, k=k)
+            ctx.restore()
+
+    info = dict(R=R, hands={"l": hands["l"], "r": hands["r"]}, head=(0, 0), feet=(0, A["feet"]), drop=drop + bob)
 
     if p.get("arms_back"):
         for side in ("l", "r"):
-            arm(side, hands[side], bend[0 if side == "l" else 1])
+            draw_arm_full(side)
+            draw_held_for(side)
+            hand_dot(side)
     if s.get("backpack"):
         P.rect(-sw * .9, shy - .05, sw * 1.8, A["hem"] - shy - .2, _c(s["backpack"], COL), True, r=.15)
     if view == "front" and not s.get("headless"):
         ctx.save(); ctx.translate(0, p.get("head_dy", 0.0)); ctx.rotate(p.get("head_rot", 0.0))
         hair_back(ctx, P, s, L); ctx.restore()
     draw_top(ctx, P, s, A, view)
-    info = dict(R=R, hands={}, head=(0, 0), feet=(0, A["feet"]), drop=drop + bob)
+
     front = []
     if not p.get("arms_back"):
         for side in ("l", "r"):
             hx_, hy_ = hands[side]
             near_face = math.hypot(hx_, hy_ - p.get("head_dy", 0.0)) < 1.15
-            if p.get("front_hands") or near_face:
+            if view == "front" and (p.get("front_hands") or near_face):
                 front.append(side)
-                continue
-            arm(side, hands[side], bend[0 if side == "l" else 1])
-    for side in ("l", "r"):
-        if side not in front:
-            hand_dot(hands[side])
-        info["hands"][side] = hands[side]
-    if held:
-        from . import props as _props
-        for hnd, pid, size, ang in held:
-            hx, hy = hands[hnd]
-            ctx.save(); ctx.translate(hx, hy + size * .35); ctx.rotate(ang)
-            _props.REG.draw(ctx, pid, 0, 0, size, t=t, k=k)
-            ctx.restore()
+                draw_arm_upper(side)
+            else:
+                draw_arm_full(side)
+                draw_held_for(side)
+                hand_dot(side)
+
     hd = p.get("head_dy", 0.0)
     ctx.save(); ctx.translate(0, hd); ctx.rotate(p.get("head_rot", 0.0))
     if not s.get("headless"):
@@ -1143,8 +1240,11 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
     else:
         P.ell(0, shy - .2, .25, .09, (60, 10, 16))
     ctx.restore()
+
     for side in front:
-        arm(side, hands[side], bend[0 if side == "l" else 1]); hand_dot(hands[side])
+        draw_arm_fore(side)
+        draw_held_for(side)
+        hand_dot(side)
     if attach:
         attach(ctx, info)
     ctx.restore()
