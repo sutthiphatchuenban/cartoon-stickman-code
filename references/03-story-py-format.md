@@ -11,6 +11,7 @@ VOICES = {...}            # speaker id -> voice settings
 LINES = [...]             # all spoken lines, in order
 SHOTS = [...]             # all shots, in order
 MUSIC = [...]             # music cues over several shots
+MIX = {}                  # optional overall SFX/ambience/music balance (see section 5)
 ```
 
 ## 1. VOICES
@@ -161,7 +162,16 @@ MUSIC = [("drone_low", "S01", "S06.end", 0.45),          # (sound id, from, to, 
          ("music_memory_pluck", "S08", "S12.end", 0.4),
          ("drone_rise", "S13", "S13.end", 0.5)]
 ```
-Music, ambience and sfx are automatically lowered (ducked) under voices.
+Music, ambience and sfx are automatically lowered (ducked) under voices. Their loudest moments
+are also capped relative to the average speech level. To change the whole film's balance, add:
+
+```python
+MIX = dict(sfx=.45, ambience=.65, music=.65, sfx_ceiling_db=-6)
+```
+
+Defaults: `sfx=.55`, `ambience=.75`, `music=.75`, `sfx_duck=.55`, `bed_duck=.40`,
+`sfx_ceiling_db=-4`, `bed_ceiling_db=-14`. Lower values are quieter. Use `None` for a ceiling only
+when a deliberate effect must be louder than the voice.
 
 ## 6. Camera
 

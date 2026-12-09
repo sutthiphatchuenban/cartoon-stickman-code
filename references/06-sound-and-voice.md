@@ -49,6 +49,13 @@ Good habits:
 - Footsteps under walking actors (`footsteps_wood_walk`, `footsteps_dirt`) with `{"dur": seconds}`.
 - Title card = `title_hit`.
 
+### Overall loudness balance
+
+Voice is the reference. The mixer lowers the SFX/ambience/music buses, ducks them more under speech,
+and caps sudden loud moments: SFX stay about 4 dB below average speech, beds about 14 dB below.
+If the whole film still sounds too loud, reduce all effects at once with
+`MIX = dict(sfx=.45, ambience=.65, music=.65)` instead of editing every cue.
+
 ## 5. Music
 
 `MUSIC = [(id, from, to, gain)]`. Typical horror film:

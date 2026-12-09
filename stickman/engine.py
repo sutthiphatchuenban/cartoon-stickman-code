@@ -696,9 +696,44 @@ def render_video(story, out_path, scale=1.0, fps=None, workers=None):
     print(f"DONE {out_path}  ({time.time() - t0:.0f}s)")
 
 # ================================================================ audio mix
+MIX_DEFAULTS = dict(
+    sfx=.55, ambience=.75, music=.75,           # bus gains after each cue's own gain
+    sfx_duck=.55, bed_duck=.40,                 # level kept while someone is speaking
+    sfx_ceiling_db=-4.0, bed_ceiling_db=-14.0,  # loudest 50 ms level vs average speech; None disables
+)
+
+def _mix_settings(story):
+    settings = dict(MIX_DEFAULTS)
+    custom = getattr(story, "MIX", {}) or {}
+    unknown = sorted(set(custom) - set(settings))
+    if unknown:
+        raise ValueError(f"unknown MIX setting(s): {', '.join(unknown)}")
+    settings.update(custom)
+    return settings
+
+def _ceiling(x, limit, SR):
+    """Smoothly turn down only the moments whose 50 ms RMS rises above limit."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    if limit is None or not len(x):
+        return x
+    power = uniform_filter1d((x.astype(np.float64) ** 2).max(1), int(.05 * SR))
+    gain = np.minimum(1, limit / np.sqrt(np.maximum(power, 1e-12)))
+    gain = uniform_filter1d(minimum_filter1d(gain, int(.04 * SR)), int(.04 * SR))
+    return (x * gain[:, None]).astype(np.float32)
+
+def _speech_rms(vox, tl, SR):
+    parts = [vox[int(l["start"] * SR):int(l["end"] * SR)] for l in tl["lines"]]
+    parts = [p for p in parts if len(p)]
+    speech = np.concatenate(parts) if parts else vox
+    return float(np.sqrt(np.mean(speech.astype(np.float64) ** 2))) or .1
+
+def _db_limit(rms, db):
+    return None if db is None else rms * 10 ** (db / 20)
+
 def build_mix(story, tl=None):
     tl = tl or load_timeline(story)
     tli = index_tl(dict(tl))
+    settings = _mix_settings(story)
     SR = SND.SR; N = int(tl["duration"] * SR) + SR
     vox = np.zeros((N, 2), np.float32); bed = np.zeros((N, 2), np.float32); sfx = np.zeros((N, 2), np.float32); mus = np.zeros((N, 2), np.float32)
     def add(buf, x, t0, g=1.0):
@@ -751,7 +786,14 @@ def build_mix(story, tl=None):
         add(mus, x, t0, g)
     for ch in range(2):  # remove any harsh top end from beds (anti-hiss rule)
         bed[:, ch] = SND.lp(bed[:, ch], 9000).astype(np.float32)
-    mix = vox + (bed + mus) * duck[:, None] + sfx * (.65 + .35 * duck[:, None])
+    voice_rms = _speech_rms(vox, tl, SR)
+    speaking = ((1 - duck) / .5)[:, None]
+    sfx = _ceiling(sfx * settings["sfx"], _db_limit(voice_rms, settings["sfx_ceiling_db"]), SR)
+    sfx *= 1 - (1 - settings["sfx_duck"]) * speaking
+    beds = _ceiling(bed * settings["ambience"] + mus * settings["music"],
+                    _db_limit(voice_rms, settings["bed_ceiling_db"]), SR)
+    beds *= 1 - (1 - settings["bed_duck"]) * speaking
+    mix = vox + beds + sfx
     mix = mix[:int(tl["duration"] * SR)]
     fo = int(1.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
     pk = np.abs(mix).max() or 1
