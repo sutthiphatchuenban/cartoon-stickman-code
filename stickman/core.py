@@ -363,10 +363,16 @@ def blurred_surface(alpha, radius, col):
 
 # ----------------------------------------------------------------- Thai text (via libass; Pillow lacks raqm)
 FONT_DIR = "C\\:/Windows/Fonts"
+SKILL_FONT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
 
-def text_mask(lines, w, h, key):
+def _ffmpeg_filter_path(p):
+    return os.path.abspath(p).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+
+def text_mask(lines, w, h, key, fontsdir=None):
     """lines: [(text, font, size, x, y, bold, extra_ass_tags)] -> float alpha (h,w). Cached as PNG.
-    Use this for ANY Thai text drawn inside the picture (titles, notes, signs)."""
+    Use this for ANY Thai text drawn inside the picture (titles, notes, signs).
+    fontsdir: folder of extra fonts (e.g. SKILL_FONT_DIR for the bundled Prompt family)."""
+    fdir = _ffmpeg_filter_path(fontsdir) if fontsdir else FONT_DIR
     png = os.path.join(CACHE, f"txt_{key}.png")
     if not os.path.exists(png):
         ass = os.path.join(CACHE, f"txt_{key}.ass")
@@ -380,7 +386,7 @@ def text_mask(lines, w, h, key):
                       % (x, y, font, size, 1 if bold else 0, tags, text))
         open(ass, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:d=1",
-                        "-vf", f"ass=txt_{key}.ass:fontsdir='{FONT_DIR}'", "-frames:v", "1",
+                        "-vf", f"ass=txt_{key}.ass:fontsdir='{fdir}'", "-frames:v", "1",
                         "-pix_fmt", "gray", f"txt_{key}.png"], check=True, cwd=CACHE)
     return np.asarray(Image.open(png).convert("L"), np.float32) / 255
 

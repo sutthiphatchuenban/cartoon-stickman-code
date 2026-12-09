@@ -12,6 +12,7 @@ Every effect: fn(ctx, t=0, u=None, start=0, dur=None, x=None, y=None, a=1.0, **o
 Effects in shot specs: fx=[("rain_heavy",), ("flash_white", "K19"), ("shake", "K19", 0.8)].
 """
 import math, random
+import hashlib
 from functools import lru_cache
 import numpy as np
 import cairo
@@ -417,14 +418,114 @@ def _thai_label(c, text, x, y, size, col, key, a=1.0, box=None):
         c.rectangle(x - w_ / 2 - 10, y - h_ / 2 - 4, w_ + 20, h_ + 8); src(c, box, .65 * a); c.fill()
     c.set_source_surface(s, x - w_ / 2, y - h_ / 2); c.paint_with_alpha(a)
 
-@effect("location_label", "ป้ายบอกสถานที่ (มุมล่างซ้าย)", ["text", "ui"], dur=3.5)
-def _(c, t, u, a, text="หมู่บ้าน", **_):
-    al = a * pulse(u, 0, 1, .15)
-    _thai_label(c, text, 260, 730, 46, (240, 236, 226), "loc_" + str(abs(hash(text)) % 10 ** 8), al, box=(0, 0, 0))
-@effect("time_label", "ป้ายบอกเวลา", ["text", "ui"], dur=3.5)
-def _(c, t, u, a, text="02:13 น.", **_):
-    al = a * pulse(u, 0, 1, .15)
-    _thai_label(c, text, W - 230, 80, 52, (255, 236, 200), "time_" + str(abs(hash(text)) % 10 ** 8), al, box=(0, 0, 0))
+# ---- film title captions (location / time): no boxes, bundled Prompt font, animated reveal
+_TITLE_POS = {  # pos -> (x, y of the main line's vertical centre, align)
+    "top_left": (120, 118, "left"), "bottom_left": (120, 640, "left"),
+    "top_right": (W - 120, 118, "right"), "bottom_right": (W - 120, 640, "right"),
+    "center": (W / 2, H * .40, "center"),
+}
+
+@lru_cache(maxsize=96)
+def _title_glyphs(text, size, font, col):
+    """-> (text surface, shadow surface, width, height, pad) or None. Line box is fixed by size,
+    so lines with and without Thai upper marks share the same vertical centre (h / 2)."""
+    key = "ttl_" + hashlib.sha256(f"{font}\0{size}\0{text}".encode("utf-8")).hexdigest()[:20]
+    w = int(size * (len(text) * .66 + 2)) + 160; h = int(size * 2.4)
+    m = text_mask([(text, font, size, 60, h // 2, False, "")], w, h, key, fontsdir=SKILL_FONT_DIR)
+    xs = np.nonzero(m.max(0) > .03)[0]
+    if not len(xs):
+        return None
+    pad = 26
+    y0 = max(0, int(h / 2 - size * .85) - pad); y1 = min(h, int(h / 2 + size * .85) + pad)
+    m = np.ascontiguousarray(m[y0:y1, max(0, xs.min() - pad):xs.max() + pad])
+    shadow = blurred_surface(np.clip(m * 1.6, 0, 1), max(4, size * .12), (0, 0, 0))
+    return np_surface(col, m), shadow, m.shape[1], m.shape[0], pad
+
+def _paint_wipe(c, surf, x0, y0, w, prog, alpha, soft=90):
+    """Paint surf at (x0, y0) revealed left->right with a soft edge (prog 0..1)."""
+    if alpha <= 0 or prog <= 0:
+        return
+    edge = x0 + (w + soft) * prog
+    g = cairo.LinearGradient(edge - soft, 0, edge, 0)
+    g.add_color_stop_rgba(0, 0, 0, 0, alpha); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    c.set_source_surface(surf, x0, y0); c.mask(g)
+
+def _title_block(c, el, dur, a, main, sub, x, y, align, main_font, main_size,
+                 col=(250, 246, 236), accent=(232, 190, 120), sub_col=(226, 222, 212)):
+    """Cinematic caption: main line + thin accent rule + optional small sub line, with soft scrim."""
+    out = 1 - ramp(el, dur - .7, dur)
+    if a * out <= 0 or el < 0:
+        return
+    g_main = _title_glyphs(main, main_size, main_font, col)
+    if g_main is None:
+        return
+    sub_size = max(30, int(main_size * .44))
+    g_sub = _title_glyphs(sub, sub_size, "Prompt Regular", sub_col) if sub else None
+    ms, msh, mw, mh, mp = g_main
+    ink_w = mw - 2 * mp
+    sc = min(1.0, (W - 240) / max(1, ink_w))
+    rule = min(150, max(60, ink_w * .22))
+    sub_w = (g_sub[2] - 2 * g_sub[4]) if g_sub else 0
+    row2 = rule + (24 + sub_w if g_sub else 0)
+    block_w = max(ink_w * sc, row2)
+    left = {"left": x, "center": x - block_w / 2, "right": x - block_w}[align]
+    left = clamp(left, 60, W - 60 - block_w)
+    cx = left + block_w / 2
+    drift = (1 - out) * -8
+    y2 = y + main_size * sc * .78 + drift
+
+    # soft scrim: an unbounded dark falloff that keeps light skies readable without a visible box
+    sa = .5 * a * ramp(el, 0, .6) * out
+    if sa > 0:
+        c.save(); c.translate(cx, y + main_size * .35); c.scale(block_w * .5 + 300, main_size * 1.35 + 110)
+        g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+        g.add_color_stop_rgba(0, 0, 0, 0, sa); g.add_color_stop_rgba(.5, 0, 0, 0, sa * .6)
+        g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        c.set_source(g); c.arc(0, 0, 1, 0, TAU); c.fill(); c.restore()
+
+    # main line: rises 18px and wipes in
+    rv = ease_out((el - .1) / .95); rise = (1 - ease_out((el - .1) / 1.1)) * 18
+    mx = {"left": left, "center": cx - ink_w * sc / 2, "right": left + block_w - ink_w * sc}[align]
+    c.save(); c.translate(mx, y + rise + drift); c.scale(sc, sc); c.translate(-mp, -mh / 2)
+    _paint_wipe(c, msh, mp, 4, ink_w, rv, .75 * a * out)
+    _paint_wipe(c, ms, mp, 0, ink_w, rv, a * out)
+    c.restore()
+
+    # accent rule grows, then the sub line slides in next to it
+    gr = ease_out((el - .45) / .7)
+    sub_a = a * out * ramp(el, .75, 1.3); slide = (1 - ease_out((el - .75) / .8)) * 14
+    if align == "center":
+        segs = [(cx - sub_w / 2 - 22 - rule * gr, rule * gr), (cx + sub_w / 2 + 22, rule * gr)] if g_sub \
+            else [(cx - rule * gr, rule * 2 * gr)]
+        sx = cx - sub_w / 2
+    elif align == "right":
+        segs = [(left + block_w - rule * gr, rule * gr)]
+        sx = left + block_w - rule - 24 - sub_w - slide
+    else:
+        segs = [(left, rule * gr)]
+        sx = left + rule + 24 + slide
+    for x0, ln in segs:
+        if ln > .5:
+            c.rectangle(x0, y2 + 1.5, ln, 2.6); src(c, (0, 0, 0), .35 * a * out); c.fill()
+            c.rectangle(x0, y2 - 1.3, ln, 2.6); src(c, accent, .95 * a * out); c.fill()
+    if g_sub and sub_a > 0:
+        ss, ssh, sw, sh, sp = g_sub
+        c.set_source_surface(ssh, sx - sp, y2 - sh / 2 + 2); c.paint_with_alpha(.7 * sub_a)
+        c.set_source_surface(ss, sx - sp, y2 - sh / 2); c.paint_with_alpha(sub_a)
+
+def _caption(c, t, u, a, dur, text, sub, x, y, pos, default_pos, font, size, accent):
+    px, py, align = _TITLE_POS.get(pos or default_pos, _TITLE_POS[default_pos])
+    _title_block(c, u * dur, dur, a, text, sub, px if x is None else x, py if y is None else y,
+                 align, font, size, accent=accent)
+
+@effect("location_label", "ชื่อสถานที่ (ไตเติลแบบหนัง)", ["text", "ui"], dur=4.0)
+def _(c, t, u, a, dur, text="หมู่บ้าน", sub=None, x=None, y=None, pos=None,
+      accent=(232, 190, 120), **_):
+    _caption(c, t, u, a, dur, text, sub, x, y, pos, "top_left", "Prompt SemiBold", 96, accent)
+@effect("time_label", "ป้ายบอกเวลา (ไตเติลแบบหนัง)", ["text", "ui"], dur=3.5)
+def _(c, t, u, a, dur, text="02:13 น.", sub=None, x=None, y=None, pos=None,
+      accent=(214, 120, 96), **_):
+    _caption(c, t, u, a, dur, text, sub, x, y, pos, "top_right", "Prompt Medium", 80, accent)
 @effect("chapter_card", "การ์ดบท (ตัวหนังสือกลางจอ)", ["text", "title"], dur=3.0)
 def _(c, t, u, a, text="บทที่ 1", **_):
     src(c, (0, 0, 0), .7 * a * pulse(u, 0, 1, .2)); c.paint()

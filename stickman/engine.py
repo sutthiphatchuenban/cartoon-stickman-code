@@ -498,12 +498,15 @@ class SpecShot:
             self.spec["draw"](ctx, t, self)
 
     HOLD = {"fade_black", "fade_white", "blackout", "iris_close", "bars_in", "wipe_left", "wipe_right"}
+    CAPTIONS = {"location_label", "time_label"}  # drawn after the vignette so they stay crisp
 
-    def fx(self, ctx, t):
+    def fx(self, ctx, t, captions=False):
         """fx entries: "id" | ("id",) | ("id", start) | ("id", start, end) | ... with an optional dict of options last."""
         for e in self.spec.get("fx", []):
             e = list(e) if isinstance(e, (list, tuple)) else [e]
             eid = e.pop(0)
+            if (eid in self.CAPTIONS) != captions:
+                continue
             opts = e.pop() if e and isinstance(e[-1], dict) else {}
             start = self.T(e[0]) if len(e) > 0 and e[0] is not None else 0.0
             end = self.T(e[1]) if len(e) > 1 and e[1] is not None else None
@@ -565,6 +568,7 @@ class SpecShot:
             g = cairo.RadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62)
             g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, v)
             ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+        self.fx(ctx, t, captions=True)
         f = 1.0
         if self.spec.get("fade_in"):
             f *= smooth(t / self.spec["fade_in"])

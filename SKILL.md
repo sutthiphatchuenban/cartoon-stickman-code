@@ -50,6 +50,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 5. **Verify by looking.** After `stills` and after `render`, open the contact sheets / frames with the `view`
    tool and fix what looks wrong (faces cut off, characters hidden behind objects, empty frames).
    Check ground contacts too: paths and roads must not cut across buildings, shrines or feet.
+   Location/time labels are film-style captions (no boxes); pick a `pos` with clear sky/wall, away from faces and story details.
    Follow [the location depth checklist](references/04-assets.md#4-depth-who-covers-whom)
    before approving a new set or camera move.
 6. **Finish with QA = ALL PASS**, then give the user the MP4 path. Do not stop at a preview.

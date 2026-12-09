@@ -145,6 +145,12 @@ fx=[("fog_low",),                                    # always on
     ("speech_bubble", "K04", "K04.end", {"x": 820, "y": 260, "text": "หา?"})]
 ```
 Options: `a` (strength 0..1), `d` (duration of one-shots), `x`,`y` (screen position for positional ones), `text`.
+Location and time labels are film-style captions (no box): a large Prompt-font line that wipes in, a thin
+accent rule and an optional small `sub` line, over a soft dark falloff that keeps them readable.
+`{"text": "หนองบัวแดง", "sub": "บ้านเกิดของแม่ · พ.ศ. 2539", "pos": "top_left", "d": 4}`.
+`pos`: `top_left` (location default), `top_right` (time default), `bottom_left`, `bottom_right`, `center`;
+`x`,`y` override it. `accent=(r,g,b)` changes the rule colour. Put them in empty sky/wall, never over faces
+or the key action, and keep `d` ≥ 3.5 s so the reveal finishes. No letter-spacing tags on Thai.
 Transitions like `fade_black`, `iris_close`, `wipe_left` stay closed after they finish (use at the end of a shot).
 
 ### 4d. sfx (sounds.py)
