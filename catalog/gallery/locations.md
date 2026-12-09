@@ -1,5 +1,7 @@
 # Locations and lighting moods · สถานที่และบรรยากาศแสง (300)
 
+<img src="../../docs/readme/card_locations.jpg" alt="Locations and lighting moods" width="560">
+
 [← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md#locations-300)
 
 <sub>[Characters](characters.md) · [Acting and expressions](acting.md) · [Creatures and animals](creatures.md) · [Story props](props.md) · [Scenery and set pieces](scenery.md) · [Locations and lighting moods](locations.md) · [Animated visual effects](effects.md) · [Procedural sounds and music](sounds.md)</sub>

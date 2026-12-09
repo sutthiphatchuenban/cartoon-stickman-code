@@ -138,22 +138,33 @@ def _index_counts():
     return {m.group(1): int(m.group(2)) for m in re.finditer(r"^## (\w+) \((\d+)\)", txt, re.M)}
 
 def galleries():
-    """Write catalog/gallery/: one page per category showing EVERY plate, plus a hub README."""
+    """Write catalog/gallery/: one page per category showing EVERY plate, plus a hub README.
+    The hub uses the cards in docs/readme/ (tools/readme_art.py) when present, else the first plates."""
     gdir = os.path.join(OUT, "gallery"); os.makedirs(gdir, exist_ok=True)
     counts = _index_counts()
-    hub = ["# Visual catalog · แคตตาล็อกภาพ", "",
-           "Pick a category to see every plate. IDs are printed under each picture; "
-           "the [ID tables](../index.md) list Thai names and tags.  ",
-           "เลือกหมวดเพื่อดูภาพทุกแผ่น รหัสพิมพ์อยู่ใต้ภาพแต่ละช่อง ดูชื่อไทยและแท็กได้ใน[ตารางรหัส](../index.md)", "",
-           "| Category · หมวด | Assets · จำนวน | Plates · แผ่นภาพ |", "|---|---:|---:|"]
+    cards = os.path.join(ROOT, "docs", "readme")
+    hub = ['<div align="center">', "", "# Visual catalog · แคตตาล็อกภาพ", "",
+           "**2,401 code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด 2,401 ชิ้นใน 8 หมวด**", "",
+           "Click a card to see every plate. IDs are printed under each picture.  ",
+           "กดการ์ดเพื่อดูภาพทุกแผ่น รหัสพิมพ์อยู่ใต้ภาพแต่ละช่อง", "",
+           "[← Back to README · กลับหน้าหลัก](../../README.md) · "
+           "[ID tables with Thai names and tags · ตารางรหัสและชื่อไทย](../index.md)", "", "</div>", "", "<table>"]
     nav = " · ".join(f"[{en}]({cat}.md)" for cat, en, _, _ in GALLERY)
     for i, (cat, en, th, cover) in enumerate(GALLERY):
         n = counts.get(cat, 0); plates = _plates(cat)
-        hub.append(f"| [{en} · {th}]({cat}.md) | {n} | {len(plates) or '—'} |")
+        card = os.path.join(cards, f"card_{cat}.jpg")
+        img = f"../../docs/readme/card_{cat}.jpg" if os.path.exists(card) else (f"../{cover}" if cover else None)
+        info = f"{n} assets · {len(plates)} plates" if plates else f"{n} sounds · preview MP3"
+        cell = (f'<td width="50%" valign="top"><a href="{cat}.md">'
+                + (f'<img src="{img}" alt="{en}">' if img else f"<b>{en}</b>")
+                + f'</a><br><sub><a href="{cat}.md"><b>{en} · {th}</b></a> — {info}</sub></td>')
+        hub += (["<tr>"] if i % 2 == 0 else []) + [cell] + (["</tr>"] if i % 2 == 1 else [])
         anchor = f"../index.md#{cat}-{n}"
         page = [f"# {en} · {th} ({n})", "",
                 f"[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย]({anchor})", "",
                 f"<sub>{nav}</sub>", ""]
+        if os.path.exists(card):
+            page[1:1] = ["", f'<img src="../../docs/readme/card_{cat}.jpg" alt="{en}" width="560">']
         if cat == "locations":
             page += ["## Overview: 30 layouts · ภาพรวม 30 แบบ", "",
                      "![30 location layouts](../location_scout.jpg)", "",
@@ -176,12 +187,9 @@ def galleries():
             foot.append(f"[{next_[1]} →]({next_[0]}.md)")
         page += ["---", "", " · ".join(foot), ""]
         open(os.path.join(gdir, f"{cat}.md"), "w", encoding="utf-8").write("\n".join(page))
-    hub.append("")
-    hub.append('<p align="center">')
-    for cat, en, _, cover in GALLERY:
-        if cover:
-            hub.append(f'  <a href="{cat}.md"><img src="../{cover}" alt="{en}" width="48%"></a>')
-    hub += ["</p>", ""]
+    if len(GALLERY) % 2:
+        hub.append("<td></td></tr>")
+    hub += ["</table>", ""]
     open(os.path.join(gdir, "README.md"), "w", encoding="utf-8").write("\n".join(hub))
 
 def build(cats=None):

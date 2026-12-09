@@ -1,52 +1,71 @@
 <div align="center">
 
-# Cartoon Stickman Code
+<img src="docs/readme/hero.jpg" alt="Cartoon Stickman Code: a Thai village at dusk, drawn entirely with code" width="100%">
 
-**An original Thai animation toolkit by Title Sutthiphat (NISIO).**  
-**สกิลสร้างการ์ตูนเล่าเรื่องต้นฉบับ โดย Title Sutthiphat (NISIO)**
+### Thai narrated cartoons, drawn entirely with code.
+### การ์ตูนเล่าเรื่องภาษาไทย ที่วาดด้วยโค้ดทุกเฟรม
 
-[English](#english) · [ภาษาไทย](#ภาษาไทย) · [Browse the visual catalog / ดูแคตตาล็อกภาพ](catalog/gallery/README.md)
+<p>
+<img alt="Output 1920×1080 at 60 fps" src="https://img.shields.io/badge/output-1920%C3%971080%20%C2%B7%2060%20fps-e9c07c?style=flat-square&labelColor=11181c">
+<img alt="2,401 assets" src="https://img.shields.io/badge/library-2%2C401%20assets-e9c07c?style=flat-square&labelColor=11181c">
+<img alt="Voice: PyThaiTTS, no API key" src="https://img.shields.io/badge/voice-PyThaiTTS%20%C2%B7%20no%20API%20key-e9c07c?style=flat-square&labelColor=11181c">
+<img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-e9c07c?style=flat-square&labelColor=11181c">
+</p>
+
+**[English](#english) · [ภาษาไทย](#ภาษาไทย) · [Gallery · แกลเลอรี](catalog/gallery/README.md) · [Credits · เครดิต](#credits)**
+
+<sub>Created by <a href="https://www.youtube.com/@ttSutthiphat">Title Sutthiphat (NISIO)</a></sub>
 
 </div>
 
-![NISIO mascot and four original story worlds, drawn with the production code](catalog/readme-showcase.png)
+<br>
 
-<details>
-<summary>More visual previews · ดูตัวอย่างภาพหมวดอื่น</summary>
+## 🎬 See it move · ดูตัวอย่าง
 
-<p align="center">
-  <a href="catalog/gallery/characters.md"><img src="catalog/characters_1.png" alt="Character catalog" width="32%"></a>
-  <a href="catalog/gallery/props.md"><img src="catalog/props_1.png" alt="Hand-drawn story props" width="32%"></a>
-  <a href="catalog/gallery/effects.md"><img src="catalog/effects_1.png" alt="Story-specific animated effects" width="32%"></a>
-</p>
+<img src="docs/readme/demo.webp" alt="The krasue turns and reveals her face in green fog" width="100%">
 
-[Open every plate by category / เปิดดูภาพทุกแผ่นแยกตามหมวด](catalog/gallery/README.md) · [See the 30-location overview / ดูภาพรวมสถานที่ 30 แบบ](catalog/gallery/locations.md)
+<sub>From the 3-minute example film “กระสือ”. The ghost, fog, light and camera move are all drawn in Python, with no stock footage or generated images.<br>
+จากเรื่องตัวอย่าง “กระสือ” ความยาว 3 นาที ผี หมอก แสง และการเคลื่อนกล้องวาดด้วย Python ทั้งหมด ไม่ใช้ฟุตเทจหรือภาพจาก AI</sub>
 
-</details>
+<img src="docs/readme/frames.jpg" alt="Six frames from the finished film, with Thai subtitles in the lower cinema bar" width="100%">
+
+## 🧰 The library · คลังสำเร็จรูป 2,401 ชิ้น
+
+Click a card to see every plate and ID. · กดการ์ดเพื่อดูภาพทุกแผ่นพร้อมรหัส
+
+<table>
+<tr>
+<td width="50%"><a href="catalog/gallery/characters.md"><img src="docs/readme/card_characters.jpg" alt="Characters: 301"></a></td>
+<td width="50%"><a href="catalog/gallery/acting.md"><img src="docs/readme/card_acting.jpg" alt="Acting and expressions: 300"></a></td>
+</tr>
+<tr>
+<td><a href="catalog/gallery/creatures.md"><img src="docs/readme/card_creatures.jpg" alt="Creatures and animals: 300"></a></td>
+<td><a href="catalog/gallery/props.md"><img src="docs/readme/card_props.jpg" alt="Story props: 300"></a></td>
+</tr>
+<tr>
+<td><a href="catalog/gallery/scenery.md"><img src="docs/readme/card_scenery.jpg" alt="Scenery and set pieces: 300"></a></td>
+<td><a href="catalog/gallery/locations.md"><img src="docs/readme/card_locations.jpg" alt="Locations: 300"></a></td>
+</tr>
+<tr>
+<td><a href="catalog/gallery/effects.md"><img src="docs/readme/card_effects.jpg" alt="Visual effects: 300"></a></td>
+<td><a href="catalog/gallery/sounds.md"><img src="docs/readme/card_sounds.jpg" alt="Sounds and music: 300"></a></td>
+</tr>
+</table>
 
 <a id="english"></a>
+
 ## English
 
-Build original, narrated cartoons using **code-drawn characters, sets and animation**—not stock footage or generated image plates. The included **nisio** mascot can host or narrate your story.
+Turn a premise into a finished, narrated short: a **1080p60 MP4** with cinema bars, Thai subtitles, voice, music and sound. Characters, sets, acting and effects are **drawn by code** (pycairo), and the **nisio** mascot can host or star.
 
-| Output | Creative library | Voice |
-|---|---|---|
-| 1920 × 1080 · 60 fps | 2,401 assets in 8 categories | Local PyThaiTTS first; Edge TTS fallback |
-
-### What is inside
-
-| Category | Assets | Preview |
-|---|---:|---|
-| Characters, including nisio | 301 | [Character plates](catalog/gallery/characters.md) |
-| Acting and expressions | 300 | [Acting plates](catalog/gallery/acting.md) |
-| Creatures and animals | 300 | [Creature plates](catalog/gallery/creatures.md) |
-| Story props | 300 | [Prop plates](catalog/gallery/props.md) |
-| Scenery and set pieces | 300 | [Scenery plates](catalog/gallery/scenery.md) |
-| Locations and lighting moods | 300 | [All 30 locations](catalog/gallery/locations.md) |
-| Animated visual effects | 300 | [Effect plates](catalog/gallery/effects.md) |
-| Procedural sounds and music | 300 | [Listen to the sound catalog](catalog/gallery/sounds.md) |
-
-Explore the [illustrated catalog with IDs and selection examples](catalog/index.md), or open the [story-world starter guide](references/04-assets.md#story-starters).
+| Feature | What you get |
+|---|---|
+| 🎭 **Readable acting** | 300 gesture and facial-expression presets, with eye-lines and contact with props |
+| 🏡 **Layered worlds** | 30 locations × 10 lighting moods, with parallax depth, fog, dust and film grain |
+| 🎥 **Film-style editing** | Camera moves, focus, transitions, title cards and unboxed location captions |
+| 🗣️ **Thai voice, no key** | PyThaiTTS on your machine first; Edge TTS only as a fallback |
+| 🔊 **Balanced mix** | Tonal ambience without hiss; music and effects dip under narration |
+| ✅ **Built-in QA** | Still sheets for review and automatic checks on the final render |
 
 ### Quick start · Windows
 
@@ -58,49 +77,40 @@ cd "$HOME\.agents\skills\cartoon-stickman-code"
 .\setup.ps1
 ```
 
-In VS Code Copilot Chat, ask it to use **cartoon-stickman-code** and include your premise, synopsis (or “invent the story”), length, genre and preferred voice source. If you have not chosen a voice source, the skill asks first.
+Then, in VS Code Copilot Chat, ask for **cartoon-stickman-code**, giving your premise or synopsis (or “invent the story”), length, genre and voice source. If you leave out the voice source, the skill asks before it starts.
 
-**Example prompt**
-
-> Make an original 3-minute mystery called “The Ticket for Tomorrow.” Nisio finds a train ticket dated one day in the future. Invent the rest of the story. Use the free PyThaiTTS voice; only use Edge TTS if local speech generation fails.
+> **Example:** Make an original 3-minute mystery called “The Ticket for Tomorrow.” Nisio finds a train ticket dated one day in the future. Invent the rest of the story. Use the free PyThaiTTS voice; only use Edge TTS if local speech generation fails.
 
 ### From idea to finished film
 
-1. **Shape the story:** goal, obstacle, reveals and ending.
-2. **Choose the world:** select locations, cast, actions, props, effects and sound from the catalog.
-3. **Build the shots:** stage clear actions, camera framing, narration and Thai subtitles.
-4. **Generate and review:** make the narration and still previews; fix anything that looks unclear.
-5. **Render and verify:** create the 1080p60 MP4 and check final frames and quality checks.
+| Step | What happens |
+|:---:|---|
+| **1 · Story** | Goal, obstacle, clues, reveal and ending, paced for the requested length |
+| **2 · World** | Locations, cast, acting, props, effects and sounds are picked from the catalog |
+| **3 · Shots** | Each shot gets clear action, camera framing, narration and Thai subtitles |
+| **4 · Review** | Narration and preview stills are generated; unclear shots are fixed |
+| **5 · Render** | The 1080p60 MP4 is rendered, then the final frames and QA results are checked |
 
-The [skill guide](SKILL.md) contains the full production workflow. See [story structure](references/02-story-writing.md), [shot and asset staging](references/04-assets.md), [voice and sound](references/06-sound-and-voice.md), and [visual and render QA](references/07-qa-troubleshooting.md).
+Read the [skill guide](SKILL.md) for the full workflow, plus [story structure](references/02-story-writing.md), [shot and asset staging](references/04-assets.md), [the story.py format](references/03-story-py-format.md), [voice and sound](references/06-sound-and-voice.md) and [visual and render QA](references/07-qa-troubleshooting.md).
 
 ### Voice and privacy
 
-PyThaiTTS runs locally and needs **no API key**. Its MakHam model is downloaded the first time it is used. If local generation fails, the skill reports the problem and can fall back to Edge TTS; that fallback sends the text to an online service. Generated narration is cached in the film project.
+PyThaiTTS runs locally and needs **no API key**. Its MakHam model is downloaded the first time it is used. If local generation fails, the skill reports the problem and can fall back to Edge TTS, which sends the text to an online service. Generated narration is cached in the film project.
 
 <a id="ภาษาไทย"></a>
+
 ## ภาษาไทย
 
-สร้างการ์ตูนเล่าเรื่องต้นฉบับด้วย **ตัวละคร ฉาก และแอนิเมชันที่วาดด้วยโค้ด** ไม่ใช้ภาพพื้นหลังสำเร็จรูปหรือวิดีโอสต็อก มีมาสคอต **nisio** สำหรับเป็นพิธีกรหรือตัวละครในเรื่อง
+เปลี่ยนพล็อตเป็นคลิปเล่าเรื่องพร้อมใช้: **MP4 1080p60** มีแถบดำแบบหนัง ซับไทย เสียงพากย์ ดนตรี และเสียงประกอบ ตัวละคร ฉาก ท่าทาง และเอฟเฟกต์ **วาดด้วยโค้ด** (pycairo) มีมาสคอต **nisio** เป็นพิธีกรหรือตัวเอกได้
 
-| ผลงาน | คลังสร้างสรรค์ | เสียงพากย์ |
-|---|---|---|
-| วิดีโอ 1920 × 1080 · 60 fps | 2,401 รายการ · 8 หมวด | PyThaiTTS ในเครื่องก่อน; ใช้ Edge TTS สำรอง |
-
-### มีอะไรให้ใช้บ้าง
-
-| หมวด | จำนวน | ตัวอย่าง |
-|---|---:|---|
-| ตัวละคร รวมมาสคอต nisio | 301 | [ภาพตัวอย่างตัวละคร](catalog/gallery/characters.md) |
-| ท่าทางและสีหน้า | 300 | [ภาพตัวอย่างท่าทาง](catalog/gallery/acting.md) |
-| สิ่งมีชีวิตและสัตว์ | 300 | [ภาพตัวอย่างสิ่งมีชีวิต](catalog/gallery/creatures.md) |
-| ของประกอบเรื่อง | 300 | [ภาพตัวอย่าง props](catalog/gallery/props.md) |
-| ต้นไม้ ฉาก และองค์ประกอบสถานที่ | 300 | [ภาพตัวอย่างฉาก](catalog/gallery/scenery.md) |
-| สถานที่และบรรยากาศแสง | 300 | [ดูสถานที่ทั้ง 30 แบบ](catalog/gallery/locations.md) |
-| เอฟเฟกต์ภาพเคลื่อนไหว | 300 | [ภาพตัวอย่างเอฟเฟกต์](catalog/gallery/effects.md) |
-| เสียงประกอบและดนตรีสังเคราะห์ | 300 | [ฟังคลังเสียง](catalog/gallery/sounds.md) |
-
-เปิด [แคตตาล็อกพร้อมรหัสและภาพทุกหมวด](catalog/index.md) หรือดู [แนวทางเลือกชุดตามพล็อตเรื่อง](references/04-assets.md#story-starters)
+| จุดเด่น | ได้อะไรบ้าง |
+|---|---|
+| 🎭 **การแสดงอ่านง่าย** | ท่าทางและสีหน้า 300 แบบ ทิศสายตา และการสัมผัสสิ่งของ |
+| 🏡 **โลกที่มีมิติ** | 30 สถานที่ × 10 บรรยากาศแสง มีพารัลแลกซ์ หมอก ฝุ่น และเกรนฟิล์ม |
+| 🎥 **ตัดต่อแบบหนัง** | กล้องเคลื่อน โฟกัส ทรานสิชัน การ์ดชื่อเรื่อง และไตเติลสถานที่แบบไม่มีกรอบ |
+| 🗣️ **เสียงไทย ไม่ต้องใช้คีย์** | ใช้ PyThaiTTS ในเครื่องก่อน และใช้ Edge TTS เมื่อจำเป็นเท่านั้น |
+| 🔊 **มิกซ์เสียงสมดุล** | เสียงบรรยากาศไม่มีเสียงซ่า ดนตรีและเสียงประกอบลดลงเองเมื่อมีเสียงพากย์ |
+| ✅ **ตรวจงานในตัว** | มีภาพรวมช็อตให้ตรวจ และระบบเช็กคลิปสุดท้ายอัตโนมัติ |
 
 ### เริ่มใช้งาน · Windows
 
@@ -112,30 +122,34 @@ cd "$HOME\.agents\skills\cartoon-stickman-code"
 .\setup.ps1
 ```
 
-เปิด Copilot Chat ใน VS Code แล้วขอให้ใช้ **cartoon-stickman-code** พร้อมบอกพล็อตหรือเรื่องย่อ (หรือบอกให้แต่งเรื่อง) ความยาว แนว และแหล่งเสียงที่ต้องการ ถ้ายังไม่ได้เลือกแหล่งเสียง สกิลจะถามก่อนเริ่ม
+จากนั้นเปิด Copilot Chat ใน VS Code แล้วขอให้ใช้ **cartoon-stickman-code** พร้อมบอกพล็อตหรือเรื่องย่อ (หรือให้แต่งเรื่องเอง) ความยาว แนว และแหล่งเสียง ถ้ายังไม่ได้เลือกแหล่งเสียง สกิลจะถามก่อนเริ่ม
 
-**ตัวอย่างข้อความสั่งงาน**
-
-> ใช้สกิล cartoon-stickman-code ทำเรื่องลึกลับ 3 นาที ชื่อ “ตั๋วของวันพรุ่งนี้” nisio เจอตั๋วรถไฟที่ลงวันที่พรุ่งนี้ ช่วยแต่งเรื่องต่อให้จบ ใช้เสียงฟรีจาก PyThaiTTS; ถ้าสร้างเสียงในเครื่องไม่สำเร็จ ค่อยใช้ Edge TTS
+> **ตัวอย่าง:** ใช้สกิล cartoon-stickman-code ทำเรื่องลึกลับ 3 นาที ชื่อ “ตั๋วของวันพรุ่งนี้” nisio เจอตั๋วรถไฟที่ลงวันที่พรุ่งนี้ ช่วยแต่งเรื่องต่อให้จบ ใช้เสียงฟรีจาก PyThaiTTS ถ้าสร้างเสียงในเครื่องไม่สำเร็จ ค่อยใช้ Edge TTS
 
 ### จากพล็อตเป็นวิดีโอ
 
-1. **วางเรื่อง:** เป้าหมาย อุปสรรค เบาะแส จุดเฉลย และตอนจบ
-2. **เลือกชุด:** เลือกสถานที่ ตัวละคร ท่าทาง ของประกอบ เอฟเฟกต์ และเสียงจากแคตตาล็อก
-3. **จัดช็อต:** ทำให้เห็นการกระทำชัด กำหนดมุมกล้อง คำบรรยาย และซับไทย
-4. **ทำเสียงและตรวจภาพ:** สร้างเสียงพากย์กับภาพตัวอย่าง แล้วแก้ช็อตที่ยังอ่านไม่ชัด
-5. **เรนเดอร์และตรวจ:** สร้าง MP4 1080p60 แล้วเช็กเฟรมจริงกับผล QA
+| ขั้น | เกิดอะไรขึ้น |
+|:---:|---|
+| **1 · เรื่อง** | วางเป้าหมาย อุปสรรค เบาะแส จุดเฉลย และตอนจบ ให้พอดีกับความยาว |
+| **2 · โลก** | เลือกสถานที่ ตัวละคร ท่าทาง ของประกอบ เอฟเฟกต์ และเสียงจากแคตตาล็อก |
+| **3 · ช็อต** | ทุกช็อตมีการกระทำชัด มุมกล้อง คำบรรยาย และซับไทย |
+| **4 · ตรวจ** | สร้างเสียงพากย์และภาพตัวอย่าง แล้วแก้ช็อตที่ยังอ่านไม่ชัด |
+| **5 · เรนเดอร์** | สร้าง MP4 1080p60 แล้วเช็กเฟรมจริงกับผล QA |
 
-อ่าน [คู่มือวิธีทำทั้งหมด](SKILL.md), [วิธีวางโครงเรื่อง](references/02-story-writing.md), [การจัดวางฉากและตัวละคร](references/04-assets.md), [เสียงพากย์และเสียงประกอบ](references/06-sound-and-voice.md) และ [วิธีตรวจงาน](references/07-qa-troubleshooting.md)
+อ่าน [คู่มือวิธีทำทั้งหมด](SKILL.md), [วิธีวางโครงเรื่อง](references/02-story-writing.md), [การจัดวางฉากและตัวละคร](references/04-assets.md), [รูปแบบไฟล์ story.py](references/03-story-py-format.md), [เสียงพากย์และเสียงประกอบ](references/06-sound-and-voice.md) และ [วิธีตรวจงาน](references/07-qa-troubleshooting.md)
 
 ### เสียงพากย์และข้อมูลส่วนตัว
 
 PyThaiTTS สร้างเสียงในเครื่อง **ไม่ต้องใช้ API key** โดยจะดาวน์โหลดโมเดล MakHam เมื่อใช้งานครั้งแรก หากสร้างเสียงในเครื่องไม่สำเร็จ สกิลจะแจ้งปัญหาและใช้ Edge TTS สำรองได้ ซึ่งจะส่งข้อความไปยังบริการออนไลน์ เสียงที่สร้างแล้วจะเก็บไว้ในโฟลเดอร์โปรเจกต์ภาพยนตร์
 
+<a id="credits"></a>
+
 ## Credits and license · เครดิตและสิทธิ์การใช้งาน
 
-Created by [Title Sutthiphat (NISIO)](https://www.youtube.com/@ttSutthiphat) · [Facebook: NISIO](https://web.facebook.com/profile.php?id=100090477260333)
+Created by **[Title Sutthiphat (NISIO)](https://www.youtube.com/@ttSutthiphat)** · [Facebook: NISIO](https://web.facebook.com/profile.php?id=100090477260333)
 
-No license has been assigned to this repository. It is publicly viewable; public visibility alone does not grant permission to reuse, modify, or redistribute its contents.
+The bundled [Prompt](fonts/OFL.txt) font family is licensed under the SIL Open Font License 1.1. README images are generated by [tools/readme_art.py](tools/readme_art.py).
 
-ยังไม่ได้กำหนดสัญญาอนุญาตให้ repository นี้ บุคคลทั่วไปดูได้ แต่การเปิดเป็น public ไม่ได้แปลว่าอนุญาตให้นำเนื้อหาไปใช้ ดัดแปลง หรือแจกจ่ายต่อ
+No license has been assigned to the rest of this repository. It is publicly viewable; public visibility alone does not grant permission to reuse, modify, or redistribute its contents.
+
+ฟอนต์ [Prompt](fonts/OFL.txt) ที่แนบมาใช้สัญญาอนุญาต SIL Open Font License 1.1 ส่วนเนื้อหาอื่นใน repository นี้ยังไม่ได้กำหนดสัญญาอนุญาต บุคคลทั่วไปดูได้ แต่การเปิดเป็น public ไม่ได้แปลว่าอนุญาตให้นำเนื้อหาไปใช้ ดัดแปลง หรือแจกจ่ายต่อ
