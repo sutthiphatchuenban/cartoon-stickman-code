@@ -5,7 +5,7 @@
 **An original Thai animation toolkit by Title Sutthiphat (NISIO).**  
 **สกิลสร้างการ์ตูนเล่าเรื่องต้นฉบับ โดย Title Sutthiphat (NISIO)**
 
-[English](#english) · [ภาษาไทย](#ภาษาไทย) · [Browse the visual catalog / ดูแคตตาล็อกภาพ](catalog/index.md)
+[English](#english) · [ภาษาไทย](#ภาษาไทย) · [Browse the visual catalog / ดูแคตตาล็อกภาพ](catalog/gallery/README.md)
 
 </div>
 
@@ -15,12 +15,12 @@
 <summary>More visual previews · ดูตัวอย่างภาพหมวดอื่น</summary>
 
 <p align="center">
-  <img src="catalog/characters_13.png" alt="Character catalog, including nisio" width="32%">
-  <img src="catalog/props_12.png" alt="Hand-drawn story props" width="32%">
-  <img src="catalog/effects_15.png" alt="Story-specific animated effects" width="32%">
+  <a href="catalog/gallery/characters.md"><img src="catalog/characters_1.png" alt="Character catalog" width="32%"></a>
+  <a href="catalog/gallery/props.md"><img src="catalog/props_1.png" alt="Hand-drawn story props" width="32%"></a>
+  <a href="catalog/gallery/effects.md"><img src="catalog/effects_1.png" alt="Story-specific animated effects" width="32%"></a>
 </p>
 
-[Open all illustrated plates and IDs / เปิดดูภาพและรหัสทุกหมวด](catalog/index.md) · [See the 30-location overview / ดูภาพรวมสถานที่ 30 แบบ](catalog/location_scout.jpg)
+[Open every plate by category / เปิดดูภาพทุกแผ่นแยกตามหมวด](catalog/gallery/README.md) · [See the 30-location overview / ดูภาพรวมสถานที่ 30 แบบ](catalog/gallery/locations.md)
 
 </details>
 
@@ -37,14 +37,14 @@ Build original, narrated cartoons using **code-drawn characters, sets and animat
 
 | Category | Assets | Preview |
 |---|---:|---|
-| Characters, including nisio | 301 | [Character plates](catalog/characters_13.png) |
-| Acting and expressions | 300 | [Acting plates](catalog/acting_12.png) |
-| Creatures and animals | 300 | [Creature plates](catalog/creatures_12.png) |
-| Story props | 300 | [Prop plates](catalog/props_12.png) |
-| Scenery and set pieces | 300 | [Scenery plates](catalog/scenery_12.png) |
-| Locations and lighting moods | 300 | [All 30 locations](catalog/location_scout.jpg) |
-| Animated visual effects | 300 | [Effect plates](catalog/effects_15.png) |
-| Procedural sounds and music | 300 | [Listen to the sound catalog](catalog/sounds_all_preview.mp3) |
+| Characters, including nisio | 301 | [Character plates](catalog/gallery/characters.md) |
+| Acting and expressions | 300 | [Acting plates](catalog/gallery/acting.md) |
+| Creatures and animals | 300 | [Creature plates](catalog/gallery/creatures.md) |
+| Story props | 300 | [Prop plates](catalog/gallery/props.md) |
+| Scenery and set pieces | 300 | [Scenery plates](catalog/gallery/scenery.md) |
+| Locations and lighting moods | 300 | [All 30 locations](catalog/gallery/locations.md) |
+| Animated visual effects | 300 | [Effect plates](catalog/gallery/effects.md) |
+| Procedural sounds and music | 300 | [Listen to the sound catalog](catalog/gallery/sounds.md) |
 
 Explore the [illustrated catalog with IDs and selection examples](catalog/index.md), or open the [story-world starter guide](references/04-assets.md#story-starters).
 
@@ -91,14 +91,14 @@ PyThaiTTS runs locally and needs **no API key**. Its MakHam model is downloaded 
 
 | หมวด | จำนวน | ตัวอย่าง |
 |---|---:|---|
-| ตัวละคร รวมมาสคอต nisio | 301 | [ภาพตัวอย่างตัวละคร](catalog/characters_13.png) |
-| ท่าทางและสีหน้า | 300 | [ภาพตัวอย่างท่าทาง](catalog/acting_12.png) |
-| สิ่งมีชีวิตและสัตว์ | 300 | [ภาพตัวอย่างสิ่งมีชีวิต](catalog/creatures_12.png) |
-| ของประกอบเรื่อง | 300 | [ภาพตัวอย่าง props](catalog/props_12.png) |
-| ต้นไม้ ฉาก และองค์ประกอบสถานที่ | 300 | [ภาพตัวอย่างฉาก](catalog/scenery_12.png) |
-| สถานที่และบรรยากาศแสง | 300 | [ดูสถานที่ทั้ง 30 แบบ](catalog/location_scout.jpg) |
-| เอฟเฟกต์ภาพเคลื่อนไหว | 300 | [ภาพตัวอย่างเอฟเฟกต์](catalog/effects_15.png) |
-| เสียงประกอบและดนตรีสังเคราะห์ | 300 | [ฟังคลังเสียง](catalog/sounds_all_preview.mp3) |
+| ตัวละคร รวมมาสคอต nisio | 301 | [ภาพตัวอย่างตัวละคร](catalog/gallery/characters.md) |
+| ท่าทางและสีหน้า | 300 | [ภาพตัวอย่างท่าทาง](catalog/gallery/acting.md) |
+| สิ่งมีชีวิตและสัตว์ | 300 | [ภาพตัวอย่างสิ่งมีชีวิต](catalog/gallery/creatures.md) |
+| ของประกอบเรื่อง | 300 | [ภาพตัวอย่าง props](catalog/gallery/props.md) |
+| ต้นไม้ ฉาก และองค์ประกอบสถานที่ | 300 | [ภาพตัวอย่างฉาก](catalog/gallery/scenery.md) |
+| สถานที่และบรรยากาศแสง | 300 | [ดูสถานที่ทั้ง 30 แบบ](catalog/gallery/locations.md) |
+| เอฟเฟกต์ภาพเคลื่อนไหว | 300 | [ภาพตัวอย่างเอฟเฟกต์](catalog/gallery/effects.md) |
+| เสียงประกอบและดนตรีสังเคราะห์ | 300 | [ฟังคลังเสียง](catalog/gallery/sounds.md) |
 
 เปิด [แคตตาล็อกพร้อมรหัสและภาพทุกหมวด](catalog/index.md) หรือดู [แนวทางเลือกชุดตามพล็อตเรื่อง](references/04-assets.md#story-starters)
 

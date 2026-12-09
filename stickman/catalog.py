@@ -3,6 +3,7 @@
 
     py -m stickman.catalog                 # everything
     py -m stickman.catalog characters props  # only some categories
+    py -m stickman.catalog --gallery       # only rewrite catalog/gallery/*.md from existing sheets
 Sheets: catalog/<category>_<n>.png  (25 assets per sheet, ID printed under each cell)
 """
 import os, sys, math, importlib
@@ -114,6 +115,75 @@ def location_scout(items, files):
         im.paste(tile,(xx,yy));d.text((xx+6,yy+154),a.params["layout"],font=fnt,fill=(237,201,153))
     im.save(os.path.join(OUT,"location_scout.jpg"),quality=94)
 
+GALLERY = [  # (category, English title, Thai title, cover image)
+    ("characters", "Characters", "ตัวละคร", "characters_1.png"),
+    ("acting", "Acting and expressions", "ท่าทางและสีหน้า", "acting_1.png"),
+    ("creatures", "Creatures and animals", "สิ่งมีชีวิตและสัตว์", "creatures_1.png"),
+    ("props", "Story props", "ของประกอบเรื่อง", "props_1.png"),
+    ("scenery", "Scenery and set pieces", "ต้นไม้ ฉาก และองค์ประกอบ", "scenery_1.png"),
+    ("locations", "Locations and lighting moods", "สถานที่และบรรยากาศแสง", "location_scout.jpg"),
+    ("effects", "Animated visual effects", "เอฟเฟกต์ภาพเคลื่อนไหว", "effects_1.png"),
+    ("sounds", "Procedural sounds and music", "เสียงประกอบและดนตรี", None),
+]
+
+def _plates(cat):
+    import re
+    found = [(int(m.group(1)), f) for f in os.listdir(OUT) if (m := re.fullmatch(rf"{cat}_(\d+)\.png", f))]
+    return [f for _, f in sorted(found)]
+
+def _index_counts():
+    import re
+    p = os.path.join(OUT, "index.md")
+    txt = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    return {m.group(1): int(m.group(2)) for m in re.finditer(r"^## (\w+) \((\d+)\)", txt, re.M)}
+
+def galleries():
+    """Write catalog/gallery/: one page per category showing EVERY plate, plus a hub README."""
+    gdir = os.path.join(OUT, "gallery"); os.makedirs(gdir, exist_ok=True)
+    counts = _index_counts()
+    hub = ["# Visual catalog · แคตตาล็อกภาพ", "",
+           "Pick a category to see every plate. IDs are printed under each picture; "
+           "the [ID tables](../index.md) list Thai names and tags.  ",
+           "เลือกหมวดเพื่อดูภาพทุกแผ่น รหัสพิมพ์อยู่ใต้ภาพแต่ละช่อง ดูชื่อไทยและแท็กได้ใน[ตารางรหัส](../index.md)", "",
+           "| Category · หมวด | Assets · จำนวน | Plates · แผ่นภาพ |", "|---|---:|---:|"]
+    nav = " · ".join(f"[{en}]({cat}.md)" for cat, en, _, _ in GALLERY)
+    for i, (cat, en, th, cover) in enumerate(GALLERY):
+        n = counts.get(cat, 0); plates = _plates(cat)
+        hub.append(f"| [{en} · {th}]({cat}.md) | {n} | {len(plates) or '—'} |")
+        anchor = f"../index.md#{cat}-{n}"
+        page = [f"# {en} · {th} ({n})", "",
+                f"[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย]({anchor})", "",
+                f"<sub>{nav}</sub>", ""]
+        if cat == "locations":
+            page += ["## Overview: 30 layouts · ภาพรวม 30 แบบ", "",
+                     "![30 location layouts](../location_scout.jpg)", "",
+                     "Each layout comes in 10 lighting moods, shown below. · แต่ละแบบมีแสง 10 บรรยากาศ ดูด้านล่าง", ""]
+        if cat == "sounds":
+            page += ["All 300 sounds play in table order in one preview file. GitHub cannot play audio inline: "
+                     "open the file, then choose **View raw** or **Download**.  ",
+                     "ไฟล์ตัวอย่างเดียวเล่นเสียงครบ 300 รายการตามลำดับตาราง GitHub เล่นเสียงในหน้าไม่ได้ "
+                     "ให้เปิดไฟล์แล้วกด **View raw** หรือ **Download**", "",
+                     "[▶ sounds_all_preview.mp3](../sounds_all_preview.mp3)", "",
+                     f"[Sound IDs, lengths and tags · รายการรหัสเสียง]({anchor})", ""]
+        for k, f in enumerate(plates, 1):
+            page += [f"### Plate {k} / {len(plates)}", "", f"![{en} plate {k}](../{f})", ""]
+        prev_ = GALLERY[i - 1] if i else None; next_ = GALLERY[i + 1] if i + 1 < len(GALLERY) else None
+        foot = []
+        if prev_:
+            foot.append(f"[← {prev_[1]}]({prev_[0]}.md)")
+        foot.append("[All categories · ทุกหมวด](README.md)")
+        if next_:
+            foot.append(f"[{next_[1]} →]({next_[0]}.md)")
+        page += ["---", "", " · ".join(foot), ""]
+        open(os.path.join(gdir, f"{cat}.md"), "w", encoding="utf-8").write("\n".join(page))
+    hub.append("")
+    hub.append('<p align="center">')
+    for cat, en, _, cover in GALLERY:
+        if cover:
+            hub.append(f'  <a href="{cat}.md"><img src="../{cover}" alt="{en}" width="48%"></a>')
+    hub += ["</p>", ""]
+    open(os.path.join(gdir, "README.md"), "w", encoding="utf-8").write("\n".join(hub))
+
 def build(cats=None):
     cats = cats or CATS
     index = ["# Stickman asset catalog", "",
@@ -169,7 +239,11 @@ def build(cats=None):
         print(cat, len(items), "assets ->", len(files), "sheets")
     if set(cats) == set(CATS):
         open(os.path.join(OUT, "index.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
+    galleries()
     return index
 
 if __name__ == "__main__":
-    build(sys.argv[1:] or None)
+    if sys.argv[1:] == ["--gallery"]:
+        galleries()
+    else:
+        build(sys.argv[1:] or None)
