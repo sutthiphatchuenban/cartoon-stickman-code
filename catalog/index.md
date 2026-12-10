@@ -7,7 +7,7 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 
 [ชุดชีวิตไทยร่วมสมัย: ซอย ตลาดนัด ชานชาลา คลอง ร้านสะดวกซื้อ มุมกล้องผ่านกรอบ / Thai life pack](gallery/thai_life.md)
 
-## characters (1242)
+## characters (1592)
 
 ![characters_1.png](characters_1.png)
 ![characters_2.png](characters_2.png)
@@ -59,6 +59,20 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![characters_48.png](characters_48.png)
 ![characters_49.png](characters_49.png)
 ![characters_50.png](characters_50.png)
+![characters_51.png](characters_51.png)
+![characters_52.png](characters_52.png)
+![characters_53.png](characters_53.png)
+![characters_54.png](characters_54.png)
+![characters_55.png](characters_55.png)
+![characters_56.png](characters_56.png)
+![characters_57.png](characters_57.png)
+![characters_58.png](characters_58.png)
+![characters_59.png](characters_59.png)
+![characters_60.png](characters_60.png)
+![characters_61.png](characters_61.png)
+![characters_62.png](characters_62.png)
+![characters_63.png](characters_63.png)
+![characters_64.png](characters_64.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -1304,8 +1318,358 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1240 | `elder_herbal_healer` | ยายหมอยาสมุนไพร | elder, woman, village, spiritual |
 | 1241 | `elder_village_drunk_grandpa` | ตาเมาเหล้าขาว ผ้าขาวม้าคาดหัว | elder, man, village, comic |
 | 1242 | `elder_retired_teacher` | ครูเกษียณผมขาว | elder, woman, school |
+| 1243 | `mod_mookratha_chef` | พ่อครัวร้านหมูกระทะ | modern, thai, food |
+| 1244 | `mod_somtum_vendor` | แม่ค้าส้มตำครกหิน | modern, thai, food, market |
+| 1245 | `mod_roti_vendor` | อาบังขายโรตีรถเข็น | modern, thai, food, street |
+| 1246 | `mod_delivery_rider` | ไรเดอร์ส่งอาหาร กล่องหลัง | modern, thai, city, delivery |
+| 1247 | `mod_bts_guard` | รปภ.สถานีรถไฟฟ้า | modern, thai, city, transport |
+| 1248 | `mod_veterinarian` | สัตวแพทย์ชุดสครับเขียว | modern, medical, animal |
+| 1249 | `mod_dentist` | ทันตแพทย์หญิงหน้ากากอนามัย | modern, medical |
+| 1250 | `mod_pharmacist` | เภสัชกรเสื้อกาวน์ | modern, medical, shop |
+| 1251 | `mod_club_dj` | ดีเจเปิดแผ่น หูฟังแมว | modern, music, nightlife |
+| 1252 | `mod_tattoo_artist` | ช่างสักลาย เสื้อกล้ามดำ | modern, art, city |
+| 1253 | `mod_muaythai_coach` | ครูมวยไทย นวมคล้องคอ | modern, thai, sport |
+| 1254 | `mod_muaythai_fighter` | นักมวยไทยสวมมงคล | modern, thai, sport |
+| 1255 | `mod_skater_kid` | วัยรุ่นสเกตบอร์ด หมวกบีนนี่ | modern, teen, sport |
+| 1256 | `mod_cosplayer_girl` | สาวคอสเพลย์ ผมชมพู | modern, teen, comic |
+| 1257 | `mod_lawyer_man` | ทนายความสูทเทาเนกไทแดง | modern, work, office |
+| 1258 | `mod_judge_elder` | ผู้พิพากษาเสื้อครุยดำ | modern, work, court |
+| 1259 | `mod_news_anchor` | ผู้ประกาศข่าวสูทน้ำเงิน | modern, news, media |
+| 1260 | `mod_airline_pilot` | กัปตันเครื่องบิน | modern, travel, work |
+| 1261 | `mod_air_controller` | เจ้าหน้าที่หอบังคับการบิน | modern, travel, work |
+| 1262 | `mod_subway_commuter` | พนักงานออฟฟิศขึ้นรถไฟฟ้า | modern, city, office |
+| 1263 | `mod_kpop_fan` | แฟนคลับคอนเสิร์ต แท่งไฟ | modern, teen, music |
+| 1264 | `mod_pastry_chef` | เชฟเบเกอรี่หมวกสูง | modern, food, cafe |
+| 1265 | `mod_sushi_chef` | เชฟซูชิผ้าคาดหัวขาว | modern, food, japan |
+| 1266 | `mod_florist_girl` | เจ้าของร้านดอกไม้ | modern, shop, nature |
+| 1267 | `mod_auto_mechanic` | ช่างซ่อมรถชุดหมีน้ำเงิน | modern, worker, garage |
+| 1268 | `mod_plumber` | ช่างประปาประแจข้างเอว | modern, worker, home |
+| 1269 | `mod_architect` | สถาปนิกหมวกนิรภัยขาว | modern, work, city |
+| 1270 | `mod_photographer` | ช่างภาพคล้องกล้อง | modern, art, travel |
+| 1271 | `mod_film_director` | ผู้กำกับหนังหมวกเบเรต์ | modern, media, art |
+| 1272 | `mod_vr_streamer` | สตรีมเมอร์แว่น VR | modern, tech, gamer |
+| 1273 | `mod_esports_pro` | นักกีฬาอีสปอร์ตเสื้อทีม | modern, gamer, sport |
+| 1274 | `mod_fitness_trainer` | เทรนเนอร์ฟิตเนสกล้ามโต | modern, sport, health |
+| 1275 | `mod_yoga_instructor` | ครูสอนโยคะมัดจุก | modern, sport, health |
+| 1276 | `mod_lifeguard` | ไลฟ์การ์ดชายหาดเสื้อชูชีพ | modern, beach, rescue |
+| 1277 | `mod_scuba_diver` | นักดำน้ำถังออกซิเจน | modern, sea, sport |
+| 1278 | `mod_tour_guide` | ไกด์นำเที่ยวธงกลุ่ม | modern, travel, thai |
+| 1279 | `mod_wedding_bride` | เจ้าสาวชุดแต่งงานขาว | modern, wedding, romance |
+| 1280 | `mod_wedding_groom` | เจ้าบ่าวทักซิโดหูกระต่าย | modern, wedding, romance |
+| 1281 | `mod_temple_boy` | เด็กวัดเสื้อยืดกางเกงขาสั้น | modern, thai, temple, child |
+| 1282 | `mod_fishmonger` | พ่อค้าปลาตลาดสด | modern, market, thai |
+| 1283 | `mod_tourist_backpacker` | นักท่องเที่ยวฝรั่งแบกเป้ใหญ่ | modern, travel, city |
+| 1284 | `mod_uni_freshman_m` | นักศึกษาชายชุดนิสิต | modern, thai, school |
+| 1285 | `mod_uni_freshman_f` | นักศึกษาหญิงกระโปรงพลีท | modern, thai, school |
+| 1286 | `mod_professor` | ศาสตราจารย์มหาลัยสูททวีด | modern, school, elder |
+| 1287 | `mod_librarian` | บรรณารักษ์ห้องสมุด | modern, school, book |
+| 1288 | `mod_school_principal` | ผอ.โรงเรียนชุดข้าราชการกากี | modern, thai, school |
+| 1289 | `mod_rock_guitarist` | มือกีตาร์วงร็อกสะพายกีตาร์ | modern, music, band |
+| 1290 | `mod_jazz_saxist` | นักดนตรีแจ๊สหมวกโบว์เลอร์ | modern, music, nightlife |
+| 1291 | `mod_street_magician` | นักมายากลข้างถนนหมวกทรงสูง | modern, comic, performer |
+| 1292 | `mod_clown_party` | ตัวตลกงานวันเกิด | modern, comic, party |
+| 1293 | `mod_bus_conductor` | กระเป๋ารถเมล์กระบอกตั๋ว | modern, thai, transport |
+| 1294 | `mod_win_moto_lady` | พี่วินมอเตอร์ไซค์หญิงเสื้อกั๊กส้ม | modern, thai, transport |
+| 1295 | `mod_paramedic_f` | พยาบาลกู้ชีพฉุกเฉิน | modern, medical, rescue |
+| 1296 | `mod_nurse_clinic` | พยาบาลคลินิกหมวกกากบาท | modern, medical |
+| 1297 | `mod_surgeon` | ศัลยแพทย์ชุดผ่าตัดฟ้า | modern, medical |
+| 1298 | `mod_bank_teller` | พนักงานธนาคารชุดสูทเหลือง | modern, office, city |
+| 1299 | `mod_real_estate_agent` | นายหน้าอสังหาสูทครีม | modern, office, city |
+| 1300 | `mod_startup_ceo` | ซีอีโอสตาร์ทอัพเสื้อคอเต่าดำ | modern, tech, office |
+| 1301 | `mod_barber_hipster` | ช่างตัดผมวินเทจผ้ากันเปื้อนหนัง | modern, shop, city |
+| 1302 | `mod_bakery_owner` | เจ้าของร้านขนมปัง | modern, food, shop |
+| 1303 | `mod_cat_cafe_staff` | พนักงานคาเฟ่แมว | modern, cafe, animal |
+| 1304 | `mod_pet_groomer` | ช่างอาบน้ำตัดขนสุนัข | modern, animal, shop |
+| 1305 | `mod_gardener_park` | คนสวนประจำสวนสาธารณะ | modern, nature, worker |
+| 1306 | `mod_janitor_mall` | แม่บ้านห้างชุดฟ้า | modern, worker, city |
+| 1307 | `mod_hotel_bellboy` | เบลบอยโรงแรมหรู | modern, travel, work |
+| 1308 | `mod_hotel_concierge` | ผู้จัดการโรงแรมสูทหางยาว | modern, travel, work |
+| 1309 | `mod_waitress_diner` | พนักงานเสิร์ฟร้านอาหาร | modern, food, shop |
+| 1310 | `mod_bartender_roof` | บาร์เทนเดอร์รูฟท็อป | modern, nightlife, food |
+| 1311 | `mod_surfer_beach` | หนุ่มนักโต้คลื่นแบกบอร์ด | modern, beach, sport |
+| 1312 | `mod_mountaineer` | นักปีนเขาแบกเป้เดินป่า | modern, nature, adventure |
+| 1313 | `mod_traffic_cop` | ตำรวจจราจรหมวกขาว | modern, thai, city, police |
+| 1314 | `mod_soldier_thai` | ทหารลายพรางหมวกเบเรต์ | modern, army, thai |
+| 1315 | `mod_kindergarten_kid` | เด็กอนุบาลเป้เหลือง | modern, child, school |
+| 1316 | `mod_boy_scout` | ลูกเสือสามัญผ้าพันคอแดง | modern, thai, child, school |
+| 1317 | `mod_grandpa_chess` | อากงเล่นหมากรุกสวนลุม | modern, elder, park |
+| 1318 | `hor_noir_detective` | นักสืบนัวร์เสื้อโค้ตหมวกเฟโดรา | horror, mystery, detective |
+| 1319 | `hor_detective_woman` | สารวัตรสืบสวนหญิงโค้ตกรมท่า | mystery, detective, police |
+| 1320 | `hor_forensic_csi` | เจ้าหน้าที่พิสูจน์หลักฐานชุดขาว | mystery, detective, medical |
+| 1321 | `hor_coroner_doc` | แพทย์นิติเวชห้องดับจิต | horror, mystery, medical |
+| 1322 | `hor_crime_photog` | ช่างภาพกองพิสูจน์หลักฐาน | mystery, detective |
+| 1323 | `hor_undercover_cop` | ตำรวจนอกเครื่องแบบแจ็กเก็ตหนัง | mystery, detective, city |
+| 1324 | `hor_prison_guard` | ผู้คุมเรือนจำ | mystery, prison |
+| 1325 | `hor_prison_inmate` | นักโทษชุดส้มเรือนจำ | mystery, prison |
+| 1326 | `hor_cult_leader` | ผู้นำลัทธิชุดคลุมแดง | horror, cult, occult |
+| 1327 | `hor_cult_acolyte` | สาวกลัทธิสวมฮู้ดดำ | horror, cult, occult |
+| 1328 | `hor_exorcist_priest` | บาทหลวงหมอผีผ้าสโตลม่วง | horror, occult, spiritual |
+| 1329 | `hor_thai_morphi` | หมอผีไทยประคำคอ | horror, thai, occult |
+| 1330 | `hor_spirit_medium` | ร่างทรงชุดขาวผ้าสไบแดง | horror, thai, spiritual |
+| 1331 | `hor_haunted_bride` | เจ้าสาวผีชุดขาดวิ่น | horror, ghost |
+| 1332 | `hor_cursed_doll` | เด็กหญิงตุ๊กตาต้องสาป | horror, ghost, child |
+| 1333 | `hor_asylum_doctor` | หมอโรงพยาบาลบ้าร้าง | horror, medical |
+| 1334 | `hor_asylum_patient` | คนไข้โรงพยาบาลบ้าชุดเปื้อน | horror, asylum |
+| 1335 | `hor_gravedigger` | สัปเหร่อสุสานกลางคืน | horror, thai, village |
+| 1336 | `hor_mortician` | พนักงานแต่งศพสูทดำ | horror, mystery |
+| 1337 | `hor_lighthouse_keeper` | คนเฝ้าประภาคารเสื้อกันฝนเหลือง | horror, mystery, sea |
+| 1338 | `hor_night_watchman` | ยามกะดึกไฟฉายคาดหัว | horror, mystery, city |
+| 1339 | `hor_ghost_hunter` | นักล่าท้าผีอุปกรณ์ตรวจจับ | horror, modern, mystery |
+| 1340 | `hor_antique_dealer` | เจ้าของร้านของเก่าลึกลับ | horror, mystery, shop |
+| 1341 | `hor_cursed_violinist` | นักไวโอลินต้องสาป | horror, music, ghost |
+| 1342 | `hor_sleepwalker` | คนละเมอเดินชุดนอน | horror, mystery |
+| 1343 | `hor_plague_doctor` | หมอกาฬโรคหน้ากากจงอยนก | horror, historical, occult |
+| 1344 | `hor_swamp_witch` | แม่มดบึงมืดหมวกแหลม | horror, occult, fantasy |
+| 1345 | `hor_shadow_stalker` | เงาลึกลับชุดดำหมวกคลุม | horror, mystery, villain |
+| 1346 | `hor_blind_oracle` | หญิงชราตาบอดผู้หยั่งรู้ | horror, mystery, spiritual |
+| 1347 | `hor_victorian_widow` | หญิงม่ายวิกตอเรียชุดไว้ทุกข์ | horror, historical, mystery |
+| 1348 | `hor_butler_creepy` | พ่อบ้านคฤหาสน์ผีสิง | horror, mystery |
+| 1349 | `hor_maid_haunted` | สาวใช้คฤหาสน์โบราณ | horror, mystery |
+| 1350 | `hor_drowned_sailor` | กะลาสีจมน้ำวิญญาณเปียก | horror, ghost, sea |
+| 1351 | `hor_headless_spirit` | วิญญาณนักรบผ้าคลุมขาด | horror, ghost, thai |
+| 1352 | `hor_gas_mask_stalker` | คนใส่หน้ากากกันแก๊ส | horror, thriller, postapoc |
+| 1353 | `hor_serial_suspect` | ผู้ต้องสงสัยเสื้อกันฝนใส | horror, mystery, thriller |
+| 1354 | `hor_missing_student` | นักเรียนที่หายสาบสูญ | horror, mystery, school |
+| 1355 | `hor_cemetery_monk` | พระธุดงค์ปักกลดป่าช้า | horror, thai, spiritual |
+| 1356 | `hor_tarot_reader` | หมอดูไพ่ทาโรต์ผ้าคลุมม่วง | horror, mystery, occult |
+| 1357 | `hor_conspiracy_nerd` | นักทฤษฎีสมคบคิดหมวกฟอยล์ | mystery, comic, modern |
+| 1358 | `hor_private_eye_f` | นักสืบเอกชนหญิงแว่นดำ | mystery, detective |
+| 1359 | `hor_crime_boss` | เจ้าพ่อมาเฟียสูทขาวหมวกเฟโดรา | mystery, villain, city |
+| 1360 | `hor_mafia_bodyguard` | บอดี้การ์ดมาเฟียสูทดำ | mystery, villain, city |
+| 1361 | `hor_cat_burglar` | จอมโจรย่องเบาชุดรัดรูปดำ | mystery, thriller, city |
+| 1362 | `hor_bank_robber` | โจรปล้นธนาคารหน้ากากสกี | mystery, thriller, city |
+| 1363 | `hor_secret_agent` | สายลับชุดสูทปลอกแขน | mystery, action, modern |
+| 1364 | `hor_hacker_hoodie` | แฮกเกอร์ลึกลับฮู้ดดำ | mystery, modern, tech |
+| 1365 | `hor_witness_scared` | พยานปากเอกหวาดกลัว | mystery, thriller |
+| 1366 | `hor_journalist_noir` | นักข่าวสืบสวนยุคเก่า | mystery, detective |
+| 1367 | `hor_museum_guard` | ยามพิพิธภัณฑ์กลางคืน | mystery, museum |
+| 1368 | `hor_creepy_clown` | ตัวตลกสยองขวัญ | horror, villain |
+| 1369 | `hor_scarecrow_man` | หุ่นไล่กาต้องคำสาป | horror, village |
+| 1370 | `hor_butcher_apron` | คนแล่เนื้อผ้ากันเปื้อนเปื้อน | horror, thriller |
+| 1371 | `hor_orphan_ghost` | เด็กกำพร้าวิญญาณเร่ร่อน | horror, ghost, child |
+| 1372 | `hor_nang_ram_ghost` | ผีนางรำชฎาทอง | horror, thai, ghost |
+| 1373 | `hor_khun_ying_ghost` | คุณหญิงผีเรือนไทย | horror, thai, ghost |
+| 1374 | `hor_old_janitor` | ภารโรงแก่โรงเรียนร้าง | horror, school, elder |
+| 1375 | `hor_train_conductor_g` | นายตรวจรถไฟผีสิง | horror, ghost, transport |
+| 1376 | `hor_miner_ghost` | คนงานเหมืองร้างไฟคาดหัว | horror, ghost, worker |
+| 1377 | `hor_dollmaker` | ช่างทำตุ๊กตาแว่นขยาย | horror, mystery, craft |
+| 1378 | `hor_mirror_twin` | เงาสะท้อนในกระจก | horror, ghost |
+| 1379 | `hor_vampire_count` | ท่านเคานต์แวมไพร์ปกตั้ง | horror, vampire, gothic |
+| 1380 | `hor_vampire_lady` | สตรีแวมไพร์ชุดราตรีแดงเข้ม | horror, vampire, gothic |
+| 1381 | `hor_monster_hunter` | นักล่าอสูรโค้ตยาวหน้าไม้ | horror, action, gothic |
+| 1382 | `hor_crypt_keeper` | คนเฝ้าสุสานใต้ดิน | horror, gothic, elder |
+| 1383 | `hor_black_widow` | ฆาตกรหญิงชุดราตรีดำ | mystery, villain |
+| 1384 | `hor_mad_scientist` | นักวิทยาศาสตร์สติเฟื่อง | horror, scifi, villain |
+| 1385 | `hor_forest_hermit` | ชายลึกลับกลางป่าลึก | horror, forest, mystery |
+| 1386 | `hor_fog_ferryman` | คนพายเรือข้ามฟากในหมอก | horror, ghost, river |
+| 1387 | `hor_hotel_bell_ghost` | พนักงานโรงแรมร้างยุคเก่า | horror, ghost |
+| 1388 | `hor_swat_officer` | ตำรวจหน่วยสวาทชุดเกราะ | mystery, action, police |
+| 1389 | `hor_bomb_squad` | หน่วยกู้ระเบิดชุดป้องกัน | mystery, action, rescue |
+| 1390 | `hor_interrogator` | เจ้าพนักงานสอบสวน | mystery, detective |
+| 1391 | `hor_archive_clerk` | เจ้าหน้าที่เก็บแฟ้มคดีลับ | mystery, office |
+| 1392 | `hor_midnight_driver` | คนขับแท็กซี่กะดึกเงียบขรึม | horror, mystery, city |
+| 1393 | `per_ayutthaya_warrior` | นักรบอยุธยา ดาบไขว้หลัง | period, thai, warrior |
+| 1394 | `per_thai_noblewoman` | แม่หญิงอยุธยาห่มสไบทอง | period, thai, royal |
+| 1395 | `per_thai_king_guard` | ทหารรักษาพระองค์โบราณ | period, thai, royal, warrior |
+| 1396 | `per_thai_scribe` | อาลักษณ์หลวงถือสมุดข่อย | period, thai, scholar |
+| 1397 | `per_palace_cook` | แม่ครัวชาววังโบราณ | period, thai, food |
+| 1398 | `per_mahout_war` | ควาญช้างศึกโบราณ | period, thai, warrior |
+| 1399 | `per_river_merchant` | พ่อค้าเรือสำเภาอยุธยา | period, thai, merchant |
+| 1400 | `per_lanna_princess` | เจ้านางล้านนาปิ่นทอง | period, thai, lanna, royal |
+| 1401 | `per_lanna_warrior` | ขุนศึกเมืองเหนือ | period, thai, lanna, warrior |
+| 1402 | `per_rattanakosin_lord` | ขุนนางรัตนโกสินทร์เสื้อราชปะแตน | period, thai, royal |
+| 1403 | `per_samurai_lord` | ขุนพลซามูไรหมวกคาบูโตะ | period, japan, warrior |
+| 1404 | `per_ronin_wanderer` | โรนินพเนจรหมวกสานกว้าง | period, japan, warrior |
+| 1405 | `per_geisha_lady` | เกอิชากิโมโนถือร่มกระดาษ | period, japan, performer |
+| 1406 | `per_shinobi_ninja` | นินจาเงาดำผ้าพันคอแดง | period, japan, ninja |
+| 1407 | `per_kunoichi` | คุโนะอิจินินจาหญิง | period, japan, ninja |
+| 1408 | `per_shinto_miko` | มิโกะศาลเจ้าญี่ปุ่น | period, japan, spiritual |
+| 1409 | `per_tang_scholar` | บัณฑิตจีนโบราณ | period, china, scholar |
+| 1410 | `per_kungfu_master` | ปรมาจารย์กังฟูเคราขาว | period, china, martial |
+| 1411 | `per_chinese_opera` | นักแสดงงิ้วชุดปักทอง | period, china, performer |
+| 1412 | `per_wuxia_swordswoman` | จอมยุทธ์หญิงชุดขาวกระบี่หลัง | period, china, warrior |
+| 1413 | `per_medieval_knight` | อัศวินเกราะเหล็กโล่หลัง | period, medieval, warrior |
+| 1414 | `per_paladin_gold` | พาลาดินผ้าคลุมทอง | period, medieval, warrior |
+| 1415 | `per_longbow_archer` | พลธนูยุคกลางสะพายแล่งลูกศร | period, medieval, warrior |
+| 1416 | `per_blacksmith` | ช่างตีเหล็กผ้ากันเปื้อนหนัง | period, medieval, craft |
+| 1417 | `per_tavern_keeper` | เจ้าของโรงเตี๊ยมยุคกลาง | period, medieval, shop |
+| 1418 | `per_royal_king` | พระราชาสวมมงกุฎผ้าคลุมแดง | period, medieval, royal |
+| 1419 | `per_royal_queen` | พระราชินีรัดเกล้าเพชร | period, medieval, royal |
+| 1420 | `per_court_jester` | ตัวตลกประจำราชสำนัก | period, medieval, comic |
+| 1421 | `per_medieval_bard` | นักกวีพเนจรสะพายพิณ | period, medieval, music |
+| 1422 | `per_pirate_captain` | กัปตันโจรสลัดหมวกไบคอร์น | period, pirate, sea |
+| 1423 | `per_pirate_mate` | ต้นหนโจรสลัดผ้าโพกหัว | period, pirate, sea |
+| 1424 | `per_pirate_queen` | ราชินีโจรสลัดแห่งท้องทะเล | period, pirate, sea |
+| 1425 | `per_viking_raider` | นักรบไวกิ้งหมวกเขาโค้ง | period, viking, warrior |
+| 1426 | `per_viking_shieldmaiden` | นักรบหญิงไวกิ้ง | period, viking, warrior |
+| 1427 | `per_roman_centurion` | นายร้อยโรมันหมวกหงอนแดง | period, roman, warrior |
+| 1428 | `per_roman_senator` | วุฒิสมาชิกโรมันผ้าโทก้า | period, roman, noble |
+| 1429 | `per_gladiator` | นักสู้แกลดิเอเตอร์ | period, roman, warrior |
+| 1430 | `per_egypt_pharaoh` | ฟาโรห์อียิปต์โบราณ | period, egypt, royal |
+| 1431 | `per_egypt_priestess` | นักบวชหญิงอียิปต์ | period, egypt, spiritual |
+| 1432 | `per_aztec_chief` | หัวหน้าเผ่าแอซเท็กขนนก | period, ancient, warrior |
+| 1433 | `per_greek_hoplite` | ทหารกรีกสปาร์ตัน | period, greek, warrior |
+| 1434 | `per_greek_philosopher` | นักปรัชญากรีกโบราณ | period, greek, scholar |
+| 1435 | `per_cowboy_sheriff` | นายอำเภอคาวบอยดาวทอง | period, western, law |
+| 1436 | `per_western_outlaw` | จอมโจรคาวบอยผ้าปิดปาก | period, western, villain |
+| 1437 | `per_cowgirl_rancher` | คาวเกิร์ลฟาร์มม้า | period, western |
+| 1438 | `per_victorian_gent` | สุภาพบุรุษวิกตอเรียหมวกทรงสูง | period, victorian, noble |
+| 1439 | `per_victorian_lady` | สุภาพสตรีวิกตอเรียชุดกระโปรงสุ่ม | period, victorian, noble |
+| 1440 | `per_steampunk_inventor` | นักประดิษฐ์สตีมพังก์แว่นก๊อกเกิล | period, steampunk, craft |
+| 1441 | `per_steampunk_aviator` | นักบินเรือเหาะสตีมพังก์ | period, steampunk, travel |
+| 1442 | `per_flapper_1920` | สาวแฟลปเปอร์ยุค 1920 | period, retro, party |
+| 1443 | `per_old_diver` | นักประดาน้ำหมวกทองเหลืองยุคเก่า | period, sea, retro |
+| 1444 | `per_musketeer` | ทหารเสือมัสเกตเทียร์ผ้าคลุมฟ้า | period, europe, warrior |
+| 1445 | `per_silk_road_trader` | พ่อค้าเส้นทางสายไหม | period, merchant, desert |
+| 1446 | `per_desert_nomad` | ชนเผ่าทะเลทรายผ้าโพกหัว | period, desert, travel |
+| 1447 | `per_royal_astronomer` | นักดาราศาสตร์หลวงยุคเก่า | period, scholar, science |
+| 1448 | `per_medieval_nun` | แม่ชียุคกลางผ้าคลุมขาวดำ | period, medieval, spiritual |
+| 1449 | `per_medieval_monk` | นักบวชยุคกลางเสื้อคลุมน้ำตาล | period, medieval, spiritual |
+| 1450 | `per_peasant_farmer` | ชาวนายุคกลาง | period, medieval, village |
+| 1451 | `per_peasant_milkmaid` | หญิงสาวรีดนมวัวยุคเก่า | period, medieval, village |
+| 1452 | `per_mongol_rider` | นักรบมองโกลหมวกขนสัตว์ | period, asia, warrior |
+| 1453 | `per_joseon_scholar` | บัณฑิตโชซอนหมวกกัต | period, korea, scholar |
+| 1454 | `per_hanbok_lady` | สตรีชุดฮันบกโบราณ | period, korea, noble |
+| 1455 | `per_thai_goldsmith` | ช่างทองอยุธยา | period, thai, craft |
+| 1456 | `per_thai_drum_player` | คนตีกลองยาวงานบุญ | period, thai, music |
+| 1457 | `per_thai_puppeteer` | นายหนังตะลุงโบราณ | period, thai, south, performer |
+| 1458 | `per_old_train_driver` | คนขับรถไฟหัวรถจักรไอน้ำ | period, retro, transport |
+| 1459 | `per_ww_aviator` | นักบินเครื่องบินใบพัดยุคเก่า | period, retro, travel |
+| 1460 | `per_newsboy_retro` | เด็กขายหนังสือพิมพ์ยุคเก่า | period, retro, child |
+| 1461 | `per_renaissance_painter` | จิตรกรยุคเรอเนซองส์ | period, europe, art |
+| 1462 | `per_alchemist_old` | นักเล่นแร่แปรธาตุยุคเก่า | period, medieval, science |
+| 1463 | `per_executioner` | เพชฌฆาตหมวกคลุมดำ | period, medieval, villain |
+| 1464 | `per_herald_trumpeter` | ผู้ประกาศข่าวราชสำนัก | period, medieval, royal |
+| 1465 | `per_ship_navigator` | ต้นหนเดินเรือแผนที่โบราณ | period, sea, travel |
+| 1466 | `per_innkeeper_f` | เถ้าแก่เนี้ยโรงเตี๊ยมจีน | period, china, shop |
+| 1467 | `per_monk_shaolin` | หลวงจีนวัดเส้าหลิน | period, china, martial |
+| 1468 | `sf_starship_captain` | กัปตันยานอวกาศ | scifi, space, leader |
+| 1469 | `sf_space_marine` | นาวิกโยธินอวกาศเกราะหนัก | scifi, space, warrior |
+| 1470 | `sf_cyborg_hacker` | ไซบอร์กแฮกเกอร์ไวเซอร์นีออน | scifi, cyberpunk, tech |
+| 1471 | `sf_neon_courier` | นักส่งของไซเบอร์พังก์เจ็ตแพ็ก | scifi, cyberpunk, city |
+| 1472 | `sf_android_butler` | แอนดรอยด์พ่อบ้านแกนพลังงาน | scifi, robot, futuristic |
+| 1473 | `sf_alien_diplomat` | ทูตต่างดาววงแหวนแสง | scifi, alien, space |
+| 1474 | `sf_zerog_engineer` | วิศวกรยานอวกาศแขนกล | scifi, space, worker |
+| 1475 | `sf_astronaut_eva` | นักบินอวกาศชุดเดินอวกาศ | scifi, space |
+| 1476 | `sf_mech_pilot` | นักขับหุ่นยนต์ปลั๊กสูท | scifi, mecha, action |
+| 1477 | `sf_bounty_hunter` | นักล่าค่าหัวกาแล็กซี | scifi, space, action |
+| 1478 | `sf_synth_medic` | แพทย์ไซเบอร์ชุดนาโน | scifi, medical, cyberpunk |
+| 1479 | `sf_holo_idol` | ไอดอลโฮโลแกรมอนาคต | scifi, music, cyberpunk |
+| 1480 | `sf_time_traveler` | นักเดินทางข้ามเวลา | scifi, mystery, adventure |
+| 1481 | `sf_hazmat_bio` | นักวิทยาศาสตร์ชุดกันสารเคมี | scifi, horror, lab |
+| 1482 | `sf_drone_operator` | ผู้ควบคุมโดรนสอดแนม | scifi, tech, cyberpunk |
+| 1483 | `sf_orbital_sniper` | พลซุ่มยิงอวกาศผ้าคลุมพราง | scifi, space, action |
+| 1484 | `sf_cyber_samurai` | ซามูไรไซเบอร์ดาบพลาสมา | scifi, cyberpunk, warrior |
+| 1485 | `sf_postapoc_scav` | นักคุ้ยซากโลกหลังหายนะ | scifi, postapoc, survival |
+| 1486 | `sf_lab_ai_director` | ผู้อำนวยการศูนย์วิจัย AI | scifi, lab, office |
+| 1487 | `sf_mars_colonist` | ชาวอาณานิคมดาวอังคาร | scifi, space |
+| 1488 | `sf_cyber_ninja` | นินจาไซเบอร์แขนจักรกล | scifi, cyberpunk, ninja |
+| 1489 | `sf_quantum_monk` | นักบวชควอนตัมวงแหวนพลังงาน | scifi, spiritual, futuristic |
+| 1490 | `sf_space_pirate` | สลัดอวกาศหมวกโค้ตอวกาศ | scifi, space, pirate |
+| 1491 | `sf_cryo_survivor` | ผู้ตื่นจากแคปซูลแช่แข็ง | scifi, space |
+| 1492 | `sf_mutant_esper` | ผู้มีพลังจิตไซคิก | scifi, fantasy, psychic |
+| 1493 | `fan_elf_ranger` | เอลฟ์นักธนูแห่งป่าลึก | fantasy, elf, ranger |
+| 1494 | `fan_elf_queen` | ราชินีเอลฟ์ชุดขาวทอง | fantasy, elf, royal |
+| 1495 | `fan_dwarf_smith` | คนแคระช่างตีดาบเครายาว | fantasy, dwarf, craft |
+| 1496 | `fan_orc_berserker` | ออร์คนักรบคลั่งเกราะไหล่ | fantasy, orc, warrior |
+| 1497 | `fan_fire_wizard` | พ่อมดอัคคีหมวกแหลมคทาไฟ | fantasy, magic, wizard |
+| 1498 | `fan_ice_sorceress` | จอมเวทน้ำแข็งชุดฟ้าคริสตัล | fantasy, magic, wizard |
+| 1499 | `fan_dark_necromancer` | เนโครแมนเซอร์ผู้ปลุกวิญญาณ | fantasy, magic, villain |
+| 1500 | `fan_forest_druid` | ดรูอิดผู้พิทักษ์พงไพร | fantasy, magic, nature |
+| 1501 | `fan_alchemist_girl` | นักปรุงยาแฟนตาซี | fantasy, magic, craft |
+| 1502 | `fan_guild_reception` | พนักงานกิลด์นักผจญภัย | fantasy, town, npc |
+| 1503 | `fan_dragon_rider` | อัศวินขี่มังกรผ้าคลุมแดง | fantasy, warrior, dragon |
+| 1504 | `fan_fairy_queen` | ราชินีภูตน้อยปีกผีเสื้อ | fantasy, fairy, magic |
+| 1505 | `fan_angel_guardian` | เทวดาผู้พิทักษ์ปีกขาว | fantasy, angel, spiritual |
+| 1506 | `fan_archangel_war` | อัครทูตสวรรค์เกราะทอง | fantasy, angel, warrior |
+| 1507 | `fan_demon_prince` | เจ้าชายปีศาจเขาดำปีกค้างคาว | fantasy, demon, villain |
+| 1508 | `fan_demon_lady` | ราชินีปีศาจเขาโค้ง | fantasy, demon, villain |
+| 1509 | `fan_hero_swordsman` | ผู้กล้าต่างโลกดาบศักดิ์สิทธิ์ | fantasy, hero, warrior |
+| 1510 | `fan_cleric_healer` | นักบวชหญิงสายฮีล | fantasy, magic, healer |
+| 1511 | `fan_thief_rogue` | จอมโจรโร้กผ้าคลุมเขียว | fantasy, rogue, adventure |
+| 1512 | `fan_witch_apprentice` | แม่มดฝึกหัดขี่ไม้กวาด | fantasy, magic, teen |
+| 1513 | `fan_rune_artificer` | ช่างอักขระเวทมนตร์ | fantasy, magic, craft |
+| 1514 | `fan_beast_tamer` | ผู้ฝึกสัตว์อสูร | fantasy, ranger, adventure |
+| 1515 | `fan_time_mage` | จอมเวทแห่งกาลเวลา | fantasy, magic |
+| 1516 | `fan_shadow_assassin` | นักฆ่าแห่งเงา | fantasy, assassin, villain |
+| 1517 | `fan_celestial_dancer` | นางฟ้ากินรีร่ายรำ | fantasy, thai, angel |
+| 1518 | `fan_sky_pirate_kid` | เด็กโจรสลัดลอยฟ้า | fantasy, steampunk, child |
+| 1519 | `fan_crystal_sage` | ปราชญ์ผลึกคริสตัล | fantasy, magic, elder |
+| 1520 | `fan_goblin_merchant` | พ่อค้าก็อบลินแบกเป้สมบัติ | fantasy, merchant, comic |
+| 1521 | `fan_werewolf_hunter` | นักล่ามนุษย์หมาป่า | fantasy, horror, action |
+| 1522 | `fan_mermaid_princess` | เงือกสาวแปลงร่างขึ้นบก | fantasy, sea, royal |
+| 1523 | `fan_valkyrie_knight` | วัลคีรีนักรบสวรรค์ | fantasy, warrior, angel |
+| 1524 | `fan_star_oracle` | นักพยากรณ์หมู่ดาว | fantasy, magic, space |
+| 1525 | `fan_thunder_monk` | นักสู้สายฟ้า | fantasy, martial, magic |
+| 1526 | `fan_desert_genie` | จินนี่แห่งตะเกียงวิเศษ | fantasy, magic, desert |
+| 1527 | `fan_forest_sprite` | ภูตต้นไม้ตัวจิ๋ว | fantasy, fairy, nature |
+| 1528 | `fan_black_knight` | อัศวินดำเกราะทมิฬ | fantasy, warrior, villain |
+| 1529 | `fan_royal_alchemist` | นักแปรธาตุราชสำนัก | fantasy, magic, royal |
+| 1530 | `fan_portal_keeper` | ผู้เฝ้าประตูมิติ | fantasy, scifi, magic |
+| 1531 | `fan_phoenix_mage` | จอมเวทฟีนิกซ์ปีกเพลิง | fantasy, magic, fire |
+| 1532 | `fan_wind_dancer` | นักร่ายรำสายลม | fantasy, magic, air |
+| 1533 | `fan_stone_guardian` | ผู้พิทักษ์ศิลาโบราณ | fantasy, warrior, earth |
+| 1534 | `fan_dream_weaver` | ผู้ถักทอความฝัน | fantasy, magic, dream |
+| 1535 | `sf_robot_explorer` | หุ่นสำรวจดาวเคราะห์ | scifi, robot, space |
+| 1536 | `sf_cyber_detective` | นักสืบไซเบอร์พังก์ | scifi, cyberpunk, detective |
+| 1537 | `sf_star_mechanic` | ช่างซ่อมยานอวกาศหญิง | scifi, space, worker |
+| 1538 | `sf_gravity_skater` | นักสเกตแรงโน้มถ่วงศูนย์ | scifi, cyberpunk, sport |
+| 1539 | `sf_alien_botanist` | นักพฤกษศาสตร์ต่างดาว | scifi, space, nature |
+| 1540 | `sf_data_broker` | พ่อค้าข้อมูลใต้ดินไซเบอร์ | scifi, cyberpunk, villain |
+| 1541 | `sf_clone_trooper` | ทหารโคลนชุดเกราะขาว | scifi, space, warrior |
+| 1542 | `sf_solar_nomad` | คนเร่ร่อนแห่งทะเลทรายสุริยะ | scifi, postapoc, desert |
+| 1543 | `thg_mae_nak` | ผีแม่นากพระโขนง | horror, thai, ghost, folklore |
+| 1544 | `thg_krasue_human` | ผีกระสือร่างสาวเรืองแสง | horror, thai, ghost, folklore |
+| 1545 | `thg_phi_pop` | ผีปอบสาวหิวโหย | horror, thai, ghost, folklore |
+| 1546 | `thg_nang_tani` | ผีนางตานีพรายกล้วย | horror, thai, ghost, folklore |
+| 1547 | `thg_nang_takhian` | ผีเจ้าแม่ตะเคียนทอง | horror, thai, ghost, folklore |
+| 1548 | `thg_phi_krahang` | ผีกระหังบินกระด้ง | horror, thai, ghost, folklore |
+| 1549 | `thg_phi_pret` | ผีเปรตปากเท่ารูเข็ม | horror, thai, ghost, folklore |
+| 1550 | `thg_nang_ram` | ผีนางรำชฎาโบราณผ้าแดง | horror, thai, ghost, folklore |
+| 1551 | `thg_phi_tai_hong` | ผีตายโหงเปื้อนเลือด | horror, thai, ghost |
+| 1552 | `thg_phi_tai_thang_klom` | ผีตายทั้งกลมชุดขาวเลือด | horror, thai, ghost, folklore |
+| 1553 | `thg_phi_phrai_nam` | ผีพรายน้ำจมคลอง | horror, thai, ghost, water |
+| 1554 | `thg_phi_phong` | ผีโพงจมูกไฟเขียว | horror, thai, ghost, folklore |
+| 1555 | `thg_phi_am` | ผีอำเงามืดทับอก | horror, thai, ghost, folklore |
+| 1556 | `thg_phi_mae_mai` | ผีแม่ม่ายชุดแดงอาถรรพ์ | horror, thai, ghost, folklore |
+| 1557 | `thg_kuman_cursed` | กุมารทองเฮี้ยนตาวาว | horror, thai, ghost, child |
+| 1558 | `thg_phi_schoolgirl` | ผีนักเรียนหญิงโรงเรียนร้าง | horror, thai, ghost, school |
+| 1559 | `thg_phi_hospital_nurse` | ผีพยาบาลห้องดับจิต | horror, thai, ghost, medical |
+| 1560 | `thg_phi_morphi_dark` | ผีหมอผีมนต์ดำ | horror, thai, ghost, occult |
+| 1561 | `thg_phi_takhon_haunted` | ผีตาโขนต้องอาถรรพ์ | horror, thai, ghost, festival |
+| 1562 | `thg_phi_kong_koi` | ผีกองกอยป่าดงดิบ | horror, thai, ghost, folklore |
+| 1563 | `thg_phi_lang_kluang` | ผีหลังกลวงซี่โครงโผล่ | horror, thai, ghost, folklore |
+| 1564 | `thg_phi_khun_luang` | ผีขุนหลวงโบราณ | horror, thai, ghost, period |
+| 1565 | `thg_phi_monk_cursed` | ผีพระธุดงค์ป่าช้า | horror, thai, ghost, spiritual |
+| 1566 | `thg_phi_bride_thai` | ผีเจ้าสาวชุดไทยโบราณ | horror, thai, ghost, period |
+| 1567 | `thg_phi_house_spirit` | ผีลิ้นยาวเรือนร้าง | horror, thai, ghost, folklore |
+| 1568 | `fng_sadako_onryo` | ผีซาดาโกะผมปรกหน้า | horror, japan, ghost |
+| 1569 | `fng_kuchisake_onna` | ผีสาวปากฉีกญี่ปุ่น | horror, japan, ghost |
+| 1570 | `fng_kayako_grudge` | ผีคายาโกะจูออน | horror, japan, ghost |
+| 1571 | `fng_hanako_toilet` | ผีฮานาโกะห้องน้ำหญิง | horror, japan, ghost, school |
+| 1572 | `fng_yuki_onna` | ผีสาวหิมะยูกิอนนะ | horror, japan, ghost, ice |
+| 1573 | `fng_hachishaku` | ผีสาวแปดศอกฮาจิชาคุซามะ | horror, japan, ghost |
+| 1574 | `fng_jiangshi_lord` | ผีดิบจีนเจียงซือแปะยันต์ | horror, china, ghost, undead |
+| 1575 | `fng_chinese_bride` | ผีเจ้าสาวจีนชุดแดงมงกุฎหงส์ | horror, china, ghost |
+| 1576 | `fng_valak_nun` | ผีแม่ชีวาลัค | horror, western, ghost, occult |
+| 1577 | `fng_annabelle_doll` | ผีตุ๊กตาแอนนาเบลล์ | horror, western, ghost, doll |
+| 1578 | `fng_penny_clown` | ผีตัวตลกเพนนีไวส์ | horror, western, ghost, villain |
+| 1579 | `fng_bloody_mary` | ผีบลัดดี้แมรี่กระจกเลือด | horror, western, ghost |
+| 1580 | `fng_la_llorona` | ผีลาโยโรน่าหญิงร่ำไห้ | horror, latin, ghost |
+| 1581 | `fng_banshee_irish` | ผีแบนชีไอริชกรีดร้อง | horror, europe, ghost |
+| 1582 | `fng_grim_reaper` | ยมทูตเคียวเกี่ยววิญญาณ | horror, western, ghost, death |
+| 1583 | `fng_slender_shadow` | สเลนเดอร์แมนไร้หน้า | horror, western, ghost, cryptid |
+| 1584 | `fng_corpse_bride` | ผีเจ้าสาวศพคืนชีพ | horror, western, ghost, undead |
+| 1585 | `fng_nosferatu_vamp` | ผีดูดเลือดนอสเฟอราตู | horror, europe, vampire, ghost |
+| 1586 | `fng_plague_wraith` | วิญญาณหมอกาฬโรค | horror, europe, ghost, gothic |
+| 1587 | `fng_black_eyed_kid` | ผีเด็กตาดำลึกลับ | horror, western, ghost, child |
+| 1588 | `fng_button_doll` | ผีตุ๊กตาตากระดุมเย็บปาก | horror, western, ghost, doll |
+| 1589 | `fng_mummy_pharaoh` | ผีมัมมี่ฟาโรห์คืนชีพ | horror, egypt, ghost, undead |
+| 1590 | `fng_franken_bride` | ผีเจ้าสาวแฟรงเกนสไตน์ | horror, western, ghost, undead |
+| 1591 | `fng_headless_horseman` | ผีอัศวินหัวขาดฟักทองไฟ | horror, western, ghost, halloween |
+| 1592 | `fng_wendigo_spirit` | ปีศาจเวนดิโกเขากวางป่ามืด | horror, western, ghost, monster |
 
-## acting (1200)
+## acting (1500)
 
 ![acting_1.png](acting_1.png)
 ![acting_2.png](acting_2.png)
@@ -1355,6 +1719,18 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![acting_46.png](acting_46.png)
 ![acting_47.png](acting_47.png)
 ![acting_48.png](acting_48.png)
+![acting_49.png](acting_49.png)
+![acting_50.png](acting_50.png)
+![acting_51.png](acting_51.png)
+![acting_52.png](acting_52.png)
+![acting_53.png](acting_53.png)
+![acting_54.png](acting_54.png)
+![acting_55.png](acting_55.png)
+![acting_56.png](acting_56.png)
+![acting_57.png](acting_57.png)
+![acting_58.png](acting_58.png)
+![acting_59.png](acting_59.png)
+![acting_60.png](acting_60.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -2558,8 +2934,308 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1198 | `vignette_bow_sock_switch` | เชิดถุงเท้าคำนับ · สลับให้ตาลาย | vignette, lost_sock_circus, switch |
 | 1199 | `vignette_bow_sock_reserve` | เชิดถุงเท้าคำนับ · กันของไว้ | vignette, lost_sock_circus, reserve |
 | 1200 | `vignette_bow_sock_discover` | เชิดถุงเท้าคำนับ · พบของครั้งแรก | vignette, lost_sock_circus, discover |
+| 1201 | `act_mod_laptop_type` | พิมพ์งานแล็ปท็อปตั้งใจ | modern, work, sit |
+| 1202 | `act_mod_text_walk` | เดินก้มหน้าแชตมือถือ | modern, walk, city |
+| 1203 | `act_mod_take_selfie` | ชูแขนถ่ายเซลฟี่ยิ้มกว้าง | modern, social, happy |
+| 1204 | `act_mod_vlog_film` | ถือกล้องถ่ายวิดีโอบล็อก | modern, social, talk |
+| 1205 | `act_mod_sip_coffee` | จิบกาแฟอุ่นๆ สบายใจ | modern, cafe, daily |
+| 1206 | `act_mod_flip_wok` | ควงกระทะผัดไฟแรง | modern, food, work |
+| 1207 | `act_mod_grill_tongs` | คีบหมูกระทะปิ้งบนเตา | modern, food, sit |
+| 1208 | `act_mod_pound_somtum` | ตำส้มตำจังหวะมันส์ | modern, thai, food |
+| 1209 | `act_mod_unbox_joy` | แกะกล่องพัสดุด้วยความตื่นเต้น | modern, happy, daily |
+| 1210 | `act_mod_play_guitar` | ดีดกีตาร์ร้องเพลงอินจัด | modern, music |
+| 1211 | `act_mod_dj_scratch` | ดีเจสแครตช์แผ่นโยกหัว | modern, music, nightlife |
+| 1212 | `act_mod_skate_crouch` | ย่อตัวทรงตัวบนสเกตบอร์ด | modern, sport |
+| 1213 | `act_mod_muay_guard` | ตั้งการ์ดมวยไทยโยกจังหวะ | modern, thai, sport, fight |
+| 1214 | `act_mod_muay_elbow` | ฟันศอกมวยไทยเฉียบขาด | modern, thai, sport, fight |
+| 1215 | `act_mod_yoga_tree` | ทำท่าโยคะต้นไม้สงบนิ่ง | modern, sport, calm |
+| 1216 | `act_mod_lift_weights` | ยกน้ำหนักสองมือเกร็งสุดแรง | modern, sport |
+| 1217 | `act_mod_swim_stroke` | ว่ายน้ำท่ากบแหวกน้ำ | modern, sport, sea |
+| 1218 | `act_mod_fishing_cast` | เหวี่ยงเบ็ดตกปลาริมน้ำ | modern, daily, nature |
+| 1219 | `act_mod_hail_taxi` | โบกมือเรียกแท็กซี่ริมถนน | modern, city, daily |
+| 1220 | `act_mod_scan_qr` | ยื่นมือถือสแกนคิวอาร์จ่ายเงิน | modern, city, shop |
+| 1221 | `act_mod_concert_cheer` | ชูสองมือโบกเชียร์หน้าเวที | modern, music, happy |
+| 1222 | `act_mod_facepalm` | ตบหน้าผากอย่างเหนื่อยใจ | modern, comic, sad |
+| 1223 | `act_mod_jaw_drop` | อ้าปากค้างช็อกสุดขีด | modern, comic, surprise |
+| 1224 | `act_mod_peace_pose` | ชูสองนิ้วเอียงคอน่ารัก | modern, happy, social |
+| 1225 | `act_mod_dramatic_faint` | เอามือทาบหน้าผากจะเป็นลม | modern, comic, drama |
+| 1226 | `act_mod_basketball_shot` | กระโดดชู้ตบาสเกตบอล | modern, sport |
+| 1227 | `act_mod_boxing_jab` | ชกหมัดแย็บซ้ายขวา | modern, sport, fight |
+| 1228 | `act_mod_barista_pour` | เทลาเต้อาร์ตอย่างประณีต | modern, cafe, work |
+| 1229 | `act_mod_deliver_box` | อุ้มกล่องพัสดุเดินส่ง | modern, delivery, walk |
+| 1230 | `act_mod_direct_traffic` | เป่านกหวีดโบกรถจราจร | modern, city, work |
+| 1231 | `act_mod_camera_snap` | ยกกล้องเล็งกดชัตเตอร์ | modern, art, work |
+| 1232 | `act_mod_mic_interview` | ยื่นไมโครโฟนสัมภาษณ์ | modern, news, talk |
+| 1233 | `act_mod_judge_gavel` | เคาะค้อนพิพากษาตัดสิน | modern, court, work |
+| 1234 | `act_mod_lawyer_object` | ชี้นิ้วประท้วงกลางศาล | modern, court, drama |
+| 1235 | `act_mod_vet_pet` | ย่อตัวลูบหัวสัตว์เลี้ยงอย่างเอ็นดู | modern, animal, happy |
+| 1236 | `act_mod_doctor_check` | ใช้หูฟังตรวจชีพจรคนไข้ | modern, medical, work |
+| 1237 | `act_mod_vr_explore` | สวมแว่น VR เอื้อมมือคว้าอากาศ | modern, tech, comic |
+| 1238 | `act_mod_gamer_rage` | หัวร้อนทุบโต๊ะเกมแพ้ | modern, gamer, angry |
+| 1239 | `act_mod_gamer_win` | ชูสองกำปั้นเฮชัยชนะอีสปอร์ต | modern, gamer, happy |
+| 1240 | `act_mod_haircut_snip` | ถือกรรไกรตัดผมคล่องแคล่ว | modern, shop, work |
+| 1241 | `act_mod_wrench_fix` | ก้มขันประแจซ่อมเครื่องยนต์ | modern, worker |
+| 1242 | `act_mod_sweep_broom` | กวาดถนนขยับไม้กวาดกว้างๆ | modern, worker |
+| 1243 | `act_mod_carry_tray` | ยกถาดอาหารมือเดียวเดินเสิร์ฟ | modern, food, walk |
+| 1244 | `act_mod_shake_cocktail` | เขย่าเชคเกอร์ผสมค็อกเทล | modern, nightlife, work |
+| 1245 | `act_mod_push_cart` | เข็นรถเข็นช้อปปิ้งเดินชิล | modern, shop, walk |
+| 1246 | `act_mod_luggage_drag` | ลากกระเป๋าเดินทางรีบขึ้นเครื่อง | modern, travel, walk |
+| 1247 | `act_mod_watch_check` | ยกข้อมือดูนาฬิการีบจัด | modern, daily, city |
+| 1248 | `act_mod_umbrella_hold` | กางร่มเดินฝ่าฝน | modern, weather, walk |
+| 1249 | `act_mod_stretch_morning` | บิดขี้เกียจเหยียดแขนตอนเช้า | modern, daily |
+| 1250 | `act_mod_desk_nap` | ฟุบหลับคาโต๊ะหมดแรง | modern, school, comic |
+| 1251 | `act_mod_mic_karaoke` | จับไมค์ร้องคาราโอเกะสุดเสียง | modern, music, comic |
+| 1252 | `act_mod_present_chart` | ชี้กระดานพรีเซนต์งานมั่นใจ | modern, office, talk |
+| 1253 | `act_mod_handshake` | ยื่นมือจับมือตกลงธุรกิจ | modern, office, polite |
+| 1254 | `act_mod_count_cash` | นับธนบัตรในมือยิ้มกริ่ม | modern, shop, comic |
+| 1255 | `act_mod_drop_phone` | ตกใจมือหลุดทำของหล่น | modern, comic, surprise |
+| 1256 | `act_mod_nose_pinch` | บีบจมูกโบกมือไล่กลิ่นเหม็น | modern, comic |
+| 1257 | `act_mod_eat_spicy` | เผ็ดจนอ้าปากพัดลมใส่ปาก | modern, thai, comic |
+| 1258 | `act_mod_belly_laugh` | หัวเราะกุมท้องจนตัวงอ | modern, comic, happy |
+| 1259 | `act_mod_shush_quiet` | ยกนิ้วชี้แตะปากบอกให้เงียบ | modern, secret, daily |
+| 1260 | `act_mod_heart_hands` | ทำมือรูปหัวใจส่งรัก | modern, happy, love |
+| 1261 | `act_mod_carry_baby` | อุ้มกล่อมเด็กน้อยเบาๆ | modern, family, calm |
+| 1262 | `act_mod_read_newspaper` | กางหนังสือพิมพ์อ่านตอนเช้า | modern, elder, daily |
+| 1263 | `act_mod_chess_move` | ครุ่นคิดเอื้อมมือเดินหมากรุก | modern, elder, think |
+| 1264 | `act_mod_water_plants` | ถือบัวรดน้ำรดต้นไม้ | modern, nature, daily |
+| 1265 | `act_mod_blow_whistle` | เป่านกหวีดชี้นิ้วสั่งการ | modern, sport, work |
+| 1266 | `act_mod_paint_easel` | ตวัดพู่กันวาดภาพบนขาตั้ง | modern, art |
+| 1267 | `act_mod_drum_beat` | ตีกลองชุดมันส์สองมือรัว | modern, music |
+| 1268 | `act_mod_violin_play` | สีไวโอลินหลับตาซึ้ง | modern, music, drama |
+| 1269 | `act_mod_magic_reveal` | ผายสองมือเสกมายากล | modern, performer, comic |
+| 1270 | `act_mod_surf_balance` | กางแขนโต้คลื่นเอียงตัว | modern, beach, sport |
+| 1271 | `act_mod_climb_rope` | ปีนป่ายดึงเชือกขึ้นหน้าผา | modern, adventure, sport |
+| 1272 | `act_mod_scooter_ride` | จับแฮนด์ขี่สกู๊ตเตอร์ลมตีหน้า | modern, city, travel |
+| 1273 | `act_mod_phone_angry` | คุยโทรศัพท์ตะโกนหัวเสีย | modern, angry, talk |
+| 1274 | `act_mod_phone_cry` | ถือโทรศัพท์แนบหูร้องไห้ | modern, sad, drama |
+| 1275 | `act_mod_graduation_toss` | โยนหมวกรับปริญญาฉลอง | modern, school, happy |
+| 1276 | `act_hor_flashlight_sweep` | ส่องไฟฉายกวาดหาในความมืด | horror, mystery, night |
+| 1277 | `act_hor_magnify_clue` | ก้มส่องแว่นขยายตรวจเบาะแส | mystery, detective |
+| 1278 | `act_hor_photo_evidence` | ย่อตัวถ่ายภาพหลักฐานที่เกิดเหตุ | mystery, detective |
+| 1279 | `act_hor_handcuff_arrest` | ยื่นมือล็อกกุญแจมือจับกุม | mystery, police, action |
+| 1280 | `act_hor_pistol_aim` | เล็งปืนสองมือท่าตำรวจ | mystery, action, police |
+| 1281 | `act_hor_peek_corner` | แอบชะโงกหน้ามองพ้นมุมกำแพง | horror, mystery, stealth |
+| 1282 | `act_hor_ear_door` | แนบหูฟังเสียงหลังประตู | horror, mystery, stealth |
+| 1283 | `act_hor_barricade_door` | เอาตัวดันประตูสุดแรงหนีผี | horror, panic |
+| 1284 | `act_hor_crawl_back` | ถอยหลังคลานหนีด้วยความกลัว | horror, panic |
+| 1285 | `act_hor_drag_heavy` | ก้มดึงลากวัตถุหนักบนพื้น | horror, mystery |
+| 1286 | `act_hor_check_pulse` | คุกเข่าแตะคอเช็กชีพจร | horror, mystery, medical |
+| 1287 | `act_hor_hide_breath` | ย่อตัวปิดปากกลั้นหายใจซ่อนตัว | horror, stealth, panic |
+| 1288 | `act_hor_dead_stare` | ยืนแข็งทื่อจ้องเขม็งไม่กะพริบ | horror, ghost, creepy |
+| 1289 | `act_hor_neck_twitch` | ผีสิงคอกระตุกหักมุมผิดธรรมชาติ | horror, ghost, possessed |
+| 1290 | `act_hor_levitate_rigid` | ลอยตัวแข็งทื่อกลางอากาศ | horror, ghost, supernatural |
+| 1291 | `act_hor_spider_creep` | คลานย่องต่ำเหมือนแมงมุม | horror, ghost, creepy |
+| 1292 | `act_hor_open_creak` | ค่อยๆ แง้มเปิดประตูช้าๆ | horror, mystery, suspense |
+| 1293 | `act_hor_drop_lantern` | สะดุ้งปล่อยมือทำตะเกียงตก | horror, surprise, panic |
+| 1294 | `act_hor_stick_talisman` | แปะผ้ายันต์ไล่ผีสุดแขน | horror, thai, occult |
+| 1295 | `act_hor_chant_beads` | สวดมนต์กำประคำรัวๆ ตัวสั่น | horror, thai, spiritual |
+| 1296 | `act_hor_exorcist_cross` | ชูกางเขนต้านพลังปีศาจ | horror, occult |
+| 1297 | `act_hor_cult_ritual` | ชูสองแขนทำพิธีเรียกอสูร | horror, cult, occult |
+| 1298 | `act_hor_cult_bow` | ก้มกราบแท่นบูชาลัทธิ | horror, cult |
+| 1299 | `act_hor_ghost_beckon` | ผีกวักมือเรียกช้าๆ ขนลุก | horror, ghost |
+| 1300 | `act_hor_ghost_strangle` | ผีพุ่งยื่นสองมือบีบคอ | horror, ghost, scare |
+| 1301 | `act_hor_ghost_weep` | วิญญาณก้มหน้าปิดหน้าร้องไห้โหยหวน | horror, ghost, sad |
+| 1302 | `act_hor_zombie_shamble` | เดินโขยกเขยกแขนยื่นแบบซอมบี้ | horror, zombie, walk |
+| 1303 | `act_hor_sleepwalk` | เดินละเมอหลับตายื่นแขน | horror, mystery, walk |
+| 1304 | `act_hor_cower_corner` | นั่งกอดเข่าซุกมุมห้องตัวสั่น | horror, panic, sad |
+| 1305 | `act_hor_look_behind` | เหลียวหลังขวับระแวงคนตาม | horror, mystery, suspense |
+| 1306 | `act_hor_interrogate_slam` | ทุบโต๊ะสอบสวนเค้นความจริง | mystery, detective, angry |
+| 1307 | `act_hor_detective_board` | ชี้โยงเส้นเบาะแสบนบอร์ดคดี | mystery, detective, think |
+| 1308 | `act_hor_read_file` | เปิดแฟ้มคดีอ่านหน้าเครียด | mystery, detective, office |
+| 1309 | `act_hor_lockpick` | คุกเข่างัดกุญแจประตูอย่างเงียบเชียบ | mystery, stealth |
+| 1310 | `act_hor_sneak_wall` | แนบหลังติดกำแพงย่องหลบ | mystery, stealth, walk |
+| 1311 | `act_hor_shovel_dig` | ขุดหลุมกลางดึกด้วยพลั่ว | horror, mystery |
+| 1312 | `act_hor_tarot_draw` | กรีดไพ่ทาโรต์หยิบใบทำนาย | horror, occult, sit |
+| 1313 | `act_hor_seance_hands` | จับมือล้อมวงเรียกวิญญาณ | horror, occult, sit |
+| 1314 | `act_hor_crystal_gaze` | กางมือเหนือลูกแก้วทำนายอนาคต | horror, occult, mystery |
+| 1315 | `act_hor_vampire_hiss` | แวมไพร์กางผ้าคลุมแยกเขี้ยวขู่ | horror, vampire, scare |
+| 1316 | `act_hor_vampire_bite` | โน้มตัวเข้ากัดคอเหยื่อ | horror, vampire |
+| 1317 | `act_hor_emf_scan` | ถือเครื่องตรวจจับผีเดินสแกน | horror, modern, mystery |
+| 1318 | `act_hor_radio_call` | กดวิทยุสื่อสารเรียกกำลังเสริม | mystery, police, talk |
+| 1319 | `act_hor_swat_breach` | ตั้งปืนยาวบุกเข้าห้อง | mystery, action, police |
+| 1320 | `act_hor_bomb_defuse` | นั่งยองค่อยๆ ตัดสายระเบิดเหงื่อตก | mystery, suspense |
+| 1321 | `act_hor_hands_up_surrender` | ยกสองมือยอมจำนน | mystery, police, panic |
+| 1322 | `act_hor_tie_escape` | มือกุมหลังดิ้นหลุดเชือกมัด | horror, thriller |
+| 1323 | `act_hor_mirror_touch` | แตะมือลงบนกระจกอย่างขนลุก | horror, mystery |
+| 1324 | `act_hor_blood_hands` | ก้มมองมือตัวเองที่สั่นเทา | horror, drama, shock |
+| 1325 | `act_hor_ear_cover_scream` | อุดสองหูกรีดร้องสุดเสียง | horror, panic, scare |
+| 1326 | `act_hor_point_ghost` | ชี้มือสั่นๆ ไปที่ผีข้างหน้า | horror, panic |
+| 1327 | `act_hor_trip_fall` | สะดุดล้มลงกับพื้นขณะวิ่งหนี | horror, panic, action |
+| 1328 | `act_hor_flash_blind` | ยกแขนบังตาจากแสงจ้า | horror, mystery, action |
+| 1329 | `act_hor_mad_laugh` | หัวเราะคลุ้มคลั่งเงยหน้าฟ้า | horror, villain, mad |
+| 1330 | `act_hor_villain_steeple` | ประสานปลายนิ้ววางแผนร้าย | mystery, villain, think |
+| 1331 | `act_hor_blade_wipe` | ค่อยๆ เช็ดมีดยิ้มเย็นชา | horror, villain |
+| 1332 | `act_hor_bell_ring` | สั่นกระดิ่งพิธีกรรมช้าๆ | horror, occult, thai |
+| 1333 | `act_hor_incense_light` | จุดธูปไหว้ศาลกลางคืน | horror, thai, spiritual |
+| 1334 | `act_hor_coffin_peek` | ค่อยๆ ชะโงกมองลงไปในโลงศพ | horror, suspense |
+| 1335 | `act_hor_nang_ram_pose` | ผีนางรำจีบมืออ่อนช้อยน่าขนลุก | horror, thai, ghost |
+| 1336 | `act_hor_choke_neck` | กุมลำคอหายใจไม่ออก | horror, panic |
+| 1337 | `act_hor_flashlight_chin` | ส่องไฟฉายใต้คางเล่าเรื่องผี | horror, comic, talk |
+| 1338 | `act_hor_footprints_follow` | ก้มมองรอยเท้าเดินแกะรอย | mystery, detective, walk |
+| 1339 | `act_hor_bribe_pass` | แอบส่งซองลับข้างตัว | mystery, secret |
+| 1340 | `act_hor_hack_fast` | แฮกเกอร์รัวคีย์บอร์ดเจาะระบบ | mystery, tech, modern |
+| 1341 | `act_hor_scarecrow_still` | ยืนกางแขนแข็งทื่อแบบหุ่นไล่กา | horror, creepy |
+| 1342 | `act_hor_crawl_tv` | เอื้อมมือคลานออกจากจอทีวี | horror, ghost, scare |
+| 1343 | `act_hor_candle_guard` | ป้องมือบังลมเทียนไขเดินในความมืด | horror, night, walk |
+| 1344 | `act_hor_key_fumble` | มือสั่นไขกุญแจหนีตายไม่เข้า | horror, panic |
+| 1345 | `act_hor_grave_mourn` | ยืนก้มหน้าวางดอกไม้หน้าหลุมศพ | horror, sad, drama |
+| 1346 | `act_hor_notebook_jot` | จดบันทึกปากคำพยานลงสมุด | mystery, detective |
+| 1347 | `act_hor_trap_set` | นั่งยองวางกับดักล่าอสูร | horror, action |
+| 1348 | `act_hor_cursed_violin` | สีไวโอลินต้องสาปคลุ้มคลั่ง | horror, music, ghost |
+| 1349 | `act_hor_pulse_panic` | เอามือกุมอกหัวใจเต้นรัว | horror, panic |
+| 1350 | `act_hor_plague_examine` | หมอกาฬโรคถือไม้เท้าเขี่ยตรวจ | horror, historical |
+| 1351 | `act_per_sword_draw` | ชักดาบอิไอโดเตรียมฟัน | period, japan, fight |
+| 1352 | `act_per_twin_blade` | ตั้งท่าดาบคู่แบบนักรบอยุธยา | period, thai, fight |
+| 1353 | `act_per_spear_thrust` | แทงหอกพุ่งไปข้างหน้าเต็มแรง | period, warrior, fight |
+| 1354 | `act_per_bow_draw` | น้าวคันธนูเล็งเป้าหมายนิ่ง | period, warrior, ranger |
+| 1355 | `act_per_shield_wall` | ตั้งโล่ต้านแรงปะทะแน่วแน่ | period, warrior, defense |
+| 1356 | `act_per_royal_prostrate` | หมอบกราบถวายบังคม | period, thai, royal, polite |
+| 1357 | `act_per_ram_thai_1` | รำไทยตั้งวงบนจีบส่งหลัง | period, thai, dance |
+| 1358 | `act_per_ram_thai_2` | รำไทยจีบช้อนกลางอกเอียงคอ | period, thai, dance |
+| 1359 | `act_per_sword_salute` | ยกดาบขึ้นตั้งฉากเคารพศึก | period, warrior, ceremony |
+| 1360 | `act_per_horse_gallop` | ขี่ม้าควบตะบึงกุมบังเหียน | period, warrior, ride |
+| 1361 | `act_per_row_boat` | พายเรือแจวจ้ำข้ามแม่น้ำ | period, thai, river |
+| 1362 | `act_per_forge_hammer` | ยกค้อนทุบเหล็กแดงบนทั่ง | period, craft |
+| 1363 | `act_per_calligraphy` | ตวัดพู่กันเขียนอักษรโบราณ | period, china, scholar |
+| 1364 | `act_per_play_khim` | ตีขิมสองมือพริ้วไหว | period, thai, music |
+| 1365 | `act_per_fan_dance` | โบกพัดจีนร่ายรำอ่อนช้อย | period, china, dance |
+| 1366 | `act_per_cape_flourish` | สะบัดผ้าคลุมหันหลังอย่างสง่า | period, drama, noble |
+| 1367 | `act_per_duel_parry` | ยกดาบปัดป้องการโจมตี | period, fight |
+| 1368 | `act_per_betrayal_fall` | กุมอกทรุดเข่าอย่างเจ็บปวด | period, drama, sad |
+| 1369 | `act_per_crown_kneel` | คุกเข่าก้มหัวรับการแต่งตั้ง | period, royal, ceremony |
+| 1370 | `act_per_flag_march` | เดินทัพชูธงรบสูงสง่า | period, warrior, walk |
+| 1371 | `act_per_kungfu_crane` | ตั้งท่ากังฟูนกกระเรียนกางแขน | period, china, martial |
+| 1372 | `act_per_kungfu_palm` | ผลักฝ่ามือพลังภายใน | period, china, martial |
+| 1373 | `act_per_ninja_run` | วิ่งแบบนินจาเอนตัวแขนเหยียดหลัง | period, japan, ninja, run |
+| 1374 | `act_per_ninja_seal` | ประสานอินนินจาใช้วิชาคาถา | period, japan, ninja |
+| 1375 | `act_per_shuriken_throw` | ขว้างดาวกระจายสายฟ้าแลบ | period, japan, ninja, fight |
+| 1376 | `act_per_cowboy_draw` | คาวบอยกางมือเหนือซองปืนดวลเดี่ยว | period, western, suspense |
+| 1377 | `act_per_lasso_spin` | ควงเชือกบ่วงบาศเหนือหัว | period, western |
+| 1378 | `act_per_pirate_spyglass` | ส่องกล้องส่องทางไกลหาเกาะสมบัติ | period, pirate, sea |
+| 1379 | `act_per_pirate_toast` | ชูแก้วเบียร์ชนแก้วเฮฮา | period, pirate, happy |
+| 1380 | `act_per_king_decree` | พระราชาผายมือประกาศราชโองการ | period, royal, talk |
+| 1381 | `act_per_queen_curtsy` | ถอนสายบัวโค้งคำนับสง่างาม | period, royal, polite |
+| 1382 | `act_per_jester_juggle` | ตัวตลกโยนลูกบอลสลับมือ | period, comic, performer |
+| 1383 | `act_per_bard_lute` | นักกวีดีดพิณขับกล่อมเรื่องเล่า | period, music |
+| 1384 | `act_per_viking_roar` | นักรบไวกิ้งชูขวานคำรามศึก | period, viking, fight |
+| 1385 | `act_per_pharaoh_command` | ฟาโรห์ไขว้แขนบัญชาการ | period, egypt, royal |
+| 1386 | `act_per_scroll_read` | คลี่ม้วนคัมภีร์อ่านประกาศ | period, scholar, talk |
+| 1387 | `act_per_tea_pour` | รินชาพิธีชงชาอย่างสงบ | period, japan, calm |
+| 1388 | `act_per_hat_tip` | แตะขอบหมวกทักทายแบบสุภาพบุรุษ | period, victorian, polite |
+| 1389 | `act_per_umbrella_twirl` | หมุนร่มลูกไม้เดินเล่นสวยๆ | period, victorian, walk |
+| 1390 | `act_per_monocle_inspect` | ยกแว่นส่องตรวจวัตถุโบราณ | period, steampunk, think |
+| 1391 | `act_per_drum_klongyao` | รำตีกลองยาวเซิ้งสนุก | period, thai, music, dance |
+| 1392 | `act_per_puppet_play` | เชิดตัวหนังตะลุงหลังจอผ้า | period, thai, performer |
+| 1393 | `act_per_opera_stance` | ตั้งท่าตัวงิ้วชูแขนสะบัดพู่ | period, china, performer |
+| 1394 | `act_per_monk_meditate` | นั่งขัดสมาธิหลับตานั่งสมาธิ | period, spiritual, calm |
+| 1395 | `act_per_axe_chop` | เงื้อขวานฟันลงสุดแรง | period, warrior, fight |
+| 1396 | `act_per_bow_apology` | ก้มหัวขอขมาสุดตัว | period, polite, sad |
+| 1397 | `act_per_torch_raise` | ชูคบเพลิงสูงส่องทางในถ้ำ | period, adventure, night |
+| 1398 | `act_per_map_unroll` | กางแผนที่สมบัติบนโต๊ะชี้จุด | period, adventure, pirate |
+| 1399 | `act_per_herald_horn` | เป่าแตรศึกประกาศสงคราม | period, royal, music |
+| 1400 | `act_per_philosopher_debate` | ชูนิ้วอภิปรายปรัชญาอย่างลึกซึ้ง | period, greek, talk |
+| 1401 | `act_per_harvest_sickle` | ก้มเกี่ยวข้าวกลางทุ่งนา | period, village, work |
+| 1402 | `act_per_carry_water` | หาบถังน้ำสองข้างเดินทรงตัว | period, village, walk |
+| 1403 | `act_per_bell_cry` | สั่นระฆังตะโกนขายหนังสือพิมพ์ | period, retro, talk |
+| 1404 | `act_per_flapper_dance` | เต้นชาร์ลสตันแกว่งแขนยุค 1920 | period, retro, dance |
+| 1405 | `act_per_paint_portrait` | จิตรกรยกนิ้วหัวแม่มือวัดสัดส่วน | period, art |
+| 1406 | `act_per_alchemist_pour` | รินน้ำยาแปรธาตุทีละหยด | period, science, craft |
+| 1407 | `act_per_goldsmith_tap` | ตอกลายทองคำอย่างประณีต | period, thai, craft |
+| 1408 | `act_per_steer_wheel` | หมุนพังงาเรือฝ่าคลื่นใหญ่ | period, sea, pirate |
+| 1409 | `act_per_desert_shield` | ยกมือบังพายุทรายเดินฝ่าทะเลทราย | period, desert, walk |
+| 1410 | `act_per_silk_bargain` | พ่อค้าโบราณกางมือต่อรองราคา | period, merchant, talk |
+| 1411 | `act_per_star_chart` | เงยหน้าส่องกล้องวัดดวงดาว | period, science |
+| 1412 | `act_per_monk_bless` | พรมน้ำมนต์อวยพร | period, thai, spiritual |
+| 1413 | `act_per_prison_plead` | เกาะลูกกรงคุกร้องขอความเมตตา | period, drama, sad |
+| 1414 | `act_per_gladiator_victory` | ชูสองแขนรับเสียงโห่ร้องกลางสนามประลอง | period, roman, happy |
+| 1415 | `act_per_samurai_seiza` | นั่งคุกเข่าเซสะหลังตรงสงบนิ่ง | period, japan, calm |
+| 1416 | `act_per_lanna_umbrella` | ถือร่มบ่อสร้างเดินยิ้มละไม | period, thai, lanna, walk |
+| 1417 | `act_per_sword_clash` | ยันดาบต้านกันเต็มแรง | period, fight |
+| 1418 | `act_per_diver_stomp` | นักประดาน้ำเดินหนักๆ ใต้น้ำ | period, sea, walk |
+| 1419 | `act_per_train_lever` | ดึงคันโยกรถจักรไอน้ำ | period, retro, work |
+| 1420 | `act_per_aviator_salute` | นักบินยุคเก่าแตะแว่นก๊อกเกิลยิ้ม | period, retro, happy |
+| 1421 | `act_per_hanbok_bow` | คำนับประสานมือแบบเกาหลีโบราณ | period, korea, polite |
+| 1422 | `act_per_scholar_fan` | พัดพับโบกช้าๆ อย่างผู้ดี | period, korea, calm |
+| 1423 | `act_per_innkeeper_welcome` | โบกผ้าเชิญแขกเข้าร้าน | period, china, shop |
+| 1424 | `act_per_palace_cook_taste` | ชิมแกงจากทัพพีพยักหน้าพอใจ | period, thai, food |
+| 1425 | `act_per_elephant_command` | ควาญช้างชูขอสับสั่งช้างศึก | period, thai, warrior |
+| 1426 | `act_sf_cast_fireball` | ร่ายเวทลูกไฟยื่นสองมือปลดปล่อย | fantasy, magic, action |
+| 1427 | `act_sf_channel_beam` | ปล่อยลำแสงพลังเต็มกำลังสองมือ | fantasy, scifi, action |
+| 1428 | `act_sf_summon_overhead` | ชูสองมือเรียกวงเวทเหนือศีรษะ | fantasy, magic |
+| 1429 | `act_sf_float_meditate` | ลอยตัวนั่งสมาธิกลางอากาศ | fantasy, scifi, magic |
+| 1430 | `act_sf_telekinesis` | ยื่นมือควบคุมวัตถุด้วยพลังจิต | scifi, fantasy, psychic |
+| 1431 | `act_sf_forcefield_brace` | กางมือสร้างบาเรียพลังงานต้านแรงระเบิด | scifi, fantasy, defense |
+| 1432 | `act_sf_plasma_slash` | ฟันดาบเลเซอร์เฉียงทรงพลัง | scifi, action, fight |
+| 1433 | `act_sf_jetpack_hover` | ลอยตัวด้วยเจ็ตแพ็กทรงตัวกลางเวหา | scifi, action, fly |
+| 1434 | `act_sf_zerog_float` | ลอยเคว้งไร้แรงโน้มถ่วงในอวกาศ | scifi, space |
+| 1435 | `act_sf_wrist_scan` | ยกข้อมือสแกนจอโฮโลแกรม | scifi, tech |
+| 1436 | `act_sf_holo_hack` | ปัดหน้าจอโฮโลแกรมกลางอากาศ | scifi, cyberpunk, tech |
+| 1437 | `act_sf_sniper_kneel` | คุกเข่าประทับไรเฟิลซุ่มยิง | scifi, action |
+| 1438 | `act_sf_portal_step` | ก้าวเท้าทะลุประตูมิติ | scifi, fantasy, walk |
+| 1439 | `act_sf_power_up` | เบ่งพลังออร่าพุ่งขึ้นฟ้า | fantasy, action |
+| 1440 | `act_sf_wings_spread` | กางแขนรับแสงสวรรค์ | fantasy, angel |
+| 1441 | `act_sf_drink_potion` | กระดกดื่มขวดยาฟื้นพลัง | fantasy, daily |
+| 1442 | `act_sf_brew_cauldron` | คนหม้อปรุงยาเวทมนตร์ควันฟุ้ง | fantasy, magic |
+| 1443 | `act_sf_grimoire_read` | ถือคัมภีร์เวทลอยอ่านคาถา | fantasy, magic |
+| 1444 | `act_sf_time_snap` | ดีดนิ้วหยุดเวลาทั่วทั้งฉาก | fantasy, scifi, magic |
+| 1445 | `act_sf_mech_cockpit` | กุมคันบังคับหุ่นยนต์สองมือ | scifi, mecha, sit |
+| 1446 | `act_sf_laser_pistol` | ชักปืนเลเซอร์ยิงสวนเร็ว | scifi, action |
+| 1447 | `act_sf_broom_fly` | นั่งขี่ไม้กวาดเหาะทะยานฟ้า | fantasy, magic, fly |
+| 1448 | `act_sf_heal_blessing` | ประสานมือส่องแสงรักษาเพื่อน | fantasy, magic, healer |
+| 1449 | `act_sf_staff_slam` | กระแทกคทาเวทลงพื้นสร้างคลื่น | fantasy, magic, action |
+| 1450 | `act_sf_ice_crystal` | ผายมือเสกพายุน้ำแข็งเยือกเย็น | fantasy, magic |
+| 1451 | `act_sf_necromancy_rise` | ยกมือปลุกกองทัพโครงกระดูก | fantasy, magic, villain |
+| 1452 | `act_sf_druid_bloom` | คุกเข่าแตะพื้นปลุกพืชพรรณงอกงาม | fantasy, magic, nature |
+| 1453 | `act_sf_dragon_tame` | ยื่นมือปลอบมังกรให้สงบ | fantasy, adventure |
+| 1454 | `act_sf_fairy_twirl` | ภูตน้อยหมุนตัวโปรยละอองแสง | fantasy, fairy, fly |
+| 1455 | `act_sf_demon_threat` | ปีศาจกางกรงเล็บข่มขวัญ | fantasy, demon, villain |
+| 1456 | `act_sf_hero_stance` | ผู้กล้าตั้งดาบชี้ไปข้างหน้า | fantasy, hero, action |
+| 1457 | `act_sf_rogue_dagger` | โจรโร้กจับมีดสั้นคว่ำมือย่องเข้าหา | fantasy, rogue, stealth |
+| 1458 | `act_sf_rune_trace` | วาดอักขระเวทมนตร์กลางอากาศ | fantasy, magic |
+| 1459 | `act_sf_alien_greet` | ทูตต่างดาวยกมือทักทายสันติภาพ | scifi, alien, polite |
+| 1460 | `act_sf_android_boot` | หุ่นแอนดรอยด์เปิดระบบยืนตรง | scifi, robot |
+| 1461 | `act_sf_engineer_weld` | เชื่อมแผงวงจรยานอวกาศประกายไฟ | scifi, work |
+| 1462 | `act_sf_hazmat_sample` | คีบตัวอย่างชีวภาพอย่างระมัดระวัง | scifi, lab |
+| 1463 | `act_sf_drone_control` | บังคับจอยควบคุมโดรนบิน | scifi, tech |
+| 1464 | `act_sf_captain_order` | กัปตันชี้สั่งเดินเครื่องเต็มกำลัง | scifi, space, leader |
+| 1465 | `act_sf_cyber_jump` | กระโดดตีลังกาไซเบอร์พังก์ | scifi, cyberpunk, action |
+| 1466 | `act_sf_scav_search` | คุ้ยหาอะไหล่ในกองซากปรักหักพัง | scifi, postapoc |
+| 1467 | `act_sf_idol_wink` | ไอดอลอนาคตโพสท่าวิงก์ชูไมค์ | scifi, music, happy |
+| 1468 | `act_sf_time_rewind` | หมุนมือย้อนเวลากลับหลัง | scifi, magic |
+| 1469 | `act_sf_cryo_wake` | พยุงตัวตื่นจากแคปซูลแช่แข็งงุนงง | scifi, space |
+| 1470 | `act_sf_mars_flag` | ปักธงสำรวจลงพื้นดาวอังคาร | scifi, space, adventure |
+| 1471 | `act_sf_elf_listen` | เอลฟ์เงี่ยหูฟังเสียงป่า | fantasy, elf, nature |
+| 1472 | `act_sf_dwarf_cheer` | คนแคระชูค้อนเฮดังสนั่น | fantasy, dwarf, happy |
+| 1473 | `act_sf_orc_smash` | ออร์คประสานสองมือทุบพื้นสะเทือน | fantasy, orc, fight |
+| 1474 | `act_sf_guild_greet` | พนักงานกิลด์โค้งต้อนรับนักผจญภัย | fantasy, town, polite |
+| 1475 | `act_sf_valkyrie_dive` | วัลคีรีพุ่งลงจากฟ้าถือหอก | fantasy, angel, action |
+| 1476 | `act_sf_star_prophecy` | กางสองแขนอ่านชะตากรรมดวงดาว | fantasy, magic |
+| 1477 | `act_sf_thunder_fist` | ชาร์จหมัดสายฟ้าเตรียมพุ่งชน | fantasy, action, fight |
+| 1478 | `act_sf_genie_wish` | จินนี่ผายมือบันดาลพรสามข้อ | fantasy, magic, comic |
+| 1479 | `act_sf_sprite_peek` | ภูตจิ๋วชะโงกแอบดูอยากรู้อยากเห็น | fantasy, fairy, comic |
+| 1480 | `act_sf_black_knight_loom` | อัศวินดำยืนกอดอกข่มขวัญ | fantasy, villain |
+| 1481 | `act_sf_phoenix_rebirth` | กางปีกเพลิงคืนชีพกลางเปลวไฟ | fantasy, magic, fire |
+| 1482 | `act_sf_wind_twirl` | นักร่ายรำสายลมหมุนตัวพลิ้วไหว | fantasy, magic, dance |
+| 1483 | `act_sf_dream_lullaby` | แกว่งมือร่ายมนตร์นิทรา | fantasy, magic, calm |
+| 1484 | `act_sf_mermaid_sing` | เงือกสาวประสานมือขับขานบทเพลง | fantasy, music, sea |
+| 1485 | `act_sf_beast_whistle` | เป่าปากเรียกสัตว์อสูรคู่ใจ | fantasy, ranger |
+| 1486 | `act_sf_assassin_vanish` | ย่อตัวปาระเบิดควันหายตัว | fantasy, assassin, action |
+| 1487 | `act_sf_kinnaree_glide` | กินรีร่ายรำร่อนลงจากฟ้า | fantasy, thai, dance |
+| 1488 | `act_sf_goblin_scheme` | ก็อบลินถูมือวางแผนขายของแพง | fantasy, comic, merchant |
+| 1489 | `act_sf_hunter_crossbow` | ประทับหน้าไม้เงินเล็งอสูร | fantasy, horror, action |
+| 1490 | `act_sf_cyber_skate` | ไถสเกตพลังแม่เหล็กเอียงโค้ง | scifi, cyberpunk, sport |
+| 1491 | `act_sf_botanist_glow` | ประคองพืชเรืองแสงต่างดาวอย่างอัศจรรย์ | scifi, nature |
+| 1492 | `act_sf_broker_deal` | พ่อค้าข้อมูลยื่นชิปลับข้อเสนอ | scifi, cyberpunk, talk |
+| 1493 | `act_sf_trooper_march` | ทหารอวกาศเดินแถวเป็นระเบียบ | scifi, space, walk |
+| 1494 | `act_sf_nomad_horizon` | ป้องหน้าผากมองขอบฟ้าทะเลทราย | scifi, postapoc, adventure |
+| 1495 | `act_sf_star_mechanic_fix` | ปีนซ่อมแผงเครื่องยนต์เหนือหัว | scifi, space, work |
+| 1496 | `act_sf_cyber_detective_smoke` | ยืนกอดอกพิงกำแพงครุ่นคิดกลางฝน | scifi, cyberpunk, detective |
+| 1497 | `act_sf_robot_probe` | หุ่นสำรวจก้มสแกนพื้นดาวเคราะห์ | scifi, robot, space |
+| 1498 | `act_sf_ai_present` | ผู้อำนวยการ AI ผายมืออธิบายระบบ | scifi, lab, talk |
+| 1499 | `act_sf_space_pirate_laugh` | สลัดอวกาศเท้าเอวหัวเราะก้อง | scifi, pirate, happy |
+| 1500 | `act_sf_sky_pirate_wave` | เด็กโจรสลัดลอยฟ้าโบกมือจากหัวเรือ | fantasy, steampunk, happy |
 
-## creatures (1200)
+## creatures (1500)
 
 ![creatures_1.png](creatures_1.png)
 ![creatures_2.png](creatures_2.png)
@@ -2609,6 +3285,18 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![creatures_46.png](creatures_46.png)
 ![creatures_47.png](creatures_47.png)
 ![creatures_48.png](creatures_48.png)
+![creatures_49.png](creatures_49.png)
+![creatures_50.png](creatures_50.png)
+![creatures_51.png](creatures_51.png)
+![creatures_52.png](creatures_52.png)
+![creatures_53.png](creatures_53.png)
+![creatures_54.png](creatures_54.png)
+![creatures_55.png](creatures_55.png)
+![creatures_56.png](creatures_56.png)
+![creatures_57.png](creatures_57.png)
+![creatures_58.png](creatures_58.png)
+![creatures_59.png](creatures_59.png)
+![creatures_60.png](creatures_60.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -3812,8 +4500,308 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1198 | `fauna_saiga_crown_crouch` | ไซกา crown · ย่อตัว | fauna, animal, saiga, crown, crouch |
 | 1199 | `fauna_saiga_crown_nod` | ไซกา crown · ผงกหัว | fauna, animal, saiga, crown, nod |
 | 1200 | `fauna_saiga_crown_trot` | ไซกา crown · วิ่งเหยาะ | fauna, animal, saiga, crown, trot |
+| 1201 | `cr_phi_pop` | ผีปอบดวงตาวาว | horror, thai, ghost |
+| 1202 | `cr_phi_krahang` | ผีกระหังกระด้งบิน | horror, thai, ghost |
+| 1203 | `cr_phi_takhon` | ผีตาโขนหน้ากากหวด | horror, thai, festival |
+| 1204 | `cr_phi_phong` | ผีโพงแสงเขียวจมูก | horror, thai, ghost |
+| 1205 | `cr_phi_am` | ผีอำเงาหนักบนอก | horror, thai, ghost |
+| 1206 | `cr_mae_nak_arm` | ผีแม่นากยืดแขนยาว | horror, thai, ghost |
+| 1207 | `cr_kuman_thong` | กุมารทองเรืองแสง | horror, thai, spirit |
+| 1208 | `cr_nang_tani` | นางตานีพรายกล้วย | horror, thai, ghost |
+| 1209 | `cr_nang_takhian` | นางตะเคียนต้นไม้ใหญ่ | horror, thai, ghost |
+| 1210 | `cr_phi_kong_koi` | ผีกองกอยขาเดียวกระโดด | horror, thai, ghost |
+| 1211 | `cr_phi_lang_kluang` | ผีหลังกลวงเห็นซี่โครง | horror, thai, ghost |
+| 1212 | `cr_yaksha_green` | ยักษ์ทศกัณฐ์เขี้ยวงอ | thai, myth, guardian |
+| 1213 | `cr_yaksha_red` | ยักษ์วัดแจ้งสีชาด | thai, myth, guardian |
+| 1214 | `cr_naga_emerald` | พญานาคเขียวมรกต | thai, myth, dragon |
+| 1215 | `cr_naga_gold` | พญานาคสีทองเจ็ดเศียร | thai, myth, dragon |
+| 1216 | `cr_garuda_king` | พญาครุฑกางปีกทอง | thai, myth, guardian |
+| 1217 | `cr_rahu_eclipse` | พระราหูอมจันทร์ | thai, myth, night |
+| 1218 | `cr_erawan_elephant` | ช้างเอราวัณเผือกประดับทอง | thai, myth |
+| 1219 | `cr_hongsa_swan` | หงส์ทองพาหนะสวรรค์ | thai, myth, bird |
+| 1220 | `cr_makara_sea` | มกรสัตว์หิมพานต์ | thai, myth, sea |
+| 1221 | `cr_jiangshi_hop` | ผีดิบจีนเจียงซือแปะยันต์ | horror, china, ghost |
+| 1222 | `cr_yuki_onna` | สาวหิมะยูกิอนนะ | horror, japan, ghost |
+| 1223 | `cr_kitsune_nine` | จิ้งจอกเก้าหางไฟวิญญาณ | myth, japan, fox |
+| 1224 | `cr_tengu_red` | เท็งงูจมูกยาวปีกกา | myth, japan, horror |
+| 1225 | `cr_kappa_river` | กัปปะพรายน้ำกระดองเต่า | myth, japan, river |
+| 1226 | `cr_oni_blue` | อสูรโอนิสีครามสองเขา | myth, japan, horror |
+| 1227 | `cr_rokurokubi` | ผีคอยาวโรคุโรคุบิ | horror, japan, ghost |
+| 1228 | `cr_jorogumo` | ปีศาจแมงมุมหญิงโจโรงุโมะ | horror, japan, spider |
+| 1229 | `cr_baku_dream` | บากุสัตว์กินฝันร้าย | myth, japan |
+| 1230 | `cr_qilin_jade` | กิเลนหยกเขากวาง | myth, china |
+| 1231 | `cr_wendigo_skull` | เวนดิโกเขากวางแห่งป่ามืด | horror, forest, monster |
+| 1232 | `cr_mimic_chest` | หีบสมบัติปีศาจมิมิก | horror, fantasy, monster |
+| 1233 | `cr_shadow_crawler` | อสูรเงาดำคืบคลาน | horror, monster |
+| 1234 | `cr_eyeball_orb` | ดวงตาปีศาจลอยกลางอากาศ | horror, monster |
+| 1235 | `cr_flesh_hound` | หมาปีศาจตาแดงเพลิง | horror, monster |
+| 1236 | `cr_bone_centipede` | ตะขาบกระดูกยักษ์ | horror, monster |
+| 1237 | `cr_cursed_tv_ghost` | ผีคลานออกจากจอทีวี | horror, modern, ghost |
+| 1238 | `cr_mothman_red` | มอธแมนตาแดงปีกมืด | horror, cryptid |
+| 1239 | `cr_plague_raven` | อีกากาฬโรคดวงตาเรืองแสง | horror, bird |
+| 1240 | `cr_banshee_wail` | แบนชีวิญญาณกรีดร้อง | horror, ghost |
+| 1241 | `cr_wraith_cloak` | เรธวิญญาณผ้าคลุมมืด | horror, ghost |
+| 1242 | `cr_lich_king` | ลิชราชาโครงกระดูก | horror, fantasy, undead |
+| 1243 | `cr_skeleton_knight` | นักรบโครงกระดูก | horror, fantasy, undead |
+| 1244 | `cr_gargoyle_stone` | การ์กอยล์หินปีกค้างคาว | horror, gothic |
+| 1245 | `cr_vampire_bat_lord` | ค้างคาวแวมไพร์ยักษ์ | horror, vampire |
+| 1246 | `cr_werewolf_beast` | มนุษย์หมาป่าหอนคืนเพ็ญ | horror, monster |
+| 1247 | `cr_swamp_sludge` | อสูรโคลนหนองน้ำ | horror, monster |
+| 1248 | `cr_cursed_lantern` | ผีโคมไฟญี่ปุ่นโชจินโอบาเกะ | horror, japan, ghost |
+| 1249 | `cr_umbrella_ghost` | ผีร่มกระดาษคาสะโอบาเกะ | horror, japan, ghost |
+| 1250 | `cr_kodama_spirit` | โคดามะวิญญาณป่าขาว | myth, japan, forest |
+| 1251 | `cr_ghost_cat_bakeneko` | แมวผีสองหางบาเกะเนโกะ | horror, japan, cat |
+| 1252 | `cr_tanuki_spirit` | ทานูกิแปลงกายใบไม้บนหัว | myth, japan |
+| 1253 | `cr_komainu_guard` | สุนัขเฝ้าศาลเจ้าโคมะอินุ | myth, japan, guardian |
+| 1254 | `cr_hellhound_fire` | สุนัขนรกขนลุกเป็นไฟ | horror, fantasy |
+| 1255 | `cr_cerberus_three` | เซอร์เบอรัสหมาสามหัว | myth, horror |
+| 1256 | `cr_blood_slime` | สไลม์โลหิตสยอง | horror, monster |
+| 1257 | `cr_bone_hound` | หมาโครงกระดูกสุสาน | horror, undead |
+| 1258 | `cr_phantom_owl` | นกฮูกวิญญาณเรืองแสง | horror, ghost, bird |
+| 1259 | `cr_grave_worm` | หนอนสุสานยักษ์ | horror, monster |
+| 1260 | `cr_cursed_talisman_spirit` | วิญญาณผ้ายันต์ลอยได้ | horror, thai, ghost |
+| 1261 | `cr_drowned_kelpie` | ม้าพรายน้ำเคลปี | horror, myth, sea |
+| 1262 | `cr_gorgon_medusa` | เมดูซ่าผมงูพิษ | myth, horror |
+| 1263 | `cr_harpy_claw` | ฮาร์ปี้นกปีศาจ | myth, horror |
+| 1264 | `cr_mummy_wrap` | มัมมี่พันผ้าดิบฟื้นคืนชีพ | horror, egypt, undead |
+| 1265 | `cr_franken_monster` | อสูรแฟรงเกนสไตน์ | horror, classic |
+| 1266 | `cr_headless_horse` | อาชาดำไร้ผู้ขี่ | horror, ghost |
+| 1267 | `cr_chupacabra` | ชูปาคาบราสัตว์ประหลาด | horror, cryptid |
+| 1268 | `cr_jersey_devil` | ปีศาจเจอร์ซีย์มีปีก | horror, cryptid |
+| 1269 | `cr_bigfoot_yeti` | บิ๊กฟุตแห่งป่าลึก | horror, cryptid, forest |
+| 1270 | `cr_abominable_yeti` | เยติหิมะหิมาลัย | myth, cryptid, ice |
+| 1271 | `cr_loch_ness` | เนสซีสัตว์ประหลาดทะเลสาบ | myth, cryptid, sea |
+| 1272 | `cr_cursed_spider_queen` | ราชินีแมงมุมแม่ม่ายดำยักษ์ | horror, spider |
+| 1273 | `cr_shadow_wisp_blue` | ดวงไฟวิญญาณสีฟ้า | horror, ghost, night |
+| 1274 | `cr_shadow_wisp_red` | ดวงไฟอาฆาตสีแดง | horror, ghost, night |
+| 1275 | `cr_hanuman_white` | หนุมานวานรเผือก | thai, myth, hero |
+| 1276 | `ani_thai_elephant` | ช้างไทยงางาม | animal, thai, wildlife |
+| 1277 | `ani_water_buffalo` | ควายไทยเขาโค้ง | animal, thai, farm |
+| 1278 | `ani_siamese_cat` | แมววิเชียรมาศไทย | animal, thai, pet |
+| 1279 | `ani_bangkaew_dog` | สุนัขบางแก้วขนฟู | animal, thai, pet |
+| 1280 | `ani_corgi_dog` | สุนัขคอร์กี้ขาสั้น | animal, pet, cute |
+| 1281 | `ani_shiba_inu` | สุนัขชิบะอินุยิ้ม | animal, pet, cute |
+| 1282 | `ani_capybara` | คาปิบาร่านิ่งชิล | animal, cute, wildlife |
+| 1283 | `ani_red_panda` | แพนด้าแดงหางพวง | animal, cute, wildlife |
+| 1284 | `ani_giant_panda` | หมีแพนด้ายักษ์ | animal, cute, wildlife |
+| 1285 | `ani_malayan_tapir` | สมเสร็จไทยสองสี | animal, thai, wildlife |
+| 1286 | `ani_pangolin` | ตัวนิ่มเกล็ดเกราะ | animal, thai, wildlife |
+| 1287 | `ani_hippo` | ฮิปโปโปเตมัสอ้วนกลม | animal, wildlife |
+| 1288 | `ani_rhino` | แรดนอเดียวเกราะหนา | animal, wildlife |
+| 1289 | `ani_giraffe` | ยีราฟคอยาวลายจุด | animal, wildlife |
+| 1290 | `ani_zebra` | ม้าลายขาวดำ | animal, wildlife |
+| 1291 | `ani_camel` | อูฐทะเลทรายโหนกสูง | animal, desert |
+| 1292 | `ani_llama` | ลามะขนฟู | animal, cute, farm |
+| 1293 | `ani_polar_bear` | หมีขั้วโลกสีขาว | animal, ice, wildlife |
+| 1294 | `ani_grizzly_bear` | หมีกริซลีสีน้ำตาล | animal, forest, wildlife |
+| 1295 | `ani_grey_wolf` | หมาป่าสีเทา | animal, forest, wildlife |
+| 1296 | `ani_red_fox` | สุนัขจิ้งจอกส้มหางขาว | animal, forest, cute |
+| 1297 | `ani_raccoon` | แรคคูนหางปล้อง | animal, forest, cute |
+| 1298 | `ani_river_otter` | นากน้ำขี้เล่น | animal, river, cute |
+| 1299 | `ani_beaver` | บีเวอร์หางแบน | animal, river |
+| 1300 | `ani_hedgehog` | เม่นแคระหนามฟู | animal, pet, cute |
+| 1301 | `ani_squirrel` | กระรอกหางพวง | animal, forest, cute |
+| 1302 | `ani_koala` | โคอาล่าหูกกลม | animal, cute, wildlife |
+| 1303 | `ani_kangaroo` | จิงโจ้หางยาว | animal, wildlife |
+| 1304 | `ani_moose` | กวางมูสเขาใหญ่ | animal, forest, wildlife |
+| 1305 | `ani_reindeer` | กวางเรนเดียร์หิมะ | animal, ice, holiday |
+| 1306 | `ani_mountain_goat` | แพะภูเขาขาว | animal, mountain |
+| 1307 | `ani_pig_pink` | หมูชมพูตัวอ้วน | animal, farm, cute |
+| 1308 | `ani_dairy_cow` | วัวนมลายขาวดำ | animal, farm |
+| 1309 | `ani_white_horse` | ม้าขาวสง่างาม | animal, farm, period |
+| 1310 | `ani_rabbit_white` | กระต่ายขาวหูยาว | animal, pet, cute |
+| 1311 | `ani_monitor_lizard` | ตัวเหี้ยริมคลองไทย | animal, thai, reptile |
+| 1312 | `ani_tokay_gecko` | ตุ๊กแกบ้านลายจุดส้ม | animal, thai, reptile |
+| 1313 | `ani_king_cobra` | งูจงอางแผ่แม่เบี้ย | animal, thai, reptile |
+| 1314 | `ani_python_retic` | งูเหลือมลายตาข่าย | animal, thai, reptile |
+| 1315 | `ani_crocodile` | จระเข้น้ำเค็มปากกว้าง | animal, thai, reptile |
+| 1316 | `ani_chameleon` | กิ้งก่าคาเมเลียนสีสด | animal, reptile |
+| 1317 | `ani_axolotl` | แอกโซลอเติลชมพู | animal, cute, water |
+| 1318 | `ani_tree_frog` | กบปาดสีเขียวสด | animal, nature, cute |
+| 1319 | `ani_poison_frog` | กบลูกศรพิษสีฟ้า | animal, forest, reptile |
+| 1320 | `ani_hornbill` | นกเงือกปากใหญ่ | animal, thai, bird |
+| 1321 | `ani_peacock` | นกยูงรำแพนหาง | animal, bird, thai |
+| 1322 | `ani_flamingo` | นกฟลามิงโกสีชมพู | animal, bird |
+| 1323 | `ani_toucan` | นกทูแคนปากสีรุ้ง | animal, bird |
+| 1324 | `ani_penguin` | เพนกวินจักรพรรดิ | animal, bird, ice |
+| 1325 | `ani_pelican` | นกกระทุงปากถุง | animal, bird, sea |
+| 1326 | `ani_scarlet_macaw` | นกแก้วมาคอว์สีแดง | animal, bird, tropical |
+| 1327 | `ani_white_cockatoo` | นกกระตั้วหงอนเหลือง | animal, bird, pet |
+| 1328 | `ani_rooster_thai` | ไก่ชนไทยหงอนแดง | animal, thai, farm, bird |
+| 1329 | `ani_barn_owl` | นกแสกหน้าขาว | animal, bird, night |
+| 1330 | `ani_blue_whale` | วาฬสีน้ำเงินยักษ์ | animal, sea, marine |
+| 1331 | `ani_orca_whale` | วาฬเพชฌฆาตออร์กา | animal, sea, marine |
+| 1332 | `ani_narwhal` | วาฬนาร์วาฬงาเกลียว | animal, sea, ice |
+| 1333 | `ani_hammerhead` | ฉลามหัวค้อน | animal, sea, marine |
+| 1334 | `ani_great_white` | ฉลามขาวเจ้าสมุทร | animal, sea, marine |
+| 1335 | `ani_manta_ray` | ปลากระเบนราหู | animal, sea, marine |
+| 1336 | `ani_giant_octopus` | หมึกยักษ์แปดหนวด | animal, sea, marine |
+| 1337 | `ani_sea_turtle` | เต่าทะเลกระดองลาย | animal, sea, marine |
+| 1338 | `ani_seahorse` | ม้าน้ำสีทอง | animal, sea, marine |
+| 1339 | `ani_anglerfish` | ปลาแองเกลอร์ไฟล่อเหยื่อ | animal, sea, deep |
+| 1340 | `ani_pufferfish` | ปลาปักเป้าพองตัว | animal, sea, cute |
+| 1341 | `ani_betta_fish` | ปลากัดไทยหางพริ้ว | animal, thai, fish |
+| 1342 | `ani_koi_carp` | ปลาคาร์ปโคฮาคุ | animal, fish, japan |
+| 1343 | `ani_jellyfish_pink` | แมงกะพรุนเรืองแสงชมพู | animal, sea, marine |
+| 1344 | `ani_red_crab` | ปูทะเลก้ามใหญ่ | animal, sea, thai |
+| 1345 | `ani_praying_mantis` | ตั๊กแตนตำข้าวสีเขียว | animal, insect |
+| 1346 | `ani_stag_beetle` | ด้วงคีมเขาใหญ่ | animal, insect |
+| 1347 | `ani_monarch_butterfly` | ผีเสื้อจักรพรรดิส้มดำ | animal, insect |
+| 1348 | `ani_dragonfly_blue` | แมลงปอสีฟ้าใส | animal, insect |
+| 1349 | `ani_honeybee` | ผึ้งงานลายเหลืองดำ | animal, insect, cute |
+| 1350 | `ani_scorpion_black` | แมงป่องช้างหางพิษ | animal, insect, desert |
+| 1351 | `fan_fire_dragon` | มังกรเพลิงพ่นไฟ | fantasy, dragon, fire |
+| 1352 | `fan_ice_wyvern` | ไวเวิร์นน้ำแข็งเยือกเย็น | fantasy, dragon, ice |
+| 1353 | `fan_eastern_lung` | มังกรจีนหลงเหินฟ้า | fantasy, dragon, china |
+| 1354 | `fan_hydra_three` | ไฮดราสามหัวแห่งหนองน้ำ | fantasy, dragon, boss |
+| 1355 | `fan_phoenix_bird` | นกฟีนิกซ์อมตะเปลวเพลิง | fantasy, bird, fire |
+| 1356 | `fan_griffin_gold` | กริฟฟินเจ้าเวหา | fantasy, myth, bird |
+| 1357 | `fan_pegasus_white` | เพกาซัสม้ามีปีกสวรรค์ | fantasy, myth |
+| 1358 | `fan_unicorn_pure` | ยูนิคอร์นเขาทอง | fantasy, myth, cute |
+| 1359 | `fan_minotaur_axe` | มิโนทอร์วัวกระทิงเขาวงกต | fantasy, myth, monster |
+| 1360 | `fan_cyclops_giant` | ไซคลอปส์ยักษ์ตาเดียว | fantasy, myth, monster |
+| 1361 | `fan_stone_golem` | โกเล็มศิลาโบราณ | fantasy, golem, earth |
+| 1362 | `fan_crystal_golem` | โกเล็มผลึกคริสตัล | fantasy, golem, magic |
+| 1363 | `fan_magma_golem` | โกเล็มลาวาภูเขาไฟ | fantasy, golem, fire |
+| 1364 | `fan_treant_elder` | ทรีแอนท์ต้นไม้เดินได้ | fantasy, nature, forest |
+| 1365 | `fan_slime_king` | ราชาสไลม์สวมมงกุฎทอง | fantasy, slime, cute |
+| 1366 | `fan_slime_fire` | สไลม์เพลิงสีส้ม | fantasy, slime, fire |
+| 1367 | `fan_slime_poison` | สไลม์พิษสีม่วง | fantasy, slime, poison |
+| 1368 | `fan_slime_emerald` | สไลม์มรกตเรืองแสง | fantasy, slime, cute |
+| 1369 | `fan_mushroom_kin` | ภูตเห็ดแดงเดินได้ | fantasy, forest, cute |
+| 1370 | `fan_mushroom_glow` | ภูตเห็ดเรืองแสงสีฟ้า | fantasy, cave, cute |
+| 1371 | `fan_goblin_scout` | ก็อบลินเขียวถืออาวุธ | fantasy, monster |
+| 1372 | `fan_orc_warlord` | แม่ทัพออร์คเขี้ยวใหญ่ | fantasy, monster, warrior |
+| 1373 | `fan_bridge_troll` | โทรลล์ยักษ์ใต้สะพาน | fantasy, monster |
+| 1374 | `fan_kraken_deep` | คราเคนหมึกยักษ์ล่มเรือ | fantasy, sea, boss |
+| 1375 | `fan_leviathan_sea` | เลเวียธานพญามังกรทะเล | fantasy, sea, dragon |
+| 1376 | `fan_basilisk_serpent` | บาซิลิสก์งูยักษ์ตาสาปหิน | fantasy, reptile, monster |
+| 1377 | `fan_bone_dragon` | มังกรโครงกระดูกอันเดด | fantasy, dragon, undead |
+| 1378 | `fan_crystal_dragon` | มังกรผลึกเพชร | fantasy, dragon, magic |
+| 1379 | `fan_shadow_dragon` | มังกรทมิฬแห่งความมืด | fantasy, dragon, villain |
+| 1380 | `fan_forest_dragon` | มังกรพฤกษาปีกใบไม้ | fantasy, dragon, nature |
+| 1381 | `fan_thunderbird` | นกสายฟ้าธันเดอร์เบิร์ด | fantasy, bird, lightning |
+| 1382 | `fan_cockatrice` | ค็อกคาทริซไก่มังกร | fantasy, monster |
+| 1383 | `fan_jackalope` | แจ็กคาโลปกระต่ายมีเขา | fantasy, cute |
+| 1384 | `fan_carbuncle_gem` | คาร์บังเคิลจิ้งจอกอัญมณี | fantasy, cute, magic |
+| 1385 | `fan_moon_rabbit` | กระต่ายจันทราเรืองแสง | fantasy, cute, night |
+| 1386 | `fan_cloud_sheep` | แกะเมฆาลอยฟ้า | fantasy, cute, sky |
+| 1387 | `fan_star_owl` | นกฮูกหมู่ดาวจักรวาล | fantasy, bird, magic |
+| 1388 | `fan_runic_toad` | คางคกอักขระเวทมนตร์ | fantasy, magic, cute |
+| 1389 | `fan_ice_spirit` | ภูตน้ำแข็งลอยฟ้า | fantasy, ice, magic |
+| 1390 | `fan_flame_imp` | อิมป์เปลวไฟตัวจ้อย | fantasy, demon, fire |
+| 1391 | `fan_water_elemental` | ภูตธาตุน้ำใส | fantasy, magic, water |
+| 1392 | `fan_air_djinn` | ภูตธาตุลมหมุน | fantasy, magic, air |
+| 1393 | `fan_earth_spirit` | ภูตธาตุดินคริสตัล | fantasy, magic, earth |
+| 1394 | `fan_frost_giant` | ยักษ์น้ำแข็งแห่งแดนเหนือ | fantasy, ice, boss |
+| 1395 | `fan_fairy_dragon` | มังกรแฟรี่ปีกผีเสื้อ | fantasy, dragon, cute |
+| 1396 | `fan_shadow_wolf` | หมาป่าเงาตาฟ้า | fantasy, wolf, night |
+| 1397 | `fan_golden_beetle` | ด้วงทองคำสคารับ | fantasy, egypt, insect |
+| 1398 | `fan_crystal_butterfly` | ผีเสื้อผลึกแก้วเวทมนตร์ | fantasy, magic, insect |
+| 1399 | `fan_iron_golem` | โกเล็มเหล็กกล้า | fantasy, golem |
+| 1400 | `fan_sand_golem` | โกเล็มทรายทะเลทราย | fantasy, golem, desert |
+| 1401 | `fan_lava_hound` | สุนัขลาวาแมกมา | fantasy, fire |
+| 1402 | `fan_forest_stag` | กวางขาวเทพารักษ์ | fantasy, forest, myth |
+| 1403 | `fan_winged_serpent` | พญางูมีปีกเคตซัลโคอัตล์ | fantasy, myth, dragon |
+| 1404 | `fan_crystal_turtle` | เต่ายักษ์แบกผลึกคริสตัล | fantasy, magic |
+| 1405 | `fan_island_turtle` | เต่ายักษ์แบกเกาะป่าไม้ | fantasy, nature |
+| 1406 | `fan_dream_moth` | ผีเสื้อกลางคืนแห่งความฝัน | fantasy, magic, night |
+| 1407 | `fan_arcane_jelly` | แมงกะพรุนเวทมนตร์ลอยฟ้า | fantasy, magic |
+| 1408 | `fan_ember_fox` | จิ้งจอกเปลวไฟ | fantasy, fire, cute |
+| 1409 | `fan_frost_wolf` | หมาป่าเหมันต์ขนฟ้า | fantasy, ice, wolf |
+| 1410 | `fan_moss_bear` | หมีมอสส์แห่งป่าโบราณ | fantasy, forest |
+| 1411 | `fan_golden_ram` | แกะขนทองคำในตำนาน | fantasy, myth |
+| 1412 | `fan_siren_sea` | ไซเรนพรายทะเล | fantasy, sea, myth |
+| 1413 | `fan_scarecrow_alive` | หุ่นไล่กามีชีวิต | fantasy, horror |
+| 1414 | `fan_gremlin_winged` | เกรมลินปีกค้างคาวซน | fantasy, monster, comic |
+| 1415 | `fan_dire_boar` | หมูป่าอสูรเขี้ยวยาว | fantasy, forest, monster |
+| 1416 | `fan_giant_snail_magic` | หอยทากยักษ์เปลือกรุ้ง | fantasy, cute, magic |
+| 1417 | `fan_celestial_koi` | ปลาคาร์ปสวรรค์แหวกว่ายฟ้า | fantasy, magic, fish |
+| 1418 | `fan_void_squid` | หมึกแห่งความว่างเปล่า | fantasy, boss, magic |
+| 1419 | `fan_giant_crab_rock` | ปูศิลายักษ์เฝ้าถ้ำ | fantasy, sea, boss |
+| 1420 | `fan_crystal_scorpion` | แมงป่องคริสตัลทะเลทราย | fantasy, desert, monster |
+| 1421 | `fan_amber_dragonfly` | แมลงปออำพันยักษ์ | fantasy, insect, magic |
+| 1422 | `fan_obsidian_gargoyle` | การ์กอยล์ออบซิเดียน | fantasy, gothic, villain |
+| 1423 | `fan_sun_lion_bird` | นกสุริยะปีกทองคำ | fantasy, bird, sun |
+| 1424 | `fan_emerald_hydra` | มังกรพายุสองหัว | fantasy, dragon, boss |
+| 1425 | `fan_lantern_wisp` | ภูตตะเกียงทองนำทาง | fantasy, cute, magic |
+| 1426 | `sf_battle_mech_blue` | หุ่นรบหนักสีน้ำเงิน | scifi, mecha, robot |
+| 1427 | `sf_battle_mech_red` | หุ่นรบแม่ทัพสีแดง | scifi, mecha, robot |
+| 1428 | `sf_battle_mech_camo` | หุ่นรบป่าไม้ลายพราง | scifi, mecha, army |
+| 1429 | `sf_spider_tank` | รถถังแมงมุมสี่ขา | scifi, mecha, tank |
+| 1430 | `sf_spider_medic` | หุ่นแมงมุมกู้ชีพสีขาว | scifi, mecha, medical |
+| 1431 | `sf_hover_drone_sec` | โดรนรักษาความปลอดภัยตาแดง | scifi, drone, cyberpunk |
+| 1432 | `sf_hover_drone_helper` | โดรนผู้ช่วยสีขาวฟ้า | scifi, drone, cute |
+| 1433 | `sf_hover_drone_gold` | โดรนสำรวจทองคำ | scifi, drone, space |
+| 1434 | `sf_sentry_turret` | ป้อมปืนอัตโนมัติสามขา | scifi, robot, defense |
+| 1435 | `sf_laser_turret` | ป้อมเลเซอร์ป้องกันฐาน | scifi, robot, defense |
+| 1436 | `sf_cyber_hound` | หุ่นยนต์สุนัขลาดตระเวน | scifi, robot, dog |
+| 1437 | `sf_cyber_wolf_dark` | หุ่นหมาป่าไซเบอร์สีดำ | scifi, robot, cyberpunk |
+| 1438 | `sf_mars_rover` | รถสำรวจดาวอังคารหกล้อ | scifi, space, robot |
+| 1439 | `sf_delivery_bot` | หุ่นส่งอาหารล้อยางในเมือง | scifi, modern, robot |
+| 1440 | `sf_retro_tin_bot` | หุ่นกระป๋องเรโทรยุค 50 | scifi, retro, robot |
+| 1441 | `sf_retro_toy_blue` | หุ่นของเล่นไขลานสีฟ้า | scifi, retro, cute |
+| 1442 | `sf_clockwork_bot` | หุ่นกลไกเฟืองทองเหลือง | scifi, steampunk, robot |
+| 1443 | `sf_steampunk_spider` | แมงมุมจักรกลสตีมพังก์ | scifi, steampunk, robot |
+| 1444 | `sf_brass_owl` | นกฮูกจักรกลทองเหลือง | scifi, steampunk, bird |
+| 1445 | `sf_industrial_loader` | หุ่นยกตู้คอนเทนเนอร์สีเหลือง | scifi, mecha, worker |
+| 1446 | `sf_hazard_mech` | หุ่นกู้ภัยนิวเคลียร์สีส้ม | scifi, mecha, rescue |
+| 1447 | `sf_stealth_mech` | หุ่นล่องหนสีดำนีออน | scifi, mecha, cyberpunk |
+| 1448 | `sf_grey_alien` | เอเลี่ยนสีเทาตาโต | scifi, alien |
+| 1449 | `sf_green_martian` | มนุษย์ดาวอังคารสีเขียวสามตา | scifi, alien, comic |
+| 1450 | `sf_blue_celestial` | เอเลี่ยนสีฟ้าเรืองแสง | scifi, alien, space |
+| 1451 | `sf_brain_pod` | สมองต่างดาวลอยหนวด | scifi, alien, horror |
+| 1452 | `sf_cyber_brain` | สมองจักรกล AI ลอยตัว | scifi, ai, cyberpunk |
+| 1453 | `sf_hive_queen` | ราชินีแมลงต่างดาว | scifi, alien, boss |
+| 1454 | `sf_insectoid_drone` | แมลงต่างดาวลาดตระเวน | scifi, alien |
+| 1455 | `sf_dune_sandworm` | หนอนทรายยักษ์ดาวทะเลทราย | scifi, alien, desert |
+| 1456 | `sf_void_worm` | หนอนอวกาศแห่งหลุมดำ | scifi, alien, space |
+| 1457 | `sf_sentinel_orb` | ลูกบอลพลังงานเซนติเนล | scifi, robot, space |
+| 1458 | `sf_solar_sentinel` | ลูกแก้วสุริยะโบราณ | scifi, space, magic |
+| 1459 | `sf_dark_core_ai` | แกนกลาง AI คลั่งสีแดง | scifi, ai, villain |
+| 1460 | `sf_space_whale` | วาฬอวกาศไซเบอร์เนติกส์ | scifi, space, marine |
+| 1461 | `sf_plasma_jelly` | แมงกะพรุนพลาสมาในเนบิวลา | scifi, alien, space |
+| 1462 | `sf_star_squid` | หมึกอวกาศต่างดาว | scifi, alien, space |
+| 1463 | `sf_mech_dragon` | มังกรจักรกลเหล็กไหล | scifi, mecha, dragon |
+| 1464 | `sf_cyber_phoenix` | ฟีนิกซ์โฮโลแกรมไซเบอร์ | scifi, cyberpunk, bird |
+| 1465 | `sf_nanobot_swarm` | ฝูงนาโนบอตเรืองแสง | scifi, tech |
+| 1466 | `sf_silicon_golem` | สิ่งมีชีวิตซิลิคอนคริสตัล | scifi, alien |
+| 1467 | `sf_cyber_shark` | ฉลามไซเบอร์หุ้มเกราะ | scifi, sea, robot |
+| 1468 | `sf_holo_cat` | แมวโฮโลแกรมสีฟ้า | scifi, cyberpunk, cute |
+| 1469 | `sf_holo_fox` | จิ้งจอกโฮโลแกรมสีชมพู | scifi, cyberpunk, cute |
+| 1470 | `sf_bio_raptor` | แรปเตอร์ดัดแปลงพันธุกรรม | scifi, dinosaur, monster |
+| 1471 | `sf_armored_beetle_bot` | หุ่นด้วงเกราะสอดแนม | scifi, robot, insect |
+| 1472 | `sf_cyber_scorpion` | แมงป่องจักรกลเลเซอร์ | scifi, robot, weapon |
+| 1473 | `sf_cyber_mantis` | ตั๊กแตนจักรกลใบมีด | scifi, robot, cyberpunk |
+| 1474 | `sf_quantum_phantom` | ภูตควอนตัมทะลุมิติ | scifi, ghost, space |
+| 1475 | `sf_void_moth` | ผีเสื้ออวกาศปีกเนบิวลา | scifi, alien, space |
+| 1476 | `sf_nebula_serpent` | งูเนบิวลาแห่งทางช้างเผือก | scifi, alien, space |
+| 1477 | `sf_solar_ray` | กระเบนใบเรือสุริยะ | scifi, space, alien |
+| 1478 | `sf_cryo_crab` | ปูหิมะดาวน้ำแข็ง | scifi, alien, ice |
+| 1479 | `sf_toxic_slime_alien` | สไลม์ชีวภาพกัมมันตรังสี | scifi, alien, lab |
+| 1480 | `sf_plasma_slime` | สไลม์พลาสมาพลังงานสูง | scifi, alien, space |
+| 1481 | `sf_alien_mushroom` | เห็ดต่างดาวปล่อยสปอร์ | scifi, alien, forest |
+| 1482 | `sf_robo_penguin` | เพนกวินจักรกลน่ารัก | scifi, robot, cute |
+| 1483 | `sf_robo_horse` | ม้าจักรกลเหล็กกล้า | scifi, robot |
+| 1484 | `sf_robo_elephant` | ช้างจักรกลขนส่งหนัก | scifi, robot, thai |
+| 1485 | `sf_cyber_turtle` | เต่าไซเบอร์กระดองโซลาร์ | scifi, robot, sea |
+| 1486 | `sf_orbital_probe` | ดาวเทียมสำรวจอัตโนมัติ | scifi, space, drone |
+| 1487 | `sf_cleanup_rover` | หุ่นเก็บขยะอวกาศ | scifi, robot, cute |
+| 1488 | `sf_cyber_spider_mini` | แมงมุมสอดแนมจิ๋ว | scifi, robot, cyberpunk |
+| 1489 | `sf_laser_drone_pink` | โดรนแสงเลเซอร์คอนเสิร์ต | scifi, cyberpunk, music |
+| 1490 | `sf_heavy_turret_green` | ป้อมปืนพลาสมาสีเขียว | scifi, robot, defense |
+| 1491 | `sf_cyber_frog` | กบไซเบอร์กระโดดไกล | scifi, robot, cute |
+| 1492 | `sf_alien_stag` | กวางต่างดาวเขาส่องแสง | scifi, alien, forest |
+| 1493 | `sf_plasma_bird` | นกพลังงานพลาสมา | scifi, alien, bird |
+| 1494 | `sf_cryo_mech` | หุ่นรบขั้วโลกสีขาวฟ้า | scifi, mecha, ice |
+| 1495 | `sf_lava_mech` | หุ่นสำรวจภูเขาไฟทนความร้อน | scifi, mecha, fire |
+| 1496 | `sf_cyber_octopus` | หมึกจักรกลแปดแขนกล | scifi, robot, sea |
+| 1497 | `sf_alien_camel` | สัตว์พาหนะดาวทะเลทราย | scifi, alien, desert |
+| 1498 | `sf_alien_fish_glow` | ปลาเรืองแสงทะเลดาวอื่น | scifi, alien, sea |
+| 1499 | `sf_mini_butler_bot` | หุ่นพ่อบ้านจิ๋วสีครีม | scifi, robot, cute |
+| 1500 | `sf_bio_hydra` | อสูรชีวภาพสามหัวทดลอง | scifi, alien, boss |
 
-## props (1243)
+## props (1543)
 
 ![props_1.png](props_1.png)
 ![props_2.png](props_2.png)
@@ -3865,6 +4853,18 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![props_48.png](props_48.png)
 ![props_49.png](props_49.png)
 ![props_50.png](props_50.png)
+![props_51.png](props_51.png)
+![props_52.png](props_52.png)
+![props_53.png](props_53.png)
+![props_54.png](props_54.png)
+![props_55.png](props_55.png)
+![props_56.png](props_56.png)
+![props_57.png](props_57.png)
+![props_58.png](props_58.png)
+![props_59.png](props_59.png)
+![props_60.png](props_60.png)
+![props_61.png](props_61.png)
+![props_62.png](props_62.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -5111,8 +6111,308 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1241 | `bed_curtain_screen` | ม่านกั้นเตียงคนไข้ | hospital |
 | 1242 | `gas_pump` | ตู้จ่ายน้ำมัน | city, road, gas_station, modern |
 | 1243 | `plastic_crate` | ลังพลาสติกซ้อน | market, shop, street |
+| 1244 | `pr_mookratha_pot` | กระทะหมูกระทะร้อนๆ | modern, thai, food |
+| 1245 | `pr_somtum_mortar` | ครกสากตำส้มตำ | modern, thai, food |
+| 1246 | `pr_bubble_tea` | ชานมไข่มุกแก้วใหญ่ | modern, thai, drink |
+| 1247 | `pr_thai_iced_tea` | ชาไทยเย็นสีส้มสด | modern, thai, drink |
+| 1248 | `pr_matcha_latte` | ชาเขียวมัทฉะเย็น | modern, cafe, drink |
+| 1249 | `pr_pad_thai_plate` | จานผัดไทยกุ้งสด | modern, thai, food |
+| 1250 | `pr_mango_sticky_rice` | ข้าวเหนียวมะม่วงสุก | modern, thai, food |
+| 1251 | `pr_krapao_egg` | ข้าวกะเพราไข่ดาว | modern, thai, food |
+| 1252 | `pr_durian_monthong` | ทุเรียนหมอนทองลูกใหญ่ | modern, thai, fruit |
+| 1253 | `pr_young_coconut` | มะพร้าวน้ำหอมเสียบหลอด | modern, thai, drink |
+| 1254 | `pr_ramen_bowl` | ชามราเมนร้อนๆ ตะเกียบ | modern, food, japan |
+| 1255 | `pr_tom_yum_bowl` | ชามต้มยำกุ้งน้ำข้น | modern, thai, food |
+| 1256 | `pr_boat_noodle` | ชามก๋วยเตี๋ยวเรือ | modern, thai, food |
+| 1257 | `pr_birthday_cake` | เค้กวันเกิดปักเทียนสามเล่ม | modern, party, food |
+| 1258 | `pr_choc_cake` | เค้กช็อกโกแลตครีมสด | modern, cafe, food |
+| 1259 | `pr_pizza_box` | กล่องพิซซ่าเปิดฝา | modern, food, party |
+| 1260 | `pr_street_wok` | กระทะเหล็กผัดไฟลุก | modern, thai, food |
+| 1261 | `pr_shabu_pot` | หม้อชาบูสุกี้เดือด | modern, food |
+| 1262 | `pr_sushi_platter` | ถาดซูชิแซลมอน | modern, food, japan |
+| 1263 | `pr_mango_bingsu` | บิงซูมะม่วงน้ำแข็งใส | modern, cafe, food |
+| 1264 | `pr_gaming_pc` | เคสคอมเกมมิ่งไฟ RGB | modern, tech, gamer |
+| 1265 | `pr_server_tower` | ตู้เซิร์ฟเวอร์ไฟสถานะ | modern, tech, office |
+| 1266 | `pr_curved_monitor` | จอคอมโค้งอัลตร้าไวด์ | modern, tech, gamer |
+| 1267 | `pr_stock_monitor` | จอกราฟหุ้นสีเขียวแดง | modern, tech, office |
+| 1268 | `pr_mech_keyboard` | คีย์บอร์ดเมคานิคอล RGB | modern, tech, gamer |
+| 1269 | `pr_retro_keyboard` | คีย์บอร์ดคลาสสิกสีครีม | modern, tech, retro |
+| 1270 | `pr_dslr_camera` | กล้อง DSLR เลนส์ใหญ่ | modern, tech, media |
+| 1271 | `pr_vintage_camera` | กล้องฟิล์มวินเทจสีเงิน | modern, retro, media |
+| 1272 | `pr_quad_drone` | โดรนถ่ายภาพสี่ใบพัด | modern, tech, city |
+| 1273 | `pr_ring_light` | ไฟริงไลท์ขาตั้งไลฟ์สด | modern, media, social |
+| 1274 | `pr_dj_turntable` | เครื่องเล่นแผ่นเสียงดีเจ | modern, music, nightlife |
+| 1275 | `pr_arcade_cab` | ตู้เกมอาเขตหยอดเหรียญ | modern, gamer, retro |
+| 1276 | `pr_claw_machine` | ตู้คีบตุ๊กตาไฟสีชมพู | modern, city, shop |
+| 1277 | `pr_vr_goggles` | แว่นตา VR ไร้สาย | modern, tech, gamer |
+| 1278 | `pr_karaoke_speaker` | ตู้ลำโพงคาราโอเกะล้อลาก | modern, music, thai |
+| 1279 | `pr_studio_monitor` | ลำโพงสตูดิโอสีเหลืองดำ | modern, music, studio |
+| 1280 | `pr_espresso_mach` | เครื่องชงกาแฟเอสเพรสโซ | modern, cafe, shop |
+| 1281 | `pr_washing_mach` | เครื่องซักผ้าฝาหน้า | modern, home |
+| 1282 | `pr_dryer_mach` | เครื่องอบผ้าหยอดเหรียญ | modern, city, shop |
+| 1283 | `pr_electric_scooter` | สกู๊ตเตอร์ไฟฟ้าพับได้ | modern, city, transport |
+| 1284 | `pr_acoustic_guitar` | กีตาร์โปร่งไม้ | modern, music |
+| 1285 | `pr_electric_guitar` | กีตาร์ไฟฟ้าสีแดงสด | modern, music, rock |
+| 1286 | `pr_drum_kit` | กลองชุดคอนเสิร์ต | modern, music, band |
+| 1287 | `pr_rolling_suitcase` | กระเป๋าเดินทางล้อลากสีฟ้า | modern, travel |
+| 1288 | `pr_yellow_suitcase` | กระเป๋าเดินทางล้อลากสีเหลือง | modern, travel |
+| 1289 | `pr_fish_aquarium` | ตู้ปลาสวยงามในบ้าน | modern, home, animal |
+| 1290 | `pr_treadmill` | ลู่วิ่งไฟฟ้าฟิตเนส | modern, sport, gym |
+| 1291 | `pr_cat_tree` | คอนโดแมวบ้านสัตว์เลี้ยง | modern, home, pet |
+| 1292 | `pr_air_fryer` | หม้อทอดไร้น้ำมัน | modern, home, food |
+| 1293 | `pr_microwave_modern` | เตาไมโครเวฟสีขาว | modern, home, food |
+| 1294 | `pr_toaster_pop` | เครื่องปิ้งขนมปัง | modern, home, food |
+| 1295 | `pr_water_dispenser` | ตู้กดน้ำร้อนน้ำเย็น | modern, office |
+| 1296 | `pr_atm_machine` | ตู้เอทีเอ็มกดเงิน | modern, city, bank |
+| 1297 | `pr_ticket_kiosk` | ตู้ขายตั๋วรถไฟฟ้า BTS | modern, thai, transport |
+| 1298 | `pr_photo_booth` | ตู้ถ่ายรูปสติกเกอร์ | modern, city, shop |
+| 1299 | `pr_iced_coffee_cup` | อเมริกาโน่เย็นแก้วใส | modern, cafe, drink |
+| 1300 | `pr_smoothie_berry` | สมูทตี้เบอร์รีปั่น | modern, cafe, drink |
+| 1301 | `pr_dimsum_steamer` | เข่งติ่มซำร้อนๆ | modern, food, china |
+| 1302 | `pr_bento_lunch` | กล่องข้าวเบนโตะ | modern, food, school |
+| 1303 | `pr_croissant_tray` | ถาดครัวซองต์อบใหม่ | modern, cafe, food |
+| 1304 | `pr_burger_plate` | จานแฮมเบอร์เกอร์เฟรนช์ฟรายส์ | modern, food |
+| 1305 | `pr_icecream_bowl` | ถ้วยไอศกรีมซันเดย์ | modern, cafe, food |
+| 1306 | `pr_dumbbell_set` | แท่นวางดัมเบลยกน้ำหนัก | modern, sport, gym |
+| 1307 | `pr_skateboard` | สเกตบอร์ดลายกราฟิก | modern, sport, teen |
+| 1308 | `pr_bass_guitar` | กีตาร์เบสสีน้ำเงิน | modern, music, band |
+| 1309 | `pr_ukulele_mini` | อูคูเลเล่ไม้สีอ่อน | modern, music, beach |
+| 1310 | `pr_polaroid_cam` | กล้องโพลารอยด์สีพาสเทล | modern, media, cute |
+| 1311 | `pr_studio_mic` | ไมโครโฟนคอนเดนเซอร์พอดแคสต์ | modern, media, music |
+| 1312 | `pr_walkie_modern` | วิทยุสื่อสารวอล์กกี้ทอล์กกี้ | modern, rescue, tech |
+| 1313 | `pr_delivery_bag` | กระเป๋ากันความร้อนไรเดอร์ | modern, thai, delivery |
+| 1314 | `pr_first_aid_kit` | กล่องปฐมพยาบาลฉุกเฉิน | modern, medical, rescue |
+| 1315 | `pr_fire_extinguisher` | ถังดับเพลิงสีแดง | modern, rescue, city |
+| 1316 | `pr_trophy_gold` | ถ้วยรางวัลแชมป์สีทอง | modern, sport, happy |
+| 1317 | `pr_piggy_bank` | กระปุกออมสินสีชมพู | modern, home, cute |
+| 1318 | `pr_potted_monstera` | กระถางต้นมอนสเตอร่าคาเฟ่ | modern, cafe, nature |
+| 1319 | `pr_magnifying_glass` | แว่นขยายนักสืบกรอบทองเหลือง | mystery, detective |
+| 1320 | `pr_corkboard_clues` | บอร์ดเบาะแสโยงด้ายแดง | mystery, detective |
+| 1321 | `pr_crime_tape_post` | เสากั้นเทปเหลืองจุดเกิดเหตุ | mystery, police, crime |
+| 1322 | `pr_evidence_bag_knife` | ถุงซิปหลักฐานมีด | mystery, crime, police |
+| 1323 | `pr_evidence_bag_key` | ถุงซิปหลักฐานกุญแจปริศนา | mystery, crime, police |
+| 1324 | `pr_metal_safe` | ตู้เซฟเหล็กรหัสหมุน | mystery, crime, bank |
+| 1325 | `pr_ouija_board` | กระดานผีถ้วยแก้วอุยจา | horror, occult |
+| 1326 | `pr_crystal_ball_purple` | ลูกแก้วพยากรณ์เรืองแสงม่วง | horror, occult, mystery |
+| 1327 | `pr_crystal_ball_green` | ลูกแก้ววิญญาณสีเขียวหลอน | horror, occult |
+| 1328 | `pr_skull_candle` | หัวกะโหลกปักเทียนไข | horror, occult, gothic |
+| 1329 | `pr_ekg_monitor` | เครื่องวัดชีพจรโรงพยาบาล | horror, medical |
+| 1330 | `pr_ekg_flatline` | เครื่องวัดชีพจรเส้นตรงดับ | horror, medical, drama |
+| 1331 | `pr_iv_drip_stand` | เสาน้ำเกลือโรงพยาบาล | horror, medical |
+| 1332 | `pr_voodoo_doll` | ตุ๊กตาวูดูปักเข็มหมุด | horror, occult |
+| 1333 | `pr_thai_krathong` | กระทงใบตองจุดธูปเทียน | horror, thai, ritual |
+| 1334 | `pr_bai_sri_tray` | พานบายศรีเครื่องบูชาไทย | horror, thai, ritual |
+| 1335 | `pr_polaroid_ghost` | ภาพโพลารอยด์ติดวิญญาณ | horror, mystery |
+| 1336 | `pr_cursed_mirror` | กระจกโบราณแตกร้าว | horror, gothic |
+| 1337 | `pr_secret_diary` | สมุดบันทึกต้องสาปติดแม่กุญแจ | mystery, horror |
+| 1338 | `pr_case_dossier` | แฟ้มคดีลับตราประทับแดง | mystery, detective |
+| 1339 | `pr_crt_static` | ทีวีตู้โบราณจอซ่าคลื่นรบกวน | horror, retro |
+| 1340 | `pr_vhs_tape` | ม้วนเทปวิดีโอ VHS ลึกลับ | horror, retro, mystery |
+| 1341 | `pr_cassette_tape` | ตลับเทปคาสเซ็ตต์เสียงปริศนา | horror, retro, mystery |
+| 1342 | `pr_tape_recorder` | เครื่องอัดเสียงรีลทูรีล | mystery, retro |
+| 1343 | `pr_emf_detector` | เครื่องตรวจจับคลื่นผี EMF | horror, modern, mystery |
+| 1344 | `pr_police_radio` | วิทยุตำรวจสายตรวจ | mystery, police |
+| 1345 | `pr_burner_phone` | โทรศัพท์มือถือฝาพับปริศนา | mystery, crime |
+| 1346 | `pr_blood_vial_rack` | ชั้นวางหลอดทดลองตัวอย่างเลือด | horror, medical, lab |
+| 1347 | `pr_defibrillator` | เครื่องกระตุกหัวใจฉุกเฉิน | horror, medical |
+| 1348 | `pr_medical_fridge` | ตู้แช่ตัวอย่างห้องแล็บ | horror, medical, lab |
+| 1349 | `pr_morgue_tray` | ถาดสแตนเลสห้องชันสูตร | horror, medical |
+| 1350 | `pr_surgical_saw` | เลื่อยผ่าตัดขึ้นสนิม | horror, medical |
+| 1351 | `pr_meat_cleaver` | มีดปังตอเขียงเนื้อ | horror, thriller |
+| 1352 | `pr_rusty_crowbar` | ชะแลงเหล็กงัดประตู | horror, mystery, action |
+| 1353 | `pr_bolt_cutters` | คีมตัดเหล็กโซ่ตรวน | mystery, crime |
+| 1354 | `pr_iron_shackles` | โซ่ตรวนเหล็กขังนักโทษ | horror, prison |
+| 1355 | `pr_cursed_musicbox` | กล่องดนตรีโบราณไขลาน | horror, mystery |
+| 1356 | `pr_creepy_chest` | หีบไม้เก่าล็อกโซ่ | horror, mystery |
+| 1357 | `pr_holy_water_bowl` | ขันน้ำมนต์เงินพร้อมหญ้าคา | horror, thai, spiritual |
+| 1358 | `pr_sai_sin_spool` | ม้วนสายสิญจน์สีขาวศักดิ์สิทธิ์ | horror, thai, spiritual |
+| 1359 | `pr_spirit_offering` | ถาดเครื่องเซ่นไหว้ศาล | horror, thai, ritual |
+| 1360 | `pr_thai_talisman_box` | กล่องเก็บผ้ายันต์อาคม | horror, thai, occult |
+| 1361 | `pr_incense_urn` | กระถางธูปทองเหลืองควันฟุ้ง | horror, thai, temple |
+| 1362 | `pr_tarot_deck_box` | สำรับไพ่ทาโรต์ลึกลับ | horror, occult, mystery |
+| 1363 | `pr_ritual_chalice` | จอกเงินพิธีกรรมสีแดง | horror, occult |
+| 1364 | `pr_ritual_dagger` | กริชเงินพิธีกรรมปราบผี | horror, occult |
+| 1365 | `pr_silver_cross` | ไม้กางเขนเงินศักดิ์สิทธิ์ | horror, occult |
+| 1366 | `pr_garlic_braid` | พวงกระเทียมกันแวมไพร์ | horror, vampire |
+| 1367 | `pr_wooden_stake` | ลิ่มไม้ปราบแวมไพร์ | horror, vampire |
+| 1368 | `pr_toxic_barrel` | ถังสารเคมีอันตรายรั่วไหล | horror, scifi, postapoc |
+| 1369 | `pr_gas_canister` | ถังน้ำมันสีแดงอันตราย | horror, thriller |
+| 1370 | `pr_security_badge` | บัตรประจำตัวนักสืบ | mystery, police |
+| 1371 | `pr_ransom_note` | จดหมายเรียกค่าไถ่ตัดแปะ | mystery, crime |
+| 1372 | `pr_fingerprint_kit` | กล่องผงปัดลายนิ้วมือ | mystery, detective |
+| 1373 | `pr_detective_lamp` | โคมไฟตั้งโต๊ะนักสืบสีเขียว | mystery, detective, office |
+| 1374 | `pr_typewriter_noir` | เครื่องพิมพ์ดีดนักสืบยุคเก่า | mystery, retro, office |
+| 1375 | `pr_rotary_phone` | โทรศัพท์หมุนโบราณสีดำ | horror, retro, mystery |
+| 1376 | `pr_red_hotline` | โทรศัพท์สายด่วนสีแดง | mystery, thriller |
+| 1377 | `pr_grandfather_clock_mini` | นาฬิกาตั้งโต๊ะโบราณหยุดเดิน | horror, mystery |
+| 1378 | `pr_brass_key_ring` | พวงกุญแจห้องขังทองเหลือง | mystery, prison |
+| 1379 | `pr_poison_bottle` | ขวดยาพิษหัวกะโหลก | horror, mystery |
+| 1380 | `pr_syringe_kit` | ชุดเข็มฉีดยานิติเวช | horror, medical |
+| 1381 | `pr_body_chalk_tag` | ป้ายเลขจุดเกิดเหตุสีเหลือง | mystery, crime |
+| 1382 | `pr_lantern_cracked` | ตะเกียงเจ้าพายุกระจกร้าว | horror, night |
+| 1383 | `pr_cemetery_shovel` | พลั่วขุดดินเปื้อนโคลน | horror, village |
+| 1384 | `pr_handcuffs_steel` | กุญแจมือเหล็กตำรวจ | mystery, police |
+| 1385 | `pr_police_siren_light` | ไฟไซเรนรถตำรวจหมุนวาบ | mystery, police |
+| 1386 | `pr_night_vision_binoc` | กล้องส่องกลางคืนอินฟราเรด | mystery, action |
+| 1387 | `pr_cursed_doll_box` | กล่องตุ๊กตาโบราณเปิดแง้ม | horror, mystery |
+| 1388 | `pr_spirit_bell` | กระดิ่งทองเหลืองเรียกวิญญาณ | horror, occult |
+| 1389 | `pr_old_ledger` | สมุดบัญชีลับคราบเก่า | mystery, office |
+| 1390 | `pr_black_umbrella` | ร่มดำคันยาววันฝนตก | horror, mystery, noir |
+| 1391 | `pr_detective_briefcase` | กระเป๋าเอกสารนักสืบหนังน้ำตาล | mystery, detective |
+| 1392 | `pr_time_bomb` | ระเบิดเวลาตัวเลขดิจิทัล | mystery, action, thriller |
+| 1393 | `pr_security_cam_prop` | กล้องวงจรปิดติดผนัง | mystery, city, modern |
+| 1394 | `pr_thai_daab` | ดาบไทยโค้งอยุธยา | period, thai, weapon |
+| 1395 | `pr_thai_ngao` | ง้าวศึกโบราณ | period, thai, weapon |
+| 1396 | `pr_kris_dagger` | กริชโบราณลายคด | period, thai, south, weapon |
+| 1397 | `pr_katana_blade` | ดาบคาตานะญี่ปุ่น | period, japan, weapon |
+| 1398 | `pr_medieval_longsword` | ดาบยาวอัศวินยุคกลาง | period, medieval, weapon |
+| 1399 | `pr_viking_battleaxe` | ขวานศึกไวกิ้งสองคม | period, viking, weapon |
+| 1400 | `pr_war_hammer` | ค้อนศึกเหล็กกล้า | period, medieval, weapon |
+| 1401 | `pr_longbow_wood` | คันธนูยาวพร้อมลูกศร | period, medieval, weapon |
+| 1402 | `pr_recurve_bow` | ธนูโค้งมองโกล | period, asia, weapon |
+| 1403 | `pr_kite_shield` | โล่ทรงว่าวอัศวิน | period, medieval, shield |
+| 1404 | `pr_roman_shield` | โล่กองทัพโรมันสีแดงทอง | period, roman, shield |
+| 1405 | `pr_viking_shield` | โล่ไม้ไวกิ้งคาดฟ้า | period, viking, shield |
+| 1406 | `pr_iron_cannon` | ปืนใหญ่โบราณบนล้อไม้ | period, pirate, war |
+| 1407 | `pr_pirate_cutlass` | ดาบโจรสลัดด้ามทอง | period, pirate, weapon |
+| 1408 | `pr_royal_rapier` | ดาบเรเปียร์ทหารเสือ | period, europe, weapon |
+| 1409 | `pr_ranat_ek` | ระนาดเอกดนตรีไทย | period, thai, music |
+| 1410 | `pr_thai_khim` | ขิมไทยเครื่องสายโบราณ | period, thai, music |
+| 1411 | `pr_klong_yao` | กลองยาวไทยพวงมาลัย | period, thai, music |
+| 1412 | `pr_khon_yak_mask` | หัวโขนยักษ์ปิดทอง | period, thai, art |
+| 1413 | `pr_khon_hanuman_mask` | หัวโขนหนุมานสีขาว | period, thai, art |
+| 1414 | `pr_japanese_noh_mask` | หน้ากากละครโนห์ญี่ปุ่น | period, japan, art |
+| 1415 | `pr_benjarong_jar` | โถเบญจรงค์ลายไทย | period, thai, art |
+| 1416 | `pr_celadon_vase` | แจกันสังคโลกสุโขทัย | period, thai, art |
+| 1417 | `pr_ming_vase` | แจกันลายครามราชวงศ์หมิง | period, china, art |
+| 1418 | `pr_greek_amphora` | ไหดินเผากรีกโบราณ | period, greek, art |
+| 1419 | `pr_treasure_chest_gold` | หีบสมบัติโจรสลัดเต็มทอง | period, pirate, fantasy |
+| 1420 | `pr_royal_crown_pillow` | มงกุฎกษัตริย์บนหมอนกำมะหยี่ | period, royal |
+| 1421 | `pr_golden_chalice` | จอกทองคำประดับอัญมณี | period, royal, medieval |
+| 1422 | `pr_brass_astrolabe` | เครื่องวัดดาวแอสโทรแลบ | period, science, sea |
+| 1423 | `pr_brass_compass` | เข็มทิศเดินเรือโบราณ | period, pirate, sea |
+| 1424 | `pr_spyglass_brass` | กล้องส่องทางไกลทองเหลือง | period, pirate, sea |
+| 1425 | `pr_wax_scroll` | ม้วนราชโองการประทับครั่งแดง | period, royal, scholar |
+| 1426 | `pr_khoi_book` | สมุดข่อยพับโบราณไทย | period, thai, scholar |
+| 1427 | `pr_wooden_abacus` | ลูกคิดไม้จีนโบราณ | period, china, shop |
+| 1428 | `pr_tea_pot_clay` | กาน้ำชาดินเผาจีน | period, china, food |
+| 1429 | `pr_japanese_tea_bowl` | ถ้วยชามัทฉะพิธีชงชา | period, japan, food |
+| 1430 | `pr_blacksmith_anvil` | ทั่งตีเหล็กช่างโบราณ | period, medieval, craft |
+| 1431 | `pr_oak_barrel` | ถังไม้โอ๊คหมักไวน์ | period, medieval, pirate |
+| 1432 | `pr_wooden_crate` | ลังไม้สินค้าท่าเรือโบราณ | period, pirate, shop |
+| 1433 | `pr_sand_hourglass` | นาฬิกาทรายกรอบทองเหลือง | period, scholar, magic |
+| 1434 | `pr_steampunk_gearbox` | กล่องเฟืองจักรกลไอน้ำ | period, steampunk |
+| 1435 | `pr_old_gramophone` | เครื่องเล่นแผ่นเสียงปากแตร | period, retro, music |
+| 1436 | `pr_kerosene_lamp` | ตะเกียงน้ำมันทองเหลือง | period, retro, night |
+| 1437 | `pr_quiver_full` | แล่งลูกธนูหนังสะพาย | period, medieval, weapon |
+| 1438 | `pr_war_horn` | แตรเขาสัตว์เป่าศึก | period, viking, music |
+| 1439 | `pr_medieval_lute` | พิณลูทนักกวี | period, medieval, music |
+| 1440 | `pr_pipa_lute` | พิณผีผาจีนโบราณ | period, china, music |
+| 1441 | `pr_taiko_drum` | กลองไทโกะศึกญี่ปุ่น | period, japan, music |
+| 1442 | `pr_paper_fan_red` | พัดจีบโบราณสีแดงทอง | period, china, japan |
+| 1443 | `pr_silk_bolt` | ม้วนผ้าไหมไทยลายทอง | period, thai, merchant |
+| 1444 | `pr_spice_sack` | กระสอบเครื่องเทศเส้นทางสายไหม | period, merchant, desert |
+| 1445 | `pr_stone_tablet_egypt` | ศิลาจารึกอักษรเฮียโรกลิฟิก | period, egypt, ancient |
+| 1446 | `pr_ankh_gold` | สัญลักษณ์อังค์ทองคำอียิปต์ | period, egypt, ancient |
+| 1447 | `pr_canopic_jar` | โถคาโนปิกอียิปต์โบราณ | period, egypt, ancient |
+| 1448 | `pr_jade_seal` | ตราหยกจักรพรรดิ | period, china, royal |
+| 1449 | `pr_roman_laurel` | ช่อมะกอกทองคำโรมัน | period, roman, royal |
+| 1450 | `pr_flintlock_pistol` | ปืนคาบศิลาโจรสลัด | period, pirate, weapon |
+| 1451 | `pr_western_revolver` | ปืนลูกโม่คาวบอย | period, western, weapon |
+| 1452 | `pr_cowboy_saddle` | อานม้าหนังคาวบอย | period, western |
+| 1453 | `pr_gold_nugget_pan` | ถาดร่อนทองคำยุคตื่นทอง | period, western |
+| 1454 | `pr_sheriff_wanted` | ใบประกาศจับคาวบอย | period, western |
+| 1455 | `pr_wooden_bucket_well` | ถังไม้ตักน้ำบ่อโบราณ | period, village |
+| 1456 | `pr_bamboo_fish_trap` | ไซดักปลาไม้ไผ่ไทย | period, thai, village |
+| 1457 | `pr_thai_betel_set` | เชี่ยนหมากทองเหลืองโบราณ | period, thai, elder |
+| 1458 | `pr_brass_bell_temple` | ระฆังทองเหลืองวัดเก่า | period, thai, temple |
+| 1459 | `pr_inkwell_quill` | ขวดหมึกปากกาขนนก | period, scholar, europe |
+| 1460 | `pr_printing_block` | แม่พิมพ์ตัวอักษรไม้โบราณ | period, craft |
+| 1461 | `pr_carriage_lantern` | โคมรถม้าวิกตอเรีย | period, victorian, night |
+| 1462 | `pr_pocket_watch` | นาฬิกาพกทองคำสายโซ่ | period, victorian, mystery |
+| 1463 | `pr_wooden_spinning` | กงปั่นด้ายโบราณ | period, village, craft |
+| 1464 | `pr_royal_umbrella_tier` | ฉัตรทองเก้าชั้นโบราณ | period, thai, royal |
+| 1465 | `pr_monk_alms_bowl` | บาตรพระสีดำพร้อมฝา | period, thai, temple |
+| 1466 | `pr_japanese_sake_set` | ชุดกาสาเกญี่ปุ่น | period, japan, food |
+| 1467 | `pr_brass_scale` | ตาชั่งทองเหลืองสองแขน | period, court, merchant |
+| 1468 | `pr_ship_anchor` | สมอเรือเหล็กขนาดใหญ่ | period, pirate, sea |
+| 1469 | `pr_laser_rifle` | ปืนไรเฟิลเลเซอร์สีฟ้า | scifi, weapon, space |
+| 1470 | `pr_plasma_rifle` | ปืนพลาสมาสีเขียวนีออน | scifi, weapon, cyberpunk |
+| 1471 | `pr_railgun_heavy` | ปืนเรลกันพลังงานสูง | scifi, weapon, space |
+| 1472 | `pr_energy_sword_blue` | ดาบแสงเลเซอร์สีฟ้า | scifi, weapon, space |
+| 1473 | `pr_energy_sword_red` | ดาบแสงเลเซอร์สีแดง | scifi, weapon, villain |
+| 1474 | `pr_energy_sword_green` | ดาบแสงเลเซอร์สีเขียว | scifi, weapon |
+| 1475 | `pr_gravity_hammer` | ค้อนแรงโน้มถ่วงไซไฟ | scifi, weapon |
+| 1476 | `pr_energy_shield` | โล่พลังงานพลาสมา | scifi, shield, space |
+| 1477 | `pr_holo_projector` | เครื่องฉายโฮโลแกรม 3 มิติ | scifi, tech, space |
+| 1478 | `pr_holo_starmap` | แผนที่ดาวโฮโลแกรมสีทอง | scifi, space |
+| 1479 | `pr_cryo_pod_blue` | แคปซูลแช่แข็งอวกาศ | scifi, space, lab |
+| 1480 | `pr_bio_chamber` | หลอดเพาะเลี้ยงชีวภาพสีเขียว | scifi, lab, horror |
+| 1481 | `pr_fusion_core` | แกนเตาปฏิกรณ์ฟิวชัน | scifi, space, tech |
+| 1482 | `pr_cyberdeck` | ไซเบอร์เด็คเครื่องเจาะระบบ | scifi, cyberpunk, tech |
+| 1483 | `pr_antimatter_cell` | หลอดบรรจุปฏิสสารสีม่วง | scifi, space, lab |
+| 1484 | `pr_warp_coil` | ขดลวดเครื่องวาร์ปอวกาศ | scifi, space, tech |
+| 1485 | `pr_nano_medkit` | กล่องยานาโนรักษาทันที | scifi, medical |
+| 1486 | `pr_alien_cube` | ลูกบาศก์อารยธรรมต่างดาว | scifi, alien, mystery |
+| 1487 | `pr_data_crystal` | ผลึกบันทึกข้อมูลควอนตัม | scifi, space, tech |
+| 1488 | `pr_jetpack_unit` | เครื่องไอพ่นเจ็ตแพ็กตั้งพื้น | scifi, space, action |
+| 1489 | `pr_space_helmet_prop` | หมวกนักบินอวกาศวางตั้ง | scifi, space |
+| 1490 | `pr_cyber_terminal` | จอควบคุมสถานีอวกาศ | scifi, space, lab |
+| 1491 | `pr_dna_tube` | หลอดเกลียวดีเอ็นเอเรืองแสง | scifi, lab |
+| 1492 | `pr_teleport_pad` | แท่นวาร์ปเทเลพอร์ต | scifi, space, tech |
+| 1493 | `pr_emp_grenade` | ระเบิดแม่เหล็กไฟฟ้า EMP | scifi, weapon, cyberpunk |
+| 1494 | `pr_cyber_visor_prop` | แว่นไวเซอร์ไซเบอร์พังก์ | scifi, cyberpunk |
+| 1495 | `pr_neon_vending` | ตู้กดเครื่องดื่มไซเบอร์พังก์ | scifi, cyberpunk, city |
+| 1496 | `pr_solar_cell_pack` | แบตเตอรี่พลังงานสุริยะ | scifi, tech |
+| 1497 | `pr_bot_charging_dock` | แท่นชาร์จหุ่นยนต์ | scifi, robot, tech |
+| 1498 | `pr_hover_board` | โฮเวอร์บอร์ดลอยตัวนีออน | scifi, cyberpunk, sport |
+| 1499 | `pr_fire_staff` | คทาเวทมนตร์อัคคี | fantasy, magic, weapon |
+| 1500 | `pr_ice_staff` | คทาผลึกน้ำแข็งนิรันดร์ | fantasy, magic, weapon |
+| 1501 | `pr_nature_staff` | คทาไม้ดรูอิดมรกต | fantasy, magic, nature |
+| 1502 | `pr_dark_staff` | คทาเนโครแมนเซอร์สีม่วง | fantasy, magic, villain |
+| 1503 | `pr_holy_staff` | คทานักบวชแสงศักดิ์สิทธิ์ | fantasy, magic, healer |
+| 1504 | `pr_fairy_wand` | ไม้กายสิทธิ์นางฟ้าดาวทอง | fantasy, magic, cute |
+| 1505 | `pr_grimoire_fire` | คัมภีร์เวทมนตร์อัคคี | fantasy, magic, book |
+| 1506 | `pr_grimoire_ice` | คัมภีร์เวทมนตร์เหมันต์ | fantasy, magic, book |
+| 1507 | `pr_grimoire_arcane` | คัมภีร์อักขระโบราณสีม่วง | fantasy, magic, book |
+| 1508 | `pr_grimoire_nature` | คัมภีร์สมุนไพรวิเศษ | fantasy, magic, nature |
+| 1509 | `pr_health_potion` | ขวดยาฟื้นพลังชีวิตสีแดง | fantasy, magic, potion |
+| 1510 | `pr_mana_potion` | ขวดยาฟื้นมานาสีฟ้า | fantasy, magic, potion |
+| 1511 | `pr_stamina_potion` | ขวดยาเพิ่มความเร็วสีเขียว | fantasy, magic, potion |
+| 1512 | `pr_gold_elixir` | น้ำอมฤตสีทองหายาก | fantasy, magic, potion |
+| 1513 | `pr_love_potion` | ยาเสน่ห์สีชมพูระยิบ | fantasy, magic, potion |
+| 1514 | `pr_witch_cauldron` | หม้อต้มยาแม่มดเดือดปุดๆ | fantasy, magic, horror |
+| 1515 | `pr_alchemy_pot_purple` | หม้อปรุงยาเวทมนตร์สีม่วง | fantasy, magic |
+| 1516 | `pr_dragon_egg_red` | ไข่มังกรไฟเกล็ดแดง | fantasy, dragon |
+| 1517 | `pr_dragon_egg_blue` | ไข่มังกรน้ำแข็งเกล็ดฟ้า | fantasy, dragon, ice |
+| 1518 | `pr_dragon_egg_gold` | ไข่มังกรทองคำในตำนาน | fantasy, dragon |
+| 1519 | `pr_excalibur_sword` | ดาบศักดิ์สิทธิ์เอ็กซ์คาลิเบอร์ | fantasy, weapon, hero |
+| 1520 | `pr_demon_greatsword` | ดาบใหญ่ปีศาจเปลวแดง | fantasy, weapon, villain |
+| 1521 | `pr_frost_blade` | ดาบเหมันต์น้ำแข็ง | fantasy, weapon, ice |
+| 1522 | `pr_elven_bow` | คันธนูเอลฟ์สีทอง | fantasy, weapon, elf |
+| 1523 | `pr_paladin_shield` | โล่พาลาดินแสงสวรรค์ | fantasy, shield, hero |
+| 1524 | `pr_dragon_shield` | โล่เกล็ดมังกรแดง | fantasy, shield, dragon |
+| 1525 | `pr_magic_lantern` | ตะเกียงภูตแสงวิเศษ | fantasy, magic, night |
+| 1526 | `pr_rune_tablet` | แผ่นศิลาอักขระเวทมนตร์ | fantasy, magic, ancient |
+| 1527 | `pr_genie_lamp` | ตะเกียงวิเศษจินนี่สีทอง | fantasy, magic, desert |
+| 1528 | `pr_elven_harp` | พิณทองคำเอลฟ์ | fantasy, music, elf |
+| 1529 | `pr_crystal_crown` | มงกุฎคริสตัลราชินี | fantasy, royal, magic |
+| 1530 | `pr_cursed_ring_pedestal` | แหวนต้องคำสาปบนแท่น | fantasy, magic, villain |
+| 1531 | `pr_phoenix_feather_jar` | โหลเก็บขนนกฟีนิกซ์ | fantasy, magic, fire |
+| 1532 | `pr_magic_carpet_roll` | พรมวิเศษม้วนลายทอง | fantasy, magic, desert |
+| 1533 | `pr_dwarven_axe` | ขวานคนแคระสลักรูน | fantasy, weapon, dwarf |
+| 1534 | `pr_mana_crystal_orb` | ลูกแก้วมานาบริสุทธิ์ | fantasy, magic |
+| 1535 | `pr_mystic_compass` | เข็มทิศชี้ทางเวทมนตร์ | fantasy, adventure |
+| 1536 | `pr_golden_key_big` | กุญแจทองคำเปิดประตูดันเจี้ยน | fantasy, adventure |
+| 1537 | `pr_portal_crystal` | แท่นคริสตัลเปิดประตูมิติ | fantasy, scifi, magic |
+| 1538 | `pr_magic_chest_blue` | หีบสมบัติเวทมนตร์สีคราม | fantasy, magic |
+| 1539 | `pr_star_globe` | ลูกโลกแผนที่กาแล็กซี | fantasy, scifi, space |
+| 1540 | `pr_thunder_hammer` | ค้อนสายฟ้าเทพเจ้า | fantasy, weapon, lightning |
+| 1541 | `pr_enchanted_flute` | ขลุ่ยวิเศษสะกดสัตว์ | fantasy, music, magic |
+| 1542 | `pr_spell_scroll_glow` | ม้วนคาถาเวทมนตร์เรืองแสง | fantasy, magic |
+| 1543 | `pr_soul_lantern` | ตะเกียงดักวิญญาณสีเขียว | fantasy, horror, magic |
 
-## scenery (1200)
+## scenery (1500)
 
 ![scenery_1.png](scenery_1.png)
 ![scenery_2.png](scenery_2.png)
@@ -5162,6 +6462,18 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![scenery_46.png](scenery_46.png)
 ![scenery_47.png](scenery_47.png)
 ![scenery_48.png](scenery_48.png)
+![scenery_49.png](scenery_49.png)
+![scenery_50.png](scenery_50.png)
+![scenery_51.png](scenery_51.png)
+![scenery_52.png](scenery_52.png)
+![scenery_53.png](scenery_53.png)
+![scenery_54.png](scenery_54.png)
+![scenery_55.png](scenery_55.png)
+![scenery_56.png](scenery_56.png)
+![scenery_57.png](scenery_57.png)
+![scenery_58.png](scenery_58.png)
+![scenery_59.png](scenery_59.png)
+![scenery_60.png](scenery_60.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -6365,8 +7677,308 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1198 | `setpiece_dream_path_cairns_balanced` | หลักหินทางฝัน — จัดสมดุล | wayfinding, dream_path_cairns, balanced, หลักหิน |
 | 1199 | `setpiece_dream_path_cairns_flagged` | หลักหินทางฝัน — ปักธง | wayfinding, dream_path_cairns, flagged, หลักหิน |
 | 1200 | `setpiece_dream_path_cairns_completed` | หลักหินทางฝัน — เสร็จสมบูรณ์ | wayfinding, dream_path_cairns, completed, หลักหิน |
+| 1201 | `sc_bts_viaduct` | ตอม่อและรางรถไฟฟ้า BTS | modern, thai, city |
+| 1202 | `sc_spirit_house_grand` | ศาลพระภูมิทรงไทยใหญ่ | modern, thai, spiritual |
+| 1203 | `sc_spirit_house_red` | ศาลเจ้าที่ตี่จู่เอี๊ยะแดงทอง | modern, thai, chinese |
+| 1204 | `sc_ferris_wheel` | ชิงช้าสวรรค์งานวัดหมุนได้ | modern, thai, festival |
+| 1205 | `sc_ferris_neon` | ชิงช้าสวรรค์นีออนริมแม่น้ำ | modern, city, night |
+| 1206 | `sc_cafe_storefront` | หน้าร้านคาเฟ่มินิมอลกันสาด | modern, cafe, city |
+| 1207 | `sc_conv_storefront` | หน้าร้านสะดวกซื้อ 24 ชม. | modern, thai, city |
+| 1208 | `sc_ramen_shopfront` | หน้าร้านราเมนญี่ปุ่นโคมแดง | modern, japan, food |
+| 1209 | `sc_arcade_storefront` | หน้าร้านเกมอาเขตไฟนีออน | modern, city, gamer |
+| 1210 | `sc_bakery_facade` | หน้าร้านเบเกอรี่กันสาดชมพู | modern, cafe, shop |
+| 1211 | `sc_laundromat_front` | หน้าร้านซักผ้าหยอดเหรียญ | modern, city, shop |
+| 1212 | `sc_pharmacy_front` | หน้าร้านขายยาป้ายไฟเขียว | modern, city, medical |
+| 1213 | `sc_glass_skyscraper` | ตึกระฟ้ากระจกใจกลางเมือง | modern, city |
+| 1214 | `sc_office_tower_grey` | อาคารสำนักงานสูงสีเทา | modern, city, office |
+| 1215 | `sc_condo_highrise` | คอนโดมิเนียมสูงสีครีม | modern, city, home |
+| 1216 | `sc_tower_crane` | เครนก่อสร้างตึกสูงสีเหลือง | modern, city, work |
+| 1217 | `sc_harbor_crane` | เครนยกตู้คอนเทนเนอร์ท่าเรือ | modern, port, work |
+| 1218 | `sc_wind_turbine` | กังหันลมผลิตไฟฟ้าสีขาว | modern, nature, energy |
+| 1219 | `sc_lighthouse_red` | ประภาคารริมทะเลแถบแดงขาว | modern, sea |
+| 1220 | `sc_clock_tower_city` | หอนาฬิกากลางเมือง | modern, thai, city |
+| 1221 | `sc_radio_tower` | เสาสัญญาณวิทยุและโทรทัศน์ | modern, city, tech |
+| 1222 | `sc_airport_control` | หอบังคับการบินสนามบิน | modern, travel, city |
+| 1223 | `sc_plaza_fountain` | น้ำพุกลางลานสาธารณะ | modern, city, park |
+| 1224 | `sc_overpass_arch` | สะพานลอยคนข้ามเมือง | modern, thai, city |
+| 1225 | `sc_highway_gantry` | ป้ายโครงเหล็กทางด่วนสีเขียว | modern, city, road |
+| 1226 | `sc_park_gate` | ซุ้มประตูสวนสาธารณะ | modern, park |
+| 1227 | `sc_school_gate_modern` | ประตูรั้วโรงเรียนมัธยม | modern, thai, school |
+| 1228 | `sc_stadium_dome` | โดมสนามกีฬาขนาดใหญ่ | modern, sport, city |
+| 1229 | `sc_planetarium_dome` | ท้องฟ้าจำลองโดมขาว | modern, science, city |
+| 1230 | `sc_greenhouse_glass` | เรือนกระจกสวนพฤกษศาสตร์ | modern, nature, park |
+| 1231 | `sc_temple_fair_booth` | ซุ้มปาโป่งงานวัดสีสด | modern, thai, festival |
+| 1232 | `sc_food_truck_stall` | ซุ้มฟู้ดทรักตลาดนัด | modern, food, market |
+| 1233 | `sc_coffee_kiosk` | ซุ้มกาแฟริมทางไม้ | modern, cafe, street |
+| 1234 | `sc_barber_shopfront` | หน้าร้านตัดผมบาร์เบอร์ | modern, city, shop |
+| 1235 | `sc_pet_shop_front` | หน้าร้านขายอุปกรณ์สัตว์เลี้ยง | modern, city, animal |
+| 1236 | `sc_bookstore_front` | หน้าร้านหนังสืออิสระ | modern, city, book |
+| 1237 | `sc_police_box` | ป้อมตำรวจจราจรสี่แยก | modern, thai, police |
+| 1238 | `sc_guard_booth` | ป้อมยามหมู่บ้านจัดสรร | modern, city, home |
+| 1239 | `sc_bus_shelter_mod` | ป้ายรถเมล์หลังคาโค้ง | modern, city, transport |
+| 1240 | `sc_gas_canopy` | หลังคาปั๊มน้ำมันทันสมัย | modern, road, city |
+| 1241 | `sc_billboard_frame` | ป้ายบิลบอร์ดขนาดใหญ่ริมทางด่วน | modern, city, road |
+| 1242 | `sc_container_stack` | กองตู้คอนเทนเนอร์สีฟ้าแดง | modern, port, city |
+| 1243 | `sc_factory_modern` | อาคารโรงงานอุตสาหกรรมหลังคาฟันเลื่อย | modern, work, city |
+| 1244 | `sc_hospital_modern` | อาคารโรงพยาบาลทันสมัยกากบาทแดง | modern, medical, city |
+| 1245 | `sc_hotel_luxury` | โรงแรมหรูริมแม่น้ำเจ้าพระยา | modern, travel, city |
+| 1246 | `sc_mall_entrance` | ทางเข้าห้างสรรพสินค้ากระจกใหญ่ | modern, city, shop |
+| 1247 | `sc_cinema_marquee` | หน้าโรงภาพยนตร์ป้ายไฟนีออน | modern, city, media |
+| 1248 | `sc_concert_stage` | เวทีคอนเสิร์ตกลางแจ้งโครงเหล็ก | modern, music, festival |
+| 1249 | `sc_basketball_court` | แป้นบาสเกตบอลลานกีฬา | modern, sport, park |
+| 1250 | `sc_beach_lifeguard_t` | หอไลฟ์การ์ดไม้ริมชายหาด | modern, beach, sea |
+| 1251 | `sc_cruise_ship` | เรือสำราญขนาดใหญ่สีขาว | modern, sea, travel |
+| 1252 | `sc_cargo_ship` | เรือบรรทุกสินค้าเดินสมุทร | modern, sea, port |
+| 1253 | `sc_yacht_white` | เรือยอชต์หรูใบขาว | modern, sea, rich |
+| 1254 | `sc_camping_cabin` | บ้านพักรีสอร์ตไม้สามเหลี่ยม | modern, nature, travel |
+| 1255 | `sc_pool_villa` | พูลวิลล่าโมเดิร์นสีขาว | modern, rich, travel |
+| 1256 | `sc_train_station_mod` | อาคารสถานีรถไฟชานเมือง | modern, thai, transport |
+| 1257 | `sc_solar_station` | สถานีชาร์จรถไฟฟ้า EV | modern, city, tech |
+| 1258 | `sc_water_tower_mod` | หอถังน้ำประปาทรงแชมเปญ | modern, thai, village |
+| 1259 | `sc_suspension_bridge` | เสาสะพานแขวนพระรามแปด | modern, thai, city |
+| 1260 | `sc_park_gazebo` | ศาลาหกเหลี่ยมกลางสวน | modern, park |
+| 1261 | `sc_suburban_house` | บ้านเดี่ยวสองชั้นชานเมือง | modern, home |
+| 1262 | `sc_townhouse_row` | ทาวน์เฮาส์สีพาสเทล | modern, thai, home |
+| 1263 | `sc_dorm_building` | ตึกหอพักนักศึกษา | modern, school, home |
+| 1264 | `sc_university_hall` | หอประชุมมหาวิทยาลัย | modern, school, thai |
+| 1265 | `sc_fire_station` | สถานีดับเพลิงประตูแดง | modern, rescue, city |
+| 1266 | `sc_post_office_thai` | ที่ทำการไปรษณีย์ไทย | modern, thai, city |
+| 1267 | `sc_bank_branch` | อาคารธนาคารเสาใหญ่ | modern, city, bank |
+| 1268 | `sc_court_house` | อาคารศาลยุติธรรม | modern, court, city |
+| 1269 | `sc_zoo_entrance` | ซุ้มประตูสวนสัตว์ | modern, park, animal |
+| 1270 | `sc_pier_pavilion` | ศาลาท่าน้ำเรือด่วนเจ้าพระยา | modern, thai, river |
+| 1271 | `sc_temple_bell_stand` | หอระฆังวัดสมัยใหม่ | modern, thai, temple |
+| 1272 | `sc_monument_arch` | ซุ้มประตูชัยกลางวงเวียน | modern, city |
+| 1273 | `sc_skywalk_glass` | ทางเชื่อมสกายวอล์กกระจก | modern, thai, city |
+| 1274 | `sc_skateboard_park` | แรมป์สเกตบอร์ดคอนกรีต | modern, sport, city |
+| 1275 | `sc_rooftop_helipad` | ลานจอดเฮลิคอปเตอร์ดาดฟ้า | modern, city, rescue |
+| 1276 | `sc_haunted_mansion` | คฤหาสน์ผีสิงวิกตอเรียร้าง | horror, gothic |
+| 1277 | `sc_gothic_belltower` | หอระฆังโกธิกเก่าคร่ำคร่า | horror, gothic |
+| 1278 | `sc_cemetery_iron_gate` | ประตูเหล็กดัดสุสานร้าง | horror, cemetery |
+| 1279 | `sc_stone_mausoleum` | สุสานหินอ่อนตระกูลเก่า | horror, cemetery |
+| 1280 | `sc_thai_meru` | เมรุเผาศพปล่องสูงวัดเก่า | horror, thai, temple |
+| 1281 | `sc_abandoned_hospital` | ตึกโรงพยาบาลร้างหน้าต่างแตก | horror, medical |
+| 1282 | `sc_asylum_gate` | ประตูรั้วโรงพยาบาลบ้าร้าง | horror, asylum |
+| 1283 | `sc_dead_gnarled_oak` | ต้นไม้ตายซากกิ่งหงิกงอ | horror, forest, night |
+| 1284 | `sc_dead_willow` | ต้นหลิวตายซากริมบึง | horror, forest, night |
+| 1285 | `sc_cursed_well_roof` | บ่อน้ำร้างต้องสาปมีหลังคา | horror, village, japan |
+| 1286 | `sc_ruined_shrine` | ศาลเจ้าร้างปกคลุมเถาวัลย์ | horror, thai, ruins |
+| 1287 | `sc_shipwreck_hull` | ซากเรืออับปางผุพัง | horror, sea, ruins |
+| 1288 | `sc_ghost_galleon` | เรือผีสิงใบเรือขาดวิ่น | horror, sea, ghost |
+| 1289 | `sc_creepy_ferris` | ชิงช้าสวรรค์สวนสนุกร้างขึ้นสนิม | horror, ruins |
+| 1290 | `sc_abandoned_school` | อาคารเรียนร้างกลางดึก | horror, school |
+| 1291 | `sc_burned_house` | โครงบ้านถูกไฟไหม้ดำเป็นตอตะโก | horror, ruins |
+| 1292 | `sc_boarded_cabin` | กระท่อมกลางป่าตอกไม้ปิดหน้าต่าง | horror, forest |
+| 1293 | `sc_catacomb_arch` | ซุ้มอุโมงค์สุสานใต้ดิน | horror, dungeon |
+| 1294 | `sc_skull_altar` | แท่นบูชาหัวกะโหลกกลางป่า | horror, occult |
+| 1295 | `sc_cursed_monolith` | แท่งหินอาคมเรืองแสงเขียว | horror, occult |
+| 1296 | `sc_broken_lighthouse` | ประภาคารร้างมืดมิด | horror, sea, ruins |
+| 1297 | `sc_prison_tower` | หอคอยผู้คุมเรือนจำเก่า | horror, prison |
+| 1298 | `sc_creepy_circus` | เต็นท์ละครสัตว์ร้างสยอง | horror, circus |
+| 1299 | `sc_blood_fountain` | น้ำพุหินเก่าในคฤหาสน์ร้าง | horror, gothic |
+| 1300 | `sc_gothic_castle` | ปราสาทแวมไพร์ยอดแหลม | horror, vampire, gothic |
+| 1301 | `sc_ruined_abbey` | โบสถ์ร้างกลางหมอก | horror, gothic, ruins |
+| 1302 | `sc_dark_torii` | เสาโทริอิผุพังกลางป่ามืด | horror, japan |
+| 1303 | `sc_haunted_pagoda` | เจดีย์ร้างกลางคืนหมอกลง | horror, asia, ruins |
+| 1304 | `sc_rusty_factory` | โรงงานร้างปล่องควันผุ | horror, city, ruins |
+| 1305 | `sc_abandoned_hotel` | โรงแรมร้างไฟติดห้องเดียว | horror, city, mystery |
+| 1306 | `sc_old_mortuary` | อาคารเก็บศพโรงพยาบาลเก่า | horror, medical |
+| 1307 | `sc_crime_motel` | โมเต็ลริมทางป้ายไฟกะพริบ | horror, mystery, road |
+| 1308 | `sc_noir_diner` | ร้านอาหารกลางคืนยุค 50 | mystery, retro, noir |
+| 1309 | `sc_pawn_shop_dark` | โรงรับจำนำเก่าในตรอกมืด | mystery, city |
+| 1310 | `sc_antique_facade` | หน้าร้านขายของเก่าต้องสาป | horror, mystery, shop |
+| 1311 | `sc_broken_windmill` | กังหันลมร้างใบพัดหัก | horror, village, ruins |
+| 1312 | `sc_swamp_shack` | กระท่อมแม่มดกลางบึงมืด | horror, forest, occult |
+| 1313 | `sc_bunker_entrance` | ประตูหลุมหลบภัยใต้ดินสนิมเขรอะ | horror, postapoc |
+| 1314 | `sc_quarantine_gate` | ด่านกักกันเขตกักโรค | horror, postapoc |
+| 1315 | `sc_foggy_bridge` | สะพานหินเก่ากลางหมอก | horror, village |
+| 1316 | `sc_cursed_portal` | ประตูมิติต้องคำสาปสีแดง | horror, occult |
+| 1317 | `sc_ghost_tree_banyan` | ต้นไทรใหญ่ผูกผ้าเจ็ดสีกลางคืน | horror, thai, forest |
+| 1318 | `sc_takhian_tree` | ต้นตะเคียนยักษ์เรืองแสงทอง | horror, thai, forest |
+| 1319 | `sc_dead_pine_cluster` | ดงสนตายซากกลางหิมะ | horror, forest, ice |
+| 1320 | `sc_blood_moon_pillar` | เสาหินพิธีกรรมคืนจันทร์สีเลือด | horror, occult |
+| 1321 | `sc_gallows_frame` | โครงไม้แขวนโบราณร้าง | horror, historical |
+| 1322 | `sc_broken_statue_ped` | แท่นรูปปั้นหินแตกร้าว | horror, ruins |
+| 1323 | `sc_cursed_clocktower` | หอนาฬิกาตายเที่ยงคืน | horror, gothic |
+| 1324 | `sc_crypt_entrance` | ทางลงห้องเก็บโลงใต้ดิน | horror, cemetery |
+| 1325 | `sc_witch_hut_legs` | กระท่อมแม่มดในตำนาน | horror, fantasy |
+| 1326 | `sc_dark_well_portal` | บ่อน้ำมืดมีแสงวิญญาณพุ่งขึ้น | horror, ghost |
+| 1327 | `sc_abandoned_gas_st` | ปั๊มน้ำมันร้างกลางทางเปลี่ยว | horror, road |
+| 1328 | `sc_rusty_train_bridge` | สะพานรถไฟเหล็กขึ้นสนิม | horror, ruins |
+| 1329 | `sc_derelict_cinema` | โรงหนังร้างป้ายพัง | horror, city, ruins |
+| 1330 | `sc_cursed_thai_house` | เรือนไทยร้างมืดทะมึน | horror, thai |
+| 1331 | `sc_ruined_chedi` | เจดีย์เก่าปรักหักพัง | horror, thai, ruins |
+| 1332 | `sc_shadow_obelisk` | เสาโอเบลิสก์แห่งเงามืด | horror, occult |
+| 1333 | `sc_mine_entrance` | ปากอุโมงค์เหมืองร้างค้ำไม้ | horror, mystery |
+| 1334 | `sc_fog_pier_ruin` | ซุ้มท่าเรือร้างกลางหมอก | horror, sea |
+| 1335 | `sc_black_forest_arch` | ซุ้มกิ่งไม้ดำทางเข้าป่าต้องห้าม | horror, forest |
+| 1336 | `sc_asylum_ward_wall` | ผนังห้องขังบุนวมเก่า | horror, asylum |
+| 1337 | `sc_detective_apt` | ตึกอพาร์ตเมนต์นัวร์บันไดหนีไฟ | mystery, noir, city |
+| 1338 | `sc_police_hq_old` | อาคารสถานีตำรวจเก่า | mystery, police |
+| 1339 | `sc_prison_block` | เรือนจำกำแพงสูงลวดหนาม | mystery, prison |
+| 1340 | `sc_clock_gears_giant` | เฟืองนาฬิกายักษ์ในหอคอย | horror, mystery, steampunk |
+| 1341 | `sc_sunken_submarine` | ซากเรือดำน้ำเก่าเกยตื้น | horror, sea, mystery |
+| 1342 | `sc_bone_rib_arch` | ซุ้มซี่โครงยักษ์กลางทะเลทราย | horror, fantasy |
+| 1343 | `sc_spider_nest_tree` | ต้นไม้ปกคลุมใยแมงมุมยักษ์ | horror, forest |
+| 1344 | `sc_cursed_dollhouse` | บ้านตุ๊กตาโบราณขนาดยักษ์ | horror, mystery |
+| 1345 | `sc_fog_monolith` | แท่งหินปริศนากลางหมอก | horror, mystery |
+| 1346 | `sc_ghost_carousel` | ม้าหมุนสวนสนุกร้าง | horror, ruins |
+| 1347 | `sc_haunted_well_thai` | บ่อน้ำบาดาลร้างหลังบ้าน | horror, thai, village |
+| 1348 | `sc_cursed_mirror_gate` | ซุ้มกระจกมิติสยองขวัญ | horror, mystery |
+| 1349 | `sc_abandoned_church` | โบสถ์ไม้ร้างหอคอยเอียง | horror, village |
+| 1350 | `sc_nightmare_spire` | หอคอยฝันร้ายสีดำม่วง | horror, fantasy |
+| 1351 | `sc_ayutthaya_prang` | พระปรางค์วัดชัยวัฒนารามอยุธยา | period, thai, temple |
+| 1352 | `sc_sukhothai_stupa` | เจดีย์ทรงพุ่มข้าวบิณฑ์สุโขทัย | period, thai, temple |
+| 1353 | `sc_lanna_viharn` | วิหารไม้ล้านนาช่อฟ้าทอง | period, thai, lanna |
+| 1354 | `sc_grand_palace_hall` | พระที่นั่งไทยหลังคาสีส้มเขียว | period, thai, royal |
+| 1355 | `sc_thai_city_gate` | กำแพงเมืองและประตูชัยอยุธยา | period, thai, war |
+| 1356 | `sc_royal_barge` | เรือพระที่นั่งสุพรรณหงส์ | period, thai, royal |
+| 1357 | `sc_thai_junk_ship` | เรือสำเภาค้าขายอยุธยา | period, thai, china |
+| 1358 | `sc_japan_torii_red` | เสาโทริอิศาลเจ้าสีแดงสด | period, japan, temple |
+| 1359 | `sc_japan_pagoda_5` | เจดีย์ห้าชั้นญี่ปุ่น | period, japan, temple |
+| 1360 | `sc_samurai_castle` | ปราสาทซามูไรฮิเมจิสีขาว | period, japan, castle |
+| 1361 | `sc_edo_inn` | โรงเตี๊ยมไม้ยุคเอโดะ | period, japan, town |
+| 1362 | `sc_china_paifang` | ซุ้มประตูจีนไป๋ฟางแดงทอง | period, china |
+| 1363 | `sc_china_pavilion` | ศาลาเก๋งจีนหลังคาโค้ง | period, china, royal |
+| 1364 | `sc_great_wall_tower` | ป้อมกำแพงเมืองจีน | period, china, war |
+| 1365 | `sc_medieval_castle` | ปราสาทหินยุคกลางหอคอยคู่ | period, medieval, royal |
+| 1366 | `sc_fortress_red` | ป้อมปราการอัศวินหลังคาแดง | period, medieval, war |
+| 1367 | `sc_dutch_windmill` | กังหันลมไม้ยุโรปหมุนได้ | period, europe, village |
+| 1368 | `sc_stone_windmill` | โรงสีลมหินชนบท | period, medieval, village |
+| 1369 | `sc_medieval_tavern` | โรงเตี๊ยมไม้ยุคกลาง | period, medieval, town |
+| 1370 | `sc_blacksmith_smithy` | โรงตีเหล็กช่างดาบ | period, medieval, craft |
+| 1371 | `sc_viking_longhouse` | บ้านยาวไม้ไวกิ้ง | period, viking |
+| 1372 | `sc_viking_longship` | เรือรบหัวมังกรไวกิ้ง | period, viking, sea |
+| 1373 | `sc_greek_parthenon` | วิหารพาร์เธนอนหินอ่อนกรีก | period, greek, ancient |
+| 1374 | `sc_roman_colosseum` | โคลอสเซียมสนามประลองโรมัน | period, roman, ancient |
+| 1375 | `sc_roman_aqueduct` | สะพานส่งน้ำหินโรมัน | period, roman, ancient |
+| 1376 | `sc_egypt_pyramid` | มหาพีระมิดกีซาอียิปต์ | period, egypt, desert |
+| 1377 | `sc_mayan_pyramid` | พีระมิดขั้นบันไดมายา | period, ancient, forest |
+| 1378 | `sc_egypt_obelisk` | เสาโอเบลิสก์จารึกฟาโรห์ | period, egypt, ancient |
+| 1379 | `sc_stonehenge` | สโตนเฮนจ์แท่งหินโบราณ | period, ancient, mystery |
+| 1380 | `sc_pirate_galleon` | เรือใบโจรสลัดสามเสากระโดง | period, pirate, sea |
+| 1381 | `sc_navy_frigate` | เรือรบราชนาวีใบขาว | period, pirate, sea |
+| 1382 | `sc_western_saloon` | ซาลูนคาวบอยตะวันตก | period, western, town |
+| 1383 | `sc_sheriff_office` | สำนักงานนายอำเภอตะวันตก | period, western, town |
+| 1384 | `sc_western_watertower` | หอถังน้ำไม้เมืองคาวบอย | period, western |
+| 1385 | `sc_victorian_clock` | หอนาฬิกาบิ๊กเบนวิกตอเรีย | period, victorian, europe |
+| 1386 | `sc_victorian_station` | สถานีรถไฟไอน้ำหลังคาโค้ง | period, victorian, retro |
+| 1387 | `sc_steampunk_tower` | หอคอยไอน้ำสตีมพังก์ | period, steampunk |
+| 1388 | `sc_steampunk_mill` | โรงงานเฟืองจักรกลไอน้ำ | period, steampunk |
+| 1389 | `sc_arabian_palace` | พระราชวังอาหรับโดมทอง | period, desert, royal |
+| 1390 | `sc_taj_dome` | อาคารหินอ่อนโดมขาวอินเดีย | period, royal, asia |
+| 1391 | `sc_desert_tent` | กระโจมผ้าคาราวานทะเลทราย | period, desert |
+| 1392 | `sc_watchtower_wood` | หอคอยไม้เฝ้าระวังข้าศึก | period, thai, war |
+| 1393 | `sc_stone_watchtower` | หอคอยหินสังเกตการณ์ | period, medieval, war |
+| 1394 | `sc_covered_bridge` | สะพานไม้มีหลังคายุคเก่า | period, village |
+| 1395 | `sc_stone_well_pub` | บ่อน้ำหินกลางหมู่บ้านยุคกลาง | period, medieval, village |
+| 1396 | `sc_royal_fountain` | น้ำพุสวนพระราชวังยุโรป | period, royal, europe |
+| 1397 | `sc_bamboo_teahouse` | เรือนน้ำชาไม้ไผ่ริมสระ | period, china, japan |
+| 1398 | `sc_korean_hanok` | เรือนฮันอกเกาหลีโบราณ | period, korea |
+| 1399 | `sc_khmer_sanctuary` | ปราสาทหินขอมโบราณ | period, thai, ancient |
+| 1400 | `sc_thai_floating_shop` | เรือนแพค้าขายตลาดน้ำโบราณ | period, thai, river |
+| 1401 | `sc_wooden_dock_arch` | ซุ้มท่าเรือค้าขายโบราณ | period, pirate, sea |
+| 1402 | `sc_roman_arch` | ประตูชัยโรมันหินอ่อน | period, roman |
+| 1403 | `sc_medieval_market` | ซุ้มแผงผ้าตลาดยุคกลาง | period, medieval, market |
+| 1404 | `sc_old_apothecary` | ร้านปรุงยาสมุนไพรโบราณ | period, medieval, shop |
+| 1405 | `sc_sakura_tree_old` | ต้นซากุระบานสะพรั่ง | period, japan, nature |
+| 1406 | `sc_maple_tree_red` | ต้นเมเปิลใบแดงฤดูใบไม้ร่วง | period, japan, nature |
+| 1407 | `sc_ginkgo_tree_gold` | ต้นแปะก๊วยสีทองอร่าม | period, asia, nature |
+| 1408 | `sc_banyan_sacred` | ต้นโพธิ์ทองวัดโบราณ | period, thai, temple |
+| 1409 | `sc_stone_lantern_jp` | โคมหินโทโรศาลเจ้าญี่ปุ่น | period, japan |
+| 1410 | `sc_bell_tower_cn` | หอกลองและหอระฆังจีน | period, china |
+| 1411 | `sc_thai_sala_gold` | ศาลาการเปรียญหลังคาทอง | period, thai, temple |
+| 1412 | `sc_cathedral_gothic` | มหาวิหารโกธิกหน้าต่างกุหลาบ | period, europe |
+| 1413 | `sc_renaissance_villa` | คฤหาสน์ยุคเรอเนซองส์ | period, europe, noble |
+| 1414 | `sc_old_observatory` | หอดูดาวทองเหลืองโบราณ | period, science |
+| 1415 | `sc_library_alexandria` | หอสมุดโบราณเสาหิน | period, ancient, scholar |
+| 1416 | `sc_shipyard_crane` | ปั้นจั่นไม้ต่อเรือโบราณ | period, sea, craft |
+| 1417 | `sc_trebuchet_frame` | เครื่องยิงหินเทรบูเชต์ | period, medieval, war |
+| 1418 | `sc_mayan_altar` | แท่นบูชาสุริยะมายา | period, ancient |
+| 1419 | `sc_viking_runestone` | ศิลาจารึกรูนไวกิ้ง | period, viking |
+| 1420 | `sc_thai_boundary_sema` | ใบเสมาหินแกะสลักวัดเก่า | period, thai, temple |
+| 1421 | `sc_silk_bazaar_gate` | ซุ้มประตูตลาดเส้นทางสายไหม | period, desert, market |
+| 1422 | `sc_retro_train_depot` | โรงจอดหัวรถจักรไอน้ำ | period, retro, transport |
+| 1423 | `sc_old_watermill` | กังหันน้ำไม้โรงสีข้าว | period, village |
+| 1424 | `sc_palace_garden_gate` | ประตูสวนหลวงเหล็กดัดทอง | period, royal |
+| 1425 | `sc_thai_rice_barn` | ยุ้งฉางข้าวไม้สักโบราณ | period, thai, village |
+| 1426 | `sc_cyber_skyscraper` | ตึกระฟ้าไซเบอร์พังก์นีออนฟ้าชมพู | scifi, cyberpunk, city |
+| 1427 | `sc_cyber_tower_gold` | หอคอยองค์กรไซเบอร์สีดำทอง | scifi, cyberpunk |
+| 1428 | `sc_cyber_noodle_bar` | ร้านบะหมี่นีออนไซเบอร์พังก์ | scifi, cyberpunk, food |
+| 1429 | `sc_cyber_clinic` | คลินิกดัดแปลงไซเบอร์แวร์ | scifi, cyberpunk, medical |
+| 1430 | `sc_rocket_launchpad` | จรวดอวกาศพร้อมปล่อยบนฐาน | scifi, space |
+| 1431 | `sc_starship_sleek` | ยานอวกาศสีเงินบนลานจอด | scifi, space |
+| 1432 | `sc_colony_dome` | โดมอาณานิคมดาวอังคาร | scifi, space |
+| 1433 | `sc_bio_dome_forest` | โดมชีวภาพป่าไม้ในอวกาศ | scifi, space, nature |
+| 1434 | `sc_warp_gate_blue` | ประตูวาร์ปอวกาศวงแหวนฟ้า | scifi, space, portal |
+| 1435 | `sc_warp_gate_violet` | ประตูมิติควอนตัมสีม่วง | scifi, space, portal |
+| 1436 | `sc_monorail_cyber` | รางรถไฟลอยฟ้าแม่เหล็กอนาคต | scifi, cyberpunk, city |
+| 1437 | `sc_terraform_spire` | หอคอยปรับสภาพบรรยากาศดาว | scifi, space |
+| 1438 | `sc_alien_monolith` | แท่งศิลาดำเอเลี่ยนเรืองแสง | scifi, alien, mystery |
+| 1439 | `sc_forcefield_pylon` | เสาสร้างสนามพลังป้องกันฐาน | scifi, space, defense |
+| 1440 | `sc_orbital_airlock` | ประตูแอร์ล็อกสถานีอวกาศ | scifi, space |
+| 1441 | `sc_crashed_starship` | ซากยานอวกาศตกบนดาวร้าง | scifi, postapoc, space |
+| 1442 | `sc_space_elevator` | ฐานลิฟต์อวกาศเสียดฟ้า | scifi, space |
+| 1443 | `sc_holo_tower_pink` | หอส่งสัญญาณโฮโลแกรมชมพู | scifi, cyberpunk |
+| 1444 | `sc_fusion_plant` | โรงไฟฟ้าฟิวชันทรงกลม | scifi, tech |
+| 1445 | `sc_mech_hangar_crane` | เครนประกอบหุ่นยนต์ยักษ์ | scifi, mecha |
+| 1446 | `sc_alien_crystal_cyan` | กลุ่มผลึกเอเลี่ยนสีฟ้าเรืองแสง | scifi, alien, cave |
+| 1447 | `sc_alien_crystal_pink` | กลุ่มผลึกเอเลี่ยนสีชมพูนีออน | scifi, alien |
+| 1448 | `sc_alien_mushroom_tree` | ต้นเห็ดยักษ์เรืองแสงต่างดาว | scifi, alien, forest |
+| 1449 | `sc_cyber_fountain` | น้ำพุพลังงานพลาสมา | scifi, cyberpunk |
+| 1450 | `sc_cyber_gate_neon` | ซุ้มประตูย่านไซเบอร์พังก์ | scifi, cyberpunk |
+| 1451 | `sc_radar_tower` | หอเรดาร์ตรวจจับอวกาศ | scifi, space |
+| 1452 | `sc_solar_windmill` | กังหันพลังงานแสงอาทิตย์อนาคต | scifi, tech |
+| 1453 | `sc_hover_island_tech` | เกาะลอยฟ้าเทคโนโลยีอนาคต | scifi, space |
+| 1454 | `sc_sci_fi_lab_wall` | ผนังห้องแล็บไฮเทค | scifi, lab |
+| 1455 | `sc_alien_pyramid` | พีระมิดโลหะต่างดาว | scifi, alien |
+| 1456 | `sc_crystal_cluster_gold` | ผลึกคริสตัลทองคำในถ้ำ | fantasy, cave, magic |
+| 1457 | `sc_crystal_cluster_em` | ผลึกมรกตเวทมนตร์ | fantasy, cave, magic |
+| 1458 | `sc_crystal_cluster_ruby` | ผลึกทับทิมภูเขาไฟ | fantasy, cave, fire |
+| 1459 | `sc_crystal_cluster_amy` | ผลึกอเมทิสต์เรืองแสงม่วง | fantasy, cave, magic |
+| 1460 | `sc_floating_island_gr` | เกาะลอยฟ้าป่าเขียว | fantasy, sky, nature |
+| 1461 | `sc_floating_island_ice` | เกาะลอยฟ้าน้ำแข็ง | fantasy, sky, ice |
+| 1462 | `sc_floating_island_lava` | เกาะหินภูเขาไฟลอยเหนือลาวา | fantasy, fire |
+| 1463 | `sc_wizard_spire` | หอคอยพ่อมดยอดแหลมสีคราม | fantasy, magic |
+| 1464 | `sc_ice_palace_spire` | ปราสาทน้ำแข็งคริสตัล | fantasy, ice, royal |
+| 1465 | `sc_dark_lord_citadel` | ป้อมปราการจอมมารสีดำแดง | fantasy, villain |
+| 1466 | `sc_fairy_castle` | ปราสาทเทพนิยายยอดสีชมพูทอง | fantasy, royal, cute |
+| 1467 | `sc_elven_treehouse` | บ้านต้นไม้เอลฟ์เรืองแสง | fantasy, elf, forest |
+| 1468 | `sc_world_tree_trunk` | ต้นไม้โลกยักษ์เรืองแสงทอง | fantasy, nature, magic |
+| 1469 | `sc_crystal_tree` | ต้นไม้ผลึกแก้วในแดนเวทมนตร์ | fantasy, magic |
+| 1470 | `sc_autumn_magic_tree` | ต้นไม้เวทมนตร์ใบสีม่วงทอง | fantasy, magic |
+| 1471 | `sc_ancient_portal_gr` | ประตูหินเวทมนตร์สีมรกต | fantasy, portal, forest |
+| 1472 | `sc_fire_portal` | ประตูมิติเปลวเพลิง | fantasy, portal, fire |
+| 1473 | `sc_heaven_portal` | ประตูสวรรค์แสงสีทอง | fantasy, portal, angel |
+| 1474 | `sc_dwarven_gate` | ประตูเมืองคนแคระกลางภูเขา | fantasy, dwarf |
+| 1475 | `sc_elven_arch` | ซุ้มประตูโค้งเอลฟ์สีขาวทอง | fantasy, elf |
+| 1476 | `sc_magic_fountain` | น้ำพุแห่งความเยาว์วัยเรืองแสง | fantasy, magic |
+| 1477 | `sc_lava_fountain` | น้ำพุลาวาภูเขาไฟ | fantasy, fire |
+| 1478 | `sc_cloud_temple` | วิหารเมฆาบนสวรรค์ | fantasy, angel, sky |
+| 1479 | `sc_underwater_temple` | วิหารแอตแลนติสใต้น้ำ | fantasy, sea, ancient |
+| 1480 | `sc_guild_hall_fan` | อาคารกิลด์นักผจญภัย | fantasy, town |
+| 1481 | `sc_potion_shop` | ร้านขายยาเวทมนตร์หลังคาม่วง | fantasy, magic, shop |
+| 1482 | `sc_magic_academy_hall` | หอคอยโรงเรียนเวทมนตร์ | fantasy, magic, school |
+| 1483 | `sc_airship_fantasy` | เรือเหาะแฟนตาซีใบสีทอง | fantasy, steampunk, sky |
+| 1484 | `sc_dragon_shrine` | ศาลมังกรทองบนยอดเขา | fantasy, dragon, asia |
+| 1485 | `sc_rune_altar_blue` | แท่นบูชาอักขระเวทมนตร์สีฟ้า | fantasy, magic |
+| 1486 | `sc_sun_altar_gold` | แท่นบูชาสุริยะสีทอง | fantasy, magic, desert |
+| 1487 | `sc_fairy_mushroom_hut` | บ้านเห็ดยักษ์ของภูตน้อย | fantasy, fairy, cute |
+| 1488 | `sc_hobbit_hill_door` | บ้านเนินเขาประตูกลม | fantasy, village, cute |
+| 1489 | `sc_rainbow_bridge` | สะพานสายรุ้งสู่แดนเทพ | fantasy, sky, magic |
+| 1490 | `sc_obsidian_bridge` | สะพานออบซิเดียนข้ามบ่อลาวา | fantasy, fire |
+| 1491 | `sc_magic_windmill` | กังหันเวทมนตร์พลังลม | fantasy, magic |
+| 1492 | `sc_star_observatory` | หอคอยดูดาวจอมเวท | fantasy, magic, space |
+| 1493 | `sc_himmapan_pavilion` | ศาลาหิมพานต์ยอดแหลมทอง | fantasy, thai |
+| 1494 | `sc_himmapan_tree` | ต้นนารีผลเรืองแสงในป่าหิมพานต์ | fantasy, thai, magic |
+| 1495 | `sc_crystal_spire_t` | หอคอยคริสตัลสูงเสียดฟ้า | fantasy, magic |
+| 1496 | `sc_sky_lighthouse` | ประภาคารลอยฟ้าส่องทางเรือเหาะ | fantasy, steampunk, sky |
+| 1497 | `sc_demon_gate` | ประตูมิติแดนปีศาจ | fantasy, demon, villain |
+| 1498 | `sc_dragon_tower` | หอคอยรังมังกรบนยอดผา | fantasy, dragon |
+| 1499 | `sc_mana_pylon` | เสาหินมานาสีฟ้าสว่าง | fantasy, magic |
+| 1500 | `sc_celestial_clock` | หอนาฬิกาจักรราศีหมุนได้ | fantasy, magic, time |
 
-## locations (1370)
+## locations (1770)
 
 ![locations_1.png](locations_1.png)
 ![locations_2.png](locations_2.png)
@@ -6437,6 +8049,26 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![locations_67.png](locations_67.png)
 ![locations_68.png](locations_68.png)
 ![locations_69.png](locations_69.png)
+![locations_70.png](locations_70.png)
+![locations_71.png](locations_71.png)
+![locations_72.png](locations_72.png)
+![locations_73.png](locations_73.png)
+![locations_74.png](locations_74.png)
+![locations_75.png](locations_75.png)
+![locations_76.png](locations_76.png)
+![locations_77.png](locations_77.png)
+![locations_78.png](locations_78.png)
+![locations_79.png](locations_79.png)
+![locations_80.png](locations_80.png)
+![locations_81.png](locations_81.png)
+![locations_82.png](locations_82.png)
+![locations_83.png](locations_83.png)
+![locations_84.png](locations_84.png)
+![locations_85.png](locations_85.png)
+![locations_86.png](locations_86.png)
+![locations_87.png](locations_87.png)
+![locations_88.png](locations_88.png)
+![locations_89.png](locations_89.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -7810,8 +9442,408 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1368 | `dorm_room_golden` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (แดดสีทอง) | interior, house, city, modern, teen, university, golden |
 | 1369 | `dorm_room_bluehour` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, house, city, modern, teen, university, bluehour |
 | 1370 | `dorm_room_misty` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (เช้าหมอกลง) | interior, house, city, modern, teen, university, misty |
+| 1371 | `exp_moo_kratha_day` | ร้านหมูกระทะบุฟเฟต์ (กลางวัน) | modern, thai, food, nightlife, day |
+| 1372 | `exp_moo_kratha_dusk` | ร้านหมูกระทะบุฟเฟต์ (เย็น/โพล้เพล้) | modern, thai, food, nightlife, dusk |
+| 1373 | `exp_moo_kratha_night` | ร้านหมูกระทะบุฟเฟต์ (กลางคืน) | modern, thai, food, nightlife, night |
+| 1374 | `exp_moo_kratha_horror` | ร้านหมูกระทะบุฟเฟต์ (สยองขวัญ) | modern, thai, food, nightlife, horror |
+| 1375 | `exp_moo_kratha_memory` | ร้านหมูกระทะบุฟเฟต์ (ความทรงจำ (ซีเปีย)) | modern, thai, food, nightlife, memory |
+| 1376 | `exp_moo_kratha_firstlight` | ร้านหมูกระทะบุฟเฟต์ (แสงแรก) | modern, thai, food, nightlife, firstlight |
+| 1377 | `exp_moo_kratha_overcast` | ร้านหมูกระทะบุฟเฟต์ (ฟ้าครึ้ม) | modern, thai, food, nightlife, overcast |
+| 1378 | `exp_moo_kratha_golden` | ร้านหมูกระทะบุฟเฟต์ (แดดสีทอง) | modern, thai, food, nightlife, golden |
+| 1379 | `exp_moo_kratha_bluehour` | ร้านหมูกระทะบุฟเฟต์ (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, thai, food, nightlife, bluehour |
+| 1380 | `exp_moo_kratha_misty` | ร้านหมูกระทะบุฟเฟต์ (เช้าหมอกลง) | modern, thai, food, nightlife, misty |
+| 1381 | `exp_cafe_hipster_day` | คาเฟ่มินิมอล (กลางวัน) | modern, cafe, interior, day |
+| 1382 | `exp_cafe_hipster_dusk` | คาเฟ่มินิมอล (เย็น/โพล้เพล้) | modern, cafe, interior, dusk |
+| 1383 | `exp_cafe_hipster_night` | คาเฟ่มินิมอล (กลางคืน) | modern, cafe, interior, night |
+| 1384 | `exp_cafe_hipster_horror` | คาเฟ่มินิมอล (สยองขวัญ) | modern, cafe, interior, horror |
+| 1385 | `exp_cafe_hipster_memory` | คาเฟ่มินิมอล (ความทรงจำ (ซีเปีย)) | modern, cafe, interior, memory |
+| 1386 | `exp_cafe_hipster_firstlight` | คาเฟ่มินิมอล (แสงแรก) | modern, cafe, interior, firstlight |
+| 1387 | `exp_cafe_hipster_overcast` | คาเฟ่มินิมอล (ฟ้าครึ้ม) | modern, cafe, interior, overcast |
+| 1388 | `exp_cafe_hipster_golden` | คาเฟ่มินิมอล (แดดสีทอง) | modern, cafe, interior, golden |
+| 1389 | `exp_cafe_hipster_bluehour` | คาเฟ่มินิมอล (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, cafe, interior, bluehour |
+| 1390 | `exp_cafe_hipster_misty` | คาเฟ่มินิมอล (เช้าหมอกลง) | modern, cafe, interior, misty |
+| 1391 | `exp_bts_station_day` | สถานีรถไฟฟ้าลอยฟ้า (กลางวัน) | modern, thai, transport, city, day |
+| 1392 | `exp_bts_station_dusk` | สถานีรถไฟฟ้าลอยฟ้า (เย็น/โพล้เพล้) | modern, thai, transport, city, dusk |
+| 1393 | `exp_bts_station_night` | สถานีรถไฟฟ้าลอยฟ้า (กลางคืน) | modern, thai, transport, city, night |
+| 1394 | `exp_bts_station_horror` | สถานีรถไฟฟ้าลอยฟ้า (สยองขวัญ) | modern, thai, transport, city, horror |
+| 1395 | `exp_bts_station_memory` | สถานีรถไฟฟ้าลอยฟ้า (ความทรงจำ (ซีเปีย)) | modern, thai, transport, city, memory |
+| 1396 | `exp_bts_station_firstlight` | สถานีรถไฟฟ้าลอยฟ้า (แสงแรก) | modern, thai, transport, city, firstlight |
+| 1397 | `exp_bts_station_overcast` | สถานีรถไฟฟ้าลอยฟ้า (ฟ้าครึ้ม) | modern, thai, transport, city, overcast |
+| 1398 | `exp_bts_station_golden` | สถานีรถไฟฟ้าลอยฟ้า (แดดสีทอง) | modern, thai, transport, city, golden |
+| 1399 | `exp_bts_station_bluehour` | สถานีรถไฟฟ้าลอยฟ้า (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, thai, transport, city, bluehour |
+| 1400 | `exp_bts_station_misty` | สถานีรถไฟฟ้าลอยฟ้า (เช้าหมอกลง) | modern, thai, transport, city, misty |
+| 1401 | `exp_shopping_mall_day` | โถงห้างสรรพสินค้า (กลางวัน) | modern, city, shop, interior, day |
+| 1402 | `exp_shopping_mall_dusk` | โถงห้างสรรพสินค้า (เย็น/โพล้เพล้) | modern, city, shop, interior, dusk |
+| 1403 | `exp_shopping_mall_night` | โถงห้างสรรพสินค้า (กลางคืน) | modern, city, shop, interior, night |
+| 1404 | `exp_shopping_mall_horror` | โถงห้างสรรพสินค้า (สยองขวัญ) | modern, city, shop, interior, horror |
+| 1405 | `exp_shopping_mall_memory` | โถงห้างสรรพสินค้า (ความทรงจำ (ซีเปีย)) | modern, city, shop, interior, memory |
+| 1406 | `exp_shopping_mall_firstlight` | โถงห้างสรรพสินค้า (แสงแรก) | modern, city, shop, interior, firstlight |
+| 1407 | `exp_shopping_mall_overcast` | โถงห้างสรรพสินค้า (ฟ้าครึ้ม) | modern, city, shop, interior, overcast |
+| 1408 | `exp_shopping_mall_golden` | โถงห้างสรรพสินค้า (แดดสีทอง) | modern, city, shop, interior, golden |
+| 1409 | `exp_shopping_mall_bluehour` | โถงห้างสรรพสินค้า (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, city, shop, interior, bluehour |
+| 1410 | `exp_shopping_mall_misty` | โถงห้างสรรพสินค้า (เช้าหมอกลง) | modern, city, shop, interior, misty |
+| 1411 | `exp_temple_fair_day` | ลานงานวัดชิงช้าสวรรค์ (กลางวัน) | modern, thai, festival, day |
+| 1412 | `exp_temple_fair_dusk` | ลานงานวัดชิงช้าสวรรค์ (เย็น/โพล้เพล้) | modern, thai, festival, dusk |
+| 1413 | `exp_temple_fair_night` | ลานงานวัดชิงช้าสวรรค์ (กลางคืน) | modern, thai, festival, night |
+| 1414 | `exp_temple_fair_horror` | ลานงานวัดชิงช้าสวรรค์ (สยองขวัญ) | modern, thai, festival, horror |
+| 1415 | `exp_temple_fair_memory` | ลานงานวัดชิงช้าสวรรค์ (ความทรงจำ (ซีเปีย)) | modern, thai, festival, memory |
+| 1416 | `exp_temple_fair_firstlight` | ลานงานวัดชิงช้าสวรรค์ (แสงแรก) | modern, thai, festival, firstlight |
+| 1417 | `exp_temple_fair_overcast` | ลานงานวัดชิงช้าสวรรค์ (ฟ้าครึ้ม) | modern, thai, festival, overcast |
+| 1418 | `exp_temple_fair_golden` | ลานงานวัดชิงช้าสวรรค์ (แดดสีทอง) | modern, thai, festival, golden |
+| 1419 | `exp_temple_fair_bluehour` | ลานงานวัดชิงช้าสวรรค์ (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, thai, festival, bluehour |
+| 1420 | `exp_temple_fair_misty` | ลานงานวัดชิงช้าสวรรค์ (เช้าหมอกลง) | modern, thai, festival, misty |
+| 1421 | `exp_police_station_day` | สถานีตำรวจและห้องขัง (กลางวัน) | modern, mystery, police, interior, day |
+| 1422 | `exp_police_station_dusk` | สถานีตำรวจและห้องขัง (เย็น/โพล้เพล้) | modern, mystery, police, interior, dusk |
+| 1423 | `exp_police_station_night` | สถานีตำรวจและห้องขัง (กลางคืน) | modern, mystery, police, interior, night |
+| 1424 | `exp_police_station_horror` | สถานีตำรวจและห้องขัง (สยองขวัญ) | modern, mystery, police, interior, horror |
+| 1425 | `exp_police_station_memory` | สถานีตำรวจและห้องขัง (ความทรงจำ (ซีเปีย)) | modern, mystery, police, interior, memory |
+| 1426 | `exp_police_station_firstlight` | สถานีตำรวจและห้องขัง (แสงแรก) | modern, mystery, police, interior, firstlight |
+| 1427 | `exp_police_station_overcast` | สถานีตำรวจและห้องขัง (ฟ้าครึ้ม) | modern, mystery, police, interior, overcast |
+| 1428 | `exp_police_station_golden` | สถานีตำรวจและห้องขัง (แดดสีทอง) | modern, mystery, police, interior, golden |
+| 1429 | `exp_police_station_bluehour` | สถานีตำรวจและห้องขัง (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, mystery, police, interior, bluehour |
+| 1430 | `exp_police_station_misty` | สถานีตำรวจและห้องขัง (เช้าหมอกลง) | modern, mystery, police, interior, misty |
+| 1431 | `exp_airport_gate_day` | เกตสนามบินเห็นเครื่องบิน (กลางวัน) | modern, travel, interior, day |
+| 1432 | `exp_airport_gate_dusk` | เกตสนามบินเห็นเครื่องบิน (เย็น/โพล้เพล้) | modern, travel, interior, dusk |
+| 1433 | `exp_airport_gate_night` | เกตสนามบินเห็นเครื่องบิน (กลางคืน) | modern, travel, interior, night |
+| 1434 | `exp_airport_gate_horror` | เกตสนามบินเห็นเครื่องบิน (สยองขวัญ) | modern, travel, interior, horror |
+| 1435 | `exp_airport_gate_memory` | เกตสนามบินเห็นเครื่องบิน (ความทรงจำ (ซีเปีย)) | modern, travel, interior, memory |
+| 1436 | `exp_airport_gate_firstlight` | เกตสนามบินเห็นเครื่องบิน (แสงแรก) | modern, travel, interior, firstlight |
+| 1437 | `exp_airport_gate_overcast` | เกตสนามบินเห็นเครื่องบิน (ฟ้าครึ้ม) | modern, travel, interior, overcast |
+| 1438 | `exp_airport_gate_golden` | เกตสนามบินเห็นเครื่องบิน (แดดสีทอง) | modern, travel, interior, golden |
+| 1439 | `exp_airport_gate_bluehour` | เกตสนามบินเห็นเครื่องบิน (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, travel, interior, bluehour |
+| 1440 | `exp_airport_gate_misty` | เกตสนามบินเห็นเครื่องบิน (เช้าหมอกลง) | modern, travel, interior, misty |
+| 1441 | `exp_esports_arena_day` | เวทีแข่งอีสปอร์ต (กลางวัน) | modern, gamer, nightlife, interior, day |
+| 1442 | `exp_esports_arena_dusk` | เวทีแข่งอีสปอร์ต (เย็น/โพล้เพล้) | modern, gamer, nightlife, interior, dusk |
+| 1443 | `exp_esports_arena_night` | เวทีแข่งอีสปอร์ต (กลางคืน) | modern, gamer, nightlife, interior, night |
+| 1444 | `exp_esports_arena_horror` | เวทีแข่งอีสปอร์ต (สยองขวัญ) | modern, gamer, nightlife, interior, horror |
+| 1445 | `exp_esports_arena_memory` | เวทีแข่งอีสปอร์ต (ความทรงจำ (ซีเปีย)) | modern, gamer, nightlife, interior, memory |
+| 1446 | `exp_esports_arena_firstlight` | เวทีแข่งอีสปอร์ต (แสงแรก) | modern, gamer, nightlife, interior, firstlight |
+| 1447 | `exp_esports_arena_overcast` | เวทีแข่งอีสปอร์ต (ฟ้าครึ้ม) | modern, gamer, nightlife, interior, overcast |
+| 1448 | `exp_esports_arena_golden` | เวทีแข่งอีสปอร์ต (แดดสีทอง) | modern, gamer, nightlife, interior, golden |
+| 1449 | `exp_esports_arena_bluehour` | เวทีแข่งอีสปอร์ต (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, gamer, nightlife, interior, bluehour |
+| 1450 | `exp_esports_arena_misty` | เวทีแข่งอีสปอร์ต (เช้าหมอกลง) | modern, gamer, nightlife, interior, misty |
+| 1451 | `exp_floating_market_day` | ตลาดน้ำเรือพายไทย (กลางวัน) | modern, thai, river, market, day |
+| 1452 | `exp_floating_market_dusk` | ตลาดน้ำเรือพายไทย (เย็น/โพล้เพล้) | modern, thai, river, market, dusk |
+| 1453 | `exp_floating_market_night` | ตลาดน้ำเรือพายไทย (กลางคืน) | modern, thai, river, market, night |
+| 1454 | `exp_floating_market_horror` | ตลาดน้ำเรือพายไทย (สยองขวัญ) | modern, thai, river, market, horror |
+| 1455 | `exp_floating_market_memory` | ตลาดน้ำเรือพายไทย (ความทรงจำ (ซีเปีย)) | modern, thai, river, market, memory |
+| 1456 | `exp_floating_market_firstlight` | ตลาดน้ำเรือพายไทย (แสงแรก) | modern, thai, river, market, firstlight |
+| 1457 | `exp_floating_market_overcast` | ตลาดน้ำเรือพายไทย (ฟ้าครึ้ม) | modern, thai, river, market, overcast |
+| 1458 | `exp_floating_market_golden` | ตลาดน้ำเรือพายไทย (แดดสีทอง) | modern, thai, river, market, golden |
+| 1459 | `exp_floating_market_bluehour` | ตลาดน้ำเรือพายไทย (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, thai, river, market, bluehour |
+| 1460 | `exp_floating_market_misty` | ตลาดน้ำเรือพายไทย (เช้าหมอกลง) | modern, thai, river, market, misty |
+| 1461 | `exp_rooftop_bar_day` | รูฟท็อปบาร์วิวตึกระฟ้า (กลางวัน) | modern, city, nightlife, day |
+| 1462 | `exp_rooftop_bar_dusk` | รูฟท็อปบาร์วิวตึกระฟ้า (เย็น/โพล้เพล้) | modern, city, nightlife, dusk |
+| 1463 | `exp_rooftop_bar_night` | รูฟท็อปบาร์วิวตึกระฟ้า (กลางคืน) | modern, city, nightlife, night |
+| 1464 | `exp_rooftop_bar_horror` | รูฟท็อปบาร์วิวตึกระฟ้า (สยองขวัญ) | modern, city, nightlife, horror |
+| 1465 | `exp_rooftop_bar_memory` | รูฟท็อปบาร์วิวตึกระฟ้า (ความทรงจำ (ซีเปีย)) | modern, city, nightlife, memory |
+| 1466 | `exp_rooftop_bar_firstlight` | รูฟท็อปบาร์วิวตึกระฟ้า (แสงแรก) | modern, city, nightlife, firstlight |
+| 1467 | `exp_rooftop_bar_overcast` | รูฟท็อปบาร์วิวตึกระฟ้า (ฟ้าครึ้ม) | modern, city, nightlife, overcast |
+| 1468 | `exp_rooftop_bar_golden` | รูฟท็อปบาร์วิวตึกระฟ้า (แดดสีทอง) | modern, city, nightlife, golden |
+| 1469 | `exp_rooftop_bar_bluehour` | รูฟท็อปบาร์วิวตึกระฟ้า (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, city, nightlife, bluehour |
+| 1470 | `exp_rooftop_bar_misty` | รูฟท็อปบาร์วิวตึกระฟ้า (เช้าหมอกลง) | modern, city, nightlife, misty |
+| 1471 | `exp_detective_office_day` | ออฟฟิศนักสืบนัวร์ (กลางวัน) | mystery, detective, noir, interior, day |
+| 1472 | `exp_detective_office_dusk` | ออฟฟิศนักสืบนัวร์ (เย็น/โพล้เพล้) | mystery, detective, noir, interior, dusk |
+| 1473 | `exp_detective_office_night` | ออฟฟิศนักสืบนัวร์ (กลางคืน) | mystery, detective, noir, interior, night |
+| 1474 | `exp_detective_office_horror` | ออฟฟิศนักสืบนัวร์ (สยองขวัญ) | mystery, detective, noir, interior, horror |
+| 1475 | `exp_detective_office_memory` | ออฟฟิศนักสืบนัวร์ (ความทรงจำ (ซีเปีย)) | mystery, detective, noir, interior, memory |
+| 1476 | `exp_detective_office_firstlight` | ออฟฟิศนักสืบนัวร์ (แสงแรก) | mystery, detective, noir, interior, firstlight |
+| 1477 | `exp_detective_office_overcast` | ออฟฟิศนักสืบนัวร์ (ฟ้าครึ้ม) | mystery, detective, noir, interior, overcast |
+| 1478 | `exp_detective_office_golden` | ออฟฟิศนักสืบนัวร์ (แดดสีทอง) | mystery, detective, noir, interior, golden |
+| 1479 | `exp_detective_office_bluehour` | ออฟฟิศนักสืบนัวร์ (ฟ้าสีน้ำเงินหลังตะวันตก) | mystery, detective, noir, interior, bluehour |
+| 1480 | `exp_detective_office_misty` | ออฟฟิศนักสืบนัวร์ (เช้าหมอกลง) | mystery, detective, noir, interior, misty |
+| 1481 | `exp_morgue_room_day` | ห้องดับจิตชันสูตรศพ (กลางวัน) | horror, medical, mystery, interior, day |
+| 1482 | `exp_morgue_room_dusk` | ห้องดับจิตชันสูตรศพ (เย็น/โพล้เพล้) | horror, medical, mystery, interior, dusk |
+| 1483 | `exp_morgue_room_night` | ห้องดับจิตชันสูตรศพ (กลางคืน) | horror, medical, mystery, interior, night |
+| 1484 | `exp_morgue_room_horror` | ห้องดับจิตชันสูตรศพ (สยองขวัญ) | horror, medical, mystery, interior, horror |
+| 1485 | `exp_morgue_room_memory` | ห้องดับจิตชันสูตรศพ (ความทรงจำ (ซีเปีย)) | horror, medical, mystery, interior, memory |
+| 1486 | `exp_morgue_room_firstlight` | ห้องดับจิตชันสูตรศพ (แสงแรก) | horror, medical, mystery, interior, firstlight |
+| 1487 | `exp_morgue_room_overcast` | ห้องดับจิตชันสูตรศพ (ฟ้าครึ้ม) | horror, medical, mystery, interior, overcast |
+| 1488 | `exp_morgue_room_golden` | ห้องดับจิตชันสูตรศพ (แดดสีทอง) | horror, medical, mystery, interior, golden |
+| 1489 | `exp_morgue_room_bluehour` | ห้องดับจิตชันสูตรศพ (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, medical, mystery, interior, bluehour |
+| 1490 | `exp_morgue_room_misty` | ห้องดับจิตชันสูตรศพ (เช้าหมอกลง) | horror, medical, mystery, interior, misty |
+| 1491 | `exp_asylum_corridor_day` | ทางเดินโรงพยาบาลบ้าร้าง (กลางวัน) | horror, asylum, interior, day |
+| 1492 | `exp_asylum_corridor_dusk` | ทางเดินโรงพยาบาลบ้าร้าง (เย็น/โพล้เพล้) | horror, asylum, interior, dusk |
+| 1493 | `exp_asylum_corridor_night` | ทางเดินโรงพยาบาลบ้าร้าง (กลางคืน) | horror, asylum, interior, night |
+| 1494 | `exp_asylum_corridor_horror` | ทางเดินโรงพยาบาลบ้าร้าง (สยองขวัญ) | horror, asylum, interior, horror |
+| 1495 | `exp_asylum_corridor_memory` | ทางเดินโรงพยาบาลบ้าร้าง (ความทรงจำ (ซีเปีย)) | horror, asylum, interior, memory |
+| 1496 | `exp_asylum_corridor_firstlight` | ทางเดินโรงพยาบาลบ้าร้าง (แสงแรก) | horror, asylum, interior, firstlight |
+| 1497 | `exp_asylum_corridor_overcast` | ทางเดินโรงพยาบาลบ้าร้าง (ฟ้าครึ้ม) | horror, asylum, interior, overcast |
+| 1498 | `exp_asylum_corridor_golden` | ทางเดินโรงพยาบาลบ้าร้าง (แดดสีทอง) | horror, asylum, interior, golden |
+| 1499 | `exp_asylum_corridor_bluehour` | ทางเดินโรงพยาบาลบ้าร้าง (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, asylum, interior, bluehour |
+| 1500 | `exp_asylum_corridor_misty` | ทางเดินโรงพยาบาลบ้าร้าง (เช้าหมอกลง) | horror, asylum, interior, misty |
+| 1501 | `exp_crime_alley_day` | ตรอกจุดเกิดเหตุอาชญากรรม (กลางวัน) | mystery, crime, city, noir, day |
+| 1502 | `exp_crime_alley_dusk` | ตรอกจุดเกิดเหตุอาชญากรรม (เย็น/โพล้เพล้) | mystery, crime, city, noir, dusk |
+| 1503 | `exp_crime_alley_night` | ตรอกจุดเกิดเหตุอาชญากรรม (กลางคืน) | mystery, crime, city, noir, night |
+| 1504 | `exp_crime_alley_horror` | ตรอกจุดเกิดเหตุอาชญากรรม (สยองขวัญ) | mystery, crime, city, noir, horror |
+| 1505 | `exp_crime_alley_memory` | ตรอกจุดเกิดเหตุอาชญากรรม (ความทรงจำ (ซีเปีย)) | mystery, crime, city, noir, memory |
+| 1506 | `exp_crime_alley_firstlight` | ตรอกจุดเกิดเหตุอาชญากรรม (แสงแรก) | mystery, crime, city, noir, firstlight |
+| 1507 | `exp_crime_alley_overcast` | ตรอกจุดเกิดเหตุอาชญากรรม (ฟ้าครึ้ม) | mystery, crime, city, noir, overcast |
+| 1508 | `exp_crime_alley_golden` | ตรอกจุดเกิดเหตุอาชญากรรม (แดดสีทอง) | mystery, crime, city, noir, golden |
+| 1509 | `exp_crime_alley_bluehour` | ตรอกจุดเกิดเหตุอาชญากรรม (ฟ้าสีน้ำเงินหลังตะวันตก) | mystery, crime, city, noir, bluehour |
+| 1510 | `exp_crime_alley_misty` | ตรอกจุดเกิดเหตุอาชญากรรม (เช้าหมอกลง) | mystery, crime, city, noir, misty |
+| 1511 | `exp_haunted_mansion_day` | โถงคฤหาสน์ผีสิงบันไดคู่ (กลางวัน) | horror, gothic, interior, day |
+| 1512 | `exp_haunted_mansion_dusk` | โถงคฤหาสน์ผีสิงบันไดคู่ (เย็น/โพล้เพล้) | horror, gothic, interior, dusk |
+| 1513 | `exp_haunted_mansion_night` | โถงคฤหาสน์ผีสิงบันไดคู่ (กลางคืน) | horror, gothic, interior, night |
+| 1514 | `exp_haunted_mansion_horror` | โถงคฤหาสน์ผีสิงบันไดคู่ (สยองขวัญ) | horror, gothic, interior, horror |
+| 1515 | `exp_haunted_mansion_memory` | โถงคฤหาสน์ผีสิงบันไดคู่ (ความทรงจำ (ซีเปีย)) | horror, gothic, interior, memory |
+| 1516 | `exp_haunted_mansion_firstlight` | โถงคฤหาสน์ผีสิงบันไดคู่ (แสงแรก) | horror, gothic, interior, firstlight |
+| 1517 | `exp_haunted_mansion_overcast` | โถงคฤหาสน์ผีสิงบันไดคู่ (ฟ้าครึ้ม) | horror, gothic, interior, overcast |
+| 1518 | `exp_haunted_mansion_golden` | โถงคฤหาสน์ผีสิงบันไดคู่ (แดดสีทอง) | horror, gothic, interior, golden |
+| 1519 | `exp_haunted_mansion_bluehour` | โถงคฤหาสน์ผีสิงบันไดคู่ (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, gothic, interior, bluehour |
+| 1520 | `exp_haunted_mansion_misty` | โถงคฤหาสน์ผีสิงบันไดคู่ (เช้าหมอกลง) | horror, gothic, interior, misty |
+| 1521 | `exp_crematorium_yard_day` | ลานเมรุเผาศพวัดเก่า (กลางวัน) | horror, thai, temple, day |
+| 1522 | `exp_crematorium_yard_dusk` | ลานเมรุเผาศพวัดเก่า (เย็น/โพล้เพล้) | horror, thai, temple, dusk |
+| 1523 | `exp_crematorium_yard_night` | ลานเมรุเผาศพวัดเก่า (กลางคืน) | horror, thai, temple, night |
+| 1524 | `exp_crematorium_yard_horror` | ลานเมรุเผาศพวัดเก่า (สยองขวัญ) | horror, thai, temple, horror |
+| 1525 | `exp_crematorium_yard_memory` | ลานเมรุเผาศพวัดเก่า (ความทรงจำ (ซีเปีย)) | horror, thai, temple, memory |
+| 1526 | `exp_crematorium_yard_firstlight` | ลานเมรุเผาศพวัดเก่า (แสงแรก) | horror, thai, temple, firstlight |
+| 1527 | `exp_crematorium_yard_overcast` | ลานเมรุเผาศพวัดเก่า (ฟ้าครึ้ม) | horror, thai, temple, overcast |
+| 1528 | `exp_crematorium_yard_golden` | ลานเมรุเผาศพวัดเก่า (แดดสีทอง) | horror, thai, temple, golden |
+| 1529 | `exp_crematorium_yard_bluehour` | ลานเมรุเผาศพวัดเก่า (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, thai, temple, bluehour |
+| 1530 | `exp_crematorium_yard_misty` | ลานเมรุเผาศพวัดเก่า (เช้าหมอกลง) | horror, thai, temple, misty |
+| 1531 | `exp_catacomb_tunnel_day` | อุโมงค์สุสานใต้ดิน (กลางวัน) | horror, dungeon, interior, day |
+| 1532 | `exp_catacomb_tunnel_dusk` | อุโมงค์สุสานใต้ดิน (เย็น/โพล้เพล้) | horror, dungeon, interior, dusk |
+| 1533 | `exp_catacomb_tunnel_night` | อุโมงค์สุสานใต้ดิน (กลางคืน) | horror, dungeon, interior, night |
+| 1534 | `exp_catacomb_tunnel_horror` | อุโมงค์สุสานใต้ดิน (สยองขวัญ) | horror, dungeon, interior, horror |
+| 1535 | `exp_catacomb_tunnel_memory` | อุโมงค์สุสานใต้ดิน (ความทรงจำ (ซีเปีย)) | horror, dungeon, interior, memory |
+| 1536 | `exp_catacomb_tunnel_firstlight` | อุโมงค์สุสานใต้ดิน (แสงแรก) | horror, dungeon, interior, firstlight |
+| 1537 | `exp_catacomb_tunnel_overcast` | อุโมงค์สุสานใต้ดิน (ฟ้าครึ้ม) | horror, dungeon, interior, overcast |
+| 1538 | `exp_catacomb_tunnel_golden` | อุโมงค์สุสานใต้ดิน (แดดสีทอง) | horror, dungeon, interior, golden |
+| 1539 | `exp_catacomb_tunnel_bluehour` | อุโมงค์สุสานใต้ดิน (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, dungeon, interior, bluehour |
+| 1540 | `exp_catacomb_tunnel_misty` | อุโมงค์สุสานใต้ดิน (เช้าหมอกลง) | horror, dungeon, interior, misty |
+| 1541 | `exp_storm_lighthouse_day` | หน้าผาประภาคารกลางพายุ (กลางวัน) | horror, sea, mystery, day |
+| 1542 | `exp_storm_lighthouse_dusk` | หน้าผาประภาคารกลางพายุ (เย็น/โพล้เพล้) | horror, sea, mystery, dusk |
+| 1543 | `exp_storm_lighthouse_night` | หน้าผาประภาคารกลางพายุ (กลางคืน) | horror, sea, mystery, night |
+| 1544 | `exp_storm_lighthouse_horror` | หน้าผาประภาคารกลางพายุ (สยองขวัญ) | horror, sea, mystery, horror |
+| 1545 | `exp_storm_lighthouse_memory` | หน้าผาประภาคารกลางพายุ (ความทรงจำ (ซีเปีย)) | horror, sea, mystery, memory |
+| 1546 | `exp_storm_lighthouse_firstlight` | หน้าผาประภาคารกลางพายุ (แสงแรก) | horror, sea, mystery, firstlight |
+| 1547 | `exp_storm_lighthouse_overcast` | หน้าผาประภาคารกลางพายุ (ฟ้าครึ้ม) | horror, sea, mystery, overcast |
+| 1548 | `exp_storm_lighthouse_golden` | หน้าผาประภาคารกลางพายุ (แดดสีทอง) | horror, sea, mystery, golden |
+| 1549 | `exp_storm_lighthouse_bluehour` | หน้าผาประภาคารกลางพายุ (ฟ้าสีน้ำเงินหลังตะวันตก) | horror, sea, mystery, bluehour |
+| 1550 | `exp_storm_lighthouse_misty` | หน้าผาประภาคารกลางพายุ (เช้าหมอกลง) | horror, sea, mystery, misty |
+| 1551 | `exp_ayutthaya_market_day` | ตลาดโบราณสมัยอยุธยา (กลางวัน) | period, thai, market, day |
+| 1552 | `exp_ayutthaya_market_dusk` | ตลาดโบราณสมัยอยุธยา (เย็น/โพล้เพล้) | period, thai, market, dusk |
+| 1553 | `exp_ayutthaya_market_night` | ตลาดโบราณสมัยอยุธยา (กลางคืน) | period, thai, market, night |
+| 1554 | `exp_ayutthaya_market_horror` | ตลาดโบราณสมัยอยุธยา (สยองขวัญ) | period, thai, market, horror |
+| 1555 | `exp_ayutthaya_market_memory` | ตลาดโบราณสมัยอยุธยา (ความทรงจำ (ซีเปีย)) | period, thai, market, memory |
+| 1556 | `exp_ayutthaya_market_firstlight` | ตลาดโบราณสมัยอยุธยา (แสงแรก) | period, thai, market, firstlight |
+| 1557 | `exp_ayutthaya_market_overcast` | ตลาดโบราณสมัยอยุธยา (ฟ้าครึ้ม) | period, thai, market, overcast |
+| 1558 | `exp_ayutthaya_market_golden` | ตลาดโบราณสมัยอยุธยา (แดดสีทอง) | period, thai, market, golden |
+| 1559 | `exp_ayutthaya_market_bluehour` | ตลาดโบราณสมัยอยุธยา (ฟ้าสีน้ำเงินหลังตะวันตก) | period, thai, market, bluehour |
+| 1560 | `exp_ayutthaya_market_misty` | ตลาดโบราณสมัยอยุธยา (เช้าหมอกลง) | period, thai, market, misty |
+| 1561 | `exp_palace_throne_day` | ท้องพระโรงราชสำนักไทย (กลางวัน) | period, thai, royal, interior, day |
+| 1562 | `exp_palace_throne_dusk` | ท้องพระโรงราชสำนักไทย (เย็น/โพล้เพล้) | period, thai, royal, interior, dusk |
+| 1563 | `exp_palace_throne_night` | ท้องพระโรงราชสำนักไทย (กลางคืน) | period, thai, royal, interior, night |
+| 1564 | `exp_palace_throne_horror` | ท้องพระโรงราชสำนักไทย (สยองขวัญ) | period, thai, royal, interior, horror |
+| 1565 | `exp_palace_throne_memory` | ท้องพระโรงราชสำนักไทย (ความทรงจำ (ซีเปีย)) | period, thai, royal, interior, memory |
+| 1566 | `exp_palace_throne_firstlight` | ท้องพระโรงราชสำนักไทย (แสงแรก) | period, thai, royal, interior, firstlight |
+| 1567 | `exp_palace_throne_overcast` | ท้องพระโรงราชสำนักไทย (ฟ้าครึ้ม) | period, thai, royal, interior, overcast |
+| 1568 | `exp_palace_throne_golden` | ท้องพระโรงราชสำนักไทย (แดดสีทอง) | period, thai, royal, interior, golden |
+| 1569 | `exp_palace_throne_bluehour` | ท้องพระโรงราชสำนักไทย (ฟ้าสีน้ำเงินหลังตะวันตก) | period, thai, royal, interior, bluehour |
+| 1570 | `exp_palace_throne_misty` | ท้องพระโรงราชสำนักไทย (เช้าหมอกลง) | period, thai, royal, interior, misty |
+| 1571 | `exp_samurai_street_day` | ถนนเมืองเอโดะโบราณ (กลางวัน) | period, japan, town, day |
+| 1572 | `exp_samurai_street_dusk` | ถนนเมืองเอโดะโบราณ (เย็น/โพล้เพล้) | period, japan, town, dusk |
+| 1573 | `exp_samurai_street_night` | ถนนเมืองเอโดะโบราณ (กลางคืน) | period, japan, town, night |
+| 1574 | `exp_samurai_street_horror` | ถนนเมืองเอโดะโบราณ (สยองขวัญ) | period, japan, town, horror |
+| 1575 | `exp_samurai_street_memory` | ถนนเมืองเอโดะโบราณ (ความทรงจำ (ซีเปีย)) | period, japan, town, memory |
+| 1576 | `exp_samurai_street_firstlight` | ถนนเมืองเอโดะโบราณ (แสงแรก) | period, japan, town, firstlight |
+| 1577 | `exp_samurai_street_overcast` | ถนนเมืองเอโดะโบราณ (ฟ้าครึ้ม) | period, japan, town, overcast |
+| 1578 | `exp_samurai_street_golden` | ถนนเมืองเอโดะโบราณ (แดดสีทอง) | period, japan, town, golden |
+| 1579 | `exp_samurai_street_bluehour` | ถนนเมืองเอโดะโบราณ (ฟ้าสีน้ำเงินหลังตะวันตก) | period, japan, town, bluehour |
+| 1580 | `exp_samurai_street_misty` | ถนนเมืองเอโดะโบราณ (เช้าหมอกลง) | period, japan, town, misty |
+| 1581 | `exp_medieval_tavern_day` | โรงเตี๊ยมไม้ยุคกลาง (กลางวัน) | period, medieval, fantasy, interior, day |
+| 1582 | `exp_medieval_tavern_dusk` | โรงเตี๊ยมไม้ยุคกลาง (เย็น/โพล้เพล้) | period, medieval, fantasy, interior, dusk |
+| 1583 | `exp_medieval_tavern_night` | โรงเตี๊ยมไม้ยุคกลาง (กลางคืน) | period, medieval, fantasy, interior, night |
+| 1584 | `exp_medieval_tavern_horror` | โรงเตี๊ยมไม้ยุคกลาง (สยองขวัญ) | period, medieval, fantasy, interior, horror |
+| 1585 | `exp_medieval_tavern_memory` | โรงเตี๊ยมไม้ยุคกลาง (ความทรงจำ (ซีเปีย)) | period, medieval, fantasy, interior, memory |
+| 1586 | `exp_medieval_tavern_firstlight` | โรงเตี๊ยมไม้ยุคกลาง (แสงแรก) | period, medieval, fantasy, interior, firstlight |
+| 1587 | `exp_medieval_tavern_overcast` | โรงเตี๊ยมไม้ยุคกลาง (ฟ้าครึ้ม) | period, medieval, fantasy, interior, overcast |
+| 1588 | `exp_medieval_tavern_golden` | โรงเตี๊ยมไม้ยุคกลาง (แดดสีทอง) | period, medieval, fantasy, interior, golden |
+| 1589 | `exp_medieval_tavern_bluehour` | โรงเตี๊ยมไม้ยุคกลาง (ฟ้าสีน้ำเงินหลังตะวันตก) | period, medieval, fantasy, interior, bluehour |
+| 1590 | `exp_medieval_tavern_misty` | โรงเตี๊ยมไม้ยุคกลาง (เช้าหมอกลง) | period, medieval, fantasy, interior, misty |
+| 1591 | `exp_pirate_deck_day` | ดาดฟ้าเรือโจรสลัดกลางทะเล (กลางวัน) | period, pirate, sea, day |
+| 1592 | `exp_pirate_deck_dusk` | ดาดฟ้าเรือโจรสลัดกลางทะเล (เย็น/โพล้เพล้) | period, pirate, sea, dusk |
+| 1593 | `exp_pirate_deck_night` | ดาดฟ้าเรือโจรสลัดกลางทะเล (กลางคืน) | period, pirate, sea, night |
+| 1594 | `exp_pirate_deck_horror` | ดาดฟ้าเรือโจรสลัดกลางทะเล (สยองขวัญ) | period, pirate, sea, horror |
+| 1595 | `exp_pirate_deck_memory` | ดาดฟ้าเรือโจรสลัดกลางทะเล (ความทรงจำ (ซีเปีย)) | period, pirate, sea, memory |
+| 1596 | `exp_pirate_deck_firstlight` | ดาดฟ้าเรือโจรสลัดกลางทะเล (แสงแรก) | period, pirate, sea, firstlight |
+| 1597 | `exp_pirate_deck_overcast` | ดาดฟ้าเรือโจรสลัดกลางทะเล (ฟ้าครึ้ม) | period, pirate, sea, overcast |
+| 1598 | `exp_pirate_deck_golden` | ดาดฟ้าเรือโจรสลัดกลางทะเล (แดดสีทอง) | period, pirate, sea, golden |
+| 1599 | `exp_pirate_deck_bluehour` | ดาดฟ้าเรือโจรสลัดกลางทะเล (ฟ้าสีน้ำเงินหลังตะวันตก) | period, pirate, sea, bluehour |
+| 1600 | `exp_pirate_deck_misty` | ดาดฟ้าเรือโจรสลัดกลางทะเล (เช้าหมอกลง) | period, pirate, sea, misty |
+| 1601 | `exp_ancient_ruins_day` | ปราสาทหินโบราณกลางป่า (กลางวัน) | period, thai, ancient, adventure, day |
+| 1602 | `exp_ancient_ruins_dusk` | ปราสาทหินโบราณกลางป่า (เย็น/โพล้เพล้) | period, thai, ancient, adventure, dusk |
+| 1603 | `exp_ancient_ruins_night` | ปราสาทหินโบราณกลางป่า (กลางคืน) | period, thai, ancient, adventure, night |
+| 1604 | `exp_ancient_ruins_horror` | ปราสาทหินโบราณกลางป่า (สยองขวัญ) | period, thai, ancient, adventure, horror |
+| 1605 | `exp_ancient_ruins_memory` | ปราสาทหินโบราณกลางป่า (ความทรงจำ (ซีเปีย)) | period, thai, ancient, adventure, memory |
+| 1606 | `exp_ancient_ruins_firstlight` | ปราสาทหินโบราณกลางป่า (แสงแรก) | period, thai, ancient, adventure, firstlight |
+| 1607 | `exp_ancient_ruins_overcast` | ปราสาทหินโบราณกลางป่า (ฟ้าครึ้ม) | period, thai, ancient, adventure, overcast |
+| 1608 | `exp_ancient_ruins_golden` | ปราสาทหินโบราณกลางป่า (แดดสีทอง) | period, thai, ancient, adventure, golden |
+| 1609 | `exp_ancient_ruins_bluehour` | ปราสาทหินโบราณกลางป่า (ฟ้าสีน้ำเงินหลังตะวันตก) | period, thai, ancient, adventure, bluehour |
+| 1610 | `exp_ancient_ruins_misty` | ปราสาทหินโบราณกลางป่า (เช้าหมอกลง) | period, thai, ancient, adventure, misty |
+| 1611 | `exp_cyberpunk_street_day` | ถนนไซเบอร์พังก์นีออน (กลางวัน) | scifi, cyberpunk, city, day |
+| 1612 | `exp_cyberpunk_street_dusk` | ถนนไซเบอร์พังก์นีออน (เย็น/โพล้เพล้) | scifi, cyberpunk, city, dusk |
+| 1613 | `exp_cyberpunk_street_night` | ถนนไซเบอร์พังก์นีออน (กลางคืน) | scifi, cyberpunk, city, night |
+| 1614 | `exp_cyberpunk_street_horror` | ถนนไซเบอร์พังก์นีออน (สยองขวัญ) | scifi, cyberpunk, city, horror |
+| 1615 | `exp_cyberpunk_street_memory` | ถนนไซเบอร์พังก์นีออน (ความทรงจำ (ซีเปีย)) | scifi, cyberpunk, city, memory |
+| 1616 | `exp_cyberpunk_street_firstlight` | ถนนไซเบอร์พังก์นีออน (แสงแรก) | scifi, cyberpunk, city, firstlight |
+| 1617 | `exp_cyberpunk_street_overcast` | ถนนไซเบอร์พังก์นีออน (ฟ้าครึ้ม) | scifi, cyberpunk, city, overcast |
+| 1618 | `exp_cyberpunk_street_golden` | ถนนไซเบอร์พังก์นีออน (แดดสีทอง) | scifi, cyberpunk, city, golden |
+| 1619 | `exp_cyberpunk_street_bluehour` | ถนนไซเบอร์พังก์นีออน (ฟ้าสีน้ำเงินหลังตะวันตก) | scifi, cyberpunk, city, bluehour |
+| 1620 | `exp_cyberpunk_street_misty` | ถนนไซเบอร์พังก์นีออน (เช้าหมอกลง) | scifi, cyberpunk, city, misty |
+| 1621 | `exp_starship_bridge_day` | สะพานเดินเรือยานอวกาศ (กลางวัน) | scifi, space, interior, day |
+| 1622 | `exp_starship_bridge_dusk` | สะพานเดินเรือยานอวกาศ (เย็น/โพล้เพล้) | scifi, space, interior, dusk |
+| 1623 | `exp_starship_bridge_night` | สะพานเดินเรือยานอวกาศ (กลางคืน) | scifi, space, interior, night |
+| 1624 | `exp_starship_bridge_horror` | สะพานเดินเรือยานอวกาศ (สยองขวัญ) | scifi, space, interior, horror |
+| 1625 | `exp_starship_bridge_memory` | สะพานเดินเรือยานอวกาศ (ความทรงจำ (ซีเปีย)) | scifi, space, interior, memory |
+| 1626 | `exp_starship_bridge_firstlight` | สะพานเดินเรือยานอวกาศ (แสงแรก) | scifi, space, interior, firstlight |
+| 1627 | `exp_starship_bridge_overcast` | สะพานเดินเรือยานอวกาศ (ฟ้าครึ้ม) | scifi, space, interior, overcast |
+| 1628 | `exp_starship_bridge_golden` | สะพานเดินเรือยานอวกาศ (แดดสีทอง) | scifi, space, interior, golden |
+| 1629 | `exp_starship_bridge_bluehour` | สะพานเดินเรือยานอวกาศ (ฟ้าสีน้ำเงินหลังตะวันตก) | scifi, space, interior, bluehour |
+| 1630 | `exp_starship_bridge_misty` | สะพานเดินเรือยานอวกาศ (เช้าหมอกลง) | scifi, space, interior, misty |
+| 1631 | `exp_sci_fi_lab_day` | ห้องแล็บวิจัยไฮเทค (กลางวัน) | scifi, lab, interior, day |
+| 1632 | `exp_sci_fi_lab_dusk` | ห้องแล็บวิจัยไฮเทค (เย็น/โพล้เพล้) | scifi, lab, interior, dusk |
+| 1633 | `exp_sci_fi_lab_night` | ห้องแล็บวิจัยไฮเทค (กลางคืน) | scifi, lab, interior, night |
+| 1634 | `exp_sci_fi_lab_horror` | ห้องแล็บวิจัยไฮเทค (สยองขวัญ) | scifi, lab, interior, horror |
+| 1635 | `exp_sci_fi_lab_memory` | ห้องแล็บวิจัยไฮเทค (ความทรงจำ (ซีเปีย)) | scifi, lab, interior, memory |
+| 1636 | `exp_sci_fi_lab_firstlight` | ห้องแล็บวิจัยไฮเทค (แสงแรก) | scifi, lab, interior, firstlight |
+| 1637 | `exp_sci_fi_lab_overcast` | ห้องแล็บวิจัยไฮเทค (ฟ้าครึ้ม) | scifi, lab, interior, overcast |
+| 1638 | `exp_sci_fi_lab_golden` | ห้องแล็บวิจัยไฮเทค (แดดสีทอง) | scifi, lab, interior, golden |
+| 1639 | `exp_sci_fi_lab_bluehour` | ห้องแล็บวิจัยไฮเทค (ฟ้าสีน้ำเงินหลังตะวันตก) | scifi, lab, interior, bluehour |
+| 1640 | `exp_sci_fi_lab_misty` | ห้องแล็บวิจัยไฮเทค (เช้าหมอกลง) | scifi, lab, interior, misty |
+| 1641 | `exp_magic_academy_day` | โถงโรงเรียนเวทมนตร์ (กลางวัน) | fantasy, magic, school, interior, day |
+| 1642 | `exp_magic_academy_dusk` | โถงโรงเรียนเวทมนตร์ (เย็น/โพล้เพล้) | fantasy, magic, school, interior, dusk |
+| 1643 | `exp_magic_academy_night` | โถงโรงเรียนเวทมนตร์ (กลางคืน) | fantasy, magic, school, interior, night |
+| 1644 | `exp_magic_academy_horror` | โถงโรงเรียนเวทมนตร์ (สยองขวัญ) | fantasy, magic, school, interior, horror |
+| 1645 | `exp_magic_academy_memory` | โถงโรงเรียนเวทมนตร์ (ความทรงจำ (ซีเปีย)) | fantasy, magic, school, interior, memory |
+| 1646 | `exp_magic_academy_firstlight` | โถงโรงเรียนเวทมนตร์ (แสงแรก) | fantasy, magic, school, interior, firstlight |
+| 1647 | `exp_magic_academy_overcast` | โถงโรงเรียนเวทมนตร์ (ฟ้าครึ้ม) | fantasy, magic, school, interior, overcast |
+| 1648 | `exp_magic_academy_golden` | โถงโรงเรียนเวทมนตร์ (แดดสีทอง) | fantasy, magic, school, interior, golden |
+| 1649 | `exp_magic_academy_bluehour` | โถงโรงเรียนเวทมนตร์ (ฟ้าสีน้ำเงินหลังตะวันตก) | fantasy, magic, school, interior, bluehour |
+| 1650 | `exp_magic_academy_misty` | โถงโรงเรียนเวทมนตร์ (เช้าหมอกลง) | fantasy, magic, school, interior, misty |
+| 1651 | `exp_crystal_cavern_day` | ถ้ำผลึกคริสตัลเรืองแสง (กลางวัน) | fantasy, cave, magic, day |
+| 1652 | `exp_crystal_cavern_dusk` | ถ้ำผลึกคริสตัลเรืองแสง (เย็น/โพล้เพล้) | fantasy, cave, magic, dusk |
+| 1653 | `exp_crystal_cavern_night` | ถ้ำผลึกคริสตัลเรืองแสง (กลางคืน) | fantasy, cave, magic, night |
+| 1654 | `exp_crystal_cavern_horror` | ถ้ำผลึกคริสตัลเรืองแสง (สยองขวัญ) | fantasy, cave, magic, horror |
+| 1655 | `exp_crystal_cavern_memory` | ถ้ำผลึกคริสตัลเรืองแสง (ความทรงจำ (ซีเปีย)) | fantasy, cave, magic, memory |
+| 1656 | `exp_crystal_cavern_firstlight` | ถ้ำผลึกคริสตัลเรืองแสง (แสงแรก) | fantasy, cave, magic, firstlight |
+| 1657 | `exp_crystal_cavern_overcast` | ถ้ำผลึกคริสตัลเรืองแสง (ฟ้าครึ้ม) | fantasy, cave, magic, overcast |
+| 1658 | `exp_crystal_cavern_golden` | ถ้ำผลึกคริสตัลเรืองแสง (แดดสีทอง) | fantasy, cave, magic, golden |
+| 1659 | `exp_crystal_cavern_bluehour` | ถ้ำผลึกคริสตัลเรืองแสง (ฟ้าสีน้ำเงินหลังตะวันตก) | fantasy, cave, magic, bluehour |
+| 1660 | `exp_crystal_cavern_misty` | ถ้ำผลึกคริสตัลเรืองแสง (เช้าหมอกลง) | fantasy, cave, magic, misty |
+| 1661 | `exp_dragon_peak_day` | ยอดเขาภูเขาไฟรังมังกร (กลางวัน) | fantasy, dragon, fire, mountain, day |
+| 1662 | `exp_dragon_peak_dusk` | ยอดเขาภูเขาไฟรังมังกร (เย็น/โพล้เพล้) | fantasy, dragon, fire, mountain, dusk |
+| 1663 | `exp_dragon_peak_night` | ยอดเขาภูเขาไฟรังมังกร (กลางคืน) | fantasy, dragon, fire, mountain, night |
+| 1664 | `exp_dragon_peak_horror` | ยอดเขาภูเขาไฟรังมังกร (สยองขวัญ) | fantasy, dragon, fire, mountain, horror |
+| 1665 | `exp_dragon_peak_memory` | ยอดเขาภูเขาไฟรังมังกร (ความทรงจำ (ซีเปีย)) | fantasy, dragon, fire, mountain, memory |
+| 1666 | `exp_dragon_peak_firstlight` | ยอดเขาภูเขาไฟรังมังกร (แสงแรก) | fantasy, dragon, fire, mountain, firstlight |
+| 1667 | `exp_dragon_peak_overcast` | ยอดเขาภูเขาไฟรังมังกร (ฟ้าครึ้ม) | fantasy, dragon, fire, mountain, overcast |
+| 1668 | `exp_dragon_peak_golden` | ยอดเขาภูเขาไฟรังมังกร (แดดสีทอง) | fantasy, dragon, fire, mountain, golden |
+| 1669 | `exp_dragon_peak_bluehour` | ยอดเขาภูเขาไฟรังมังกร (ฟ้าสีน้ำเงินหลังตะวันตก) | fantasy, dragon, fire, mountain, bluehour |
+| 1670 | `exp_dragon_peak_misty` | ยอดเขาภูเขาไฟรังมังกร (เช้าหมอกลง) | fantasy, dragon, fire, mountain, misty |
+| 1671 | `ang_thai_house_reverse_day` | เรือนไม้ไทยมุมย้อนมองออกชาน (กลางวัน) | thai, interior, angle, reverse, horror, day |
+| 1672 | `ang_thai_house_reverse_dusk` | เรือนไม้ไทยมุมย้อนมองออกชาน (เย็น/โพล้เพล้) | thai, interior, angle, reverse, horror, dusk |
+| 1673 | `ang_thai_house_reverse_night` | เรือนไม้ไทยมุมย้อนมองออกชาน (กลางคืน) | thai, interior, angle, reverse, horror, night |
+| 1674 | `ang_thai_house_reverse_horror` | เรือนไม้ไทยมุมย้อนมองออกชาน (สยองขวัญ) | thai, interior, angle, reverse, horror, horror |
+| 1675 | `ang_thai_house_reverse_memory` | เรือนไม้ไทยมุมย้อนมองออกชาน (ความทรงจำ (ซีเปีย)) | thai, interior, angle, reverse, horror, memory |
+| 1676 | `ang_thai_house_reverse_firstlight` | เรือนไม้ไทยมุมย้อนมองออกชาน (แสงแรก) | thai, interior, angle, reverse, horror, firstlight |
+| 1677 | `ang_thai_house_reverse_overcast` | เรือนไม้ไทยมุมย้อนมองออกชาน (ฟ้าครึ้ม) | thai, interior, angle, reverse, horror, overcast |
+| 1678 | `ang_thai_house_reverse_golden` | เรือนไม้ไทยมุมย้อนมองออกชาน (แดดสีทอง) | thai, interior, angle, reverse, horror, golden |
+| 1679 | `ang_thai_house_reverse_bluehour` | เรือนไม้ไทยมุมย้อนมองออกชาน (ฟ้าสีน้ำเงินหลังตะวันตก) | thai, interior, angle, reverse, horror, bluehour |
+| 1680 | `ang_thai_house_reverse_misty` | เรือนไม้ไทยมุมย้อนมองออกชาน (เช้าหมอกลง) | thai, interior, angle, reverse, horror, misty |
+| 1681 | `ang_thai_house_stairs_low_day` | บันไดเรือนไทยมุมเงยต่ำ (กลางวัน) | thai, interior, angle, low, horror, day |
+| 1682 | `ang_thai_house_stairs_low_dusk` | บันไดเรือนไทยมุมเงยต่ำ (เย็น/โพล้เพล้) | thai, interior, angle, low, horror, dusk |
+| 1683 | `ang_thai_house_stairs_low_night` | บันไดเรือนไทยมุมเงยต่ำ (กลางคืน) | thai, interior, angle, low, horror, night |
+| 1684 | `ang_thai_house_stairs_low_horror` | บันไดเรือนไทยมุมเงยต่ำ (สยองขวัญ) | thai, interior, angle, low, horror, horror |
+| 1685 | `ang_thai_house_stairs_low_memory` | บันไดเรือนไทยมุมเงยต่ำ (ความทรงจำ (ซีเปีย)) | thai, interior, angle, low, horror, memory |
+| 1686 | `ang_thai_house_stairs_low_firstlight` | บันไดเรือนไทยมุมเงยต่ำ (แสงแรก) | thai, interior, angle, low, horror, firstlight |
+| 1687 | `ang_thai_house_stairs_low_overcast` | บันไดเรือนไทยมุมเงยต่ำ (ฟ้าครึ้ม) | thai, interior, angle, low, horror, overcast |
+| 1688 | `ang_thai_house_stairs_low_golden` | บันไดเรือนไทยมุมเงยต่ำ (แดดสีทอง) | thai, interior, angle, low, horror, golden |
+| 1689 | `ang_thai_house_stairs_low_bluehour` | บันไดเรือนไทยมุมเงยต่ำ (ฟ้าสีน้ำเงินหลังตะวันตก) | thai, interior, angle, low, horror, bluehour |
+| 1690 | `ang_thai_house_stairs_low_misty` | บันไดเรือนไทยมุมเงยต่ำ (เช้าหมอกลง) | thai, interior, angle, low, horror, misty |
+| 1691 | `ang_thai_house_stairs_high_day` | บันไดเรือนไทยมุมสูงมองลง (กลางวัน) | thai, interior, angle, high, horror, day |
+| 1692 | `ang_thai_house_stairs_high_dusk` | บันไดเรือนไทยมุมสูงมองลง (เย็น/โพล้เพล้) | thai, interior, angle, high, horror, dusk |
+| 1693 | `ang_thai_house_stairs_high_night` | บันไดเรือนไทยมุมสูงมองลง (กลางคืน) | thai, interior, angle, high, horror, night |
+| 1694 | `ang_thai_house_stairs_high_horror` | บันไดเรือนไทยมุมสูงมองลง (สยองขวัญ) | thai, interior, angle, high, horror, horror |
+| 1695 | `ang_thai_house_stairs_high_memory` | บันไดเรือนไทยมุมสูงมองลง (ความทรงจำ (ซีเปีย)) | thai, interior, angle, high, horror, memory |
+| 1696 | `ang_thai_house_stairs_high_firstlight` | บันไดเรือนไทยมุมสูงมองลง (แสงแรก) | thai, interior, angle, high, horror, firstlight |
+| 1697 | `ang_thai_house_stairs_high_overcast` | บันไดเรือนไทยมุมสูงมองลง (ฟ้าครึ้ม) | thai, interior, angle, high, horror, overcast |
+| 1698 | `ang_thai_house_stairs_high_golden` | บันไดเรือนไทยมุมสูงมองลง (แดดสีทอง) | thai, interior, angle, high, horror, golden |
+| 1699 | `ang_thai_house_stairs_high_bluehour` | บันไดเรือนไทยมุมสูงมองลง (ฟ้าสีน้ำเงินหลังตะวันตก) | thai, interior, angle, high, horror, bluehour |
+| 1700 | `ang_thai_house_stairs_high_misty` | บันไดเรือนไทยมุมสูงมองลง (เช้าหมอกลง) | thai, interior, angle, high, horror, misty |
+| 1701 | `ang_corridor_deep_pov_day` | ทางเดินยาวมุมลึก 1-Point (กลางวัน) | modern, interior, angle, corridor, horror, day |
+| 1702 | `ang_corridor_deep_pov_dusk` | ทางเดินยาวมุมลึก 1-Point (เย็น/โพล้เพล้) | modern, interior, angle, corridor, horror, dusk |
+| 1703 | `ang_corridor_deep_pov_night` | ทางเดินยาวมุมลึก 1-Point (กลางคืน) | modern, interior, angle, corridor, horror, night |
+| 1704 | `ang_corridor_deep_pov_horror` | ทางเดินยาวมุมลึก 1-Point (สยองขวัญ) | modern, interior, angle, corridor, horror, horror |
+| 1705 | `ang_corridor_deep_pov_memory` | ทางเดินยาวมุมลึก 1-Point (ความทรงจำ (ซีเปีย)) | modern, interior, angle, corridor, horror, memory |
+| 1706 | `ang_corridor_deep_pov_firstlight` | ทางเดินยาวมุมลึก 1-Point (แสงแรก) | modern, interior, angle, corridor, horror, firstlight |
+| 1707 | `ang_corridor_deep_pov_overcast` | ทางเดินยาวมุมลึก 1-Point (ฟ้าครึ้ม) | modern, interior, angle, corridor, horror, overcast |
+| 1708 | `ang_corridor_deep_pov_golden` | ทางเดินยาวมุมลึก 1-Point (แดดสีทอง) | modern, interior, angle, corridor, horror, golden |
+| 1709 | `ang_corridor_deep_pov_bluehour` | ทางเดินยาวมุมลึก 1-Point (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, interior, angle, corridor, horror, bluehour |
+| 1710 | `ang_corridor_deep_pov_misty` | ทางเดินยาวมุมลึก 1-Point (เช้าหมอกลง) | modern, interior, angle, corridor, horror, misty |
+| 1711 | `ang_street_topdown_day` | ซอยไทยมุมสูง Bird's-Eye (กลางวัน) | modern, thai, city, angle, top_down, day |
+| 1712 | `ang_street_topdown_dusk` | ซอยไทยมุมสูง Bird's-Eye (เย็น/โพล้เพล้) | modern, thai, city, angle, top_down, dusk |
+| 1713 | `ang_street_topdown_night` | ซอยไทยมุมสูง Bird's-Eye (กลางคืน) | modern, thai, city, angle, top_down, night |
+| 1714 | `ang_street_topdown_horror` | ซอยไทยมุมสูง Bird's-Eye (สยองขวัญ) | modern, thai, city, angle, top_down, horror |
+| 1715 | `ang_street_topdown_memory` | ซอยไทยมุมสูง Bird's-Eye (ความทรงจำ (ซีเปีย)) | modern, thai, city, angle, top_down, memory |
+| 1716 | `ang_street_topdown_firstlight` | ซอยไทยมุมสูง Bird's-Eye (แสงแรก) | modern, thai, city, angle, top_down, firstlight |
+| 1717 | `ang_street_topdown_overcast` | ซอยไทยมุมสูง Bird's-Eye (ฟ้าครึ้ม) | modern, thai, city, angle, top_down, overcast |
+| 1718 | `ang_street_topdown_golden` | ซอยไทยมุมสูง Bird's-Eye (แดดสีทอง) | modern, thai, city, angle, top_down, golden |
+| 1719 | `ang_street_topdown_bluehour` | ซอยไทยมุมสูง Bird's-Eye (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, thai, city, angle, top_down, bluehour |
+| 1720 | `ang_street_topdown_misty` | ซอยไทยมุมสูง Bird's-Eye (เช้าหมอกลง) | modern, thai, city, angle, top_down, misty |
+| 1721 | `ang_courtyard_topdown_day` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (กลางวัน) | thai, temple, village, angle, top_down, horror, day |
+| 1722 | `ang_courtyard_topdown_dusk` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (เย็น/โพล้เพล้) | thai, temple, village, angle, top_down, horror, dusk |
+| 1723 | `ang_courtyard_topdown_night` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (กลางคืน) | thai, temple, village, angle, top_down, horror, night |
+| 1724 | `ang_courtyard_topdown_horror` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (สยองขวัญ) | thai, temple, village, angle, top_down, horror, horror |
+| 1725 | `ang_courtyard_topdown_memory` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (ความทรงจำ (ซีเปีย)) | thai, temple, village, angle, top_down, horror, memory |
+| 1726 | `ang_courtyard_topdown_firstlight` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (แสงแรก) | thai, temple, village, angle, top_down, horror, firstlight |
+| 1727 | `ang_courtyard_topdown_overcast` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (ฟ้าครึ้ม) | thai, temple, village, angle, top_down, horror, overcast |
+| 1728 | `ang_courtyard_topdown_golden` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (แดดสีทอง) | thai, temple, village, angle, top_down, horror, golden |
+| 1729 | `ang_courtyard_topdown_bluehour` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (ฟ้าสีน้ำเงินหลังตะวันตก) | thai, temple, village, angle, top_down, horror, bluehour |
+| 1730 | `ang_courtyard_topdown_misty` | ลานวัด/ลานบ้านมุมสูง Bird's-Eye (เช้าหมอกลง) | thai, temple, village, angle, top_down, horror, misty |
+| 1731 | `ang_car_interior_back_day` | ในรถมุมเบาะหลังมองหน้ารถ (กลางวัน) | modern, transport, interior, angle, pov, day |
+| 1732 | `ang_car_interior_back_dusk` | ในรถมุมเบาะหลังมองหน้ารถ (เย็น/โพล้เพล้) | modern, transport, interior, angle, pov, dusk |
+| 1733 | `ang_car_interior_back_night` | ในรถมุมเบาะหลังมองหน้ารถ (กลางคืน) | modern, transport, interior, angle, pov, night |
+| 1734 | `ang_car_interior_back_horror` | ในรถมุมเบาะหลังมองหน้ารถ (สยองขวัญ) | modern, transport, interior, angle, pov, horror |
+| 1735 | `ang_car_interior_back_memory` | ในรถมุมเบาะหลังมองหน้ารถ (ความทรงจำ (ซีเปีย)) | modern, transport, interior, angle, pov, memory |
+| 1736 | `ang_car_interior_back_firstlight` | ในรถมุมเบาะหลังมองหน้ารถ (แสงแรก) | modern, transport, interior, angle, pov, firstlight |
+| 1737 | `ang_car_interior_back_overcast` | ในรถมุมเบาะหลังมองหน้ารถ (ฟ้าครึ้ม) | modern, transport, interior, angle, pov, overcast |
+| 1738 | `ang_car_interior_back_golden` | ในรถมุมเบาะหลังมองหน้ารถ (แดดสีทอง) | modern, transport, interior, angle, pov, golden |
+| 1739 | `ang_car_interior_back_bluehour` | ในรถมุมเบาะหลังมองหน้ารถ (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, transport, interior, angle, pov, bluehour |
+| 1740 | `ang_car_interior_back_misty` | ในรถมุมเบาะหลังมองหน้ารถ (เช้าหมอกลง) | modern, transport, interior, angle, pov, misty |
+| 1741 | `ang_interrogation_ots_day` | ห้องสอบสวนมุมเฉียง 3/4 (กลางวัน) | modern, mystery, detective, interior, angle, day |
+| 1742 | `ang_interrogation_ots_dusk` | ห้องสอบสวนมุมเฉียง 3/4 (เย็น/โพล้เพล้) | modern, mystery, detective, interior, angle, dusk |
+| 1743 | `ang_interrogation_ots_night` | ห้องสอบสวนมุมเฉียง 3/4 (กลางคืน) | modern, mystery, detective, interior, angle, night |
+| 1744 | `ang_interrogation_ots_horror` | ห้องสอบสวนมุมเฉียง 3/4 (สยองขวัญ) | modern, mystery, detective, interior, angle, horror |
+| 1745 | `ang_interrogation_ots_memory` | ห้องสอบสวนมุมเฉียง 3/4 (ความทรงจำ (ซีเปีย)) | modern, mystery, detective, interior, angle, memory |
+| 1746 | `ang_interrogation_ots_firstlight` | ห้องสอบสวนมุมเฉียง 3/4 (แสงแรก) | modern, mystery, detective, interior, angle, firstlight |
+| 1747 | `ang_interrogation_ots_overcast` | ห้องสอบสวนมุมเฉียง 3/4 (ฟ้าครึ้ม) | modern, mystery, detective, interior, angle, overcast |
+| 1748 | `ang_interrogation_ots_golden` | ห้องสอบสวนมุมเฉียง 3/4 (แดดสีทอง) | modern, mystery, detective, interior, angle, golden |
+| 1749 | `ang_interrogation_ots_bluehour` | ห้องสอบสวนมุมเฉียง 3/4 (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, mystery, detective, interior, angle, bluehour |
+| 1750 | `ang_interrogation_ots_misty` | ห้องสอบสวนมุมเฉียง 3/4 (เช้าหมอกลง) | modern, mystery, detective, interior, angle, misty |
+| 1751 | `ang_rooftop_low_sky_day` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (กลางวัน) | modern, city, angle, low, drama, day |
+| 1752 | `ang_rooftop_low_sky_dusk` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (เย็น/โพล้เพล้) | modern, city, angle, low, drama, dusk |
+| 1753 | `ang_rooftop_low_sky_night` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (กลางคืน) | modern, city, angle, low, drama, night |
+| 1754 | `ang_rooftop_low_sky_horror` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (สยองขวัญ) | modern, city, angle, low, drama, horror |
+| 1755 | `ang_rooftop_low_sky_memory` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (ความทรงจำ (ซีเปีย)) | modern, city, angle, low, drama, memory |
+| 1756 | `ang_rooftop_low_sky_firstlight` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (แสงแรก) | modern, city, angle, low, drama, firstlight |
+| 1757 | `ang_rooftop_low_sky_overcast` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (ฟ้าครึ้ม) | modern, city, angle, low, drama, overcast |
+| 1758 | `ang_rooftop_low_sky_golden` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (แดดสีทอง) | modern, city, angle, low, drama, golden |
+| 1759 | `ang_rooftop_low_sky_bluehour` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (ฟ้าสีน้ำเงินหลังตะวันตก) | modern, city, angle, low, drama, bluehour |
+| 1760 | `ang_rooftop_low_sky_misty` | ดาดฟ้าตึกมุมเงยฟ้ากว้าง (เช้าหมอกลง) | modern, city, angle, low, drama, misty |
+| 1761 | `ang_forest_canopy_low_day` | ป่าลึกมุมเงยยอดไม้สูง (กลางวัน) | nature, forest, angle, low, horror, day |
+| 1762 | `ang_forest_canopy_low_dusk` | ป่าลึกมุมเงยยอดไม้สูง (เย็น/โพล้เพล้) | nature, forest, angle, low, horror, dusk |
+| 1763 | `ang_forest_canopy_low_night` | ป่าลึกมุมเงยยอดไม้สูง (กลางคืน) | nature, forest, angle, low, horror, night |
+| 1764 | `ang_forest_canopy_low_horror` | ป่าลึกมุมเงยยอดไม้สูง (สยองขวัญ) | nature, forest, angle, low, horror, horror |
+| 1765 | `ang_forest_canopy_low_memory` | ป่าลึกมุมเงยยอดไม้สูง (ความทรงจำ (ซีเปีย)) | nature, forest, angle, low, horror, memory |
+| 1766 | `ang_forest_canopy_low_firstlight` | ป่าลึกมุมเงยยอดไม้สูง (แสงแรก) | nature, forest, angle, low, horror, firstlight |
+| 1767 | `ang_forest_canopy_low_overcast` | ป่าลึกมุมเงยยอดไม้สูง (ฟ้าครึ้ม) | nature, forest, angle, low, horror, overcast |
+| 1768 | `ang_forest_canopy_low_golden` | ป่าลึกมุมเงยยอดไม้สูง (แดดสีทอง) | nature, forest, angle, low, horror, golden |
+| 1769 | `ang_forest_canopy_low_bluehour` | ป่าลึกมุมเงยยอดไม้สูง (ฟ้าสีน้ำเงินหลังตะวันตก) | nature, forest, angle, low, horror, bluehour |
+| 1770 | `ang_forest_canopy_low_misty` | ป่าลึกมุมเงยยอดไม้สูง (เช้าหมอกลง) | nature, forest, angle, low, horror, misty |
 
-## effects (1223)
+## effects (1523)
 
 ![effects_1.png](effects_1.png)
 ![effects_2.png](effects_2.png)
@@ -7875,6 +9907,21 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![effects_60.png](effects_60.png)
 ![effects_61.png](effects_61.png)
 ![effects_62.png](effects_62.png)
+![effects_63.png](effects_63.png)
+![effects_64.png](effects_64.png)
+![effects_65.png](effects_65.png)
+![effects_66.png](effects_66.png)
+![effects_67.png](effects_67.png)
+![effects_68.png](effects_68.png)
+![effects_69.png](effects_69.png)
+![effects_70.png](effects_70.png)
+![effects_71.png](effects_71.png)
+![effects_72.png](effects_72.png)
+![effects_73.png](effects_73.png)
+![effects_74.png](effects_74.png)
+![effects_75.png](effects_75.png)
+![effects_76.png](effects_76.png)
+![effects_77.png](effects_77.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -9101,9 +11148,309 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1221 | `gloom_cloud` | เมฆฝนเศร้าเหนือหัว | effect, comic, positional, emotion, sad |
 | 1222 | `shock_lines` | เส้นช็อกพุ่งรอบตัว (ตกใจ) | effect, comic, positional, emotion, surprise |
 | 1223 | `focus_lines` | เส้นโฟกัสแบบมังงะ (รวมสายตาเข้ากลาง) | effect, comic, positional, emphasis |
+| 1224 | `fx_sniper_scope` | กล้องสไนเปอร์เล็งเป้า | effect, framing, action, pov |
+| 1225 | `fx_telescope_scope` | กล้องโทรทรรศน์ดูดาว | effect, framing, space, pov |
+| 1226 | `fx_microscope_view` | มุมมองกล้องจุลทรรศน์ | effect, framing, science, pov |
+| 1227 | `fx_periscope_sub` | กล้องปริทรรศน์เรือดำน้ำ | effect, framing, sea, pov |
+| 1228 | `fx_night_vision` | แว่นมองกลางคืนสีเขียว NVG | effect, framing, night, action |
+| 1229 | `fx_thermal_vision` | กล้องตรวจจับความร้อนอินฟราเรด | effect, framing, scifi, action |
+| 1230 | `fx_gasmask_pov` | มองผ่านหน้ากากกันแก๊ส | effect, framing, horror, postapoc |
+| 1231 | `fx_diving_mask_pov` | มองผ่านหน้ากากดำน้ำ | effect, framing, sea, pov |
+| 1232 | `fx_airplane_window` | มองผ่านหน้าต่างเครื่องบิน | effect, framing, travel, pov |
+| 1233 | `fx_locket_oval` | กรอบล็อกเก็ตความทรงจำรูปไข่ | effect, framing, drama, memory |
+| 1234 | `fx_peephole_door` | ตาแมวหน้าประตูห้อง | effect, framing, horror, mystery |
+| 1235 | `fx_prison_bars` | มองผ่านลูกกรงห้องขัง | effect, framing, prison, mystery |
+| 1236 | `fx_bamboo_bars` | มองผ่านซี่ไม้ไผ่บ้านชนบท | effect, framing, thai, village |
+| 1237 | `fx_forest_trunks` | แอบมองหลังแนวลำต้นไม้ | effect, framing, forest, horror |
+| 1238 | `fx_venetian_blinds` | เงาช่องมู่ลี่ออฟฟิศนัวร์ | effect, framing, noir, mystery |
+| 1239 | `fx_shutter_slats` | มองลอดบานเกล็ดหน้าต่าง | effect, framing, thai, interior |
+| 1240 | `fx_stage_curtains` | ม่านกำมะหยี่แดงหน้าเวที | effect, framing, theatre, drama |
+| 1241 | `fx_blue_drapes` | ผ้าม่านหน้าต่างสีกรมท่า | effect, framing, interior |
+| 1242 | `fx_ghost_drapes` | ผ้าม่านขาวปลิวในห้องร้าง | effect, framing, horror |
+| 1243 | `fx_filmstrip_35mm` | กรอบฟิล์มหนัง 35 มม. วิ่ง | effect, framing, retro, memory |
+| 1244 | `fx_cinema_gold` | กรอบฟิล์มทองย้อนยุค | effect, framing, retro |
+| 1245 | `fx_cctv_4split` | จอวงจรปิด 4 ช่องพร้อมไฟบันทึก | effect, framing, mystery, modern |
+| 1246 | `fx_manga_4panel` | กรอบแบ่งช่องมังงะ 4 ช่อง | effect, framing, comic |
+| 1247 | `fx_cyber_split` | จอมอนิเตอร์ไซเบอร์แบ่ง 4 ช่อง | effect, framing, scifi, cyberpunk |
+| 1248 | `fx_shattered_glass` | กระจกแตกร้าวทั้งหน้าจอ | effect, framing, action, horror |
+| 1249 | `fx_blood_crack` | เลนส์แตกร้าวสีแดงสยอง | effect, framing, horror |
+| 1250 | `fx_ice_crack_pov` | น้ำแข็งร้าวบนหน้ากาก | effect, framing, ice, action |
+| 1251 | `fx_car_wipers` | กระจกหน้ารถปัดน้ำฝนทำงาน | effect, framing, modern, rain |
+| 1252 | `fx_drone_hud` | หน้าจอควบคุมกล้องโดรนบิน | effect, framing, modern, tech |
+| 1253 | `fx_mech_cockpit_hud` | หน้าจอ HUD ในห้องคนขับหุ่นยนต์ | effect, framing, scifi, mecha |
+| 1254 | `fx_cyber_visor_hud` | มุมมองผ่านไวเซอร์ไซเบอร์ชมพู | effect, framing, scifi, cyberpunk |
+| 1255 | `fx_combat_target_hud` | กรอบเล็งเป้าหมายสีแดง | effect, framing, scifi, action |
+| 1256 | `fx_camcorder_90s` | กรอบกล้องวิดีโอยุค 90s | effect, framing, retro, horror |
+| 1257 | `fx_polaroid_frame` | กรอบภาพถ่ายโพลารอยด์ขาว | effect, framing, memory, modern |
+| 1258 | `fx_kanok_gold_frame` | กรอบลายไทยสีทองอร่าม | effect, framing, thai, period |
+| 1259 | `fx_parchment_frame` | กรอบกระดาษโบราณขอบไหม้ | effect, framing, period, fantasy |
+| 1260 | `fx_storybook_frame` | กรอบหนังสือนิทานสีครีม | effect, framing, fairy, story |
+| 1261 | `fx_neon_frame_cyan` | กรอบไฟนีออนสีฟ้าไซเบอร์ | effect, framing, cyberpunk, nightlife |
+| 1262 | `fx_neon_frame_pink` | กรอบไฟนีออนสีชมพูคลับ | effect, framing, cyberpunk, nightlife |
+| 1263 | `fx_horror_black_frame` | กรอบมืดบีบอัดความอึดอัด | effect, framing, horror |
+| 1264 | `fx_brass_steampunk` | กรอบทองเหลืองสตีมพังก์ | effect, framing, steampunk, period |
+| 1265 | `fx_gothic_arch_frame` | กรอบหน้าต่างโค้งโกธิก | effect, framing, gothic, horror |
+| 1266 | `fx_space_helmet_rim` | ขอบหมวกนักบินอวกาศมองออก | effect, framing, scifi, space |
+| 1267 | `fx_shoji_peek` | แอบมองผ่านประตูบานเลื่อนญี่ปุ่น | effect, framing, japan, period |
+| 1268 | `fx_elevator_close` | ประตูลิฟต์กำลังเลื่อนปิด | effect, framing, modern, city |
+| 1269 | `fx_temple_pillars` | มองผ่านแนวเสาวิหารสีแดงทอง | effect, framing, thai, temple |
+| 1270 | `fx_cave_mouth_frame` | มองออกจากปากถ้ำมืด | effect, framing, cave, adventure |
+| 1271 | `fx_sniper_green` | กล้องเล็งไนท์วิชันสไนเปอร์ | effect, framing, action |
+| 1272 | `fx_wizard_crystal_pov` | มองเหตุการณ์ผ่านลูกแก้วพยากรณ์ | effect, framing, fantasy, magic |
+| 1273 | `fx_train_window_frame` | มองวิวผ่านหน้าต่างรถไฟ | effect, framing, travel, thai |
+| 1274 | `fx_aurora_green` | แสงเหนือออโรราสีเขียวมรกต | effect, weather, night, sky |
+| 1275 | `fx_aurora_purple` | แสงเหนือออโรราสีม่วงชมพู | effect, weather, night, fantasy |
+| 1276 | `fx_aurora_gold` | แสงออโรราสีทองเหนือฟ้า | effect, weather, sky, magic |
+| 1277 | `fx_meteor_shower` | ฝนดาวตกพาดผ่านท้องฟ้า | effect, weather, night, sky |
+| 1278 | `fx_shooting_cyan` | ดาวตกสีฟ้าคราม | effect, weather, space, fantasy |
+| 1279 | `fx_solar_eclipse` | สุริยุปราคาเต็มดวงวงแหวนไฟ | effect, weather, sky, horror |
+| 1280 | `fx_blood_eclipse` | จันทรุปราคาสีเลือด | effect, weather, horror, night |
+| 1281 | `fx_void_eclipse` | สุริยุปราคาสีม่วงต่างมิติ | effect, weather, fantasy, scifi |
+| 1282 | `fx_sakura_petals` | กลีบดอกซากุระปลิวตามลม | effect, weather, japan, nature |
+| 1283 | `fx_autumn_leaves` | ใบเมเปิลแดงส้มร่วงหล่น | effect, weather, nature, autumn |
+| 1284 | `fx_gold_leaves` | ใบไม้ทองคำปลิวอ่อนโยน | effect, weather, thai, nature |
+| 1285 | `fx_green_leaves` | ใบไม้เขียวปลิวกลางลมพัด | effect, weather, forest, nature |
+| 1286 | `fx_snow_blizzard` | พายุหิมะพัดเฉียงรุนแรง | effect, weather, ice, winter |
+| 1287 | `fx_sandstorm_gust` | พายุทรายทะเลทรายพัดกระหน่ำ | effect, weather, desert |
+| 1288 | `fx_volcanic_ash` | เถ้าถ่านภูเขาไฟลอยคลุ้ง | effect, weather, fire, horror |
+| 1289 | `fx_fireflies_gold` | ฝูงหิ่งห้อยสีทองยามค่ำคืน | effect, weather, thai, night |
+| 1290 | `fx_spores_cyan` | ละอองสปอร์เรืองแสงสีฟ้า | effect, weather, fantasy, cave |
+| 1291 | `fx_spores_emerald` | ละอองสปอร์ป่าเวทมนตร์สีเขียว | effect, weather, fantasy, forest |
+| 1292 | `fx_embers_fire` | สะเก็ดไฟลอยขึ้นจากกองเพลิง | effect, weather, fire, action |
+| 1293 | `fx_embers_blue` | สะเก็ดไฟวิญญาณสีฟ้า | effect, weather, magic, ghost |
+| 1294 | `fx_embers_purple` | สะเก็ดพลังงานมืดสีม่วง | effect, weather, magic, villain |
+| 1295 | `fx_bubbles_sea` | ฟองอากาศใต้น้ำลอยขึ้น | effect, weather, sea, water |
+| 1296 | `fx_soap_bubbles` | ฟองสบู่สีรุ้งลอยฟุ้ง | effect, weather, happy, cute |
+| 1297 | `fx_rainbow_arc` | สายรุ้งโค้งหลังฝนตก | effect, weather, sky, happy |
+| 1298 | `fx_godrays_warm` | ลำแสงอาทิตย์สาดส่องอุ่น | effect, lighting, day, nature |
+| 1299 | `fx_godrays_underwater` | ลำแสงแดดลอดผิวน้ำทะเล | effect, lighting, sea, water |
+| 1300 | `fx_godrays_moon` | ลำแสงจันทร์สีเงินลอดป่า | effect, lighting, night, horror |
+| 1301 | `fx_godrays_magic` | ลำแสงเวทมนตร์สีม่วงทอง | effect, lighting, fantasy, magic |
+| 1302 | `fx_police_strobe` | แสงไฟไซเรนตำรวจแดง-น้ำเงินวาบ | effect, lighting, police, mystery |
+| 1303 | `fx_club_strobe` | แสงไฟไนต์คลับชมพู-ฟ้า | effect, lighting, nightlife, music |
+| 1304 | `fx_alarm_strobe` | แสงไฟสัญญาณเตือนภัยสีแดงส้ม | effect, lighting, scifi, action |
+| 1305 | `fx_spotlight_stage` | ไฟสปอตไลต์ส่องกลางเวที | effect, lighting, drama, theatre |
+| 1306 | `fx_spotlight_interrog` | ไฟสปอตไลต์ห้องสอบสวน | effect, lighting, mystery, noir |
+| 1307 | `fx_spotlight_ghost` | แสงส่องสีเขียวหลอนกลางมืด | effect, lighting, horror |
+| 1308 | `fx_neon_rain_cyan` | ฝนตกสะท้อนแสงนีออนสีฟ้า | effect, weather, cyberpunk, rain |
+| 1309 | `fx_neon_rain_pink` | ฝนตกสะท้อนแสงนีออนสีชมพู | effect, weather, cyberpunk, rain |
+| 1310 | `fx_acid_rain` | ฝนกรดสีเขียวพิษ | effect, weather, postapoc, horror |
+| 1311 | `fx_blood_rain` | ฝนสีเลือดสยองขวัญ | effect, weather, horror |
+| 1312 | `fx_warm_sunset_wash` | ย้อมแสงทองยามพระอาทิตย์ตก | effect, lighting, dusk, romance |
+| 1313 | `fx_cold_winter_wash` | ย้อมแสงหนาวเยือกเย็นสีฟ้า | effect, lighting, ice, sad |
+| 1314 | `fx_toxic_fog_wash` | หมอกพิษสีเขียวคลุ้งทั้งฉาก | effect, weather, horror, postapoc |
+| 1315 | `fx_dream_pink_wash` | แสงฟุ้งชวนฝันสีชมพูม่วง | effect, lighting, dream, romance |
+| 1316 | `fx_noir_cold_wash` | แสงนัวร์สีครามมืด | effect, lighting, noir, mystery |
+| 1317 | `fx_campfire_pulse` | แสงกองไฟวูบวาบอบอุ่น | effect, lighting, night, camp |
+| 1318 | `fx_dandelion_seeds` | ปุยดอกแดนดิไลออนลอยตามลม | effect, weather, nature, calm |
+| 1319 | `fx_confetti_party` | กระดาษสีฉลองโปรยปราย | effect, weather, party, happy |
+| 1320 | `fx_confetti_gold` | ริบบิ้นทองคำโปรยฉลอง | effect, weather, party, royal |
+| 1321 | `fx_synth_grid_floor` | เส้นกริดเลเซอร์ซินธ์เวฟ | effect, lighting, cyberpunk, retro |
+| 1322 | `fx_cyber_grid_green` | เส้นกริดเลเซอร์สีเขียวดิจิทัล | effect, lighting, scifi, tech |
+| 1323 | `fx_heat_haze_wash` | ไอร้อนทะเลทรายแผดเผา | effect, weather, desert, day |
+| 1324 | `fx_glitch_rgb` | ภาพกระตุก Glitch แดง-ฟ้า | effect, horror, scifi, glitch |
+| 1325 | `fx_glitch_green` | ภาพรวนดิจิทัลสีเขียว | effect, scifi, glitch, horror |
+| 1326 | `fx_glitch_purple` | ภาพฉีกขาดต่างมิติสีม่วง | effect, horror, fantasy, glitch |
+| 1327 | `fx_glitch_bw` | สัญญาณภาพรบกวนขาวดำ | effect, horror, retro, glitch |
+| 1328 | `fx_vhs_tracking` | แถบเทป VHS เลื่อนรบกวน | effect, horror, retro, mystery |
+| 1329 | `fx_blood_drips_top` | เลือดหยดไหลจากขอบจอด้านบน | effect, horror, gore, scare |
+| 1330 | `fx_black_ichor_drip` | น้ำหมึกดำอาถรรพ์ไหลย้อย | effect, horror, occult |
+| 1331 | `fx_slime_drip_green` | เมือกพิษสีเขียวหยดจากขอบจอ | effect, horror, monster |
+| 1332 | `fx_shadow_tendrils` | รยางค์เงาดำคืบคลานจากขอบจอ | effect, horror, scare, monster |
+| 1333 | `fx_vine_tendrils` | เถาวัลย์หนามเลื้อยพันขอบจอ | effect, horror, forest, fantasy |
+| 1334 | `fx_blood_tendrils` | เส้นเลือดมืดแผ่ซ่านขอบจอ | effect, horror, scare |
+| 1335 | `fx_watching_eyes_red` | ดวงตาสีแดงหลายคู่จ้องจากความมืด | effect, horror, night, scare |
+| 1336 | `fx_watching_eyes_grn` | ดวงตาสีเขียวผีปอบในความมืด | effect, horror, thai, night |
+| 1337 | `fx_watching_eyes_yel` | ดวงตาสีเหลืองสัตว์ป่ากลางคืน | effect, horror, forest, night |
+| 1338 | `fx_watching_eyes_wht` | ดวงตาสีขาวว่างเปล่าในเงา | effect, horror, ghost |
+| 1339 | `fx_ecg_heartbeat` | เส้นกราฟหัวใจเต้นสีเขียว | effect, horror, medical, suspense |
+| 1340 | `fx_ecg_critical` | เส้นกราฟหัวใจวิกฤตสีแดง | effect, horror, medical, drama |
+| 1341 | `fx_cobwebs_corners` | ใยแมงมุมเกาะครบสี่มุมจอ | effect, horror, gothic, ruins |
+| 1342 | `fx_nightmare_spiral` | วังวนฝันร้ายหมุนเวียนหัว | effect, horror, dream, psycho |
+| 1343 | `fx_hypnosis_spiral` | วงก้นหอยสะกดจิตขาวดำ | effect, horror, mystery, comic |
+| 1344 | `fx_red_spiral_mad` | วังวนความคลุ้มคลั่งสีแดง | effect, horror, psycho |
+| 1345 | `fx_film_scratches` | รอยขีดข่วนฟิล์มหนังเก่า | effect, horror, retro, memory |
+| 1346 | `fx_dark_scratches` | รอยขีดข่วนสีดำสยอง | effect, horror, retro |
+| 1347 | `fx_dread_red_pulse` | ขอบจอสีแดงเต้นตามความหวาดกลัว | effect, horror, panic, scare |
+| 1348 | `fx_ghost_green_pulse` | ไอวิญญาณสีเขียวล้อมขอบจอ | effect, horror, thai, ghost |
+| 1349 | `fx_curse_violet_pulse` | พลังคำสาปสีม่วงแผ่ซ่าน | effect, horror, occult |
+| 1350 | `fx_blackout_pulse` | ความมืดบีบเข้าหาใจกลางจอ | effect, horror, panic |
+| 1351 | `fx_ghost_wisps_rise` | ดวงวิญญาณสีเขียวลอยทั่วฉาก | effect, horror, thai, ghost |
+| 1352 | `fx_soul_orbs_blue` | ดวงวิญญาณสีฟ้าลอยอ้อยอิ่ง | effect, horror, ghost |
+| 1353 | `fx_cursed_talisman_fly` | แผ่นยันต์อาคมปลิวว่อน | effect, horror, thai, occult |
+| 1354 | `fx_black_feathers` | ขนอีกาสีดำปลิวร่วงหล่น | effect, horror, gothic |
+| 1355 | `fx_white_feathers` | ขนนกสีขาวบริสุทธิ์ร่วงหล่น | effect, fantasy, angel, drama |
+| 1356 | `fx_curse_seal_ring` | วงยันต์อาคมสีแดงกลางจอ | effect, horror, occult |
+| 1357 | `fx_spirit_rift` | รอยแยกมิติวิญญาณสีเขียว | effect, horror, ghost |
+| 1358 | `fx_blood_rift` | รอยแยกมิติสีเลือด | effect, horror, occult |
+| 1359 | `fx_glitch_gold` | ภาพรวนสีทองย้อนเวลา | effect, mystery, scifi, glitch |
+| 1360 | `fx_horror_ink_splash` | หมึกดำสาดกระเซ็นขอบจอ | effect, horror, art |
+| 1361 | `fx_blood_splash_edge` | เลือดสาดกระเซ็นขอบจอ | effect, horror, action |
+| 1362 | `fx_panic_shockwave` | คลื่นช็อกสีแดงแผ่จากกลางจอ | effect, horror, scare |
+| 1363 | `fx_whisper_waves` | คลื่นเสียงกระซิบหลอนรอบจอ | effect, horror, ghost |
+| 1364 | `fx_frost_dread` | ความหนาวเย็นยะเยือกจับขอบจอ | effect, horror, ghost, ice |
+| 1365 | `fx_hellfire_border` | เปลวไฟนรกลุกโชนขอบจอ | effect, horror, demon, fire |
+| 1366 | `fx_shadow_fire_border` | เพลิงทมิฬสีม่วงลุกขอบจอ | effect, horror, villain |
+| 1367 | `fx_static_lightning` | สายฟ้าผ่าสว่างวาบกลางคืน | effect, horror, weather, scare |
+| 1368 | `fx_crimson_lightning` | สายฟ้าสีเลือดผ่าลงมา | effect, horror, boss, scare |
+| 1369 | `fx_green_lightning` | สายฟ้าอาคมสีเขียวผ่า | effect, horror, occult |
+| 1370 | `fx_vhs_horror_red` | เทปสยองขวัญสัญญาณแดง | effect, horror, retro |
+| 1371 | `fx_ecg_blue` | เส้นคลื่นชีพจรห้องแล็บสีฟ้า | effect, scifi, medical |
+| 1372 | `fx_spider_webs_gold` | ใยแมงมุมสีทองในสุสานโบราณ | effect, mystery, ancient |
+| 1373 | `fx_void_vortex` | หลุมดำดูดกลืนกลางหน้าจอ | effect, horror, scifi, boss |
+| 1374 | `fx_red_string_web` | ใยด้ายแดงโยงเบาะแสคดี | effect, mystery, detective |
+| 1375 | `fx_cyan_data_web` | โครงข่ายเชื่อมโยงข้อมูลสีฟ้า | effect, mystery, scifi, tech |
+| 1376 | `fx_gold_fate_web` | เส้นด้ายโชคชะตาสีทอง | effect, fantasy, drama |
+| 1377 | `fx_speed_white` | เส้นความเร็วอนิเมะสีขาว | effect, comic, action |
+| 1378 | `fx_speed_black` | เส้นความเร็วเข้มสีดำตกใจ | effect, comic, shock |
+| 1379 | `fx_speed_red` | เส้นความเร็วเดือดสีแดง | effect, comic, angry, action |
+| 1380 | `fx_speed_gold` | เส้นความเร็วประกายทอง | effect, comic, happy, hero |
+| 1381 | `fx_speed_cyan` | เส้นความเร็วสายฟ้าสีฟ้า | effect, comic, scifi, action |
+| 1382 | `fx_dash_white` | เส้นพุ่งแนวนอนความเร็วสูง | effect, comic, action, run |
+| 1383 | `fx_dash_gold` | เส้นพุ่งแนวนอนสีทอง | effect, comic, action, hero |
+| 1384 | `fx_dash_pink` | เส้นพุ่งคอมเมดี้สีชมพู | effect, comic, happy |
+| 1385 | `fx_dash_red` | เส้นพุ่งโกรธจัดสีแดง | effect, comic, angry |
+| 1386 | `fx_impact_star_gold` | แฉกดาวกระแทกสีทอง | effect, comic, action |
+| 1387 | `fx_impact_star_red` | แฉกระเบิดตกใจสีแดง | effect, comic, shock |
+| 1388 | `fx_impact_star_cyan` | แฉกประกายปิ๊งไอเดียสีฟ้า | effect, comic, happy |
+| 1389 | `fx_impact_star_pink` | แฉกฟรุ้งฟริ้งสีชมพู | effect, comic, love |
+| 1390 | `fx_stamp_classified` | กรอบตราประทับลับสีแดง | effect, mystery, detective |
+| 1391 | `fx_stamp_solved` | กรอบตราประทับปิดคดีสีเขียว | effect, mystery, detective |
+| 1392 | `fx_stamp_warning` | กรอบตราประทับเตือนสีเหลือง | effect, scifi, action |
+| 1393 | `fx_stamp_blue` | กรอบตราประทับอนุมัติสีน้ำเงิน | effect, modern, office |
+| 1394 | `fx_music_notes_gold` | ตัวโน้ตดนตรีสีทองลอยฟุ้ง | effect, comic, music, happy |
+| 1395 | `fx_music_notes_pink` | ตัวโน้ตเพลงป๊อปสีชมพูฟ้า | effect, comic, music, modern |
+| 1396 | `fx_music_notes_dark` | ตัวโน้ตหลอนสีดำม่วง | effect, horror, music |
+| 1397 | `fx_hearts_pink` | หัวใจสีชมพูลอยฟุ้งอินเลิฟ | effect, comic, love, happy |
+| 1398 | `fx_hearts_red` | หัวใจสีแดงสดลอยขึ้น | effect, comic, love |
+| 1399 | `fx_hearts_gold` | หัวใจสีทองอบอุ่น | effect, comic, happy, family |
+| 1400 | `fx_money_bills` | ธนบัตรปลิวว่อนเต็มจอ | effect, comic, modern, rich |
+| 1401 | `fx_gold_coins_rain` | เหรียญทองคำโปรยปราย | effect, comic, fantasy, rich |
+| 1402 | `fx_sparkle_shimmer` | ประกายวิบวับทั่วจอ | effect, comic, happy, cute |
+| 1403 | `fx_sparkle_pink` | ประกายฟรุ้งฟริ้งสีชมพู | effect, comic, cute, love |
+| 1404 | `fx_gloom_rain_blue` | ฝนซึมเศร้าสีหม่น | effect, comic, sad, drama |
+| 1405 | `fx_sweat_drops_fx` | หยดเหงื่อตกทั่วหน้าจอ | effect, comic, panic |
+| 1406 | `fx_shockwave_white` | คลื่นกระแทกสีขาวคอมเมดี้ | effect, comic, action |
+| 1407 | `fx_shockwave_gold` | คลื่นพลังสีทองกระจาย | effect, comic, hero |
+| 1408 | `fx_shockwave_cyan` | คลื่นโซนิคสีฟ้า | effect, comic, scifi |
+| 1409 | `fx_comic_halftone_red` | ขอบการ์ตูนเดือดสีแดง | effect, comic, angry |
+| 1410 | `fx_comic_happy_sun` | รัศมีอารมณ์ดีสีเหลืองส้ม | effect, comic, happy |
+| 1411 | `fx_memory_gold_wash` | ย้อมสีความทรงจำสีทองอุ่น | effect, drama, memory |
+| 1412 | `fx_drama_blue_wash` | ย้อมสีดราม่าเศร้าสีน้ำเงิน | effect, drama, sad |
+| 1413 | `fx_flashback_vignette` | ขอบฟุ้งย้อนอดีตสีซีเปีย | effect, drama, memory |
+| 1414 | `fx_spotlight_comedy` | สปอตไลต์ส่องมุกตลก | effect, comic, theatre |
+| 1415 | `fx_ink_pop_yellow` | หมึกสีเหลืองสาดสไตล์ป๊อปอาร์ต | effect, comic, art |
+| 1416 | `fx_ink_pop_cyan` | หมึกสีฟ้าสาดสไตล์ป๊อปอาร์ต | effect, comic, art |
+| 1417 | `fx_ink_pop_pink` | หมึกสีชมพูสาดสไตล์ป๊อปอาร์ต | effect, comic, art |
+| 1418 | `fx_star_notes_mix` | โน้ตเพลงเรืองแสงสีฟ้า | effect, music, modern |
+| 1419 | `fx_paper_fly_office` | เอกสารปลิวว่อนในออฟฟิศ | effect, comic, office |
+| 1420 | `fx_detective_radar` | เรดาร์ตามสัญญาณ GPS | effect, mystery, modern, detective |
+| 1421 | `fx_crime_spotlight` | ไฟฉายเฮลิคอปเตอร์ตำรวจส่อง | effect, mystery, police, night |
+| 1422 | `fx_comic_dizzy_spiral` | วงหมุนมึนงงสีเหลืองฟ้า | effect, comic, dizzy |
+| 1423 | `fx_dramatic_freeze` | แสงขาวกระแทกหยุดภาพ | effect, comic, drama, action |
+| 1424 | `fx_slash_silver` | รอยฟันดาบสีเงินเฉียง | effect, period, action, fight |
+| 1425 | `fx_slash_crimson` | รอยฟันดาบสีแดงเพลิง | effect, period, action, fight |
+| 1426 | `fx_slash_gold` | รอยฟันดาบศักดิ์สิทธิ์สีทอง | effect, period, thai, hero |
+| 1427 | `fx_slash_ice` | รอยฟันดาบเหมันต์สีฟ้า | effect, fantasy, action, ice |
+| 1428 | `fx_slash_emerald` | รอยฟันดาบวายุสีเขียว | effect, fantasy, action, wind |
+| 1429 | `fx_slash_violet` | รอยฟันดาบเงามืดสีม่วง | effect, fantasy, action, villain |
+| 1430 | `fx_cross_slash_wht` | รอยฟันกากบาทดาบคู่สีขาว | effect, period, action, fight |
+| 1431 | `fx_cross_slash_red` | รอยฟันกากบาทดาบคู่สีแดง | effect, period, action, fight |
+| 1432 | `fx_cross_slash_gold` | รอยฟันกากบาทสีทองอยุธยา | effect, period, thai, action |
+| 1433 | `fx_cross_slash_cyan` | รอยฟันเลเซอร์กากบาทสีฟ้า | effect, scifi, action, fight |
+| 1434 | `fx_yi_peng_lanterns` | โคมลอยยี่เป็งลอยเต็มท้องฟ้า | effect, period, thai, lanna, festival |
+| 1435 | `fx_red_lanterns_sky` | โคมแดงจีนลอยสว่างยามค่ำ | effect, period, china, festival |
+| 1436 | `fx_gold_leaf_drift` | ทองคำเปลวปลิวระยิบระยับ | effect, period, thai, temple |
+| 1437 | `fx_lotus_petals` | กลีบดอกบัวสีชมพูโปรยปราย | effect, period, thai, temple |
+| 1438 | `fx_jasmine_petals` | กลีบดอกมะลิสีขาวหอมละมุน | effect, period, thai, festival |
+| 1439 | `fx_incense_ribbons` | ควันธูปลอยเอื่อยขึ้นสู่ฟ้า | effect, period, thai, temple |
+| 1440 | `fx_sumie_ink_splash` | หมึกพู่กันจีนสาดทรงพลัง | effect, period, china, japan |
+| 1441 | `fx_gold_ink_splash` | หมึกทองพู่กันโบราณสาด | effect, period, thai, royal |
+| 1442 | `fx_arrow_volley` | ห่าลูกธนูพุ่งเต็มท้องฟ้า | effect, period, war, action |
+| 1443 | `fx_fire_arrows` | ห่าธนูไฟพุ่งกลางคืน | effect, period, war, fire |
+| 1444 | `fx_battle_embers` | สะเก็ดไฟสมรภูมิสงคราม | effect, period, war, fire |
+| 1445 | `fx_drum_shockwave` | คลื่นเสียงกลองศึกสะเทือน | effect, period, war, thai |
+| 1446 | `fx_gong_ripple` | คลื่นเสียงฆ้องวัดกังวาน | effect, period, thai, temple |
+| 1447 | `fx_shadow_puppet_glow` | แสงจอผ้าหนังตะลุงอบอุ่น | effect, period, thai, south |
+| 1448 | `fx_temple_gold_rays` | ลำแสงทองสาดส่องในโบสถ์ | effect, period, thai, temple |
+| 1449 | `fx_bamboo_leaves_wind` | ใบไผ่เขียวพัดปลิวฉากยุทธภพ | effect, period, china, wuxia |
+| 1450 | `fx_sakura_storm` | พายุกลีบซากุระพัดแรง | effect, period, japan, action |
+| 1451 | `fx_desert_gold_wind` | ลมทรายสีทองทะเลทราย | effect, period, desert |
+| 1452 | `fx_sea_spray_pirate` | ละอองคลื่นทะเลสาดดาดฟ้าเรือ | effect, period, pirate, sea |
+| 1453 | `fx_steampunk_gears` | เฟืองทองเหลืองสตีมพังก์หมุน | effect, period, steampunk |
+| 1454 | `fx_steampunk_steam` | ไอน้ำจักรกลพวยพุ่ง | effect, period, steampunk |
+| 1455 | `fx_vintage_sepia_wash` | ย้อมสีฟิล์มซีเปียโบราณ | effect, period, retro, memory |
+| 1456 | `fx_royal_curtain_gold` | ม่านทองราชสำนักเปิดฉาก | effect, period, royal |
+| 1457 | `fx_castle_torch_pulse` | แสงคบเพลิงปราสาทวูบวาบ | effect, period, medieval, night |
+| 1458 | `fx_egypt_sun_rays` | ลำแสงสุริยะอียิปต์โบราณ | effect, period, egypt, desert |
+| 1459 | `fx_viking_snow_wind` | ลมหิมะถิ่นไวกิ้ง | effect, period, viking, ice |
+| 1460 | `fx_roman_dust_arena` | ฝุ่นทรายลอยในสนามประลอง | effect, period, roman, action |
+| 1461 | `fx_wuxia_qi_gold` | ปราณยุทธภพสีทองหมุนวน | effect, period, china, wuxia |
+| 1462 | `fx_wuxia_qi_jade` | ปราณกระบี่สีหยกหมุนวน | effect, period, china, wuxia |
+| 1463 | `fx_ninja_smoke_burst` | ควันระเบิดนินจากระจาย | effect, period, japan, ninja |
+| 1464 | `fx_muaythai_impact` | แรงกระแทกมวยไทยสีแดงทอง | effect, period, thai, sport |
+| 1465 | `fx_thai_fire_dance` | ประกายควงไฟริมชายหาด | effect, modern, thai, beach |
+| 1466 | `fx_songkran_splash` | ละอองน้ำสาดเทศกาลสงกรานต์ | effect, modern, thai, festival |
+| 1467 | `fx_loy_krathong_glow` | แสงกระทงลอยระยิบริมน้ำ | effect, modern, thai, festival |
+| 1468 | `fx_fireworks_gold` | พลุไฟสีทองแตกกระจาย | effect, modern, festival, happy |
+| 1469 | `fx_fireworks_pink` | พลุไฟสีชมพูม่วงเฉลิมฉลอง | effect, modern, festival, happy |
+| 1470 | `fx_candle_glow_warm` | แสงเทียนสว่างละมุนรอบจอ | effect, period, thai, calm |
+| 1471 | `fx_pirate_cannon_flash` | แสงวาบยิงปืนใหญ่เรือรบ | effect, period, pirate, action |
+| 1472 | `fx_western_dust_red` | ฝุ่นแดงตะวันตกยามเย็น | effect, period, western |
+| 1473 | `fx_chronicle_gold_ring` | วงแหวนตำนานโบราณสีทอง | effect, period, myth |
+| 1474 | `fx_warp_stars_blue` | ดาวพุ่งความเร็วแสงไฮเปอร์ไดรฟ์ | effect, scifi, space, action |
+| 1475 | `fx_warp_stars_gold` | ทะลุมิติความเร็วแสงสีทอง | effect, scifi, fantasy, space |
+| 1476 | `fx_warp_stars_pink` | วาร์ปเนบิวลาสีชมพูม่วง | effect, scifi, space |
+| 1477 | `fx_matrix_green` | สายฝนโค้ดดิจิทัลเมทริกซ์สีเขียว | effect, scifi, cyberpunk, tech |
+| 1478 | `fx_matrix_cyan` | สายฝนข้อมูลไซเบอร์สีฟ้า | effect, scifi, cyberpunk, tech |
+| 1479 | `fx_matrix_red` | สายฝนไวรัสระบบสีแดง | effect, scifi, cyberpunk, villain |
+| 1480 | `fx_hex_shield_cyan` | บาเรียรังผึ้งพลังงานสีฟ้า | effect, scifi, defense |
+| 1481 | `fx_hex_shield_gold` | บาเรียพลังงานสีทอง | effect, scifi, fantasy, defense |
+| 1482 | `fx_hex_shield_red` | สนามพลังกักกันสีแดง | effect, scifi, villain |
+| 1483 | `fx_hex_shield_green` | สนามพลังชีวภาพสีเขียว | effect, scifi, defense |
+| 1484 | `fx_radar_sweep_cyan` | เรดาร์ยานอวกาศกวาดสัญญาณ | effect, scifi, space, hud |
+| 1485 | `fx_radar_sweep_red` | เรดาร์เตือนภัยศัตรูสีแดง | effect, scifi, action, hud |
+| 1486 | `fx_orbital_beam_cyan` | ลำแสงพลาสมาจากวงโคจรสีฟ้า | effect, scifi, action, space |
+| 1487 | `fx_orbital_beam_red` | ลำแสงทำลายล้างสีแดง | effect, scifi, villain, action |
+| 1488 | `fx_holy_pillar_beam` | เสาแสงสวรรค์ส่องลงมา | effect, fantasy, angel, magic |
+| 1489 | `fx_dark_pillar_beam` | เสาพลังงานมืดพุ่งขึ้นฟ้า | effect, fantasy, villain, magic |
+| 1490 | `fx_heal_pillar_beam` | เสาแสงฟื้นฟูสีเขียวมรกต | effect, fantasy, healer, magic |
+| 1491 | `fx_magic_circle_fire` | วงเวทอัคคีสีส้มแดง | effect, fantasy, magic, fire |
+| 1492 | `fx_magic_circle_ice` | วงเวทน้ำแข็งสีฟ้าคริสตัล | effect, fantasy, magic, ice |
+| 1493 | `fx_magic_circle_void` | วงเวทมิติมืดสีม่วง | effect, fantasy, magic, villain |
+| 1494 | `fx_magic_circle_nat` | วงเวทพฤกษาสีเขียว | effect, fantasy, magic, nature |
+| 1495 | `fx_magic_circle_holy` | วงเวทแสงศักดิ์สิทธิ์สีทอง | effect, fantasy, magic, angel |
+| 1496 | `fx_magic_circle_elec` | วงเวทสายฟ้าสีเหลืองฟ้า | effect, fantasy, magic, lightning |
+| 1497 | `fx_magic_circle_pink` | วงเวทแฟรี่สีชมพู | effect, fantasy, magic, fairy |
+| 1498 | `fx_portal_vortex_cyan` | วังวนประตูมิติสีฟ้า | effect, scifi, fantasy, portal |
+| 1499 | `fx_portal_vortex_fire` | วังวนเปลวเพลิงมังกร | effect, fantasy, fire, portal |
+| 1500 | `fx_portal_vortex_em` | วังวนมิติป่าเวทมนตร์ | effect, fantasy, nature, portal |
+| 1501 | `fx_chain_lightning_b` | สายฟ้าเวทมนตร์สีฟ้าฟาด | effect, fantasy, scifi, lightning |
+| 1502 | `fx_chain_lightning_y` | สายฟ้าเทพเจ้าสีทองฟาด | effect, fantasy, lightning |
+| 1503 | `fx_chain_lightning_p` | สายฟ้าพลาสมาสีม่วงฟาด | effect, scifi, fantasy, lightning |
+| 1504 | `fx_time_gears_gold` | เฟืองนาฬิกาหยุดเวลาสีทอง | effect, fantasy, scifi, time |
+| 1505 | `fx_time_gears_cyan` | เฟืองมิติเวลาสีฟ้าควอนตัม | effect, scifi, time |
+| 1506 | `fx_dim_rift_purple` | รอยแยกมิติอวกาศสีม่วง | effect, scifi, fantasy, portal |
+| 1507 | `fx_dim_rift_cyan` | รอยแยกมิติควอนตัมสีฟ้า | effect, scifi, portal |
+| 1508 | `fx_dim_rift_gold` | รอยแยกสวรรค์สีทอง | effect, fantasy, angel |
+| 1509 | `fx_flame_border_magic` | ขอบเปลวไฟเวทมนตร์ลุกโชน | effect, fantasy, fire, action |
+| 1510 | `fx_ice_border_magic` | ขอบผลึกน้ำแข็งเกาะแน่น | effect, fantasy, ice |
+| 1511 | `fx_poison_border` | ขอบพิษสีเขียวเดือดพล่าน | effect, fantasy, poison |
+| 1512 | `fx_elec_border` | ขอบกระแสไฟฟ้าช็อตสีฟ้า | effect, scifi, lightning |
+| 1513 | `fx_emp_shockwave` | คลื่นระเบิด EMP สีฟ้าม่วง | effect, scifi, cyberpunk, action |
+| 1514 | `fx_mana_surge_rise` | ละอองมานาสีฟ้าพุ่งขึ้น | effect, fantasy, magic |
+| 1515 | `fx_heal_sparkles` | ละอองเวทรักษาสีเขียวทอง | effect, fantasy, healer |
+| 1516 | `fx_fairy_dust_pink` | ผงละอองนางฟ้าสีชมพูทอง | effect, fantasy, fairy |
+| 1517 | `fx_cyber_holo_scan` | เส้นสแกนโฮโลแกรมไซเบอร์ | effect, scifi, cyberpunk |
+| 1518 | `fx_cyber_pink_scan` | เส้นสแกนโฮโลแกรมสีชมพู | effect, scifi, cyberpunk |
+| 1519 | `fx_space_nebula_wash` | ย้อมแสงเนบิวลาอวกาศม่วงฟ้า | effect, scifi, space |
+| 1520 | `fx_cyber_neon_pulse` | แสงนีออนไซเบอร์พังก์กะพริบ | effect, scifi, cyberpunk |
+| 1521 | `fx_crystal_prism_rays` | ลำแสงหักเหคริสตัลสีรุ้ง | effect, fantasy, magic |
+| 1522 | `fx_teleport_streaks` | เส้นแสงเทเลพอร์ตพุ่งขึ้น | effect, scifi, magic |
+| 1523 | `fx_star_constellation` | โครงข่ายกลุ่มดาวเรืองแสง | effect, fantasy, space |
 
 Listen to every sound in order: [sounds_all_preview.mp3](sounds_all_preview.mp3) (same order as the table).
-## sounds (1200)
+## sounds (1500)
 
 
 | # | id | ชื่อไทย | default sec | loop | tags |
@@ -10308,4 +12655,304 @@ Listen to every sound in order: [sounds_all_preview.mp3](sounds_all_preview.mp3)
 | 1198 | `audio_foley_shoe_on_gravel_stumble` | รองเท้าบนกรวด — สะดุด | 1.32 |  | foley, shoe_on_gravel, stumble |
 | 1199 | `audio_foley_shoe_on_gravel_toe_drag` | รองเท้าบนกรวด — ลากปลายเท้า | 1.1 |  | foley, shoe_on_gravel, toe_drag |
 | 1200 | `audio_foley_shoe_on_gravel_heel_turn` | รองเท้าบนกรวด — หมุนส้น | 1.1 |  | foley, shoe_on_gravel, heel_turn |
+| 1201 | `sfx_bts_chime` | เสียงเตือนประตูกั้นรถไฟฟ้า BTS | 1.4 |  | modern, thai, transport |
+| 1202 | `sfx_conv_door` | เสียงกระดิ่งประตูร้านสะดวกซื้อ | 1.2 |  | modern, thai, shop |
+| 1203 | `sfx_mall_announce` | เสียงติ๊งต่องประกาศในห้าง | 2.0 |  | modern, city, shop |
+| 1204 | `sfx_airport_ding` | เสียงประกาศเกตสนามบิน | 2.2 |  | modern, travel |
+| 1205 | `sfx_elevator_ding` | เสียงลิฟต์ถึงชั้นติ๊ง | 1.2 |  | modern, city |
+| 1206 | `sfx_phone_ping_1` | เสียงแจ้งเตือนแชตมือถือติ๊ง | 0.8 |  | modern, tech |
+| 1207 | `sfx_phone_ping_2` | เสียงข้อความเข้าสองจังหวะ | 0.9 |  | modern, tech |
+| 1208 | `sfx_phone_vibrate` | เสียงมือถือสั่นบนโต๊ะ | 1.4 |  | modern, tech |
+| 1209 | `sfx_phone_ring_mod` | เสียงริงโทนมือถือสมัยใหม่ | 2.6 |  | modern, tech |
+| 1210 | `sfx_camera_shutter` | เสียงกดชัตเตอร์กล้อง DSLR | 0.7 |  | modern, media |
+| 1211 | `sfx_keyboard_burst` | เสียงพิมพ์คีย์บอร์ดรัว | 2.0 |  | modern, office, tech |
+| 1212 | `sfx_mouse_double` | เสียงคลิกเมาส์ดับเบิลคลิก | 0.6 |  | modern, office, tech |
+| 1213 | `sfx_atm_beeps` | เสียงกดรหัสตู้เอทีเอ็ม | 1.5 |  | modern, city, bank |
+| 1214 | `sfx_microwave_done` | เสียงไมโครเวฟสุกแล้วติ๊ง | 1.4 |  | modern, home |
+| 1215 | `sfx_qr_scan_ok` | เสียงสแกนคิวอาร์จ่ายเงินสำเร็จ | 0.8 |  | modern, thai, shop |
+| 1216 | `sfx_crosswalk_beep` | เสียงสัญญาณทางม้าลายข้ามถนน | 2.0 |  | modern, city |
+| 1217 | `sfx_espresso_cup` | เสียงวางแก้วกาแฟบนจานรอง | 0.8 |  | modern, cafe |
+| 1218 | `sfx_ice_clink` | เสียงน้ำแข็งกระทบแก้วเย็น | 1.2 |  | modern, cafe, drink |
+| 1219 | `sfx_wok_toss` | เสียงตะหลิวเคาะกระทะผัด | 1.6 |  | modern, thai, food |
+| 1220 | `sfx_mortar_pound` | เสียงตำส้มตำครกหินจังหวะ | 2.2 |  | modern, thai, food |
+| 1221 | `sfx_mookratha_sizzle` | เสียงปิ้งหมูกระทะเดือดเบาๆ | 4.0 | yes | modern, thai, food |
+| 1222 | `sfx_tuktuk_idle` | เสียงเครื่องรถตุ๊กตุ๊กเดินเบา | 4.0 | yes | modern, thai, transport |
+| 1223 | `sfx_moto_rev` | เสียงบิดคันเร่งมอเตอร์ไซค์ | 1.8 |  | modern, city, transport |
+| 1224 | `sfx_car_horn_thai` | เสียงแตรรถยนต์บีบเตือน | 1.0 |  | modern, city, road |
+| 1225 | `sfx_train_horn_far` | เสียงหวูดรถไฟดังไกลๆ | 2.8 |  | modern, transport |
+| 1226 | `sfx_neon_hum_city` | เสียงหึ่งไฟนีออนป้ายร้าน | 5.0 | yes | modern, city, night |
+| 1227 | `sfx_arcade_coin` | เสียงหยอดเหรียญตู้เกมอาเขต | 0.9 |  | modern, gamer, retro |
+| 1228 | `sfx_arcade_jump` | เสียงกระโดดเกม 8-bit | 0.5 |  | modern, gamer, comic |
+| 1229 | `sfx_arcade_powerup` | เสียงเก็บไอเทมเพิ่มพลังเกม | 1.1 |  | modern, gamer, happy |
+| 1230 | `sfx_arcade_gameover` | เสียงเกมโอเวอร์ 8-bit | 1.8 |  | modern, gamer, comic |
+| 1231 | `sfx_referee_whistle` | เสียงนกหวีดกรรมการเป่ายาว | 1.3 |  | modern, sport |
+| 1232 | `sfx_boxing_bell` | เสียงระฆังเวทีมวยไทยยกหนึ่ง | 2.4 |  | modern, thai, sport |
+| 1233 | `sfx_basketball_bounce` | เสียงลูกบาสกระดอนพื้นสนาม | 1.8 |  | modern, sport |
+| 1234 | `sfx_skateboard_roll` | เสียงล้อสเกตบอร์ดไถพื้น | 3.0 | yes | modern, sport, city |
+| 1235 | `sfx_hospital_beep` | เสียงเครื่องวัดชีพจรติ๊ดช้าๆ | 4.0 | yes | modern, medical |
+| 1236 | `sfx_hospital_flatline` | เสียงเครื่องวัดชีพจรหยุดเต้นยาว | 3.5 |  | modern, medical, drama |
+| 1237 | `sfx_amb_cafe_cozy` | บรรยากาศร้านคาเฟ่สบายๆ | 6.0 | yes | modern, cafe, amb |
+| 1238 | `sfx_amb_bts_platform` | บรรยากาศชานชาลารถไฟฟ้า | 6.0 | yes | modern, thai, amb |
+| 1239 | `sfx_amb_mall_hall` | บรรยากาศโถงห้างสรรพสินค้า | 6.0 | yes | modern, city, amb |
+| 1240 | `sfx_amb_temple_fair` | บรรยากาศงานวัดคึกคักไกลๆ | 6.0 | yes | modern, thai, amb |
+| 1241 | `sfx_amb_floating_mkt` | บรรยากาศตลาดน้ำริมคลอง | 6.0 | yes | modern, thai, amb |
+| 1242 | `sfx_amb_office_ac` | เสียงแอร์ออฟฟิศเงียบสงบ | 6.0 | yes | modern, office, amb |
+| 1243 | `sfx_amb_esports_hum` | บรรยากาศเวทีอีสปอร์ต | 6.0 | yes | modern, gamer, amb |
+| 1244 | `sfx_amb_airport_lounge` | บรรยากาศเลานจ์สนามบิน | 6.0 | yes | modern, travel, amb |
+| 1245 | `sfx_amb_rooftop_breeze` | บรรยากาศลมดาดฟ้าตึกสูง | 6.0 | yes | modern, city, amb |
+| 1246 | `sfx_school_chime_thai` | เสียงออดเปลี่ยนคาบโรงเรียน | 2.4 |  | modern, thai, school |
+| 1247 | `sfx_cash_register` | เสียงเครื่องคิดเงินเปิดลิ้นชัก | 1.1 |  | modern, shop |
+| 1248 | `sfx_car_lock_beep` | เสียงล็อกประตูรถรีโมตติ๊ดๆ | 0.7 |  | modern, city |
+| 1249 | `sfx_doorbell_home` | เสียงกริ่งหน้าบ้านติ๊งต่อง | 1.5 |  | modern, home |
+| 1250 | `sfx_dj_horn_hype` | เสียงแตรดีเจเปิดฟลอร์ | 1.4 |  | modern, music, comic |
+| 1251 | `sfx_hor_sub_dread` | เสียงเบสต่ำกดดันสยองขวัญ | 5.0 | yes | horror, drone |
+| 1252 | `sfx_hor_metal_bow` | เสียงโลหะสีแหลมบาดใจ | 3.2 |  | horror, scare |
+| 1253 | `sfx_hor_glass_eerie` | เสียงแก้วสั่นหลอนเยือกเย็น | 4.0 | yes | horror, ghost |
+| 1254 | `sfx_hor_musicbox_creepy` | กล่องดนตรีเพี้ยนชวนขนลุก | 4.5 | yes | horror, mystery |
+| 1255 | `sfx_hor_clock_midnight` | เสียงนาฬิกาโบราณตีเที่ยงคืน | 4.0 |  | horror, gothic |
+| 1256 | `sfx_hor_clock_tick_slow` | เสียงเข็มนาฬิกาเดินช้ากดดัน | 4.0 | yes | horror, mystery |
+| 1257 | `sfx_hor_creak_long` | เสียงบานประตูไม้เปิดเอี๊ยดยาว | 2.2 |  | horror, door |
+| 1258 | `sfx_hor_floor_creak` | เสียงพื้นไม้ลั่นกึกในความมืด | 1.2 |  | horror, night |
+| 1259 | `sfx_hor_heartbeat_panic` | เสียงหัวใจเต้นรัวตื่นตระหนก | 4.0 | yes | horror, panic |
+| 1260 | `sfx_hor_braam_deep` | เสียงแตรบราห์มกระแทกตกใจ | 2.8 |  | horror, scare, cinematic |
+| 1261 | `sfx_hor_ghost_moan` | เสียงครวญครางวิญญาณโหยหวน | 3.4 |  | horror, ghost |
+| 1262 | `sfx_hor_ghost_shriek` | เสียงกรีดร้องวิญญาณแบนชี | 2.2 |  | horror, ghost, scare |
+| 1263 | `sfx_hor_chains_drag` | เสียงโซ่ตรวนเหล็กลากพื้น | 2.4 |  | horror, prison |
+| 1264 | `sfx_hor_padlock_snap` | เสียงคล้องแม่กุญแจล็อกดังกริ๊ก | 0.8 |  | mystery, horror |
+| 1265 | `sfx_hor_door_slam` | เสียงประตูกระแทกปิดดังปัง | 1.4 |  | horror, scare |
+| 1266 | `sfx_hor_knock_three` | เสียงเคาะประตูสามครั้งช้าๆ | 2.2 |  | horror, suspense |
+| 1267 | `sfx_hor_footstep_echo` | เสียงฝีเท้าเดินก้องในทางเดินร้าง | 4.0 | yes | horror, mystery |
+| 1268 | `sfx_hor_siren_far` | เสียงไซเรนตำรวจแว่วมาไกลๆ | 4.5 | yes | mystery, police, night |
+| 1269 | `sfx_hor_geiger_clicks` | เสียงเครื่องวัดรังสีไกเกอร์ | 3.5 | yes | horror, scifi, postapoc |
+| 1270 | `sfx_hor_cello_stab` | เสียงเชลโลกรีดตกใจฉับพลัน | 1.6 |  | horror, scare |
+| 1271 | `sfx_hor_piano_dissonant` | เสียงเปียโนคอร์ดหลอนก้อง | 3.2 |  | horror, mystery |
+| 1272 | `sfx_hor_bell_funeral` | เสียงระฆังงานศพกังวานเศร้า | 3.8 |  | horror, thai, gothic |
+| 1273 | `sfx_hor_spirit_bell` | เสียงกระดิ่งหมอผีสั่นเรียกวิญญาณ | 2.4 |  | horror, thai, occult |
+| 1274 | `sfx_hor_water_drip_cave` | เสียงน้ำหยดก้องในห้องดับจิต | 5.0 | yes | horror, cave, amb |
+| 1275 | `sfx_hor_wind_howl_low` | เสียงลมหอนต่ำคืนพายุ | 5.0 | yes | horror, weather, amb |
+| 1276 | `sfx_hor_tv_buzz_low` | เสียงหึ่งทีวีจอซ่าไร้สัญญาณ | 4.0 | yes | horror, retro |
+| 1277 | `sfx_hor_riser_tension` | เสียงไต่ระดับความตึงเครียด | 3.5 |  | horror, suspense |
+| 1278 | `sfx_hor_drop_reveal` | เสียงเบสดิ่งเฉลยความจริงช็อก | 2.6 |  | horror, mystery, reveal |
+| 1279 | `sfx_hor_whisper_pulse` | เสียงกระซิบแผ่วเป็นจังหวะหลอน | 4.0 | yes | horror, ghost |
+| 1280 | `sfx_hor_crow_caw` | เสียงอีกาป่าช้าร้องเตือน | 1.8 |  | horror, bird, night |
+| 1281 | `sfx_hor_wolf_howl_far` | เสียงหมาป่าหอนคืนเดือนเพ็ญ | 3.4 |  | horror, forest, night |
+| 1282 | `sfx_hor_owl_hoot` | เสียงนกฮูกกลางดึกร้องฮูกๆ | 2.2 |  | horror, forest, night |
+| 1283 | `sfx_hor_detective_chord` | คอร์ดสืบสวนนัวร์ลึกลับ | 3.0 |  | mystery, detective |
+| 1284 | `sfx_hor_clue_found` | เสียงปิ๊งพบเบาะแสสำคัญ | 1.5 |  | mystery, detective |
+| 1285 | `sfx_hor_plot_twist` | เสียงพลิกผันหักมุมคดี | 2.4 |  | mystery, drama, reveal |
+| 1286 | `sfx_hor_camera_flash` | เสียงแฟลชกล้องถ่ายหลักฐาน | 1.2 |  | mystery, detective |
+| 1287 | `sfx_hor_handcuff_click` | เสียงล็อกกุญแจมือเหล็กแกร็กๆ | 1.0 |  | mystery, police |
+| 1288 | `sfx_hor_safe_dial` | เสียงหมุนรหัสตู้เซฟแกร็กๆ | 2.0 |  | mystery, crime |
+| 1289 | `sfx_hor_shovel_dirt` | เสียงพลั่วขุดดินในสุสาน | 1.4 |  | horror, village |
+| 1290 | `sfx_hor_coffin_slide` | เสียงฝาโลงหินเลื่อนเปิดหนักๆ | 2.6 |  | horror, cemetery |
+| 1291 | `sfx_hor_cult_chant` | เสียงสวดประสานลัทธิต่ำๆ | 5.0 | yes | horror, occult, amb |
+| 1292 | `sfx_hor_asylum_amb` | บรรยากาศโรงพยาบาลบ้าร้าง | 6.0 | yes | horror, asylum, amb |
+| 1293 | `sfx_hor_morgue_hum` | เสียงตู้แช่ห้องดับจิตเย็นเยือก | 6.0 | yes | horror, medical, amb |
+| 1294 | `sfx_hor_catacomb_amb` | บรรยากาศอุโมงค์ใต้ดินก้องลึก | 6.0 | yes | horror, dungeon, amb |
+| 1295 | `sfx_hor_storm_cliff` | เสียงคลื่นซัดหน้าผาประภาคาร | 6.0 | yes | horror, sea, amb |
+| 1296 | `sfx_hor_talisman_burn` | เสียงผ้ายันต์ลุกไหม้ฟู่ | 1.5 |  | horror, thai, occult |
+| 1297 | `sfx_hor_vampire_hiss` | เสียงขู่แวมไพร์เย็นเยือก | 1.6 |  | horror, vampire |
+| 1298 | `sfx_hor_possessed_voice` | เสียงวิญญาณแทรกซ้อนต่ำ | 2.4 |  | horror, ghost |
+| 1299 | `sfx_hor_foghorn_ship` | เสียงหวูดเรือใหญ่กลางหมอกหนา | 3.6 |  | horror, sea |
+| 1300 | `sfx_hor_mystery_end` | เสียงจบตอนทิ้งปมปริศนา | 3.2 |  | mystery, horror |
+| 1301 | `sfx_per_ranat_phrase` | เสียงระนาดเอกรัวทำนองไทย | 2.6 |  | period, thai, music |
+| 1302 | `sfx_per_khim_arpeggio` | เสียงขิมไทยพริ้วไหว | 3.0 |  | period, thai, music |
+| 1303 | `sfx_per_klong_yao` | จังหวะกลองยาวงานบุญไทย | 4.0 | yes | period, thai, music |
+| 1304 | `sfx_per_ching_beat` | เสียงฉิ่งฉับกำกับจังหวะไทย | 3.5 | yes | period, thai, music |
+| 1305 | `sfx_per_thai_gong` | เสียงฆ้องวงวัดไทยกังวาน | 3.6 |  | period, thai, temple |
+| 1306 | `sfx_per_temple_bell_lg` | เสียงระฆังวัดใหญ่ตีสามที | 4.2 |  | period, thai, temple |
+| 1307 | `sfx_per_koto_pluck` | เสียงพิณโคโตะญี่ปุ่น | 3.0 |  | period, japan, music |
+| 1308 | `sfx_per_taiko_war` | เสียงกลองศึกไทโกะสะเทือน | 3.2 |  | period, japan, war |
+| 1309 | `sfx_per_shakuhachi` | เสียงขลุ่ยชากุฮาจิเย็นสงบ | 3.8 |  | period, japan, music |
+| 1310 | `sfx_per_guzheng_gliss` | เสียงกู่เจิงจีนกรีดสาย | 2.8 |  | period, china, music |
+| 1311 | `sfx_per_chinese_gong` | เสียงฆ้องจีนเปิดฉากยุทธภพ | 3.6 |  | period, china, drama |
+| 1312 | `sfx_per_lute_chord` | เสียงพิณลูทยุคกลางอบอุ่น | 2.8 |  | period, medieval, music |
+| 1313 | `sfx_per_harp_gliss` | เสียงพิณฮาร์ปกรีดสายฝัน | 2.6 |  | period, fantasy, music |
+| 1314 | `sfx_per_war_horn` | เสียงแตรเขาสัตว์เป่าเปิดศึก | 3.4 |  | period, viking, war |
+| 1315 | `sfx_per_royal_fanfare` | เสียงแตรทรัมเป็ตเปิดราชสำนัก | 2.8 |  | period, royal, music |
+| 1316 | `sfx_per_sword_draw` | เสียงชักดาบออกจากฝักแวบ | 1.2 |  | period, fight, weapon |
+| 1317 | `sfx_per_sword_clash` | เสียงดาบปะทะกันดังเคร้ง | 1.4 |  | period, fight, weapon |
+| 1318 | `sfx_per_sword_duel` | เสียงฟันดาบประลองต่อเนื่อง | 2.8 |  | period, fight, weapon |
+| 1319 | `sfx_per_bow_twang` | เสียงสายธนูดีดลูกศรพุ่ง | 0.9 |  | period, fight, weapon |
+| 1320 | `sfx_per_arrow_hit` | เสียงลูกธนูปักเป้าไม้ปึก | 0.7 |  | period, fight, weapon |
+| 1321 | `sfx_per_anvil_strike` | เสียงค้อนตีเหล็กบนทั่งดังแก๊ง | 2.4 |  | period, craft |
+| 1322 | `sfx_per_horse_trot` | เสียงเกือกม้าเหยาะย่างบนถนนหิน | 4.0 | yes | period, horse |
+| 1323 | `sfx_per_horse_gallop` | เสียงม้าควบตะบึงเต็มฝีเท้า | 4.0 | yes | period, horse, action |
+| 1324 | `sfx_per_cannon_boom` | เสียงปืนใหญ่โบราณยิงตูม | 2.6 |  | period, pirate, war |
+| 1325 | `sfx_per_ship_bell` | เสียงระฆังเรือสำเภาเคาะสองที | 2.2 |  | period, pirate, sea |
+| 1326 | `sfx_per_ship_creak` | เสียงไม้เรือใบลั่นคลื่นซัด | 5.0 | yes | period, pirate, amb |
+| 1327 | `sfx_per_parchment_roll` | เสียงคลี่ม้วนกระดาษราชโองการ | 1.1 |  | period, scholar |
+| 1328 | `sfx_per_wax_seal` | เสียงประทับตราครั่งลงจดหมาย | 0.7 |  | period, royal |
+| 1329 | `sfx_per_coin_pouch` | เสียงถุงเหรียญทองกระทบกันกรุ๊งกริ๊ง | 1.4 |  | period, merchant, pirate |
+| 1330 | `sfx_per_shield_block` | เสียงโล่รับแรงกระแทกดังตึง | 1.1 |  | period, fight |
+| 1331 | `sfx_per_gate_heavy` | เสียงประตูเมืองโบราณเปิดหนักๆ | 2.8 |  | period, castle |
+| 1332 | `sfx_per_wooden_cart` | เสียงล้อเกวียนไม้บดถนนดิน | 5.0 | yes | period, village, amb |
+| 1333 | `sfx_per_steam_train` | เสียงหัวรถจักรไอน้ำฉึกฉัก | 4.5 | yes | period, retro, transport |
+| 1334 | `sfx_per_steam_whistle` | เสียงหวูดรถไฟไอน้ำโบราณ | 2.6 |  | period, retro, transport |
+| 1335 | `sfx_per_western_whistle` | เสียงผิวปากดวลปืนคาวบอย | 2.4 |  | period, western |
+| 1336 | `sfx_per_gunshot_old` | เสียงปืนลูกโม่คาวบอยลั่นปัง | 1.2 |  | period, western, action |
+| 1337 | `sfx_per_tavern_amb` | บรรยากาศโรงเตี๊ยมยุคกลางอบอุ่น | 6.0 | yes | period, medieval, amb |
+| 1338 | `sfx_per_palace_amb` | บรรยากาศท้องพระโรงสง่างาม | 6.0 | yes | period, thai, amb |
+| 1339 | `sfx_per_ayutthaya_amb` | บรรยากาศตลาดโบราณริมน้ำ | 6.0 | yes | period, thai, amb |
+| 1340 | `sfx_per_edo_amb` | บรรยากาศถนนเมืองเอโดะ | 6.0 | yes | period, japan, amb |
+| 1341 | `sfx_per_egypt_mystic` | ทำนองลึกลับพีระมิดอียิปต์ | 4.0 | yes | period, egypt, music |
+| 1342 | `sfx_per_viking_drum` | จังหวะกลองศึกเรือไวกิ้ง | 4.0 | yes | period, viking, music |
+| 1343 | `sfx_per_clockwork_tick` | เสียงเฟืองจักรกลสตีมพังก์เดิน | 4.0 | yes | period, steampunk |
+| 1344 | `sfx_per_steam_release` | เสียงปล่อยไอน้ำวาล์วทองเหลือง | 1.6 |  | period, steampunk |
+| 1345 | `sfx_per_bamboo_flute` | เสียงขลุ่ยเพียงออไทยอ่อนหวาน | 3.6 |  | period, thai, music |
+| 1346 | `sfx_per_ponglang_beat` | เสียงโปงลางอีสานสนุกสนาน | 3.2 |  | period, thai, isan |
+| 1347 | `sfx_per_morlam_khaen` | เสียงแคนอีสานเป่าคลอ | 5.0 | yes | period, thai, isan |
+| 1348 | `sfx_per_opera_cymbal` | เสียงฉาบงิ้วจีนเปิดฉาก | 1.8 |  | period, china, music |
+| 1349 | `sfx_per_monk_bowl` | เสียงบาตร/ขันทิเบตกังวานสมาธิ | 4.2 |  | period, spiritual, calm |
+| 1350 | `sfx_per_carriage_bell` | เสียงกระดิ่งรถม้าวิกตอเรีย | 2.0 |  | period, victorian |
+| 1351 | `sfx_sf_laser_pew` | เสียงปืนเลเซอร์ยิงปิ้ว | 0.6 |  | scifi, weapon |
+| 1352 | `sfx_sf_laser_heavy` | เสียงปืนใหญ่พลาสมายิงหนัก | 1.3 |  | scifi, weapon |
+| 1353 | `sfx_sf_plasma_burst` | เสียงยิงพลาสมาสามนัดรัว | 1.2 |  | scifi, weapon |
+| 1354 | `sfx_sf_saber_hum` | เสียงดาบเลเซอร์สั่นพ้อง | 4.0 | yes | scifi, weapon |
+| 1355 | `sfx_sf_saber_swing` | เสียงตวัดดาบเลเซอร์วูบ | 1.0 |  | scifi, weapon, action |
+| 1356 | `sfx_sf_hyperdrive` | เสียงเข้าสู่ความเร็วแสงวาร์ป | 2.8 |  | scifi, space |
+| 1357 | `sfx_sf_warp_exit` | เสียงออกจากไฮเปอร์สเปซ | 2.2 |  | scifi, space |
+| 1358 | `sfx_sf_bridge_hum` | เสียงเครื่องยนต์สะพานเดินเรือยาน | 6.0 | yes | scifi, space, amb |
+| 1359 | `sfx_sf_terminal_beep` | เสียงจอคอมพิวเตอร์ยานอวกาศ | 1.5 |  | scifi, tech |
+| 1360 | `sfx_sf_holo_on` | เสียงเปิดเครื่องฉายโฮโลแกรม | 1.5 |  | scifi, tech |
+| 1361 | `sfx_sf_holo_off` | เสียงปิดโฮโลแกรมวูบดับ | 1.1 |  | scifi, tech |
+| 1362 | `sfx_sf_sonar_ping` | เสียงเรดาร์โซนาร์ปิงก้อง | 2.4 |  | scifi, sea, space |
+| 1363 | `sfx_sf_radar_loop` | เสียงเรดาร์ตรวจจับเป้าหมายวนซ้ำ | 4.0 | yes | scifi, space |
+| 1364 | `sfx_sf_airlock_seal` | เสียงประตูแอร์ล็อกปิดสนิท | 1.8 |  | scifi, space |
+| 1365 | `sfx_sf_robot_servo` | เสียงข้อต่อแขนกลหุ่นยนต์ขยับ | 1.2 |  | scifi, robot |
+| 1366 | `sfx_sf_droid_happy` | เสียงหุ่นดรอยด์ร้องดีใจบี๊บๆ | 1.4 |  | scifi, robot, cute |
+| 1367 | `sfx_sf_droid_sad` | เสียงหุ่นดรอยด์ร้องเศร้า | 1.5 |  | scifi, robot, sad |
+| 1368 | `sfx_sf_forcefield` | เสียงสนามพลังบาเรียสั่นพ้อง | 4.5 | yes | scifi, defense |
+| 1369 | `sfx_sf_emp_drop` | เสียงระเบิด EMP ไฟดับทั้งเมือง | 2.6 |  | scifi, cyberpunk, action |
+| 1370 | `sfx_sf_teleport` | เสียงวาร์ปเทเลพอร์ตเรืองแสง | 1.8 |  | scifi, magic |
+| 1371 | `sfx_sf_alarm_red` | เสียงไซเรนเตือนภัยฉุกเฉินยาน | 3.6 | yes | scifi, action |
+| 1372 | `sfx_sf_mech_stomp` | เสียงฝีเท้าหุ่นยักษ์เหยียบพื้น | 2.4 |  | scifi, mecha |
+| 1373 | `sfx_sf_orbital_charge` | เสียงชาร์จปืนใหญ่เลเซอร์อวกาศ | 2.8 |  | scifi, weapon |
+| 1374 | `sfx_sf_cyber_arp` | เสียงอาร์เปจจิโอไซเบอร์พังก์ | 4.0 | yes | scifi, cyberpunk, music |
+| 1375 | `sfx_sf_neon_bass` | เสียงเบสซินธ์ไซเบอร์พังก์ | 4.5 | yes | scifi, cyberpunk, music |
+| 1376 | `sfx_sf_drone_hover` | เสียงโดรนบินลอยตัวเหนือหัว | 4.5 | yes | scifi, drone, amb |
+| 1377 | `sfx_sf_access_grant` | เสียงสแกนผ่านประตูอนุมัติ | 0.9 |  | scifi, tech |
+| 1378 | `sfx_sf_access_denied` | เสียงรหัสผิดปฏิเสธการเข้าถึง | 0.9 |  | scifi, tech |
+| 1379 | `sfx_sf_hack_success` | เสียงแฮกระบบสำเร็จ | 1.5 |  | scifi, cyberpunk |
+| 1380 | `sfx_sf_glitch_burst` | เสียงดิจิทัลรวนสั้นๆ | 0.8 |  | scifi, glitch |
+| 1381 | `sfx_sf_cryo_open` | เสียงเปิดฝาแคปซูลแช่แข็ง | 2.2 |  | scifi, lab |
+| 1382 | `sfx_sf_lab_amb` | บรรยากาศห้องแล็บไฮเทค | 6.0 | yes | scifi, lab, amb |
+| 1383 | `sfx_sf_cyber_street` | บรรยากาศถนนไซเบอร์พังก์ยามค่ำ | 6.0 | yes | scifi, cyberpunk, amb |
+| 1384 | `sfx_sf_deep_space` | บรรยากาศห้วงอวกาศเวิ้งว้าง | 6.0 | yes | scifi, space, amb |
+| 1385 | `sfx_sf_alien_signal` | เสียงสัญญาณวิทยุจากต่างดาว | 3.5 |  | scifi, alien, mystery |
+| 1386 | `sfx_sf_alien_chatter` | เสียงภาษาเอเลี่ยนพูดคุย | 2.0 |  | scifi, alien |
+| 1387 | `sfx_sf_jetpack_boost` | เสียงจุดไอพ่นเจ็ตแพ็กทะยาน | 1.8 |  | scifi, action |
+| 1388 | `sfx_sf_scanner_beam` | เสียงลำแสงสแกนตรวจวัตถุ | 2.0 |  | scifi, tech |
+| 1389 | `sfx_sf_power_up` | เสียงเปิดระบบพลังงานเครื่องจักร | 2.4 |  | scifi, tech |
+| 1390 | `sfx_sf_power_down` | เสียงปิดระบบพลังงานเครื่องดับ | 2.4 |  | scifi, tech |
+| 1391 | `sfx_sf_shield_hit` | เสียงกระสุนกระทบโล่พลังงาน | 1.0 |  | scifi, defense |
+| 1392 | `sfx_sf_railgun_fire` | เสียงปืนเรลกันยิงทะลุอากาศ | 1.5 |  | scifi, weapon |
+| 1393 | `sfx_sf_gravity_drop` | เสียงค้อนแรงโน้มถ่วงทุบพื้น | 1.8 |  | scifi, action |
+| 1394 | `sfx_sf_data_upload` | เสียงอัปโหลดข้อมูลเสร็จสมบูรณ์ | 1.6 |  | scifi, tech |
+| 1395 | `sfx_sf_countdown_3` | เสียงนับถอยหลังปล่อยจรวด | 3.2 |  | scifi, space |
+| 1396 | `sfx_sf_nanobot_hum` | เสียงฝูงนาโนบอตสั่นไหว | 4.0 | yes | scifi, tech |
+| 1397 | `sfx_sf_time_machine` | เสียงเครื่องย้อนเวลาทำงาน | 3.2 |  | scifi, time |
+| 1398 | `sfx_sf_cyber_ui_click` | เสียงกดเมนูโฮโลแกรมไซเบอร์ | 0.5 |  | scifi, tech |
+| 1399 | `sfx_sf_laser_alarm` | เสียงสัญญาณเลเซอร์กันขโมย | 2.6 | yes | scifi, mystery |
+| 1400 | `sfx_sf_nebula_pad` | เสียงดนตรีอวกาศเนบิวลาลอยตัว | 6.0 | yes | scifi, space, music |
+| 1401 | `sfx_fan_fireball` | เสียงร่ายเวทลูกไฟพุ่งวูบ | 1.6 |  | fantasy, magic, fire |
+| 1402 | `sfx_fan_ice_spell` | เสียงเวทน้ำแข็งจับตัวกริ๊ง | 1.8 |  | fantasy, magic, ice |
+| 1403 | `sfx_fan_lightning_cast` | เสียงร่ายเวทสายฟ้าฟาดเปรี้ยง | 1.8 |  | fantasy, magic, lightning |
+| 1404 | `sfx_fan_heal_shimmer` | เสียงเวทมนตร์รักษาส่องประกาย | 2.6 |  | fantasy, magic, healer |
+| 1405 | `sfx_fan_portal_hum` | เสียงประตูมิติเวทมนตร์สั่นพ้อง | 5.0 | yes | fantasy, magic, portal |
+| 1406 | `sfx_fan_wand_sparkle` | เสียงโบกไม้กายสิทธิ์วิบวับ | 1.6 |  | fantasy, magic, cute |
+| 1407 | `sfx_fan_potion_brew` | เสียงหม้อต้มยาเวทมนตร์เดือดปุดๆ | 4.5 | yes | fantasy, magic, amb |
+| 1408 | `sfx_fan_potion_drink` | เสียงดื่มขวดยาฟื้นพลังอึกๆ | 1.4 |  | fantasy, daily |
+| 1409 | `sfx_fan_dragon_roar` | เสียงมังกรคำรามกึกก้อง | 2.8 |  | fantasy, dragon |
+| 1410 | `sfx_fan_phoenix_cry` | เสียงนกฟีนิกซ์ร้องกังวานฟ้า | 2.4 |  | fantasy, bird, fire |
+| 1411 | `sfx_fan_fairy_bells` | เสียงกระดิ่งภูตน้อยกรุ๊งกริ๊ง | 2.2 |  | fantasy, fairy, cute |
+| 1412 | `sfx_fan_rune_activate` | เสียงเปิดใช้งานศิลาอักขระ | 2.2 |  | fantasy, magic |
+| 1413 | `sfx_fan_level_up` | เสียงเลเวลอัปแฟนตาซี | 2.0 |  | fantasy, gamer, happy |
+| 1414 | `sfx_fan_chest_open` | เสียงเปิดหีบสมบัติประกายทอง | 2.2 |  | fantasy, adventure, happy |
+| 1415 | `sfx_fan_mana_drain` | เสียงพลังเวทลดฮวบลง | 1.6 |  | fantasy, magic |
+| 1416 | `sfx_fan_angel_choir` | เสียงประสานสวรรค์อ่อนโยน | 5.0 | yes | fantasy, angel, music |
+| 1417 | `sfx_fan_dark_choir` | เสียงประสานจอมมารน่าเกรงขาม | 5.0 | yes | fantasy, villain, music |
+| 1418 | `sfx_fan_time_stop` | เสียงหยุดเวลาทุกอย่างนิ่งสนิท | 2.2 |  | fantasy, time |
+| 1419 | `sfx_fan_time_resume` | เสียงคลายมนตร์หยุดเวลา | 1.8 |  | fantasy, time |
+| 1420 | `sfx_fan_sword_enchant` | เสียงลงอาคมดาบศักดิ์สิทธิ์ | 2.2 |  | fantasy, weapon, magic |
+| 1421 | `sfx_fan_slime_bounce` | เสียงสไลม์กระโดดดึ๋งๆ | 1.2 |  | fantasy, slime, cute |
+| 1422 | `sfx_fan_golem_step` | เสียงโกเล็มหินเดินสะเทือน | 2.4 |  | fantasy, golem |
+| 1423 | `sfx_fan_wings_flap` | เสียงกระพือปีกมังกรพัดแรง | 2.0 |  | fantasy, dragon |
+| 1424 | `sfx_fan_crystal_cave` | บรรยากาศถ้ำคริสตัลเวทมนตร์ | 6.0 | yes | fantasy, cave, amb |
+| 1425 | `sfx_fan_magic_school` | บรรยากาศโถงโรงเรียนเวทมนตร์ | 6.0 | yes | fantasy, magic, amb |
+| 1426 | `sfx_fan_volcano_peak` | บรรยากาศยอดภูเขาไฟลาวา | 6.0 | yes | fantasy, fire, amb |
+| 1427 | `sfx_fan_elven_forest` | บรรยากาศป่าเอลฟ์ลึกลับ | 6.0 | yes | fantasy, forest, amb |
+| 1428 | `sfx_fan_summon_circle` | เสียงเรียกวงเวทอัญเชิญ | 2.8 |  | fantasy, magic |
+| 1429 | `sfx_fan_shield_magic` | เสียงกางบาเรียเวทมนตร์ | 1.5 |  | fantasy, defense |
+| 1430 | `sfx_fan_curse_hit` | เสียงโดนคำสาปมืด | 1.8 |  | fantasy, horror, magic |
+| 1431 | `sfx_fan_holy_smite` | เสียงแสงสวรรค์ฟาดลงปราบมาร | 2.2 |  | fantasy, angel, action |
+| 1432 | `sfx_fan_wind_gust` | เสียงเวทสายลมพัดกระโชก | 1.8 |  | fantasy, wind |
+| 1433 | `sfx_fan_earth_quake` | เสียงเวทธรณีแยกแผ่นดินไหว | 2.8 |  | fantasy, earth |
+| 1434 | `sfx_fan_water_wave` | เสียงเวทคลื่นน้ำซัดสาด | 2.2 |  | fantasy, water |
+| 1435 | `sfx_fan_goblin_giggle` | เสียงก็อบลินหัวเราะคิกคัก | 1.5 |  | fantasy, comic |
+| 1436 | `sfx_fan_unicorn_chime` | เสียงยูนิคอร์นส่องแสงบริสุทธิ์ | 2.2 |  | fantasy, cute |
+| 1437 | `sfx_fan_genie_appear` | เสียงจินนี่โผล่จากตะเกียงวิเศษ | 2.4 |  | fantasy, magic |
+| 1438 | `sfx_fan_grimoire_open` | เสียงเปิดคัมภีร์เวทมนตร์เรืองแสง | 1.6 |  | fantasy, magic |
+| 1439 | `sfx_fan_crystal_break` | เสียงผลึกคริสตัลแตกกระจาย | 1.4 |  | fantasy, action |
+| 1440 | `sfx_fan_magic_arrow` | เสียงยิงธนูเวทมนตร์แสง | 1.0 |  | fantasy, weapon |
+| 1441 | `sfx_fan_dragon_fire` | เสียงมังกรพ่นไฟยาว | 2.6 |  | fantasy, dragon, fire |
+| 1442 | `sfx_fan_quest_accept` | เสียงรับภารกิจที่กิลด์ | 1.5 |  | fantasy, town |
+| 1443 | `sfx_fan_quest_complete` | เสียงทำภารกิจสำเร็จฉลอง | 2.2 |  | fantasy, happy |
+| 1444 | `sfx_fan_magic_door` | เสียงประตูลับเวทมนตร์เลื่อนเปิด | 2.4 |  | fantasy, mystery |
+| 1445 | `sfx_fan_star_wish` | เสียงอธิษฐานดาวตกสมหวัง | 2.4 |  | fantasy, sky, happy |
+| 1446 | `sfx_fan_shadow_step` | เสียงนักฆ่าเงาหายตัววับ | 0.9 |  | fantasy, assassin |
+| 1447 | `sfx_fan_bell_cathedral` | เสียงระฆังมหาวิหารแฟนตาซี | 3.8 |  | fantasy, royal |
+| 1448 | `sfx_fan_rune_fail` | เสียงร่ายเวทพลาดดับฟุบ | 1.1 |  | fantasy, comic |
+| 1449 | `sfx_fan_mana_orb` | เสียงเก็บลูกแก้วมานา | 0.9 |  | fantasy, magic |
+| 1450 | `sfx_fan_portal_close` | เสียงประตูมิติปิดลงวูบ | 1.8 |  | fantasy, portal |
+| 1451 | `mus_lofi_chill` | ดนตรีโลไฟชิลๆ คาเฟ่ | 6.0 | yes | music, modern, calm |
+| 1452 | `mus_noir_jazz` | ดนตรีแจ๊สนัวร์สืบสวนยามดึก | 6.0 | yes | music, mystery, noir |
+| 1453 | `mus_synthwave_drive` | ดนตรีซินธ์เวฟขับรถกลางคืน | 6.0 | yes | music, scifi, retro |
+| 1454 | `mus_epic_brass` | ดนตรีออร์เคสตราแตรศึกยิ่งใหญ่ | 6.0 | yes | music, action, fantasy |
+| 1455 | `mus_sad_piano` | เปียโนเศร้าดราม่ากินใจ | 6.0 | yes | music, drama, sad |
+| 1456 | `mus_bittersweet` | เปียโนอุ่นปนเศร้าความทรงจำ | 6.0 | yes | music, drama, memory |
+| 1457 | `mus_tension_tick` | จังหวะตึงเครียดนับถอยหลังคดี | 6.0 | yes | music, mystery, suspense |
+| 1458 | `mus_action_chase` | ดนตรีไล่ล่าเร่งจังหวะสุดมันส์ | 6.0 | yes | music, action, chase |
+| 1459 | `mus_horror_drone_b` | ดนตรีโดรนหลอนลึกยาว | 6.0 | yes | music, horror, drone |
+| 1460 | `mus_mystery_celesta` | ดนตรีเซเลสต้าลึกลับชวนสงสัย | 6.0 | yes | music, mystery |
+| 1461 | `mus_happy_ukulele` | ดนตรีสดใสสนุกสนานวันหยุด | 6.0 | yes | music, happy, modern |
+| 1462 | `mus_romantic_harp` | ดนตรีพิณโรแมนติกหวานซึ้ง | 6.0 | yes | music, romance, drama |
+| 1463 | `mus_thai_lullaby` | ทำนองกล่อมเด็กไทยอ่อนโยน | 6.0 | yes | music, thai, calm |
+| 1464 | `mus_thai_epic` | ทำนองไทยโบราณฮึกเหิม | 6.0 | yes | music, thai, period |
+| 1465 | `mus_japan_zen` | ดนตรีเซนญี่ปุ่นสงบนิ่ง | 6.0 | yes | music, japan, calm |
+| 1466 | `mus_medieval_town` | ดนตรีเมืองยุคกลางครึกครื้น | 6.0 | yes | music, medieval, fantasy |
+| 1467 | `mus_fantasy_town` | ดนตรีหมู่บ้านแฟนตาซีอบอุ่น | 6.0 | yes | music, fantasy, calm |
+| 1468 | `mus_boss_battle` | ดนตรีสู้บอสสุดเดือด | 6.0 | yes | music, fantasy, action |
+| 1469 | `mus_cyber_club` | ดนตรีบีตคลับไซเบอร์พังก์ | 6.0 | yes | music, cyberpunk, nightlife |
+| 1470 | `mus_space_wonder` | ดนตรีสำรวจอวกาศสุดอัศจรรย์ | 6.0 | yes | music, scifi, space |
+| 1471 | `mus_western_duel` | ดนตรีเผชิญหน้าดวลคาวบอย | 6.0 | yes | music, western, suspense |
+| 1472 | `mus_pirate_shanty` | ดนตรีโจรสลัดออกเรือผจญภัย | 6.0 | yes | music, pirate, happy |
+| 1473 | `mus_news_intro` | ดนตรีเปิดรายการข่าวด่วน | 3.0 |  | music, news, modern |
+| 1474 | `mus_victory_fanfare` | ดนตรีฉลองชัยชนะยิ่งใหญ่ | 3.2 |  | music, happy, hero |
+| 1475 | `mus_ending_credits` | ดนตรีจบเรื่องละมุนอิ่มเอม | 6.0 | yes | music, drama, calm |
+| 1476 | `sfx_com_slide_up` | เสียงนกหวีดสไลด์ขึ้นคอมเมดี้ | 0.8 |  | comic, funny |
+| 1477 | `sfx_com_slide_down` | เสียงนกหวีดสไลด์ลงแป้ก | 0.9 |  | comic, funny |
+| 1478 | `sfx_com_boing` | เสียงสปริงเด้งดึ๋งการ์ตูน | 1.0 |  | comic, funny |
+| 1479 | `sfx_com_rimshot` | เสียงกลองตบมุกตึงโป๊ะ | 1.4 |  | comic, funny |
+| 1480 | `sfx_com_sad_trombone` | เสียงทรอมโบนมุกแป้ก แว่ แว่ แว่ว | 2.4 |  | comic, funny, sad |
+| 1481 | `sfx_com_tiptoe` | เสียงย่องเบาแบบการ์ตูน | 3.0 | yes | comic, stealth |
+| 1482 | `sfx_com_pop_idea` | เสียงปิ๊งหลอดไฟไอเดียออก | 0.9 |  | comic, happy |
+| 1483 | `sfx_com_wrong_buzzer` | เสียงออดตอบผิดแอดๆ | 1.0 |  | comic, quiz |
+| 1484 | `sfx_com_right_ding` | เสียงติ๊งตอบถูกต้อง | 1.0 |  | comic, quiz, happy |
+| 1485 | `sfx_com_bonk_head` | เสียงเขกหัวโป๊กคอมเมดี้ | 0.7 |  | comic, funny |
+| 1486 | `sfx_com_slip_whistle` | เสียงลื่นล้มปรื๊ด | 1.0 |  | comic, funny |
+| 1487 | `sfx_com_gasp_chime` | เสียงช็อกตกใจแบบการ์ตูน | 0.9 |  | comic, surprise |
+| 1488 | `sfx_com_sparkle_blush` | เสียงเขินวิบวับโรแมนติก | 1.4 |  | comic, love |
+| 1489 | `sfx_com_anger_steam` | เสียงโกรธควันออกหูฟู่ | 1.2 |  | comic, angry |
+| 1490 | `sfx_com_sleep_snore` | เสียงกรนการ์ตูนเบาๆ | 2.4 | yes | comic, sleep |
+| 1491 | `sfx_com_eat_crunch` | เสียงเคี้ยวขนมกรุบกรอบ | 1.4 |  | comic, food |
+| 1492 | `sfx_com_blink_pop` | เสียงกะพริบตาปิ๊งๆ | 0.7 |  | comic, cute |
+| 1493 | `sfx_com_zoom_whoosh` | เสียงซูมกล้องเข้าเร็ววูบ | 0.7 |  | comic, transition |
+| 1494 | `sfx_com_whip_pan` | เสียงเหวี่ยงกล้องเปลี่ยนฉากฟึ่บ | 0.6 |  | comic, transition |
+| 1495 | `sfx_com_drumroll` | เสียงรัวกลองลุ้นผล | 2.4 |  | comic, suspense |
+| 1496 | `sfx_com_ta_da` | เสียงเฉลยแท่นแท๊น | 1.6 |  | comic, happy |
+| 1497 | `sfx_com_countdown_beep` | เสียงบี๊บนับ 3-2-1 เริ่ม | 2.4 |  | comic, sport |
+| 1498 | `sfx_com_money_cha_ching` | เสียงเงินเข้ากระเป๋าชะชิง | 1.2 |  | comic, rich |
+| 1499 | `sfx_com_heart_thump` | เสียงใจเต้นตึกตักตกหลุมรัก | 2.0 | yes | comic, love |
+| 1500 | `sfx_com_record_stop` | เสียงหยุดแผ่นเสียงมุกค้าง | 0.9 |  | comic, funny |
 

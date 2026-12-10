@@ -770,6 +770,8 @@ from .audio_scenes import register as _register_audio_scenes
 
 _register_audio_music(sound, SR)
 _register_audio_scenes(sound, SR)
+from .exp_sounds import register as _register_exp_sounds
+_register_exp_sounds(sound, SR)
 REG_COUNT = len(REG)
 
 # ================================================================ CLI

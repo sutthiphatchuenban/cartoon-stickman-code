@@ -15,7 +15,7 @@ import math, random
 import cairo
 from .core import *
 from . import portrait
-from . import ensemble_costume, ensemble_goods
+from . import ensemble_costume, ensemble_goods, horror_face
 
 # ================================================================ palettes
 SKIN = dict(white=(255,255,255), porcelain=(236, 232, 226), pale=(226, 226, 222), light=(232, 220, 204), wheat=(222, 200, 170),
@@ -64,6 +64,8 @@ def proportions(s):
         - (.3 if s.get("hair") in ("bun", "topknot", "afro") else 0)
     if s.get("milliner"):
         a["top"] = min(a["top"], min(y for _,y in ensemble_costume.HATS[s["ensemble"][1]])-.12)
+    if s.get("exp_head"):
+        a["top"] = min(a["top"], -1.95)
     return a
 
 # ================================================================ face parts
@@ -443,6 +445,8 @@ def hair_front(c, P, s, L, view="front"):
 def draw_hat(c, P, s, L):
     if s.get("milliner"):
         ensemble_costume.hat(P,s)
+    if s.get("exp_head"):
+        exp_characters.draw_exp_head(c, P, s, L)
     hat = s.get("hat"); k = P.k
     if not hat:
         return
@@ -1267,6 +1271,10 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
         ctx.save(); body_frame()
         ensemble_costume.luggage(P,A,s)
         ctx.restore()
+    if s.get("exp_back"):
+        ctx.save(); body_frame()
+        exp_characters.draw_exp_back(ctx, P, A, s, t)
+        ctx.restore()
     if s.get("mantle"):
         ctx.save();body_frame()
         shoulder=A["sh"];tail=A["hem"]+A["leg"]*.52
@@ -1395,6 +1403,8 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
     draw_top(ctx, P, s, A, view)
     if "ensemble" in s:
         ensemble_costume.garment(P,A,s,view)
+    if s.get("exp_front"):
+        exp_characters.draw_exp_front(ctx, P, A, s, view)
 
     front = []
     if not p.get("arms_back"):
@@ -1413,6 +1423,10 @@ def draw(ctx, who, x, y, h, t=0.0, k=(1, 1, 1), look=None, pose="stand", flip=Fa
     ctx.save(); ctx.translate(0, hd); ctx.rotate(p.get("head_rot", 0.0))
     if not s.get("headless"):
         draw_head(ctx, P, s, L, view, back=False)
+        if view == "front" and s.get("ghost_face"):
+            horror_face.draw_ghost_face(ctx, P, s, L)
+            if s.get("exp_head"):
+                exp_characters.draw_exp_head(ctx, P, s, L)
     else:
         P.ell(0, shy - .2, .25, .09, (60, 10, 16))
     ctx.restore()
@@ -1622,5 +1636,9 @@ _p("lantern_stitch","ผู้เย็บแสงโคม",["superhero","host
 ensemble_costume.install(_p,CHARACTERS)
 from .cast_thai import install as _install_cast_thai, random_cast
 _install_cast_thai(_p)
+from . import exp_characters
+exp_characters.install(_p)
+from . import exp_ghosts
+exp_ghosts.install(_p)
 
 

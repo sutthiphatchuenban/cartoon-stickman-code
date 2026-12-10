@@ -310,9 +310,15 @@ def layout(name, th, tags, floor=640, spots=None, amb=None, interior=False, adul
     return deco
 
 _cache = {}
+def split_angle(lid):
+    """'soi_alley_night@3#reverse' -> ('soi_alley_night@3', 'reverse'). Plain ids return None."""
+    clean, sep, ang = str(lid).partition("#")
+    return clean, (ang.strip() if sep and ang.strip() else None)
+
 def split_variant(lid):
-    """'soi_alley_night@3' -> ('soi_alley_night', 3). Plain ids return seed 0."""
-    base, _, n = str(lid).partition("@")
+    """'soi_alley_night@3[#angle]' -> ('soi_alley_night', 3). Plain ids return seed 0."""
+    clean, _ = split_angle(lid)
+    base, _, n = clean.partition("@")
     return base, (int(n) if n.isdigit() else (None if n else 0))
 
 def exists(lid):
@@ -320,6 +326,7 @@ def exists(lid):
     return base in REG and seed is not None
 
 def get(lid):
+    lid, _ = split_angle(lid)
     if lid not in _cache:
         base, seed = split_variant(lid)
         if base not in REG or seed is None:
@@ -1072,4 +1079,8 @@ story_atlas.register()
 import sys as _sys
 from .thai_life_sets import install as _install_thai_life
 _install_thai_life(_sys.modules[__name__])
+from .exp_locations import install as _install_exp_locs
+_install_exp_locs(_sys.modules[__name__])
+from .exp_angles import install as _install_exp_angles
+_install_exp_angles(_sys.modules[__name__])
 REG_COUNT = len(REG)

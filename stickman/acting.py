@@ -224,3 +224,5 @@ for pose,beat in (
 
 from . import vignette_motion
 vignette_motion.install(_a,characters.POSES)
+from . import exp_acting
+exp_acting.install(_a, characters.POSES)

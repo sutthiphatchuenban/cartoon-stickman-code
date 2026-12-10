@@ -11,7 +11,7 @@ glow (0..1 for supernatural glow), sway.
 import math, random
 import cairo
 from .core import *
-from . import characters
+from . import characters, horror_face
 
 REG = Registry()
 
@@ -553,36 +553,36 @@ def _ghost(id, th, tags, spec, look=None, pose="ghost_float", aspect=.6, **kw0):
         ghost_person(c, x, y, h, t, k, spec, dict(look or {}), pose=p.pop("pose", pose), flip=flip, **p)
     REG.add(id, th, ["ghost", "horror"] + tags, fn, aspect=aspect)
 
-WL = dict(hair="long", hair_len=2.4, hair_col="black", top="dress", top_col=(232, 236, 230), bottom="none", shoes="bare", skin="ghost", cover=.9)
-_ghost("ghost_white_lady", "ผีผู้หญิงชุดขาว ผมปิดหน้า", ["female", "classic"], WL, dict(mouth="line", auto_blink=False))
-_ghost("ghost_white_lady_face", "ผีผู้หญิงชุดขาว เห็นหน้า", ["female"], dict(WL, cover=.1), dict(dead=True, mouth="line"))
-_ghost("ghost_mae_nak", "แม่นาก (อุ้มลูก)", ["female", "thai", "classic"], dict(WL, top="sabai", top_col=(190, 170, 140), sash_col=(150, 120, 90), bottom="sarong", bottom_col=(90, 70, 60), cover=.0),
-       dict(mouth="smile", pupil=1, auto_blink=False), pose="hold_front")
-_ghost("ghost_kid", "ผีเด็ก", ["child"], dict(age="child", hair="bob", top="dress", top_col=(220, 224, 220), bottom="none", skin="ghost", shoes="bare"), dict(dead=True, mouth="line"), pose="stand")
-_ghost("ghost_kuman_thong", "กุมารทอง", ["child", "thai", "spiritual"], dict(age="child", hair="topknot", hair_col="black", top="bare", top_col=(226, 190, 96), bottom="sarong", bottom_col=(200, 60, 50), skin="gold", shoes="bare", sleeve=False),
-       dict(mouth="smile", eye=(0, 0)), pose="stand", glow_col=(255, 210, 100))
-_ghost("ghost_old_woman", "ผียายแก่", ["elder", "female"], dict(age="elder", hair="long", hair_col="white", hair_len=1.6, top="blouse", top_col=(200, 200, 196), bottom="sarong", bottom_col=(70, 70, 76), skin="ghost", shoes="bare", build="thin"),
-       dict(mouth="grin", pupil=.5, auto_blink=False), pose="creepy_beckon" if False else "beckon")
-_ghost("ghost_old_man", "ผีตาแก่", ["elder", "male"], dict(age="elder", hair="bald", hair_col="white", top="singlet", top_col=(210, 210, 206), bottom="pants", bottom_col=(80, 80, 86), skin="ghost", build="thin", shoes="bare"),
+WL = dict(hair="long", hair_len=2.4, hair_col="black", top="dress", top_col=(224, 228, 224), bottom="none", shoes="bare", skin="ghost", cover=.45, ghost_face="sadako")
+_ghost("ghost_white_lady", "ผีผู้หญิงชุดขาว ผมปิดหน้า", ["female", "classic"], dict(WL, cover=.85, ghost_face="sadako"), dict(mouth="line", auto_blink=False))
+_ghost("ghost_white_lady_face", "ผีผู้หญิงชุดขาว เห็นหน้า", ["female"], dict(WL, cover=.05, ghost_face="kayako"), dict(dead=True, mouth="line"))
+_ghost("ghost_mae_nak", "แม่นาก (อุ้มลูก)", ["female", "thai", "classic"], dict(WL, top="sabai", top_col=(186, 162, 134), sash_col=(142, 112, 82), bottom="sarong", bottom_col=(82, 62, 54), cover=.0, ghost_face="mae_nak"),
+       dict(mouth="line", auto_blink=False), pose="hold_front", glow_col=(120, 210, 160))
+_ghost("ghost_kid", "ผีเด็ก", ["child"], dict(age="child", hair="bob", top="dress", top_col=(214, 218, 216), bottom="none", skin="ghost", shoes="bare", ghost_face="phi_kid"), dict(dead=True, mouth="line"), pose="stand")
+_ghost("ghost_kuman_thong", "กุมารทอง", ["child", "thai", "spiritual"], dict(age="child", hair="topknot", hair_col="black", top="bare", top_col=(226, 190, 96), bottom="sarong", bottom_col=(186, 48, 44), skin="gold", shoes="bare", sleeve=False, ghost_face="phi_kuman"),
+       dict(mouth="smile", eye=(0, 0)), pose="stand", glow_col=(255, 196, 72))
+_ghost("ghost_old_woman", "ผียายแก่", ["elder", "female"], dict(age="elder", hair="long", hair_col="white", hair_len=1.6, top="blouse", top_col=(194, 194, 190), bottom="sarong", bottom_col=(62, 62, 68), skin="ghost", shoes="bare", build="thin", ghost_face="phi_elder"),
+       dict(mouth="grin", pupil=.5, auto_blink=False), pose="beckon")
+_ghost("ghost_old_man", "ผีตาแก่", ["elder", "male"], dict(age="elder", hair="bald", hair_col="white", top="singlet", top_col=(204, 204, 198), bottom="pants", bottom_col=(72, 72, 78), skin="ghost", build="thin", shoes="bare", ghost_face="phi_elder"),
        dict(dead=True, mouth="o", mouth_amt=.4))
-_ghost("ghost_schoolgirl", "ผีนักเรียนหญิง", ["female", "school"], dict(age="teen", hair="long", hair_len=2.2, top="uniform", top_col=(220, 226, 222), bottom="skirt", bottom_col=(50, 60, 80), skin="ghost", cover=.6, shoes="black"),
+_ghost("ghost_schoolgirl", "ผีนักเรียนหญิง", ["female", "school"], dict(age="teen", hair="long", hair_len=2.2, top="uniform", top_col=(216, 222, 218), bottom="skirt", bottom_col=(44, 52, 72), skin="ghost", cover=.18, shoes="black", ghost_face="phi_schoolgirl"),
        dict(mouth="line", auto_blink=False), pose="stand")
-_ghost("ghost_monk", "ผีพระ (สีซีด)", ["male", "temple"], dict(hair="shaved", top="robe", top_col=(170, 140, 110), bottom="none", skin="ghost", shoes="bare"), dict(squint=1, mouth="line", auto_blink=False), pose="wai")
-_ghost("ghost_soldier", "ผีทหาร", ["male", "war"], dict(hair="crew", hat="helmet", hat_col=(80, 86, 60), top="shirt", top_col=(86, 94, 60), bottom="pants", bottom_col=(86, 94, 60), skin="ghost", belt=True),
+_ghost("ghost_monk", "ผีพระ (สีซีด)", ["male", "temple"], dict(hair="shaved", top="robe", top_col=(156, 126, 98), bottom="none", skin="ghost", shoes="bare", ghost_face="phi_monk"), dict(squint=1, mouth="line", auto_blink=False), pose="wai")
+_ghost("ghost_soldier", "ผีทหาร", ["male", "war"], dict(hair="crew", hat="helmet", hat_col=(74, 80, 56), top="shirt", top_col=(82, 88, 56), bottom="pants", bottom_col=(82, 88, 56), skin="ghost", belt=True, ghost_face="phi_tai_hong"),
        dict(dead=True, mouth="line"), pose="stand")
-_ghost("ghost_bride", "ผีเจ้าสาว", ["female", "wedding"], dict(WL, top="sabai", top_col=(236, 230, 210), sash_col=(220, 200, 120), bottom="sarong", bottom_col=(220, 200, 120), hat="crown", cover=.3),
+_ghost("ghost_bride", "ผีเจ้าสาว", ["female", "wedding"], dict(WL, top="sabai", top_col=(232, 226, 208), sash_col=(214, 192, 112), bottom="sarong", bottom_col=(214, 192, 112), hat="crown", cover=.0, ghost_face="phi_bride"),
        dict(dead=True, mouth="smile"), pose="hold_front")
-_ghost("ghost_drowned", "ผีพราย (จมน้ำ)", ["water", "river"], dict(WL, skin=(170, 200, 200), top_col=(140, 170, 170), hair_col=(20, 40, 40), cover=.7),
-       dict(mouth="o", mouth_amt=.5, auto_blink=False), glow_col=(120, 200, 220))
-_ghost("ghost_hanging_tongue", "ผีลิ้นยาว", ["female", "creepy"], dict(WL, cover=.2), dict(dead=True, mouth="wail", mouth_amt=.6))
-_ghost("ghost_headless", "ผีหัวขาด", ["male", "creepy"], dict(hair="short", top="shirt", top_col=(160, 150, 140), bottom="pants", bottom_col=(60, 60, 66), skin="ghost", headless=True), {}, pose="zombie", glow_col=None, float_=False)
-_ghost("ghost_headless_woman", "ร่างผู้หญิงไม่มีหัว (ผ้าถุง)", ["female", "creepy", "krasue"], dict(hair="long", top="blouse", top_col=(214, 198, 172), bottom="sarong", bottom_col=(96, 58, 96), skin="light", headless=True), {}, pose="stand", glow_col=None, float_=False)
-_ghost("zombie", "ซอมบี้", ["undead"], dict(hair="messy", top="shirt", top_col=(110, 110, 100), bottom="pants", bottom_col=(60, 60, 70), skin=(170, 190, 160)), dict(dead=True, mouth="open", mouth_amt=.5), pose="zombie", float_=False, glow_col=None)
-_ghost("jiangshi", "ผีจีน (กระโดด)", ["undead", "chinese"], dict(hair="crew", hat="cap", hat_col=(40, 40, 50), top="robe", top_col=(50, 60, 100), bottom="none", skin=(190, 200, 190)), dict(dead=True, mouth="line"), pose="zombie", float_=False, glow_col=None)
-_ghost("ghost_shaman_evil", "หมอผีมนต์ดำ", ["male", "evil", "spiritual"], dict(age="elder", hair="long", hair_col="grey", hair_len=1.4, top="robe", top_col=(30, 30, 34), bottom="none", beads=True, skin="pale", tattoo_face=True, beard=True, beard_col="grey"),
-       dict(mouth="grin", brow="angry", squint=.4), pose="shaman_point" if False else "point_forward", glow_col=(200, 60, 60), float_=False)
-_ghost("ghost_possessed_man", "คนถูกผีเข้า", ["possessed"], dict(hair="messy", top="singlet", top_col=(220, 220, 216), bottom="pants", bottom_col=(60, 60, 66), skin="pale"), dict(dead=True, mouth="grin"), pose="possessed", float_=False, glow_col=None)
-_ghost("ghost_possessed_girl", "เด็กหญิงถูกสิง", ["possessed", "child"], dict(age="child", hair="long", hair_len=1.8, top="dress", top_col=(200, 190, 200), bottom="none", skin="pale"), dict(dead=True, mouth="grin"), pose="possessed", float_=False, glow_col=None)
+_ghost("ghost_drowned", "ผีพราย (จมน้ำ)", ["water", "river"], dict(WL, skin=(164, 198, 200), top_col=(128, 162, 164), hair_col=(18, 34, 36), cover=.15, ghost_face="phi_drowned"),
+       dict(mouth="o", mouth_amt=.5, auto_blink=False), glow_col=(112, 200, 224))
+_ghost("ghost_hanging_tongue", "ผีลิ้นยาว", ["female", "creepy"], dict(WL, cover=.0, ghost_face="phi_hanging_tongue"), dict(dead=True, mouth="wail", mouth_amt=.6))
+_ghost("ghost_headless", "ผีหัวขาด", ["male", "creepy"], dict(hair="short", top="shirt", top_col=(154, 144, 134), bottom="pants", bottom_col=(56, 56, 62), skin="ghost", headless=True), {}, pose="zombie", glow_col=None, float_=False)
+_ghost("ghost_headless_woman", "ร่างผู้หญิงไม่มีหัว (ผ้าถุง)", ["female", "creepy", "krasue"], dict(hair="long", top="blouse", top_col=(210, 194, 168), bottom="sarong", bottom_col=(92, 54, 92), skin="light", headless=True), {}, pose="stand", glow_col=None, float_=False)
+_ghost("zombie", "ซอมบี้", ["undead"], dict(hair="messy", top="shirt", top_col=(104, 106, 94), bottom="pants", bottom_col=(54, 56, 64), skin=(162, 186, 152), ghost_face="zombie"), dict(dead=True, mouth="open", mouth_amt=.5), pose="zombie", float_=False, glow_col=None)
+_ghost("jiangshi", "ผีจีน (กระโดด)", ["undead", "chinese"], dict(hair="crew", hat="cap", hat_col=(36, 36, 46), top="robe", top_col=(44, 54, 94), bottom="none", skin=(182, 196, 186), ghost_face="jiangshi"), dict(dead=True, mouth="line"), pose="zombie", float_=False, glow_col=None)
+_ghost("ghost_shaman_evil", "หมอผีมนต์ดำ", ["male", "evil", "spiritual"], dict(age="elder", hair="long", hair_col="grey", hair_len=1.4, top="robe", top_col=(26, 26, 30), bottom="none", beads=True, skin="pale", tattoo_face=True, beard=True, beard_col="grey", ghost_face="phi_shaman"),
+       dict(mouth="grin", brow="angry", squint=.4), pose="point_forward", glow_col=(214, 48, 48), float_=False)
+_ghost("ghost_possessed_man", "คนถูกผีเข้า", ["possessed"], dict(hair="messy", top="singlet", top_col=(216, 216, 210), bottom="pants", bottom_col=(56, 56, 62), skin="pale", ghost_face="phi_possessed"), dict(dead=True, mouth="grin"), pose="possessed", float_=False, glow_col=None)
+_ghost("ghost_possessed_girl", "เด็กหญิงถูกสิง", ["possessed", "child"], dict(age="child", hair="long", hair_len=1.8, top="dress", top_col=(196, 184, 196), bottom="none", skin="pale", ghost_face="phi_possessed"), dict(dead=True, mouth="grin"), pose="possessed", float_=False, glow_col=None)
 
 def _sp(id, th, tags, aspect=.8):
     def deco(fn):
@@ -626,9 +626,11 @@ def floating_head(c, P, t, k, s, spec, look, tilt=0.0, glow_col=(110, 255, 140),
         body(c, P, t, k, top=-s * .1, s=s, trail=trail)
     c.save(); c.scale(s, s)
     characters.draw_head(c, HP, spec, look, back=False)
+    if spec.get("ghost_face"):
+        horror_face.draw_ghost_face(c, HP, spec, look)
     c.restore(); c.restore()
 
-KRASUE_HEAD = dict(hair="long", hair_len=1.05, hair_col="black", skin="ghost", lips=(150, 20, 34), cover=0.0)
+KRASUE_HEAD = dict(hair="long", hair_len=1.05, hair_col="black", skin="ghost", lips=(150, 20, 34), cover=0.0, ghost_face="krasue")
 
 @_sp("krasue", "กระสือ (หัว+ไส้ เรืองแสง)", ["thai", "classic", "female"], .5)
 def _(c, P, t, k, cover=0.0, grin=0.0, trail=0.0, **kw):
@@ -655,7 +657,7 @@ def _(c, P, t, k, **kw):
     for s_ in (-1, 1):
         c.save(); c.translate(s_ * .3, -.6 + f * s_ * .2); c.rotate(s_ * (.3 + f))
         P.ell(s_ * .25, 0, .28, .07, (190, 160, 100), True); c.restore()
-    characters.draw(c, dict(hair="crew", top="bare", top_col=(176, 150, 120), bottom="shorts", bottom_col=(70, 50, 40), skin="tan", sleeve=False, shoes="bare"),
+    characters.draw(c, dict(hair="crew", top="bare", top_col=(168, 146, 124), bottom="shorts", bottom_col=(58, 42, 34), skin="tan", sleeve=False, shoes="bare", ghost_face="phi_krahang"),
                     0, 0, 1.0, t=t, k=k, look=Look(t=t, dead=True, mouth="grin"), pose="ghost_float")
 
 @_sp("phi_pret", "เปรต (สูงผอม ปากเท่ารูเข็ม)", ["thai", "buddhist", "tall"], .35)
@@ -666,22 +668,24 @@ def _(c, P, t, k, **kw):
     P.curve([(-.05, -.82), (-.07, -.55), (0, -.5), (.07, -.55), (.05, -.82)], (150, 150, 140))
     for s_ in (-1, 1):
         P.line([(s_ * .05, -.8), (s_ * .12 + sway, -.55), (s_ * .1 + sway, -.3)], (150, 150, 140), .01)
-    P.circ(0, -.9, .07, (160, 160, 150))
+    P.circ(0, -.9, .075, (182, 186, 176), shade=.45)
     for s_ in (-1, 1):
-        P.circ(s_ * .025, -.91, .015, (40, 30, 30), False)
-    P.circ(0, -.86, .004, INK, False)
+        P.ell(s_ * .026, -.91, .020, .022, (12, 10, 14), False)
+        P.circ(s_ * .026, -.91, .005, (238, 62, 62), False)
+        P.line([(s_ * .026, -.89), (s_ * .028, -.85)], (134, 18, 24), .006)
+    P.circ(0, -.855, .006, (10, 8, 12), False)
     for i in range(5):
         P.line([(-.06 + i * .03, -.96), (-.07 + i * .035, -.99)], (90, 90, 90), .006)
 
 @_sp("phi_tani", "นางตานี (ผีต้นกล้วย)", ["thai", "female", "plant"], .7)
 def _(c, P, t, k, **kw):
     glow(c, 0, -.5, .7, (140, 230, 140), .25)
-    ghost_person(c, 0, 0, 1.0, t, k, dict(hair="long", hair_len=2.2, hair_col="black", top="sabai", top_col=(90, 150, 90), sash_col=(60, 120, 60), bottom="sarong", bottom_col=(60, 110, 70), skin=(210, 230, 200), shoes="bare"),
+    ghost_person(c, 0, 0, 1.0, t, k, dict(hair="long", hair_len=2.2, hair_col="black", top="sabai", top_col=(78, 138, 78), sash_col=(52, 108, 52), bottom="sarong", bottom_col=(48, 96, 58), skin=(198, 224, 198), shoes="bare", ghost_face="nang_tani"),
                  dict(mouth="smile", eye=(0, .3)), pose="stand", glow_col=None)
 
 @_sp("phi_takian", "นางตะเคียน", ["thai", "female", "tree"], .7)
 def _(c, P, t, k, **kw):
-    ghost_person(c, 0, 0, 1.0, t, k, dict(hair="long", hair_len=2.4, hair_col="black", top="sabai", top_col=(150, 60, 60), sash_col=(200, 160, 60), bottom="sarong", bottom_col=(120, 50, 50), skin=(220, 210, 196), necklace=True, shoes="bare"),
+    ghost_person(c, 0, 0, 1.0, t, k, dict(hair="long", hair_len=2.4, hair_col="black", top="sabai", top_col=(136, 46, 48), sash_col=(198, 156, 58), bottom="sarong", bottom_col=(106, 40, 44), skin=(214, 206, 194), necklace=True, shoes="bare", ghost_face="nang_takhian"),
                  dict(mouth="smile", squint=.3), pose="stand", glow_col=(255, 210, 150))
 
 @_sp("phi_am", "ผีอำ (เงาดำทับตัว)", ["thai", "shadow", "night"], .8)
@@ -792,7 +796,7 @@ def _(c, P, t, k, **kw):
 
 @_sp("phi_pop_shadow", "ผีปอบ (เงาหิวโหย)", ["thai", "shadow", "evil"], .6)
 def _(c, P, t, k, **kw):
-    ghost_person(c, 0, 0, 1.0, t, k, dict(age="elder", hair="long", hair_col=(40, 40, 40), hair_len=1.5, top="blouse", top_col=(50, 46, 46), bottom="sarong", bottom_col=(30, 28, 30), skin=(170, 160, 150), build="thin", shoes="bare"),
+    ghost_person(c, 0, 0, 1.0, t, k, dict(age="elder", hair="long", hair_col=(32, 32, 36), hair_len=1.8, top="blouse", top_col=(44, 38, 40), bottom="sarong", bottom_col=(28, 24, 28), skin=(196, 190, 186), build="thin", shoes="bare", ghost_face="phi_pop"),
                  dict(mouth="wail", mouth_amt=.8, pupil=.4, auto_blink=False, brow="angry"), pose="reach_forward", glow_col=(200, 40, 40), float_=False)
 
 @_sp("ghost_crawler", "ผีคลาน ผมยาว", ["female", "creepy"], 1.6)
@@ -894,4 +898,6 @@ for team,(title,col,*_) in TEAMS.items():
         _familiar(team,title,col,form,label)
 from .fauna_atlas import install as _install_fauna
 _install_fauna(REG)
+from .exp_creatures import install as _install_exp
+_install_exp(REG)
 REG_COUNT = len(REG)

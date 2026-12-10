@@ -19,7 +19,7 @@ import numpy as np
 import cairo
 from PIL import Image, ImageDraw, ImageFont
 from .core import *
-from . import characters as CH, acting as ACTM, creatures as CR, props as PR, scenery as SC, locations as LOC, effects as FX, sounds as SND
+from . import characters as CH, acting as ACTM, creatures as CR, props as PR, scenery as SC, locations as LOC, effects as FX, sounds as SND, camera_cinema as CAM
 
 ROOT = os.path.abspath(os.path.join(PKG, ".."))
 
@@ -79,20 +79,21 @@ def _lerp(a, b, u):
     return a if u < 1 else b
 
 def is_kf(v):
-    return isinstance(v, list) and len(v) > 0 and isinstance(v[0], tuple) and len(v[0]) == 2
+    return isinstance(v, list) and len(v) > 0 and isinstance(v[0], tuple) and len(v[0]) in (2, 3)
 
 def kf(v, t, sh, tl, ease=ease_io, step=False):
-    """Keyframe value at shot time t. v is a constant or [(time_ref, value), ...]."""
+    """Keyframe value at shot time t. v is a constant or [(time_ref, value[, ease_name]), ...]."""
     if not is_kf(v):
         return v
-    pts = sorted(((tref(k, sh, tl), val) for k, val in v), key=lambda p: p[0])
+    pts = sorted(((tref(row[0], sh, tl), row[1], row[2] if len(row) > 2 else None) for row in v), key=lambda p: p[0])
     if t <= pts[0][0]:
         return pts[0][1]
-    for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+    for (t0, v0, _), (t1, v1, e1) in zip(pts, pts[1:]):
         if t < t1:
             if step:
                 return v0
-            return _lerp(v0, v1, ease((t - t0) / (t1 - t0)) if t1 > t0 else 1)
+            efn = CAM.get_ease(e1) if e1 else ease
+            return _lerp(v0, v1, efn((t - t0) / (t1 - t0)) if t1 > t0 else 1)
     return pts[-1][1]
 
 # ================================================================ TTS (edge-tts) with fallbacks
@@ -364,7 +365,10 @@ class SpecShot:
         self.spec, self.tl, self.story = spec, tl, story
         self.id = spec["id"]; self.t0 = info["start"]; self.t1 = info["end"]; self.dur = self.t1 - self.t0
         self.sh = dict(start=self.t0, dur=self.dur)
-        self.loc = LOC.get(spec["loc"]) if spec.get("loc") else None
+        raw_loc = spec.get("loc")
+        clean_loc, loc_ang = LOC.split_angle(raw_loc) if raw_loc else (None, None)
+        self.angle = spec.get("angle") or loc_ang or "eye"
+        self.loc = LOC.get(clean_loc) if clean_loc else None
         self.k = spec.get("k") or (self.loc.k if self.loc else (1, 1, 1))
         self.grade = spec.get("grade", self.loc.grade if self.loc else None)
         self.lines = [l for l in tl["lines"] if l["shot"] == self.id]
@@ -420,39 +424,79 @@ class SpecShot:
             ty = y - h * v.get("at", .5)
         return (x + v.get("dx", 0), ty + v.get("dy", 0), z, v.get("rot", 0.0))
 
+    def _cam_val(self, v, t):
+        if isinstance(v, str) and v in CAM.PRESET_META:
+            return CAM.eval_preset(self, v, t)
+        if isinstance(v, dict) and "preset" in v:
+            return CAM.eval_preset(self, v["preset"], t, v)
+        r = self._focus(v, t)
+        return r + ((1.0,) if len(r) == 4 else ())
+
     def _cam_raw(self, t):
+        cp = self.spec.get("cam_preset")
+        if cp and "cam" not in self.spec:
+            return self._cam_val(cp, t)
         cs = self.spec.get("cam", (960, 400, 1.0))
+        default_ease = CAM.get_ease(self.spec.get("cam_ease"))
         if is_kf(cs):
-            pts = sorted(((tref(k_, self.sh, self.tl), v_) for k_, v_ in cs), key=lambda p: p[0])
+            pts = sorted(((tref(row[0], self.sh, self.tl), row[1], row[2] if len(row) > 2 else None) for row in cs), key=lambda p: p[0])
             if t <= pts[0][0]:
-                return self._focus(pts[0][1], t)
+                return self._cam_val(pts[0][1], t)
             if t >= pts[-1][0]:
-                return self._focus(pts[-1][1], t)
-            for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+                return self._cam_val(pts[-1][1], t)
+            for (t0, v0, _), (t1, v1, e1) in zip(pts, pts[1:]):
                 if t < t1:
-                    return _lerp(self._focus(v0, t), self._focus(v1, t), ease_io((t - t0) / (t1 - t0)) if t1 > t0 else 1)
-        return self._focus(cs, t)
+                    efn = CAM.get_ease(e1) if e1 else default_ease
+                    return _lerp(self._cam_val(v0, t), self._cam_val(v1, t), efn((t - t0) / (t1 - t0)) if t1 > t0 else 1)
+        return self._cam_val(cs, t)
 
     def cam(self, t):
-        cs = self.spec.get("cam", (960, 400, 1.0))
-        uses_focus = isinstance(cs, dict) or (is_kf(cs) and any(isinstance(v_, dict) for _, v_ in cs))
+        cs = self.spec.get("cam", self.spec.get("cam_preset", (960, 400, 1.0)))
+        uses_focus = (isinstance(cs, dict) and "preset" not in cs) or (is_kf(cs) and any(isinstance(row[1], dict) and "preset" not in row[1] for row in cs))
         if uses_focus:   # smooth the target so pose changes / walking do not jerk the camera
             samples = [self._cam_raw(max(0.0, t - .08 * i)) for i in range(8)]
-            c = tuple(sum(s[j] for s in samples) / len(samples) for j in range(4))
+            c = tuple(sum(s[j] for s in samples) / len(samples) for j in range(5))
         else:
             c = self._cam_raw(t)
-        cx, cy, z, rot = c
+        c = CAM.angle_cam_adjust(self.angle, c)
+        cx, cy, z, rot, bgm = c
+        if self.spec.get("handheld"):
+            hdx, hdy, hrot = CAM.handheld_offset(t, self.spec["handheld"])
+            cx += hdx / max(z, 1.0); cy += hdy / max(z, 1.0); rot += hrot
         for sk in self.spec.get("shake", []):
             st = self.T(sk[0]); d = sk[1] if len(sk) > 1 else .5; amp = sk[2] if len(sk) > 2 else 12
             if st <= t < st + d:
                 e = (1 - (t - st) / d) ** 2 * amp
                 cx += math.sin(t * 53) * e / z; cy += math.sin(t * 47 + 1) * e / z
-        return cx, cy, z, rot
+        return cx, cy, z, rot, bgm
+
+    def _eval_dof(self, t):
+        d = self.spec.get("dof")
+        if not d:
+            return 0.0, 0.0
+        if isinstance(d, str):
+            return (6.0, 0.0) if d == "bg" else ((0.0, 6.0) if d == "fg" else (0.0, 0.0))
+        if isinstance(d, dict):
+            return float(kf(d.get("bg", 0.0), t, self.sh, self.tl)), float(kf(d.get("fg", 0.0), t, self.sh, self.tl))
+        if is_kf(d):
+            pts = sorted(((tref(r[0], self.sh, self.tl), r[1], r[2] if len(r) > 2 else None) for r in d), key=lambda p: p[0])
+            def _pair(x):
+                if isinstance(x, str): return (6.0, 0.0) if x == "bg" else ((0.0, 6.0) if x == "fg" else (0.0, 0.0))
+                if isinstance(x, dict): return (float(x.get("bg", 0.0)), float(x.get("fg", 0.0)))
+                return (float(x[0]), float(x[1]))
+            if t <= pts[0][0]: return _pair(pts[0][1])
+            for (t0, v0, _), (t1, v1, e1) in zip(pts, pts[1:]):
+                if t < t1:
+                    efn = CAM.get_ease(e1) if e1 else ease_io
+                    return _lerp(_pair(v0), _pair(v1), efn((t - t0) / (t1 - t0)) if t1 > t0 else 1)
+            return _pair(pts[-1][1])
+        return 0.0, 0.0
 
     @staticmethod
     def cam_tf(ctx, cam, p=1.0):
-        cx, cy, z, rot = cam
-        zl = 1 + (z - 1) * p
+        cx, cy, z, rot = cam[:4]
+        bgm = cam[4] if len(cam) > 4 else 1.0
+        zl = (1 + (z - 1) * p) * (bgm if p < 0.99 else 1.0)
         cxl = 960 + (cx - 960) * p; cyl = 400 + (cy - 400) * p
         ctx.translate(W / 2, H / 2)
         if rot:
@@ -596,20 +640,49 @@ class SpecShot:
             s2, _, w2, h2 = self._sub
             ctx.set_source_surface(s2, 960 - w2 / 2, ti.get("y", 380) + h_ / 2 + 10); ctx.paint_with_alpha(smooth((t - at - 1.0) / 1.2))
 
+    def _paint_bg_layers(self, ctx, cam, bg_layers, t):
+        if self.angle == "top_down" and self.loc:
+            ctx.save(); self.cam_tf(ctx, cam, 1.0); CAM.draw_topdown_floor(ctx, self.loc, t); ctx.restore()
+            return
+        for L in bg_layers:
+            ctx.save(); self.cam_tf(ctx, cam, L.p); CAM.apply_layer_angle_tf(ctx, self.angle, L.p); L.paint(ctx); ctx.restore()
+
     def render(self, ctx, t):
         cam = self.cam(t)
+        bg_blur, fg_blur = self._eval_dof(t)
         src(ctx, self.spec.get("bg", (0, 0, 0))); ctx.paint()
         layers = self.loc.layers if self.loc else []
-        done = False
-        for L in layers:
-            if L.p > 1.0 and not done:
-                ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, False); ctx.restore(); done = True
-            ctx.save(); self.cam_tf(ctx, cam, L.p); L.paint(ctx); ctx.restore()
-        if not done:
-            ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, False); ctx.restore()
-        ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, True); ctx.restore()
+        bg_layers = [L for L in layers if L.p <= 1.0]
+        fg_layers = [L for L in layers if L.p > 1.0]
+        # Background layers (with optional true Depth-of-Field blur)
+        if bg_blur >= 0.6 and self.loc:
+            s_bg = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            c_bg = cairo.Context(s_bg)
+            src(c_bg, self.spec.get("bg", (0, 0, 0))); c_bg.paint()
+            self._paint_bg_layers(c_bg, cam, bg_layers, t)
+            s_bg = CAM.blur_cairo_surface(s_bg, bg_blur)
+            ctx.set_source_surface(s_bg, 0, 0); ctx.paint()
+        else:
+            self._paint_bg_layers(ctx, cam, bg_layers, t)
+        # Main world (actors & things)
+        ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, False); ctx.restore()
+        # Foreground location layers & front=True world items (with optional Rack-Focus FG blur)
+        if fg_blur >= 0.6:
+            s_fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            c_fg = cairo.Context(s_fg)
+            for L in fg_layers:
+                c_fg.save(); self.cam_tf(c_fg, cam, L.p); CAM.apply_layer_angle_tf(c_fg, self.angle, L.p); L.paint(c_fg); c_fg.restore()
+            c_fg.save(); self.cam_tf(c_fg, cam); self.world(c_fg, t, cam, True); c_fg.restore()
+            s_fg = CAM.blur_cairo_surface(s_fg, fg_blur)
+            ctx.set_source_surface(s_fg, 0, 0); ctx.paint()
+        else:
+            for L in fg_layers:
+                ctx.save(); self.cam_tf(ctx, cam, L.p); CAM.apply_layer_angle_tf(ctx, self.angle, L.p); L.paint(ctx); ctx.restore()
+            ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, True); ctx.restore()
         if self.loc and self.spec.get("loc_overlay", True):
-            self.loc.overlay(ctx, t, cam)
+            self.loc.overlay(ctx, t, cam[:4])
+        CAM.draw_angle_foreground(ctx, self.angle, self.k)
+        CAM.draw_lens_fx(ctx, self.spec.get("lens"), t, self.k)
         self.fx(ctx, t)
         self.title(ctx, t)
         v = self.spec.get("vignette", .7)
@@ -1153,7 +1226,7 @@ def _framing(s):
     frames = sorted(str((list(e) if isinstance(e, (list, tuple)) else [e])[0]) for e in s.get("fx", []))
     frames = [f for f in frames if f.startswith("frame_")]
     who = sorted(str(a.get("who")) for a in s.get("actors", []))
-    return (s.get("loc"), repr(s.get("cam", (960, 400, 1.0))), tuple(frames), tuple(who))
+    return (s.get("loc"), s.get("angle", "eye"), repr(s.get("cam", s.get("cam_preset", (960, 400, 1.0)))), tuple(frames), tuple(who))
 
 def variety_warnings(shots):
     """Warn when a film keeps showing the same picture: one layout for most shots, or back-to-back
@@ -1198,8 +1271,17 @@ def check_story(story):
     for s in story.SHOTS:
         if s["id"] not in shots_with_lines and not s.get("dur"):
             errs.append(f"shot {s['id']} has no lines and no dur= (silent shots need dur)")
-        if s.get("loc") and not LOC.exists(s["loc"]):
-            errs.append(f"shot {s['id']}: unknown loc {s['loc']}")
+        if s.get("loc"): 
+            _cl, _ang = LOC.split_angle(s["loc"])
+            if not LOC.exists(_cl):
+                errs.append(f"shot {s['id']}: unknown loc {s['loc']}")
+            if _ang and _ang not in CAM.ANGLES:
+                errs.append(f"shot {s['id']}: unknown loc angle '#{_ang}' (use {', '.join(CAM.ANGLES)})")
+        if s.get("angle") and s["angle"] not in CAM.ANGLES:
+            errs.append(f"shot {s['id']}: unknown angle '{s['angle']}' (use {', '.join(CAM.ANGLES)})")
+        _cp = s.get("cam_preset") or (s.get("cam") if isinstance(s.get("cam"), str) else None)
+        if _cp and _cp not in CAM.PRESET_META:
+            errs.append(f"shot {s['id']}: unknown cam preset '{_cp}' (see camera_cinema.PRESET_META)")
         for a in s.get("actors", []):
             try:
                 CH.resolve(a["who"])

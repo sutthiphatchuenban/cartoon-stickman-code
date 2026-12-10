@@ -1058,4 +1058,6 @@ for world,(label,col,icons,*_) in (*WORLDS.items(), *hero_worlds()):
         _station(world,label,col,icons.split()[i%2],fixture,thai)
 from .folio_sets import install as _install_folio
 _install_folio(scene)
+from .exp_scenery import install as _install_exp
+_install_exp(scene)
 REG_COUNT = len(REG)

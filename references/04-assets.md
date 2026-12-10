@@ -33,12 +33,12 @@ cannot judge whether a design reads well in a scene.
 | effect | `fx=` | `fog_low`, `rain_heavy`, `flash_white`, `peek_floor_gap`, `pinwheel_amber` |
 | sound | `sfx=`, `amb=`, `MUSIC` | `sting_boom`, `door_creak`, `heartbeat`, `amb_crickets_night`, `music_memory_pluck` |
 
-Locations: 137 layouts × 10 moods. The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
+Locations: 177 layouts × 10 moods = 1,770 IDs (every layout also accepts universal camera angles via `angle=` or `#reverse/#low/#high/#top_down/#ots_l/#ots_r/#3q_l/#3q_r/#dutch_l/#dutch_r`). The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
 bedroom, kitchen, living_room, temple, cemetery, river, market, city_street, classroom, school_yard, hospital,
 rural_road, mountain_view, abandoned_house, beach, museum, rail, arena, orbital, reef,
 bakery, theatre, weather, print, rescue`. Moods: `day`, `dusk`, `night`, `horror` (green, foggy),
 `memory` (sepia), `firstlight`, `overcast`, `golden`, `bluehour`, `misty`.
-The Thai life pack adds 17 hand-painted layouts with different camera geometry (see below).
+The Thai life pack adds 17 hand-painted layouts, `exp_locations.py` adds 30 expansion worlds, and `exp_angles.py` adds **10 dedicated multi-angle perspective sets** (`ang_thai_house_reverse`, `ang_thai_house_stairs_low`, `ang_thai_house_stairs_high`, `ang_corridor_deep_pov`, `ang_street_topdown`, `ang_courtyard_topdown`, `ang_car_interior_back`, `ang_interrogation_ots`, `ang_rooftop_low_sky`, `ang_forest_canopy_low`).
 
 ### Thai life pack: ชุดชีวิตไทยร่วมสมัย
 
@@ -198,17 +198,17 @@ instead draws in call order: a road drawn last can paint across a shrine roof.
 | Rainy-night mood indoors | fx `rain_on_glass` + `window_light`, or `leaf_shadow_dapple` for a calm day |
 | A crowd that should not look cloned | actors from `random_cast(seed, n)`; vary `look` and `act`, step `y` by 10–20 px |
 
-## 6. Camera grammar
+## 6. Camera grammar & Multi-Angle Directing
 
-- 1 shot = 1 idea. Most shots: a slow push-in or pan (`zoom` +0.05..+0.2 over the shot).
-- Alternate wide (establishing) → medium (action) → close (reaction).
-- After every scary line: cut to a reaction close-up or hold a still frame with a slow push.
+- 1 shot = 1 idea. Use cinematic camera presets (`cam="slow_push_in"`, `"dolly_zoom_vertigo"`, `"crash_zoom_face"`, `"dutch_creep_left"`, `"reveal_tilt_up"`, `"ots_left_talk"`, `"tracking_follow"`) or custom keyframes with easing (`"snap"`, `"linear"`, `"vertigo"`).
+- Alternate **wide establishing** → **medium / 3/4 (`angle="3q_l"`)** → **shot/reverse-shot (`angle="eye"` ↔ `angle="reverse"` or `angle="ots_l"` ↔ `angle="ots_r"`)** → **reaction close-up (`dof="bg"`)**.
+- Use `angle="low"` or `ang_thai_house_stairs_low_*` / `ang_forest_canopy_low_*` when revealing a towering ghost; use `angle="high"` or `angle="top_down"` / `ang_street_topdown_*` when showing vulnerability or tracking pursuit.
+- Add `handheld=0.45` on tense walking / found-footage shots and `dof=[(0, {"bg":0,"fg":7}), ("K05", {"bg":7,"fg":0})]` for dramatic rack-focus reveals.
+- After every scary line: cut to a reaction close-up or hold a slow push / `dolly_zoom_vertigo`.
 - Never let the focus point leave the screen. Keep faces in the upper-middle third (subtitles are in the bottom bar, not over the picture).
-- **Vary the picture.** Do not reuse an identical frame. Between shots in one place, change at least one of these:
-  camera size (wide/medium/close), camera side (`dx`, `cam` x), a `frame_*` foreground, the mood, or the `@N` dressing variant.
-  Spend part of a film in transit or insert places (`bus_interior`, `soi_alley`, `canal_houses`, `rooftop`).
-  Use one-point sets (`soi_alley`, `train_platform`, `canal_houses`, `temple_hall_inside`) for depth and walk-toward-camera shots.
-  `make.py check` warns when consecutive shots repeat place + camera + framing + cast, or when one layout fills most of a film.
+- **Vary the picture.** Between shots in one place, change at least one of these:
+  `angle=` (`reverse`, `low`, `high`, `top_down`, `ots_l/r`, `3q_l/r`, `dutch_l/r`), camera size/preset, `frame_*` foreground, `dof`, the mood, or the `@N` dressing variant.
+  `make.py check` validates `angle`, `cam_preset`, and warns if consecutive shots repeat the same picture.
 
 ## 7. Drawing assets yourself (inside `draw=` or new modules)
 

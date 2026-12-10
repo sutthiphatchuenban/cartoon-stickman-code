@@ -82,7 +82,13 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 | key | meaning |
 |---|---|
 | `id` | unique shot id (`S01`...) |
-| `loc` | location id from the catalog (`<layout>_<mood>`), optionally with a dressing variant `@N` (`soi_alley_night@3`), or `None` for a plain `bg` colour (title cards) |
+| `loc` | location id from the catalog (`<layout>_<mood>`), optionally with `@N` dressing (`soi_alley_night@3`) and/or `#angle` universal camera angle (`village_night#reverse`, `soi_alley_night#low`, `temple_hall_inside_night#top_down`), or `None` for plain `bg` |
+| `angle` | universal multi-angle view for ANY of the 177 locations: `eye` (default), `reverse` (180° reverse shot), `low`, `high`, `top_down` (Bird's-Eye overhead), `3q_l`, `3q_r`, `ots_l`, `ots_r`, `dutch_l`, `dutch_r` |
+| `cam_preset` | shorthand for one of 24 built-in cinematic camera presets (or pass string/dict directly to `cam=`; see §6) |
+| `cam_ease` | default easing for `cam` keyframes (`ease_io`, `linear`, `ease_out`/`snap`, `ease_in`, `overshoot`, `step`, `vertigo`); individual keyframes also accept 3-tuples `(time, val, "snap")` |
+| `handheld` | natural organic camera-operator drift (`0.0..1.0` or `dict(amp=10, speed=1.0, roll=0.009, breath=True)`) |
+| `dof` | true Depth-of-Field / Rack Focus blur: `"bg"`, `"fg"`, `dict(bg=6, fg=0)`, or keyframed `[(0, {"bg": 0, "fg": 7}), ("K05", {"bg": 7, "fg": 0})]` |
+| `lens` | optional cinema lens polish: `"anamorphic_flare"`, `"chromatic"`, or `dict(anamorphic_flare=True, chromatic=True, flare_col=(96,178,255))` |
 | `lead` / `tail` | silence before the first line / after the last line (scaled to hit TARGET) |
 | `dur` | minimum shot length (required for silent shots) |
 | `fade_in` / `fade_out` | seconds of fade from/to black |
@@ -184,15 +190,24 @@ Defaults: `sfx=.55`, `ambience=.75`, `music=.75`, `sfx_duck=.55`, `bed_duck=.40`
 `sfx_ceiling_db=-4`, `bed_ceiling_db=-14`. Lower values are quieter. Use `None` for a ceiling only
 when a deliberate effect must be louder than the voice.
 
-## 6. Camera
+## 6. Camera, Multi-Angle & Cinematic Rig (`camera_cinema.py`)
 
 `cam` value = `(cx, cy, zoom)` or `(cx, cy, zoom, rotation_rad)`: the WORLD point shown at the screen
 centre. The picture shows `1920/zoom x 800/zoom` world pixels.
 - Wide shot: `(960, 400, 1.0)`. Locations extend from x=-300 to 2700, so you can pan.
 - Slow push-in (most shots): `[(0, (960,400,1.0)), ("end", (1000,410,1.12))]`.
-- **Focus helpers** (recommended for close-ups; they follow the target and include its pose):
-  - `{"face": 0, "zoom": 2.6}`: face of actor #0 (index in this shot's `actors`)
+- **Per-keyframe easing (3-tuples)**: `[(0, (960,400,1.0)), ("K04", {"face": 0, "zoom": 2.7}, "snap")]`.
+  Curves: `ease_io` (smooth default), `linear` (constant tracking), `ease_out`/`snap`/`crash` (fast crash-zoom slam), `ease_in` (accelerating dread), `overshoot` (comic/punchy bounce), `step` (hard jump-cut), `vertigo` (steep dolly-zoom).
+- **Focus helpers** (follow the target with 8-frame smoothing):
+  - `{"face": 0, "zoom": 2.6}`: face of actor #0
   - `{"actor": 1, "zoom": 1.6}`: body centre of actor #1
-  - `{"thing": 0, "at": .72, "zoom": 2.4, "dy": 40}`: thing #0, at 72% of its height (e.g. the krasue head)
-  - extra keys: `dx`, `dy` (world px offset), `rot`
+  - `{"thing": 0, "at": .72, "zoom": 2.4, "dy": 40}`: thing #0, at 72% of its height
+  - extra keys: `dx`, `dy`, `rot`
+- **24 Built-in Cinematic Camera Presets** (`cam="dolly_zoom_vertigo"` or `cam={"preset": "crash_zoom_face", "target": 0, "at": 0.3}`):
+  - Coverage: `establishing_wide`, `medium_two_shot`, `closeup_face`, `extreme_closeup_eyes`
+  - Moves: `slow_push_in`, `slow_pull_out`, `pan_left_to_right`, `pan_right_to_left`, `tracking_follow`, `orbit_drift`
+  - Horror / Dramatic: `crash_zoom_face`, `crash_zoom_thing`, `dolly_zoom_vertigo` (true Hitchcock background-vs-subject dolly-zoom!), `dutch_creep_left`, `dutch_creep_right`, `low_angle_loom`, `high_angle_dread`, `reveal_tilt_up`, `reveal_tilt_down`, `whip_pan_right`, `whip_pan_left`, `jumpscare_snap`, `ots_left_talk`, `ots_right_talk`
+- **Universal Multi-Angle (`angle=` or `loc#angle`) — works on ALL 177 locations**:
+  - `eye` (normal), `reverse` (180° opposite wall/shot-reverse-shot), `low` (looming worm's-eye), `high` (vulnerable high-angle), `top_down` (true Bird's-Eye overhead floor view), `3q_l`/`3q_r` (3/4 angled depth + wall frame), `ots_l`/`ots_r` (over-the-shoulder silhouette), `dutch_l`/`dutch_r` (Dutch tilt).
+- **Handheld Drift (`handheld=0.6`)**, **Depth-of-Field / Rack Focus (`dof="bg"` or keyframed `dof=[(0, {"bg":0,"fg":7}), ("K05", {"bg":7,"fg":0})]`)**, and **Lens FX (`lens="anamorphic_flare"` or `dict(chromatic=True)`)** combine freely on any shot.
 - Zoom guide: 1.0 wide · 1.3-1.6 medium · 2.0-2.6 close-up · 3+ extreme close-up.
