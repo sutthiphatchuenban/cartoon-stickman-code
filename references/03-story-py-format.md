@@ -82,7 +82,7 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 | key | meaning |
 |---|---|
 | `id` | unique shot id (`S01`...) |
-| `loc` | location id from the catalog (`<layout>_<mood>`), or `None` for a plain `bg` colour (title cards) |
+| `loc` | location id from the catalog (`<layout>_<mood>`), optionally with a dressing variant `@N` (`soi_alley_night@3`), or `None` for a plain `bg` colour (title cards) |
 | `lead` / `tail` | silence before the first line / after the last line (scaled to hit TARGET) |
 | `dur` | minimum shot length (required for silent shots) |
 | `fade_in` / `fade_out` | seconds of fade from/to black |
@@ -153,6 +153,10 @@ accent rule and an optional small `sub` line, over a soft dark falloff that keep
 `x`,`y` override it. `accent=(r,g,b)` changes the rule colour. Put them in empty sky/wall, never over faces
 or the key action, and keep `d` ≥ 3.5 s so the reveal finishes. No letter-spacing tags on Thai.
 Transitions like `fade_black`, `iris_close`, `wipe_left` stay closed after they finish (use at the end of a shot).
+Framings (`frame_doorway`, `frame_window`, `frame_foliage`, `frame_keyhole`, `frame_binoculars`, `frame_car_window`,
+`frame_fence_slats`, `frame_curtain_peek`, `frame_over_shoulder`, `frame_mirror`, `frame_phone_screen`, `frame_grass_hide`)
+are foreground silhouettes over the whole shot: `("frame_over_shoulder", {"side": 1})`. Keep the subject inside the opening.
+`whip_pan` is a 0.45 s transition (`("whip_pan", "end-0.45")`).
 
 ### 4d. sfx (sounds.py)
 

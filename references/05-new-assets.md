@@ -34,9 +34,9 @@ Spec keys (all optional):
 | `face_id` | Stable string identifying the eyes, brows, nose, cheeks and lips inside the same round head. Catalog presets use their character ID. For an original cast member, set this once (e.g. `"novice_pong"`) and keep it when changing costumes or acting presets. [Compare faces without hair or costume](../catalog/face_study.jpg). |
 | `build` | `thin normal chubby big` |
 | `skin` | `white` by default for stickmen, including all catalog characters. Scene lighting still tints the white surface. Custom specs can explicitly use `porcelain pale light wheat tan brown dark ghost gold grey` or (r,g,b). |
-| `hair` | `spiky short messy crew side long long_fringe wavy bob ponytail pigtails bun grey_bun braid curly afro mohawk shaved topknot bald` |
+| `hair` | `spiky short messy crew side long long_fringe wavy bob ponytail pigtails bun grey_bun braid curly afro mohawk shaved topknot bald twin_buns side_ponytail half_up pixie undercut` |
 | `hair_col` | `black dark brown grey white blonde red blue` or (r,g,b); `hair_len` 1.2..2.6 for long hair; `cover` 0..1 hair over face |
-| `hat` | `cap straw conical beanie helmet police nurse headband mongkol headlamp flower cloth bandana crown hood` (+ `hat_col`) |
+| `hat` | `cap straw conical beanie helmet police nurse headband mongkol headlamp flower cloth bandana crown hood bucket beret chef grad_cap fedora hardhat_white` (+ `hat_col`) |
 | `top` | `shirt tee tank jacket suit coat cardigan hoodie blouse sabai farmer singlet uniform police dress robe bare` (+ `top_col`, `inner_col`, `tie_col`, `sash_col`) |
 | `bottom` | `pants shorts skirt sarong longskirt none` (+ `bottom_col`, `pattern_col`) |
 | `shoes` | `black white sandal bare` or colour name |
@@ -102,6 +102,11 @@ screen space 1920×800.
 A new location: copy a `@layout(...)` block from `locations.py` into your story (import `locations as LOC`,
 decorate your function with `LOC.layout("myplace", "ชื่อ", ["exterior"], floor=660, spots={...})`).
 It automatically gets all 10 moods (`myplace_day`, `myplace_night`, `myplace_firstlight`, ...).
+Inside the layer painters, read `M.get("seed", 0)` to pick dressing (parked bikes, signs, laundry, lit windows) so
+`myplace_night@2` gives a fresh arrangement without moving the architecture or the spots; test mood names with
+`M.get("mood") == "horror"`, not `M is MOODS[...]`. For deep one-point sets, copy the `Persp` camera from
+[thai_life_sets.py](../stickman/thai_life_sets.py): it projects walls, floors and props so a 330 px adult still
+stands on y=720.
 
 ## 3. Check a new asset BEFORE using it in the film
 

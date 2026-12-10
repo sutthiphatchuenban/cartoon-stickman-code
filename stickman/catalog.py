@@ -215,6 +215,44 @@ def workshop_preview():
                     "-i","pipe:0","-b:a","160k",os.path.join(OUT,"workshop_calls.mp3")],
                    input=np.concatenate(samples).tobytes(),check=True)
 
+def thai_life_pack():
+    """Plates for the Thai everyday-life pack only (new sets, props, cast and framings), so the
+    genuinely different assets are easy to find. Writes catalog/pack_*.png and gallery/thai_life.md."""
+    from . import locations as L, props as PR, characters as CH, effects as FX
+    from .thai_life_sets import NAMES
+    from .cast_thai import CAST, random_cast
+    from . import city_life_props, framing_fx
+    import inspect, re
+    def ids_in(mod, deco):
+        return re.findall(deco + r'\("([a-z0-9_]+)"', inspect.getsource(mod))
+    locs = [L.REG[f"{n}_day"] for n in NAMES] + [L.REG[f"{n}_night"] for n in NAMES]
+    def location_cell(c, a, w, h):
+        a.thumb(c, w, h); L.get(a.id).free()
+    pages = [("pack_locations", "สถานที่ใหม่ 17 แบบ (กลางวัน / กลางคืน)", sheet("pack_locations", locs, location_cell, cell=(480, 200), cols=4, per=40))]
+    pages.append(("pack_props", "ของใช้และยานพาหนะร่วมสมัย",
+                  sheet("pack_props", [PR.REG[i] for i in ids_in(city_life_props, "@prop")], cell_prop, cols=6, per=48)))
+    cast = [CH.REG[c[0]] for c in CAST]
+    class _Extra:
+        pass
+    for i, s in enumerate(random_cast(3, 12)):
+        e = _Extra(); e.id = f"random_cast(3)[{i}]"; e.draw = (lambda c, *a, _s=s, **k: CH.draw(c, _s, *a, **k)); cast.append(e)
+    pages.append(("pack_cast", "ตัวละครอาชีพใหม่ + ตัวประกอบสุ่ม", sheet("pack_cast", cast, cell_character, cell=(300, 340), cols=10, per=50)))
+    pages.append(("pack_framing", "มุมกล้องผ่านกรอบ เอฟเฟกต์เปลี่ยนฉาก และสัญลักษณ์การ์ตูน",
+                  sheet("pack_framing", [FX.REG[i] for i in ids_in(framing_fx, "@effect")], lambda c, a, w, h: a.thumb(c, w, h),
+                        cell=(480, 200), cols=4, per=40)))
+    gdir = os.path.join(OUT, "gallery"); os.makedirs(gdir, exist_ok=True)
+    page = ["# Thai life pack · ชุดชีวิตไทยร่วมสมัย", "",
+            "[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md)", "",
+            "สถานที่ใหม่ใช้ `@N` ต่อท้ายเพื่อสุ่มของตกแต่งได้ เช่น `soi_alley_night@3` "
+            "(โครงฉากและ spots เดิม แต่รถ ป้าย ต้นไม้ ผ้าตาก และไฟหน้าต่างเปลี่ยน)", "",
+            "ตัวประกอบไม่ซ้ำหน้า: `from stickman.cast_thai import random_cast; random_cast(seed, n, age=, gender=)`", ""]
+    for _, title, files in pages:
+        page += [f"## {title}", ""]
+        for f in files:
+            page += [f"![{title}](../{os.path.basename(f)})", ""]
+    open(os.path.join(gdir, "thai_life.md"), "w", encoding="utf-8").write("\n".join(page))
+    return pages
+
 def _plates(cat):
     import re
     found = [(int(m.group(1)), f) for f in os.listdir(OUT) if (m := re.fullmatch(rf"{cat}_(\d+)\.png", f))]
@@ -254,7 +292,7 @@ def galleries():
     cards = os.path.join(ROOT, "docs", "readme")
     hub = ['<div align="center">', "", "# Visual catalog · แคตตาล็อกภาพ", "",
            f"**{sum(counts.values()):,} code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด {sum(counts.values()):,} ชิ้นใน 8 หมวด**", "",
-           "[ดูชุดใหม่ Story Atlas ทั้งแปดหมวด](atlas.md)", "",
+           "[ดูชุดใหม่ Story Atlas ทั้งแปดหมวด](atlas.md) · [ชุดชีวิตไทยร่วมสมัย (สถานที่ ของใช้ ตัวละคร มุมกล้อง)](thai_life.md)", "",
            "![หกฉากจากชุดฮีโร่และเวิร์กช็อป](../workshop_preview.jpg)", "",
            "[ฟังเสียงจากหกฉากตามลำดับภาพ](../workshop_calls.mp3) · [เลือกชุดจากเนื้อเรื่อง](../../references/04-assets.md#story-starters)", "",
            "Click a card to see every plate. IDs are printed under each picture.  ",
@@ -315,7 +353,8 @@ def build(cats=None):
     index = ["# Stickman asset catalog", "",
              "Every asset is drawn by code. Open the PNG sheets to SEE them; IDs are printed under each picture.",
              "Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/04-assets.md).", "",
-             "[เลือกชุดจากพล็อตเรื่อง / Story starters](../references/04-assets.md#story-starters)", ""]
+             "[เลือกชุดจากพล็อตเรื่อง / Story starters](../references/04-assets.md#story-starters)", "",
+             "[ชุดชีวิตไทยร่วมสมัย: ซอย ตลาดนัด ชานชาลา คลอง ร้านสะดวกซื้อ มุมกล้องผ่านกรอบ / Thai life pack](gallery/thai_life.md)", ""]
     for cat in cats:
         mod = importlib.import_module("stickman." + cat)
         reg = mod.REG
@@ -368,11 +407,15 @@ def build(cats=None):
         workshop_preview()
         open(os.path.join(OUT, "index.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
     galleries()
-    if set(cats)==set(CATS):atlas_gallery()
+    if set(cats)==set(CATS):
+        atlas_gallery()
+        thai_life_pack()
     return index
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--gallery"]:
         galleries()
+    elif sys.argv[1:] == ["--pack"]:
+        thai_life_pack()
     else:
         build(sys.argv[1:] or None)

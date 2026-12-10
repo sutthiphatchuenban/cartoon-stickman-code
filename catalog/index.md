@@ -5,7 +5,9 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 
 [เลือกชุดจากพล็อตเรื่อง / Story starters](../references/04-assets.md#story-starters)
 
-## characters (1204)
+[ชุดชีวิตไทยร่วมสมัย: ซอย ตลาดนัด ชานชาลา คลอง ร้านสะดวกซื้อ มุมกล้องผ่านกรอบ / Thai life pack](gallery/thai_life.md)
+
+## characters (1242)
 
 ![characters_1.png](characters_1.png)
 ![characters_2.png](characters_2.png)
@@ -56,6 +58,7 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![characters_47.png](characters_47.png)
 ![characters_48.png](characters_48.png)
 ![characters_49.png](characters_49.png)
+![characters_50.png](characters_50.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -1263,6 +1266,44 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1202 | `ensemble_lost_sock_circus_newcomer` | คนเข้าเมือง · ละครถุงเท้าหลงคู่ | ensemble, lost_sock_circus, newcomer |
 | 1203 | `ensemble_panorama_roller` | คนหมุนภาพพาโนรามา | ensemble, map_fold, understudy |
 | 1204 | `ensemble_concertina_landlady` | เจ้าของบ้านหีบเพลง | ensemble, reed_recital, host |
+| 1205 | `kid_chubby_tank` | เด็กชายจ้ำม่ำเสื้อกล้าม | child, boy, comic |
+| 1206 | `kid_thin_glasses_girl` | เด็กหญิงผอมใส่แว่นผมยาว | child, girl, nerd |
+| 1207 | `kid_market_helper` | เด็กช่วยแม่ขายของ ผ้ากันเปื้อน | child, girl, market |
+| 1208 | `teen_vocational` | นักเรียนอาชีวะ เสื้อช็อป | teen, boy, school, worker |
+| 1209 | `teen_gamer` | วัยรุ่นติดเกม ฮู้ดม่วง แว่น | teen, boy, modern, comic |
+| 1210 | `teen_girl_bun_hoodie` | วัยรุ่นหญิงมวยผม ฮู้ดสีมิ้นต์ | teen, girl, modern |
+| 1211 | `teen_rider_boy` | วัยรุ่นขี่มอไซค์ หมวกกันน็อกในมือ | teen, boy, city |
+| 1212 | `man_postman` | บุรุษไปรษณีย์ | adult, man, city, worker |
+| 1213 | `man_rescue_volunteer` | อาสากู้ภัย เสื้อกั๊กสะท้อนแสง | adult, man, rescue, city |
+| 1214 | `man_firefighter` | นักดับเพลิง | adult, man, rescue |
+| 1215 | `man_street_sweeper` | พนักงานกวาดถนน | adult, man, city, worker |
+| 1216 | `woman_lottery_seller` | แม่ค้าลอตเตอรี่ สะพายแผง | adult, woman, market, street |
+| 1217 | `woman_flight_attendant` | พนักงานต้อนรับบนเครื่องบิน | adult, woman, travel, work |
+| 1218 | `woman_reporter` | นักข่าวภาคสนาม | adult, woman, news, city |
+| 1219 | `woman_office_boss` | ผู้จัดการหญิง สูทดำ | adult, woman, office, rich |
+| 1220 | `man_office_boss` | หัวหน้าแผนก ตัวใหญ่ หนวด | adult, man, office, comic |
+| 1221 | `man_programmer` | โปรแกรมเมอร์ ฮู้ดเทา เป้ | adult, man, office, modern |
+| 1222 | `woman_influencer` | สาวสายรีวิว ถือมือถือ | adult, woman, modern, city |
+| 1223 | `man_youtuber` | ยูทูบเบอร์หมวกแก๊ป | adult, man, modern, comic |
+| 1224 | `man_tuk_tuk_driver` | คนขับตุ๊กตุ๊ก | adult, man, city, transport |
+| 1225 | `man_rubber_tapper` | คนกรีดยาง ไฟฉายคาดหัว | adult, man, south, farm, night |
+| 1226 | `man_forest_ranger` | เจ้าหน้าที่ป่าไม้ | adult, man, forest, explorer |
+| 1227 | `man_construction_boss` | หัวหน้าคนงาน หมวกนิรภัยขาว | adult, man, worker |
+| 1228 | `man_barista` | บาริสต้า ผ้ากันเปื้อน | adult, man, cafe, city |
+| 1229 | `woman_hairdresser` | ช่างทำผม ผมสีแดง | adult, woman, shop |
+| 1230 | `woman_jogger` | สาวนักวิ่งยามเช้า | adult, woman, sport |
+| 1231 | `man_jogger_uncle` | ลุงวิ่งออกกำลังกาย | adult, man, sport, comic |
+| 1232 | `man_morlam_singer` | นักร้องหมอลำ ชุดวิบวับ | adult, man, music, isan, festival |
+| 1233 | `woman_morlam_singer` | นักร้องหมอลำหญิง | adult, woman, music, isan, festival |
+| 1234 | `man_likay` | พระเอกลิเก มงกุฎ | adult, man, traditional, performer |
+| 1235 | `woman_nun` | แม่ชีชุดขาว | adult, woman, temple, spiritual |
+| 1236 | `elder_brahmin` | พราหมณ์ผมมวยเครายาว | elder, man, spiritual, ritual |
+| 1237 | `elder_fortune_teller` | หมอดูแก่ แว่นกลม | elder, man, mystery, spiritual |
+| 1238 | `elder_agong` | อากงเสื้อกล้าม กางเกงขาสั้น | elder, man, chinese, shop, comic |
+| 1239 | `elder_ama` | อาม่าผมดัด เสื้อลายดอก | elder, woman, chinese, grandma |
+| 1240 | `elder_herbal_healer` | ยายหมอยาสมุนไพร | elder, woman, village, spiritual |
+| 1241 | `elder_village_drunk_grandpa` | ตาเมาเหล้าขาว ผ้าขาวม้าคาดหัว | elder, man, village, comic |
+| 1242 | `elder_retired_teacher` | ครูเกษียณผมขาว | elder, woman, school |
 
 ## acting (1200)
 
@@ -3772,7 +3813,7 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1199 | `fauna_saiga_crown_nod` | ไซกา crown · ผงกหัว | fauna, animal, saiga, crown, nod |
 | 1200 | `fauna_saiga_crown_trot` | ไซกา crown · วิ่งเหยาะ | fauna, animal, saiga, crown, trot |
 
-## props (1200)
+## props (1243)
 
 ![props_1.png](props_1.png)
 ![props_2.png](props_2.png)
@@ -3822,6 +3863,8 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![props_46.png](props_46.png)
 ![props_47.png](props_47.png)
 ![props_48.png](props_48.png)
+![props_49.png](props_49.png)
+![props_50.png](props_50.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -4425,606 +4468,649 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 598 | `frost_vane_relay_packed` | ที่ขูดน้ำแข็ง — เก็บเดินทาง | frost_vane, relay, packed, instrument |
 | 599 | `frost_vane_relay_logged` | ที่ขูดน้ำแข็ง — ติดป้ายทะเบียน | frost_vane, relay, logged, instrument |
 | 600 | `frost_vane_relay_diagram` | ที่ขูดน้ำแข็ง — เทียบชิ้นส่วน | frost_vane, relay, diagram, instrument |
-| 601 | `object_herbal_kettle_covered` | กาน้ำ · herbal kettle — covered | tea, herbal_kettle, covered |
-| 602 | `object_herbal_kettle_filling` | กาน้ำ · herbal kettle — filling | tea, herbal_kettle, filling |
-| 603 | `object_herbal_kettle_steaming` | กาน้ำ · herbal kettle — steaming | tea, herbal_kettle, steaming |
-| 604 | `object_herbal_kettle_pouring` | กาน้ำ · herbal kettle — pouring | tea, herbal_kettle, pouring |
-| 605 | `object_herbal_kettle_last_drop` | กาน้ำ · herbal kettle — last drop | tea, herbal_kettle, last_drop |
-| 606 | `object_enamel_pot_covered` | กาน้ำ · enamel pot — covered | tea, enamel_pot, covered |
-| 607 | `object_enamel_pot_filling` | กาน้ำ · enamel pot — filling | tea, enamel_pot, filling |
-| 608 | `object_enamel_pot_steaming` | กาน้ำ · enamel pot — steaming | tea, enamel_pot, steaming |
-| 609 | `object_enamel_pot_pouring` | กาน้ำ · enamel pot — pouring | tea, enamel_pot, pouring |
-| 610 | `object_enamel_pot_last_drop` | กาน้ำ · enamel pot — last drop | tea, enamel_pot, last_drop |
-| 611 | `object_oolong_ewer_covered` | กาน้ำ · oolong ewer — covered | tea, oolong_ewer, covered |
-| 612 | `object_oolong_ewer_filling` | กาน้ำ · oolong ewer — filling | tea, oolong_ewer, filling |
-| 613 | `object_oolong_ewer_steaming` | กาน้ำ · oolong ewer — steaming | tea, oolong_ewer, steaming |
-| 614 | `object_oolong_ewer_pouring` | กาน้ำ · oolong ewer — pouring | tea, oolong_ewer, pouring |
-| 615 | `object_oolong_ewer_last_drop` | กาน้ำ · oolong ewer — last drop | tea, oolong_ewer, last_drop |
-| 616 | `object_travel_kettle_covered` | กาน้ำ · travel kettle — covered | tea, travel_kettle, covered |
-| 617 | `object_travel_kettle_filling` | กาน้ำ · travel kettle — filling | tea, travel_kettle, filling |
-| 618 | `object_travel_kettle_steaming` | กาน้ำ · travel kettle — steaming | tea, travel_kettle, steaming |
-| 619 | `object_travel_kettle_pouring` | กาน้ำ · travel kettle — pouring | tea, travel_kettle, pouring |
-| 620 | `object_travel_kettle_last_drop` | กาน้ำ · travel kettle — last drop | tea, travel_kettle, last_drop |
-| 621 | `object_copper_chaipot_covered` | กาน้ำ · copper chaipot — covered | tea, copper_chaipot, covered |
-| 622 | `object_copper_chaipot_filling` | กาน้ำ · copper chaipot — filling | tea, copper_chaipot, filling |
-| 623 | `object_copper_chaipot_steaming` | กาน้ำ · copper chaipot — steaming | tea, copper_chaipot, steaming |
-| 624 | `object_copper_chaipot_pouring` | กาน้ำ · copper chaipot — pouring | tea, copper_chaipot, pouring |
-| 625 | `object_copper_chaipot_last_drop` | กาน้ำ · copper chaipot — last drop | tea, copper_chaipot, last_drop |
-| 626 | `object_rye_boule_kneaded` | ขนมอบ · rye boule — kneaded | bakery, rye_boule, kneaded |
-| 627 | `object_rye_boule_proofed` | ขนมอบ · rye boule — proofed | bakery, rye_boule, proofed |
-| 628 | `object_rye_boule_baked` | ขนมอบ · rye boule — baked | bakery, rye_boule, baked |
-| 629 | `object_rye_boule_sliced` | ขนมอบ · rye boule — sliced | bakery, rye_boule, sliced |
-| 630 | `object_rye_boule_portioned` | ขนมอบ · rye boule — portioned | bakery, rye_boule, portioned |
-| 631 | `object_sesame_baton_kneaded` | ขนมอบ · sesame baton — kneaded | bakery, sesame_baton, kneaded |
-| 632 | `object_sesame_baton_proofed` | ขนมอบ · sesame baton — proofed | bakery, sesame_baton, proofed |
-| 633 | `object_sesame_baton_baked` | ขนมอบ · sesame baton — baked | bakery, sesame_baton, baked |
-| 634 | `object_sesame_baton_sliced` | ขนมอบ · sesame baton — sliced | bakery, sesame_baton, sliced |
-| 635 | `object_sesame_baton_portioned` | ขนมอบ · sesame baton — portioned | bakery, sesame_baton, portioned |
-| 636 | `object_milk_loaf_kneaded` | ขนมอบ · milk loaf — kneaded | bakery, milk_loaf, kneaded |
-| 637 | `object_milk_loaf_proofed` | ขนมอบ · milk loaf — proofed | bakery, milk_loaf, proofed |
-| 638 | `object_milk_loaf_baked` | ขนมอบ · milk loaf — baked | bakery, milk_loaf, baked |
-| 639 | `object_milk_loaf_sliced` | ขนมอบ · milk loaf — sliced | bakery, milk_loaf, sliced |
-| 640 | `object_milk_loaf_portioned` | ขนมอบ · milk loaf — portioned | bakery, milk_loaf, portioned |
-| 641 | `object_corn_roll_kneaded` | ขนมอบ · corn roll — kneaded | bakery, corn_roll, kneaded |
-| 642 | `object_corn_roll_proofed` | ขนมอบ · corn roll — proofed | bakery, corn_roll, proofed |
-| 643 | `object_corn_roll_baked` | ขนมอบ · corn roll — baked | bakery, corn_roll, baked |
-| 644 | `object_corn_roll_sliced` | ขนมอบ · corn roll — sliced | bakery, corn_roll, sliced |
-| 645 | `object_corn_roll_portioned` | ขนมอบ · corn roll — portioned | bakery, corn_roll, portioned |
-| 646 | `object_olive_bread_kneaded` | ขนมอบ · olive bread — kneaded | bakery, olive_bread, kneaded |
-| 647 | `object_olive_bread_proofed` | ขนมอบ · olive bread — proofed | bakery, olive_bread, proofed |
-| 648 | `object_olive_bread_baked` | ขนมอบ · olive bread — baked | bakery, olive_bread, baked |
-| 649 | `object_olive_bread_sliced` | ขนมอบ · olive bread — sliced | bakery, olive_bread, sliced |
-| 650 | `object_olive_bread_portioned` | ขนมอบ · olive bread — portioned | bakery, olive_bread, portioned |
-| 651 | `object_oilpaper_parasol_furled` | ร่ม · oilpaper parasol — furled | weather, oilpaper_parasol, furled |
-| 652 | `object_oilpaper_parasol_loosening` | ร่ม · oilpaper parasol — loosening | weather, oilpaper_parasol, loosening |
-| 653 | `object_oilpaper_parasol_half_open` | ร่ม · oilpaper parasol — half open | weather, oilpaper_parasol, half_open |
-| 654 | `object_oilpaper_parasol_spread` | ร่ม · oilpaper parasol — spread | weather, oilpaper_parasol, spread |
-| 655 | `object_oilpaper_parasol_sheltering` | ร่ม · oilpaper parasol — sheltering | weather, oilpaper_parasol, sheltering |
-| 656 | `object_rain_umbrella_furled` | ร่ม · rain umbrella — furled | weather, rain_umbrella, furled |
-| 657 | `object_rain_umbrella_loosening` | ร่ม · rain umbrella — loosening | weather, rain_umbrella, loosening |
-| 658 | `object_rain_umbrella_half_open` | ร่ม · rain umbrella — half open | weather, rain_umbrella, half_open |
-| 659 | `object_rain_umbrella_spread` | ร่ม · rain umbrella — spread | weather, rain_umbrella, spread |
-| 660 | `object_rain_umbrella_sheltering` | ร่ม · rain umbrella — sheltering | weather, rain_umbrella, sheltering |
-| 661 | `object_sunshade_furled` | ร่ม · sunshade — furled | weather, sunshade, furled |
-| 662 | `object_sunshade_loosening` | ร่ม · sunshade — loosening | weather, sunshade, loosening |
-| 663 | `object_sunshade_half_open` | ร่ม · sunshade — half open | weather, sunshade, half_open |
-| 664 | `object_sunshade_spread` | ร่ม · sunshade — spread | weather, sunshade, spread |
-| 665 | `object_sunshade_sheltering` | ร่ม · sunshade — sheltering | weather, sunshade, sheltering |
-| 666 | `object_lace_parasol_furled` | ร่ม · lace parasol — furled | weather, lace_parasol, furled |
-| 667 | `object_lace_parasol_loosening` | ร่ม · lace parasol — loosening | weather, lace_parasol, loosening |
-| 668 | `object_lace_parasol_half_open` | ร่ม · lace parasol — half open | weather, lace_parasol, half_open |
-| 669 | `object_lace_parasol_spread` | ร่ม · lace parasol — spread | weather, lace_parasol, spread |
-| 670 | `object_lace_parasol_sheltering` | ร่ม · lace parasol — sheltering | weather, lace_parasol, sheltering |
-| 671 | `object_folding_brolly_furled` | ร่ม · folding brolly — furled | weather, folding_brolly, furled |
-| 672 | `object_folding_brolly_loosening` | ร่ม · folding brolly — loosening | weather, folding_brolly, loosening |
-| 673 | `object_folding_brolly_half_open` | ร่ม · folding brolly — half open | weather, folding_brolly, half_open |
-| 674 | `object_folding_brolly_spread` | ร่ม · folding brolly — spread | weather, folding_brolly, spread |
-| 675 | `object_folding_brolly_sheltering` | ร่ม · folding brolly — sheltering | weather, folding_brolly, sheltering |
-| 676 | `object_sash_loom_warped` | กี่ทอผ้า · sash loom — warped | weaving, sash_loom, warped |
-| 677 | `object_sash_loom_cast_on` | กี่ทอผ้า · sash loom — cast on | weaving, sash_loom, cast_on |
-| 678 | `object_sash_loom_underway` | กี่ทอผ้า · sash loom — underway | weaving, sash_loom, underway |
-| 679 | `object_sash_loom_patterned` | กี่ทอผ้า · sash loom — patterned | weaving, sash_loom, patterned |
-| 680 | `object_sash_loom_finished` | กี่ทอผ้า · sash loom — finished | weaving, sash_loom, finished |
-| 681 | `object_sampler_loom_warped` | กี่ทอผ้า · sampler loom — warped | weaving, sampler_loom, warped |
-| 682 | `object_sampler_loom_cast_on` | กี่ทอผ้า · sampler loom — cast on | weaving, sampler_loom, cast_on |
-| 683 | `object_sampler_loom_underway` | กี่ทอผ้า · sampler loom — underway | weaving, sampler_loom, underway |
-| 684 | `object_sampler_loom_patterned` | กี่ทอผ้า · sampler loom — patterned | weaving, sampler_loom, patterned |
-| 685 | `object_sampler_loom_finished` | กี่ทอผ้า · sampler loom — finished | weaving, sampler_loom, finished |
-| 686 | `object_ribbon_loom_warped` | กี่ทอผ้า · ribbon loom — warped | weaving, ribbon_loom, warped |
-| 687 | `object_ribbon_loom_cast_on` | กี่ทอผ้า · ribbon loom — cast on | weaving, ribbon_loom, cast_on |
-| 688 | `object_ribbon_loom_underway` | กี่ทอผ้า · ribbon loom — underway | weaving, ribbon_loom, underway |
-| 689 | `object_ribbon_loom_patterned` | กี่ทอผ้า · ribbon loom — patterned | weaving, ribbon_loom, patterned |
-| 690 | `object_ribbon_loom_finished` | กี่ทอผ้า · ribbon loom — finished | weaving, ribbon_loom, finished |
-| 691 | `object_tapestry_frame_warped` | กี่ทอผ้า · tapestry frame — warped | weaving, tapestry_frame, warped |
-| 692 | `object_tapestry_frame_cast_on` | กี่ทอผ้า · tapestry frame — cast on | weaving, tapestry_frame, cast_on |
-| 693 | `object_tapestry_frame_underway` | กี่ทอผ้า · tapestry frame — underway | weaving, tapestry_frame, underway |
-| 694 | `object_tapestry_frame_patterned` | กี่ทอผ้า · tapestry frame — patterned | weaving, tapestry_frame, patterned |
-| 695 | `object_tapestry_frame_finished` | กี่ทอผ้า · tapestry frame — finished | weaving, tapestry_frame, finished |
-| 696 | `object_braid_frame_warped` | กี่ทอผ้า · braid frame — warped | weaving, braid_frame, warped |
-| 697 | `object_braid_frame_cast_on` | กี่ทอผ้า · braid frame — cast on | weaving, braid_frame, cast_on |
-| 698 | `object_braid_frame_underway` | กี่ทอผ้า · braid frame — underway | weaving, braid_frame, underway |
-| 699 | `object_braid_frame_patterned` | กี่ทอผ้า · braid frame — patterned | weaving, braid_frame, patterned |
-| 700 | `object_braid_frame_finished` | กี่ทอผ้า · braid frame — finished | weaving, braid_frame, finished |
-| 701 | `object_bud_vase_centered` | เครื่องปั้น · bud vase — centered | clay, bud_vase, centered |
-| 702 | `object_bud_vase_pulled` | เครื่องปั้น · bud vase — pulled | clay, bud_vase, pulled |
-| 703 | `object_bud_vase_shaped` | เครื่องปั้น · bud vase — shaped | clay, bud_vase, shaped |
-| 704 | `object_bud_vase_banded` | เครื่องปั้น · bud vase — banded | clay, bud_vase, banded |
-| 705 | `object_bud_vase_glazed` | เครื่องปั้น · bud vase — glazed | clay, bud_vase, glazed |
-| 706 | `object_soup_coupe_centered` | เครื่องปั้น · soup coupe — centered | clay, soup_coupe, centered |
-| 707 | `object_soup_coupe_pulled` | เครื่องปั้น · soup coupe — pulled | clay, soup_coupe, pulled |
-| 708 | `object_soup_coupe_shaped` | เครื่องปั้น · soup coupe — shaped | clay, soup_coupe, shaped |
-| 709 | `object_soup_coupe_banded` | เครื่องปั้น · soup coupe — banded | clay, soup_coupe, banded |
-| 710 | `object_soup_coupe_glazed` | เครื่องปั้น · soup coupe — glazed | clay, soup_coupe, glazed |
-| 711 | `object_bottle_vase_centered` | เครื่องปั้น · bottle vase — centered | clay, bottle_vase, centered |
-| 712 | `object_bottle_vase_pulled` | เครื่องปั้น · bottle vase — pulled | clay, bottle_vase, pulled |
-| 713 | `object_bottle_vase_shaped` | เครื่องปั้น · bottle vase — shaped | clay, bottle_vase, shaped |
-| 714 | `object_bottle_vase_banded` | เครื่องปั้น · bottle vase — banded | clay, bottle_vase, banded |
-| 715 | `object_bottle_vase_glazed` | เครื่องปั้น · bottle vase — glazed | clay, bottle_vase, glazed |
-| 716 | `object_water_crock_centered` | เครื่องปั้น · water crock — centered | clay, water_crock, centered |
-| 717 | `object_water_crock_pulled` | เครื่องปั้น · water crock — pulled | clay, water_crock, pulled |
-| 718 | `object_water_crock_shaped` | เครื่องปั้น · water crock — shaped | clay, water_crock, shaped |
-| 719 | `object_water_crock_banded` | เครื่องปั้น · water crock — banded | clay, water_crock, banded |
-| 720 | `object_water_crock_glazed` | เครื่องปั้น · water crock — glazed | clay, water_crock, glazed |
-| 721 | `object_brush_pot_centered` | เครื่องปั้น · brush pot — centered | clay, brush_pot, centered |
-| 722 | `object_brush_pot_pulled` | เครื่องปั้น · brush pot — pulled | clay, brush_pot, pulled |
-| 723 | `object_brush_pot_shaped` | เครื่องปั้น · brush pot — shaped | clay, brush_pot, shaped |
-| 724 | `object_brush_pot_banded` | เครื่องปั้น · brush pot — banded | clay, brush_pot, banded |
-| 725 | `object_brush_pot_glazed` | เครื่องปั้น · brush pot — glazed | clay, brush_pot, glazed |
-| 726 | `object_field_scope_parked` | กล้องส่อง · field scope — parked | optics, field_scope, parked |
-| 727 | `object_field_scope_extended` | กล้องส่อง · field scope — extended | optics, field_scope, extended |
-| 728 | `object_field_scope_sighting` | กล้องส่อง · field scope — sighting | optics, field_scope, sighting |
-| 729 | `object_field_scope_tracking` | กล้องส่อง · field scope — tracking | optics, field_scope, tracking |
-| 730 | `object_field_scope_zenith` | กล้องส่อง · field scope — zenith | optics, field_scope, zenith |
-| 731 | `object_comet_finder_parked` | กล้องส่อง · comet finder — parked | optics, comet_finder, parked |
-| 732 | `object_comet_finder_extended` | กล้องส่อง · comet finder — extended | optics, comet_finder, extended |
-| 733 | `object_comet_finder_sighting` | กล้องส่อง · comet finder — sighting | optics, comet_finder, sighting |
-| 734 | `object_comet_finder_tracking` | กล้องส่อง · comet finder — tracking | optics, comet_finder, tracking |
-| 735 | `object_comet_finder_zenith` | กล้องส่อง · comet finder — zenith | optics, comet_finder, zenith |
-| 736 | `object_school_refractor_parked` | กล้องส่อง · school refractor — parked | optics, school_refractor, parked |
-| 737 | `object_school_refractor_extended` | กล้องส่อง · school refractor — extended | optics, school_refractor, extended |
-| 738 | `object_school_refractor_sighting` | กล้องส่อง · school refractor — sighting | optics, school_refractor, sighting |
-| 739 | `object_school_refractor_tracking` | กล้องส่อง · school refractor — tracking | optics, school_refractor, tracking |
-| 740 | `object_school_refractor_zenith` | กล้องส่อง · school refractor — zenith | optics, school_refractor, zenith |
-| 741 | `object_cloud_scope_parked` | กล้องส่อง · cloud scope — parked | optics, cloud_scope, parked |
-| 742 | `object_cloud_scope_extended` | กล้องส่อง · cloud scope — extended | optics, cloud_scope, extended |
-| 743 | `object_cloud_scope_sighting` | กล้องส่อง · cloud scope — sighting | optics, cloud_scope, sighting |
-| 744 | `object_cloud_scope_tracking` | กล้องส่อง · cloud scope — tracking | optics, cloud_scope, tracking |
-| 745 | `object_cloud_scope_zenith` | กล้องส่อง · cloud scope — zenith | optics, cloud_scope, zenith |
-| 746 | `object_birding_scope_parked` | กล้องส่อง · birding scope — parked | optics, birding_scope, parked |
-| 747 | `object_birding_scope_extended` | กล้องส่อง · birding scope — extended | optics, birding_scope, extended |
-| 748 | `object_birding_scope_sighting` | กล้องส่อง · birding scope — sighting | optics, birding_scope, sighting |
-| 749 | `object_birding_scope_tracking` | กล้องส่อง · birding scope — tracking | optics, birding_scope, tracking |
-| 750 | `object_birding_scope_zenith` | กล้องส่อง · birding scope — zenith | optics, birding_scope, zenith |
-| 751 | `object_travel_lute_unstrung` | เครื่องสาย · travel lute — unstrung | music, travel_lute, unstrung |
-| 752 | `object_travel_lute_tuned` | เครื่องสาย · travel lute — tuned | music, travel_lute, tuned |
-| 753 | `object_travel_lute_poised` | เครื่องสาย · travel lute — poised | music, travel_lute, poised |
-| 754 | `object_travel_lute_plucked` | เครื่องสาย · travel lute — plucked | music, travel_lute, plucked |
-| 755 | `object_travel_lute_slung` | เครื่องสาย · travel lute — slung | music, travel_lute, slung |
-| 756 | `object_round_mandola_unstrung` | เครื่องสาย · round mandola — unstrung | music, round_mandola, unstrung |
-| 757 | `object_round_mandola_tuned` | เครื่องสาย · round mandola — tuned | music, round_mandola, tuned |
-| 758 | `object_round_mandola_poised` | เครื่องสาย · round mandola — poised | music, round_mandola, poised |
-| 759 | `object_round_mandola_plucked` | เครื่องสาย · round mandola — plucked | music, round_mandola, plucked |
-| 760 | `object_round_mandola_slung` | เครื่องสาย · round mandola — slung | music, round_mandola, slung |
-| 761 | `object_spike_fiddle_unstrung` | เครื่องสาย · spike fiddle — unstrung | music, spike_fiddle, unstrung |
-| 762 | `object_spike_fiddle_tuned` | เครื่องสาย · spike fiddle — tuned | music, spike_fiddle, tuned |
-| 763 | `object_spike_fiddle_poised` | เครื่องสาย · spike fiddle — poised | music, spike_fiddle, poised |
-| 764 | `object_spike_fiddle_plucked` | เครื่องสาย · spike fiddle — plucked | music, spike_fiddle, plucked |
-| 765 | `object_spike_fiddle_slung` | เครื่องสาย · spike fiddle — slung | music, spike_fiddle, slung |
-| 766 | `object_parlor_guitar_unstrung` | เครื่องสาย · parlor guitar — unstrung | music, parlor_guitar, unstrung |
-| 767 | `object_parlor_guitar_tuned` | เครื่องสาย · parlor guitar — tuned | music, parlor_guitar, tuned |
-| 768 | `object_parlor_guitar_poised` | เครื่องสาย · parlor guitar — poised | music, parlor_guitar, poised |
-| 769 | `object_parlor_guitar_plucked` | เครื่องสาย · parlor guitar — plucked | music, parlor_guitar, plucked |
-| 770 | `object_parlor_guitar_slung` | เครื่องสาย · parlor guitar — slung | music, parlor_guitar, slung |
-| 771 | `object_pocket_viol_unstrung` | เครื่องสาย · pocket viol — unstrung | music, pocket_viol, unstrung |
-| 772 | `object_pocket_viol_tuned` | เครื่องสาย · pocket viol — tuned | music, pocket_viol, tuned |
-| 773 | `object_pocket_viol_poised` | เครื่องสาย · pocket viol — poised | music, pocket_viol, poised |
-| 774 | `object_pocket_viol_plucked` | เครื่องสาย · pocket viol — plucked | music, pocket_viol, plucked |
-| 775 | `object_pocket_viol_slung` | เครื่องสาย · pocket viol — slung | music, pocket_viol, slung |
-| 776 | `object_pond_sloop_reefed` | เรือใบจำลอง · pond sloop — reefed | sailing, pond_sloop, reefed |
-| 777 | `object_pond_sloop_loosening` | เรือใบจำลอง · pond sloop — loosening | sailing, pond_sloop, loosening |
-| 778 | `object_pond_sloop_half_sail` | เรือใบจำลอง · pond sloop — half sail | sailing, pond_sloop, half_sail |
-| 779 | `object_pond_sloop_full_sail` | เรือใบจำลอง · pond sloop — full sail | sailing, pond_sloop, full_sail |
-| 780 | `object_pond_sloop_stowed` | เรือใบจำลอง · pond sloop — stowed | sailing, pond_sloop, stowed |
-| 781 | `object_toy_cutter_reefed` | เรือใบจำลอง · toy cutter — reefed | sailing, toy_cutter, reefed |
-| 782 | `object_toy_cutter_loosening` | เรือใบจำลอง · toy cutter — loosening | sailing, toy_cutter, loosening |
-| 783 | `object_toy_cutter_half_sail` | เรือใบจำลอง · toy cutter — half sail | sailing, toy_cutter, half_sail |
-| 784 | `object_toy_cutter_full_sail` | เรือใบจำลอง · toy cutter — full sail | sailing, toy_cutter, full_sail |
-| 785 | `object_toy_cutter_stowed` | เรือใบจำลอง · toy cutter — stowed | sailing, toy_cutter, stowed |
-| 786 | `object_reed_dinghy_reefed` | เรือใบจำลอง · reed dinghy — reefed | sailing, reed_dinghy, reefed |
-| 787 | `object_reed_dinghy_loosening` | เรือใบจำลอง · reed dinghy — loosening | sailing, reed_dinghy, loosening |
-| 788 | `object_reed_dinghy_half_sail` | เรือใบจำลอง · reed dinghy — half sail | sailing, reed_dinghy, half_sail |
-| 789 | `object_reed_dinghy_full_sail` | เรือใบจำลอง · reed dinghy — full sail | sailing, reed_dinghy, full_sail |
-| 790 | `object_reed_dinghy_stowed` | เรือใบจำลอง · reed dinghy — stowed | sailing, reed_dinghy, stowed |
-| 791 | `object_lagoon_skiff_reefed` | เรือใบจำลอง · lagoon skiff — reefed | sailing, lagoon_skiff, reefed |
-| 792 | `object_lagoon_skiff_loosening` | เรือใบจำลอง · lagoon skiff — loosening | sailing, lagoon_skiff, loosening |
-| 793 | `object_lagoon_skiff_half_sail` | เรือใบจำลอง · lagoon skiff — half sail | sailing, lagoon_skiff, half_sail |
-| 794 | `object_lagoon_skiff_full_sail` | เรือใบจำลอง · lagoon skiff — full sail | sailing, lagoon_skiff, full_sail |
-| 795 | `object_lagoon_skiff_stowed` | เรือใบจำลอง · lagoon skiff — stowed | sailing, lagoon_skiff, stowed |
-| 796 | `object_lake_yawl_reefed` | เรือใบจำลอง · lake yawl — reefed | sailing, lake_yawl, reefed |
-| 797 | `object_lake_yawl_loosening` | เรือใบจำลอง · lake yawl — loosening | sailing, lake_yawl, loosening |
-| 798 | `object_lake_yawl_half_sail` | เรือใบจำลอง · lake yawl — half sail | sailing, lake_yawl, half_sail |
-| 799 | `object_lake_yawl_full_sail` | เรือใบจำลอง · lake yawl — full sail | sailing, lake_yawl, full_sail |
-| 800 | `object_lake_yawl_stowed` | เรือใบจำลอง · lake yawl — stowed | sailing, lake_yawl, stowed |
-| 801 | `object_basil_sprig_sprout` | ไม้ดอก · basil sprig — sprout | garden, basil_sprig, sprout |
-| 802 | `object_basil_sprig_leaf_pair` | ไม้ดอก · basil sprig — leaf pair | garden, basil_sprig, leaf_pair |
-| 803 | `object_basil_sprig_branching` | ไม้ดอก · basil sprig — branching | garden, basil_sprig, branching |
-| 804 | `object_basil_sprig_budding` | ไม้ดอก · basil sprig — budding | garden, basil_sprig, budding |
-| 805 | `object_basil_sprig_flowering` | ไม้ดอก · basil sprig — flowering | garden, basil_sprig, flowering |
-| 806 | `object_bean_shoot_sprout` | ไม้ดอก · bean shoot — sprout | garden, bean_shoot, sprout |
-| 807 | `object_bean_shoot_leaf_pair` | ไม้ดอก · bean shoot — leaf pair | garden, bean_shoot, leaf_pair |
-| 808 | `object_bean_shoot_branching` | ไม้ดอก · bean shoot — branching | garden, bean_shoot, branching |
-| 809 | `object_bean_shoot_budding` | ไม้ดอก · bean shoot — budding | garden, bean_shoot, budding |
-| 810 | `object_bean_shoot_flowering` | ไม้ดอก · bean shoot — flowering | garden, bean_shoot, flowering |
-| 811 | `object_flax_stem_sprout` | ไม้ดอก · flax stem — sprout | garden, flax_stem, sprout |
-| 812 | `object_flax_stem_leaf_pair` | ไม้ดอก · flax stem — leaf pair | garden, flax_stem, leaf_pair |
-| 813 | `object_flax_stem_branching` | ไม้ดอก · flax stem — branching | garden, flax_stem, branching |
-| 814 | `object_flax_stem_budding` | ไม้ดอก · flax stem — budding | garden, flax_stem, budding |
-| 815 | `object_flax_stem_flowering` | ไม้ดอก · flax stem — flowering | garden, flax_stem, flowering |
-| 816 | `object_marsh_aster_sprout` | ไม้ดอก · marsh aster — sprout | garden, marsh_aster, sprout |
-| 817 | `object_marsh_aster_leaf_pair` | ไม้ดอก · marsh aster — leaf pair | garden, marsh_aster, leaf_pair |
-| 818 | `object_marsh_aster_branching` | ไม้ดอก · marsh aster — branching | garden, marsh_aster, branching |
-| 819 | `object_marsh_aster_budding` | ไม้ดอก · marsh aster — budding | garden, marsh_aster, budding |
-| 820 | `object_marsh_aster_flowering` | ไม้ดอก · marsh aster — flowering | garden, marsh_aster, flowering |
-| 821 | `object_sweet_pea_sprout` | ไม้ดอก · sweet pea — sprout | garden, sweet_pea, sprout |
-| 822 | `object_sweet_pea_leaf_pair` | ไม้ดอก · sweet pea — leaf pair | garden, sweet_pea, leaf_pair |
-| 823 | `object_sweet_pea_branching` | ไม้ดอก · sweet pea — branching | garden, sweet_pea, branching |
-| 824 | `object_sweet_pea_budding` | ไม้ดอก · sweet pea — budding | garden, sweet_pea, budding |
-| 825 | `object_sweet_pea_flowering` | ไม้ดอก · sweet pea — flowering | garden, sweet_pea, flowering |
-| 826 | `object_quartz_nodule_rough` | ตัวอย่างหิน · quartz nodule — rough | geology, quartz_nodule, rough |
-| 827 | `object_quartz_nodule_cleaved` | ตัวอย่างหิน · quartz nodule — cleaved | geology, quartz_nodule, cleaved |
-| 828 | `object_quartz_nodule_exposed` | ตัวอย่างหิน · quartz nodule — exposed | geology, quartz_nodule, exposed |
-| 829 | `object_quartz_nodule_separated` | ตัวอย่างหิน · quartz nodule — separated | geology, quartz_nodule, separated |
-| 830 | `object_quartz_nodule_sampled` | ตัวอย่างหิน · quartz nodule — sampled | geology, quartz_nodule, sampled |
-| 831 | `object_agate_pocket_rough` | ตัวอย่างหิน · agate pocket — rough | geology, agate_pocket, rough |
-| 832 | `object_agate_pocket_cleaved` | ตัวอย่างหิน · agate pocket — cleaved | geology, agate_pocket, cleaved |
-| 833 | `object_agate_pocket_exposed` | ตัวอย่างหิน · agate pocket — exposed | geology, agate_pocket, exposed |
-| 834 | `object_agate_pocket_separated` | ตัวอย่างหิน · agate pocket — separated | geology, agate_pocket, separated |
-| 835 | `object_agate_pocket_sampled` | ตัวอย่างหิน · agate pocket — sampled | geology, agate_pocket, sampled |
-| 836 | `object_calcite_egg_rough` | ตัวอย่างหิน · calcite egg — rough | geology, calcite_egg, rough |
-| 837 | `object_calcite_egg_cleaved` | ตัวอย่างหิน · calcite egg — cleaved | geology, calcite_egg, cleaved |
-| 838 | `object_calcite_egg_exposed` | ตัวอย่างหิน · calcite egg — exposed | geology, calcite_egg, exposed |
-| 839 | `object_calcite_egg_separated` | ตัวอย่างหิน · calcite egg — separated | geology, calcite_egg, separated |
-| 840 | `object_calcite_egg_sampled` | ตัวอย่างหิน · calcite egg — sampled | geology, calcite_egg, sampled |
-| 841 | `object_jasper_seam_rough` | ตัวอย่างหิน · jasper seam — rough | geology, jasper_seam, rough |
-| 842 | `object_jasper_seam_cleaved` | ตัวอย่างหิน · jasper seam — cleaved | geology, jasper_seam, cleaved |
-| 843 | `object_jasper_seam_exposed` | ตัวอย่างหิน · jasper seam — exposed | geology, jasper_seam, exposed |
-| 844 | `object_jasper_seam_separated` | ตัวอย่างหิน · jasper seam — separated | geology, jasper_seam, separated |
-| 845 | `object_jasper_seam_sampled` | ตัวอย่างหิน · jasper seam — sampled | geology, jasper_seam, sampled |
-| 846 | `object_celestine_geode_rough` | ตัวอย่างหิน · celestine geode — rough | geology, celestine_geode, rough |
-| 847 | `object_celestine_geode_cleaved` | ตัวอย่างหิน · celestine geode — cleaved | geology, celestine_geode, cleaved |
-| 848 | `object_celestine_geode_exposed` | ตัวอย่างหิน · celestine geode — exposed | geology, celestine_geode, exposed |
-| 849 | `object_celestine_geode_separated` | ตัวอย่างหิน · celestine geode — separated | geology, celestine_geode, separated |
-| 850 | `object_celestine_geode_sampled` | ตัวอย่างหิน · celestine geode — sampled | geology, celestine_geode, sampled |
-| 851 | `object_rail_watch_covered` | นาฬิกาพก · rail watch — covered | horology, rail_watch, covered |
-| 852 | `object_rail_watch_opening` | นาฬิกาพก · rail watch — opening | horology, rail_watch, opening |
-| 853 | `object_rail_watch_started` | นาฬิกาพก · rail watch — started | horology, rail_watch, started |
-| 854 | `object_rail_watch_elapsed` | นาฬิกาพก · rail watch — elapsed | horology, rail_watch, elapsed |
-| 855 | `object_rail_watch_servicing` | นาฬิกาพก · rail watch — servicing | horology, rail_watch, servicing |
-| 856 | `object_brass_timer_covered` | นาฬิกาพก · brass timer — covered | horology, brass_timer, covered |
-| 857 | `object_brass_timer_opening` | นาฬิกาพก · brass timer — opening | horology, brass_timer, opening |
-| 858 | `object_brass_timer_started` | นาฬิกาพก · brass timer — started | horology, brass_timer, started |
-| 859 | `object_brass_timer_elapsed` | นาฬิกาพก · brass timer — elapsed | horology, brass_timer, elapsed |
-| 860 | `object_brass_timer_servicing` | นาฬิกาพก · brass timer — servicing | horology, brass_timer, servicing |
-| 861 | `object_fob_watch_covered` | นาฬิกาพก · fob watch — covered | horology, fob_watch, covered |
-| 862 | `object_fob_watch_opening` | นาฬิกาพก · fob watch — opening | horology, fob_watch, opening |
-| 863 | `object_fob_watch_started` | นาฬิกาพก · fob watch — started | horology, fob_watch, started |
-| 864 | `object_fob_watch_elapsed` | นาฬิกาพก · fob watch — elapsed | horology, fob_watch, elapsed |
-| 865 | `object_fob_watch_servicing` | นาฬิกาพก · fob watch — servicing | horology, fob_watch, servicing |
-| 866 | `object_moon_dial_covered` | นาฬิกาพก · moon dial — covered | horology, moon_dial, covered |
-| 867 | `object_moon_dial_opening` | นาฬิกาพก · moon dial — opening | horology, moon_dial, opening |
-| 868 | `object_moon_dial_started` | นาฬิกาพก · moon dial — started | horology, moon_dial, started |
-| 869 | `object_moon_dial_elapsed` | นาฬิกาพก · moon dial — elapsed | horology, moon_dial, elapsed |
-| 870 | `object_moon_dial_servicing` | นาฬิกาพก · moon dial — servicing | horology, moon_dial, servicing |
-| 871 | `object_pendant_watch_covered` | นาฬิกาพก · pendant watch — covered | horology, pendant_watch, covered |
-| 872 | `object_pendant_watch_opening` | นาฬิกาพก · pendant watch — opening | horology, pendant_watch, opening |
-| 873 | `object_pendant_watch_started` | นาฬิกาพก · pendant watch — started | horology, pendant_watch, started |
-| 874 | `object_pendant_watch_elapsed` | นาฬิกาพก · pendant watch — elapsed | horology, pendant_watch, elapsed |
-| 875 | `object_pendant_watch_servicing` | นาฬิกาพก · pendant watch — servicing | horology, pendant_watch, servicing |
-| 876 | `object_field_journal_ajar` | สมุดทำมือ · field journal — ajar | bindery, field_journal, ajar |
-| 877 | `object_field_journal_opening` | สมุดทำมือ · field journal — opening | bindery, field_journal, opening |
-| 878 | `object_field_journal_reading` | สมุดทำมือ · field journal — reading | bindery, field_journal, reading |
-| 879 | `object_field_journal_turning` | สมุดทำมือ · field journal — turning | bindery, field_journal, turning |
-| 880 | `object_field_journal_bookmarked` | สมุดทำมือ · field journal — bookmarked | bindery, field_journal, bookmarked |
-| 881 | `object_choir_folio_ajar` | สมุดทำมือ · choir folio — ajar | bindery, choir_folio, ajar |
-| 882 | `object_choir_folio_opening` | สมุดทำมือ · choir folio — opening | bindery, choir_folio, opening |
-| 883 | `object_choir_folio_reading` | สมุดทำมือ · choir folio — reading | bindery, choir_folio, reading |
-| 884 | `object_choir_folio_turning` | สมุดทำมือ · choir folio — turning | bindery, choir_folio, turning |
-| 885 | `object_choir_folio_bookmarked` | สมุดทำมือ · choir folio — bookmarked | bindery, choir_folio, bookmarked |
-| 886 | `object_herbarium_book_ajar` | สมุดทำมือ · herbarium book — ajar | bindery, herbarium_book, ajar |
-| 887 | `object_herbarium_book_opening` | สมุดทำมือ · herbarium book — opening | bindery, herbarium_book, opening |
-| 888 | `object_herbarium_book_reading` | สมุดทำมือ · herbarium book — reading | bindery, herbarium_book, reading |
-| 889 | `object_herbarium_book_turning` | สมุดทำมือ · herbarium book — turning | bindery, herbarium_book, turning |
-| 890 | `object_herbarium_book_bookmarked` | สมุดทำมือ · herbarium book — bookmarked | bindery, herbarium_book, bookmarked |
-| 891 | `object_pocket_atlas_ajar` | สมุดทำมือ · pocket atlas — ajar | bindery, pocket_atlas, ajar |
-| 892 | `object_pocket_atlas_opening` | สมุดทำมือ · pocket atlas — opening | bindery, pocket_atlas, opening |
-| 893 | `object_pocket_atlas_reading` | สมุดทำมือ · pocket atlas — reading | bindery, pocket_atlas, reading |
-| 894 | `object_pocket_atlas_turning` | สมุดทำมือ · pocket atlas — turning | bindery, pocket_atlas, turning |
-| 895 | `object_pocket_atlas_bookmarked` | สมุดทำมือ · pocket atlas — bookmarked | bindery, pocket_atlas, bookmarked |
-| 896 | `object_sketch_album_ajar` | สมุดทำมือ · sketch album — ajar | bindery, sketch_album, ajar |
-| 897 | `object_sketch_album_opening` | สมุดทำมือ · sketch album — opening | bindery, sketch_album, opening |
-| 898 | `object_sketch_album_reading` | สมุดทำมือ · sketch album — reading | bindery, sketch_album, reading |
-| 899 | `object_sketch_album_turning` | สมุดทำมือ · sketch album — turning | bindery, sketch_album, turning |
-| 900 | `object_sketch_album_bookmarked` | สมุดทำมือ · sketch album — bookmarked | bindery, sketch_album, bookmarked |
-| 901 | `object_reed_lantern_shuttered` | โคมไฟ · reed lantern — shuttered | lamplight, reed_lantern, shuttered |
-| 902 | `object_reed_lantern_kindled` | โคมไฟ · reed lantern — kindled | lamplight, reed_lantern, kindled |
-| 903 | `object_reed_lantern_glowing` | โคมไฟ · reed lantern — glowing | lamplight, reed_lantern, glowing |
-| 904 | `object_reed_lantern_bright` | โคมไฟ · reed lantern — bright | lamplight, reed_lantern, bright |
-| 905 | `object_reed_lantern_damped` | โคมไฟ · reed lantern — damped | lamplight, reed_lantern, damped |
-| 906 | `object_melon_lamp_shuttered` | โคมไฟ · melon lamp — shuttered | lamplight, melon_lamp, shuttered |
-| 907 | `object_melon_lamp_kindled` | โคมไฟ · melon lamp — kindled | lamplight, melon_lamp, kindled |
-| 908 | `object_melon_lamp_glowing` | โคมไฟ · melon lamp — glowing | lamplight, melon_lamp, glowing |
-| 909 | `object_melon_lamp_bright` | โคมไฟ · melon lamp — bright | lamplight, melon_lamp, bright |
-| 910 | `object_melon_lamp_damped` | โคมไฟ · melon lamp — damped | lamplight, melon_lamp, damped |
-| 911 | `object_signal_lantern_shuttered` | โคมไฟ · signal lantern — shuttered | lamplight, signal_lantern, shuttered |
-| 912 | `object_signal_lantern_kindled` | โคมไฟ · signal lantern — kindled | lamplight, signal_lantern, kindled |
-| 913 | `object_signal_lantern_glowing` | โคมไฟ · signal lantern — glowing | lamplight, signal_lantern, glowing |
-| 914 | `object_signal_lantern_bright` | โคมไฟ · signal lantern — bright | lamplight, signal_lantern, bright |
-| 915 | `object_signal_lantern_damped` | โคมไฟ · signal lantern — damped | lamplight, signal_lantern, damped |
-| 916 | `object_oil_globe_shuttered` | โคมไฟ · oil globe — shuttered | lamplight, oil_globe, shuttered |
-| 917 | `object_oil_globe_kindled` | โคมไฟ · oil globe — kindled | lamplight, oil_globe, kindled |
-| 918 | `object_oil_globe_glowing` | โคมไฟ · oil globe — glowing | lamplight, oil_globe, glowing |
-| 919 | `object_oil_globe_bright` | โคมไฟ · oil globe — bright | lamplight, oil_globe, bright |
-| 920 | `object_oil_globe_damped` | โคมไฟ · oil globe — damped | lamplight, oil_globe, damped |
-| 921 | `object_festival_light_shuttered` | โคมไฟ · festival light — shuttered | lamplight, festival_light, shuttered |
-| 922 | `object_festival_light_kindled` | โคมไฟ · festival light — kindled | lamplight, festival_light, kindled |
-| 923 | `object_festival_light_glowing` | โคมไฟ · festival light — glowing | lamplight, festival_light, glowing |
-| 924 | `object_festival_light_bright` | โคมไฟ · festival light — bright | lamplight, festival_light, bright |
-| 925 | `object_festival_light_damped` | โคมไฟ · festival light — damped | lamplight, festival_light, damped |
-| 926 | `object_lino_brayer_inked` | ลูกกลิ้งพิมพ์ · lino brayer — inked | print, lino_brayer, inked |
-| 927 | `object_lino_brayer_proof_start` | ลูกกลิ้งพิมพ์ · lino brayer — proof start | print, lino_brayer, proof_start |
-| 928 | `object_lino_brayer_first_pass` | ลูกกลิ้งพิมพ์ · lino brayer — first pass | print, lino_brayer, first_pass |
-| 929 | `object_lino_brayer_double_pass` | ลูกกลิ้งพิมพ์ · lino brayer — double pass | print, lino_brayer, double_pass |
-| 930 | `object_lino_brayer_impression` | ลูกกลิ้งพิมพ์ · lino brayer — impression | print, lino_brayer, impression |
-| 931 | `object_wallpaper_roller_inked` | ลูกกลิ้งพิมพ์ · wallpaper roller — inked | print, wallpaper_roller, inked |
-| 932 | `object_wallpaper_roller_proof_start` | ลูกกลิ้งพิมพ์ · wallpaper roller — proof start | print, wallpaper_roller, proof_start |
-| 933 | `object_wallpaper_roller_first_pass` | ลูกกลิ้งพิมพ์ · wallpaper roller — first pass | print, wallpaper_roller, first_pass |
-| 934 | `object_wallpaper_roller_double_pass` | ลูกกลิ้งพิมพ์ · wallpaper roller — double pass | print, wallpaper_roller, double_pass |
-| 935 | `object_wallpaper_roller_impression` | ลูกกลิ้งพิมพ์ · wallpaper roller — impression | print, wallpaper_roller, impression |
-| 936 | `object_bookplate_brayer_inked` | ลูกกลิ้งพิมพ์ · bookplate brayer — inked | print, bookplate_brayer, inked |
-| 937 | `object_bookplate_brayer_proof_start` | ลูกกลิ้งพิมพ์ · bookplate brayer — proof start | print, bookplate_brayer, proof_start |
-| 938 | `object_bookplate_brayer_first_pass` | ลูกกลิ้งพิมพ์ · bookplate brayer — first pass | print, bookplate_brayer, first_pass |
-| 939 | `object_bookplate_brayer_double_pass` | ลูกกลิ้งพิมพ์ · bookplate brayer — double pass | print, bookplate_brayer, double_pass |
-| 940 | `object_bookplate_brayer_impression` | ลูกกลิ้งพิมพ์ · bookplate brayer — impression | print, bookplate_brayer, impression |
-| 941 | `object_border_wheel_inked` | ลูกกลิ้งพิมพ์ · border wheel — inked | print, border_wheel, inked |
-| 942 | `object_border_wheel_proof_start` | ลูกกลิ้งพิมพ์ · border wheel — proof start | print, border_wheel, proof_start |
-| 943 | `object_border_wheel_first_pass` | ลูกกลิ้งพิมพ์ · border wheel — first pass | print, border_wheel, first_pass |
-| 944 | `object_border_wheel_double_pass` | ลูกกลิ้งพิมพ์ · border wheel — double pass | print, border_wheel, double_pass |
-| 945 | `object_border_wheel_impression` | ลูกกลิ้งพิมพ์ · border wheel — impression | print, border_wheel, impression |
-| 946 | `object_relief_roller_inked` | ลูกกลิ้งพิมพ์ · relief roller — inked | print, relief_roller, inked |
-| 947 | `object_relief_roller_proof_start` | ลูกกลิ้งพิมพ์ · relief roller — proof start | print, relief_roller, proof_start |
-| 948 | `object_relief_roller_first_pass` | ลูกกลิ้งพิมพ์ · relief roller — first pass | print, relief_roller, first_pass |
-| 949 | `object_relief_roller_double_pass` | ลูกกลิ้งพิมพ์ · relief roller — double pass | print, relief_roller, double_pass |
-| 950 | `object_relief_roller_impression` | ลูกกลิ้งพิมพ์ · relief roller — impression | print, relief_roller, impression |
-| 951 | `object_hearth_bellows_flat` | เครื่องเป่าลม · hearth bellows — flat | airflow, hearth_bellows, flat |
-| 952 | `object_hearth_bellows_cracked` | เครื่องเป่าลม · hearth bellows — cracked | airflow, hearth_bellows, cracked |
-| 953 | `object_hearth_bellows_drawing` | เครื่องเป่าลม · hearth bellows — drawing | airflow, hearth_bellows, drawing |
-| 954 | `object_hearth_bellows_full` | เครื่องเป่าลม · hearth bellows — full | airflow, hearth_bellows, full |
-| 955 | `object_hearth_bellows_blowing` | เครื่องเป่าลม · hearth bellows — blowing | airflow, hearth_bellows, blowing |
-| 956 | `object_glassworkers_bellows_flat` | เครื่องเป่าลม · glassworkers bellows — flat | airflow, glassworkers_bellows, flat |
-| 957 | `object_glassworkers_bellows_cracked` | เครื่องเป่าลม · glassworkers bellows — cracked | airflow, glassworkers_bellows, cracked |
-| 958 | `object_glassworkers_bellows_drawing` | เครื่องเป่าลม · glassworkers bellows — drawing | airflow, glassworkers_bellows, drawing |
-| 959 | `object_glassworkers_bellows_full` | เครื่องเป่าลม · glassworkers bellows — full | airflow, glassworkers_bellows, full |
-| 960 | `object_glassworkers_bellows_blowing` | เครื่องเป่าลม · glassworkers bellows — blowing | airflow, glassworkers_bellows, blowing |
-| 961 | `object_reed_bellows_flat` | เครื่องเป่าลม · reed bellows — flat | airflow, reed_bellows, flat |
-| 962 | `object_reed_bellows_cracked` | เครื่องเป่าลม · reed bellows — cracked | airflow, reed_bellows, cracked |
-| 963 | `object_reed_bellows_drawing` | เครื่องเป่าลม · reed bellows — drawing | airflow, reed_bellows, drawing |
-| 964 | `object_reed_bellows_full` | เครื่องเป่าลม · reed bellows — full | airflow, reed_bellows, full |
-| 965 | `object_reed_bellows_blowing` | เครื่องเป่าลม · reed bellows — blowing | airflow, reed_bellows, blowing |
-| 966 | `object_kiln_bellows_flat` | เครื่องเป่าลม · kiln bellows — flat | airflow, kiln_bellows, flat |
-| 967 | `object_kiln_bellows_cracked` | เครื่องเป่าลม · kiln bellows — cracked | airflow, kiln_bellows, cracked |
-| 968 | `object_kiln_bellows_drawing` | เครื่องเป่าลม · kiln bellows — drawing | airflow, kiln_bellows, drawing |
-| 969 | `object_kiln_bellows_full` | เครื่องเป่าลม · kiln bellows — full | airflow, kiln_bellows, full |
-| 970 | `object_kiln_bellows_blowing` | เครื่องเป่าลม · kiln bellows — blowing | airflow, kiln_bellows, blowing |
-| 971 | `object_hearthside_puffer_flat` | เครื่องเป่าลม · hearthside puffer — flat | airflow, hearthside_puffer, flat |
-| 972 | `object_hearthside_puffer_cracked` | เครื่องเป่าลม · hearthside puffer — cracked | airflow, hearthside_puffer, cracked |
-| 973 | `object_hearthside_puffer_drawing` | เครื่องเป่าลม · hearthside puffer — drawing | airflow, hearthside_puffer, drawing |
-| 974 | `object_hearthside_puffer_full` | เครื่องเป่าลม · hearthside puffer — full | airflow, hearthside_puffer, full |
-| 975 | `object_hearthside_puffer_blowing` | เครื่องเป่าลม · hearthside puffer — blowing | airflow, hearthside_puffer, blowing |
-| 976 | `object_silk_spool_wound` | หลอดม้วน · silk spool — wound | fiber, silk_spool, wound |
-| 977 | `object_silk_spool_loose` | หลอดม้วน · silk spool — loose | fiber, silk_spool, loose |
-| 978 | `object_silk_spool_drawn` | หลอดม้วน · silk spool — drawn | fiber, silk_spool, drawn |
-| 979 | `object_silk_spool_paying_out` | หลอดม้วน · silk spool — paying out | fiber, silk_spool, paying_out |
-| 980 | `object_silk_spool_threaded` | หลอดม้วน · silk spool — threaded | fiber, silk_spool, threaded |
-| 981 | `object_cable_bobbin_wound` | หลอดม้วน · cable bobbin — wound | fiber, cable_bobbin, wound |
-| 982 | `object_cable_bobbin_loose` | หลอดม้วน · cable bobbin — loose | fiber, cable_bobbin, loose |
-| 983 | `object_cable_bobbin_drawn` | หลอดม้วน · cable bobbin — drawn | fiber, cable_bobbin, drawn |
-| 984 | `object_cable_bobbin_paying_out` | หลอดม้วน · cable bobbin — paying out | fiber, cable_bobbin, paying_out |
-| 985 | `object_cable_bobbin_threaded` | หลอดม้วน · cable bobbin — threaded | fiber, cable_bobbin, threaded |
-| 986 | `object_lace_bobbin_wound` | หลอดม้วน · lace bobbin — wound | fiber, lace_bobbin, wound |
-| 987 | `object_lace_bobbin_loose` | หลอดม้วน · lace bobbin — loose | fiber, lace_bobbin, loose |
-| 988 | `object_lace_bobbin_drawn` | หลอดม้วน · lace bobbin — drawn | fiber, lace_bobbin, drawn |
-| 989 | `object_lace_bobbin_paying_out` | หลอดม้วน · lace bobbin — paying out | fiber, lace_bobbin, paying_out |
-| 990 | `object_lace_bobbin_threaded` | หลอดม้วน · lace bobbin — threaded | fiber, lace_bobbin, threaded |
-| 991 | `object_kite_reel_wound` | หลอดม้วน · kite reel — wound | fiber, kite_reel, wound |
-| 992 | `object_kite_reel_loose` | หลอดม้วน · kite reel — loose | fiber, kite_reel, loose |
-| 993 | `object_kite_reel_drawn` | หลอดม้วน · kite reel — drawn | fiber, kite_reel, drawn |
-| 994 | `object_kite_reel_paying_out` | หลอดม้วน · kite reel — paying out | fiber, kite_reel, paying_out |
-| 995 | `object_kite_reel_threaded` | หลอดม้วน · kite reel — threaded | fiber, kite_reel, threaded |
-| 996 | `object_waxed_thread_wound` | หลอดม้วน · waxed thread — wound | fiber, waxed_thread, wound |
-| 997 | `object_waxed_thread_loose` | หลอดม้วน · waxed thread — loose | fiber, waxed_thread, loose |
-| 998 | `object_waxed_thread_drawn` | หลอดม้วน · waxed thread — drawn | fiber, waxed_thread, drawn |
-| 999 | `object_waxed_thread_paying_out` | หลอดม้วน · waxed thread — paying out | fiber, waxed_thread, paying_out |
-| 1000 | `object_waxed_thread_threaded` | หลอดม้วน · waxed thread — threaded | fiber, waxed_thread, threaded |
-| 1001 | `object_post_satchel_latched` | กระเป๋า · post satchel — latched | travel, post_satchel, latched |
-| 1002 | `object_post_satchel_open` | กระเป๋า · post satchel — open | travel, post_satchel, open |
-| 1003 | `object_post_satchel_packing` | กระเป๋า · post satchel — packing | travel, post_satchel, packing |
-| 1004 | `object_post_satchel_loaded` | กระเป๋า · post satchel — loaded | travel, post_satchel, loaded |
-| 1005 | `object_post_satchel_strapped` | กระเป๋า · post satchel — strapped | travel, post_satchel, strapped |
-| 1006 | `object_picnic_pannier_latched` | กระเป๋า · picnic pannier — latched | travel, picnic_pannier, latched |
-| 1007 | `object_picnic_pannier_open` | กระเป๋า · picnic pannier — open | travel, picnic_pannier, open |
-| 1008 | `object_picnic_pannier_packing` | กระเป๋า · picnic pannier — packing | travel, picnic_pannier, packing |
-| 1009 | `object_picnic_pannier_loaded` | กระเป๋า · picnic pannier — loaded | travel, picnic_pannier, loaded |
-| 1010 | `object_picnic_pannier_strapped` | กระเป๋า · picnic pannier — strapped | travel, picnic_pannier, strapped |
-| 1011 | `object_climbing_pack_latched` | กระเป๋า · climbing pack — latched | travel, climbing_pack, latched |
-| 1012 | `object_climbing_pack_open` | กระเป๋า · climbing pack — open | travel, climbing_pack, open |
-| 1013 | `object_climbing_pack_packing` | กระเป๋า · climbing pack — packing | travel, climbing_pack, packing |
-| 1014 | `object_climbing_pack_loaded` | กระเป๋า · climbing pack — loaded | travel, climbing_pack, loaded |
-| 1015 | `object_climbing_pack_strapped` | กระเป๋า · climbing pack — strapped | travel, climbing_pack, strapped |
-| 1016 | `object_tackle_creel_latched` | กระเป๋า · tackle creel — latched | travel, tackle_creel, latched |
-| 1017 | `object_tackle_creel_open` | กระเป๋า · tackle creel — open | travel, tackle_creel, open |
-| 1018 | `object_tackle_creel_packing` | กระเป๋า · tackle creel — packing | travel, tackle_creel, packing |
-| 1019 | `object_tackle_creel_loaded` | กระเป๋า · tackle creel — loaded | travel, tackle_creel, loaded |
-| 1020 | `object_tackle_creel_strapped` | กระเป๋า · tackle creel — strapped | travel, tackle_creel, strapped |
-| 1021 | `object_survey_bag_latched` | กระเป๋า · survey bag — latched | travel, survey_bag, latched |
-| 1022 | `object_survey_bag_open` | กระเป๋า · survey bag — open | travel, survey_bag, open |
-| 1023 | `object_survey_bag_packing` | กระเป๋า · survey bag — packing | travel, survey_bag, packing |
-| 1024 | `object_survey_bag_loaded` | กระเป๋า · survey bag — loaded | travel, survey_bag, loaded |
-| 1025 | `object_survey_bag_strapped` | กระเป๋า · survey bag — strapped | travel, survey_bag, strapped |
-| 1026 | `object_coffee_mill_parked` | โม่มือ · coffee mill — parked | pantry, coffee_mill, parked |
-| 1027 | `object_coffee_mill_turning` | โม่มือ · coffee mill — turning | pantry, coffee_mill, turning |
-| 1028 | `object_coffee_mill_grinding` | โม่มือ · coffee mill — grinding | pantry, coffee_mill, grinding |
-| 1029 | `object_coffee_mill_collecting` | โม่มือ · coffee mill — collecting | pantry, coffee_mill, collecting |
-| 1030 | `object_coffee_mill_drawer_out` | โม่มือ · coffee mill — drawer out | pantry, coffee_mill, drawer_out |
-| 1031 | `object_spice_grinder_parked` | โม่มือ · spice grinder — parked | pantry, spice_grinder, parked |
-| 1032 | `object_spice_grinder_turning` | โม่มือ · spice grinder — turning | pantry, spice_grinder, turning |
-| 1033 | `object_spice_grinder_grinding` | โม่มือ · spice grinder — grinding | pantry, spice_grinder, grinding |
-| 1034 | `object_spice_grinder_collecting` | โม่มือ · spice grinder — collecting | pantry, spice_grinder, collecting |
-| 1035 | `object_spice_grinder_drawer_out` | โม่มือ · spice grinder — drawer out | pantry, spice_grinder, drawer_out |
-| 1036 | `object_pepper_mill_parked` | โม่มือ · pepper mill — parked | pantry, pepper_mill, parked |
-| 1037 | `object_pepper_mill_turning` | โม่มือ · pepper mill — turning | pantry, pepper_mill, turning |
-| 1038 | `object_pepper_mill_grinding` | โม่มือ · pepper mill — grinding | pantry, pepper_mill, grinding |
-| 1039 | `object_pepper_mill_collecting` | โม่มือ · pepper mill — collecting | pantry, pepper_mill, collecting |
-| 1040 | `object_pepper_mill_drawer_out` | โม่มือ · pepper mill — drawer out | pantry, pepper_mill, drawer_out |
-| 1041 | `object_grain_mill_parked` | โม่มือ · grain mill — parked | pantry, grain_mill, parked |
-| 1042 | `object_grain_mill_turning` | โม่มือ · grain mill — turning | pantry, grain_mill, turning |
-| 1043 | `object_grain_mill_grinding` | โม่มือ · grain mill — grinding | pantry, grain_mill, grinding |
-| 1044 | `object_grain_mill_collecting` | โม่มือ · grain mill — collecting | pantry, grain_mill, collecting |
-| 1045 | `object_grain_mill_drawer_out` | โม่มือ · grain mill — drawer out | pantry, grain_mill, drawer_out |
-| 1046 | `object_salt_grinder_parked` | โม่มือ · salt grinder — parked | pantry, salt_grinder, parked |
-| 1047 | `object_salt_grinder_turning` | โม่มือ · salt grinder — turning | pantry, salt_grinder, turning |
-| 1048 | `object_salt_grinder_grinding` | โม่มือ · salt grinder — grinding | pantry, salt_grinder, grinding |
-| 1049 | `object_salt_grinder_collecting` | โม่มือ · salt grinder — collecting | pantry, salt_grinder, collecting |
-| 1050 | `object_salt_grinder_drawer_out` | โม่มือ · salt grinder — drawer out | pantry, salt_grinder, drawer_out |
-| 1051 | `object_meadow_spinner_tethered` | กังหัน · meadow spinner — tethered | wind, meadow_spinner, tethered |
-| 1052 | `object_meadow_spinner_starting` | กังหัน · meadow spinner — starting | wind, meadow_spinner, starting |
-| 1053 | `object_meadow_spinner_catching` | กังหัน · meadow spinner — catching | wind, meadow_spinner, catching |
-| 1054 | `object_meadow_spinner_spinning` | กังหัน · meadow spinner — spinning | wind, meadow_spinner, spinning |
-| 1055 | `object_meadow_spinner_easing` | กังหัน · meadow spinner — easing | wind, meadow_spinner, easing |
-| 1056 | `object_foil_pinwheel_tethered` | กังหัน · foil pinwheel — tethered | wind, foil_pinwheel, tethered |
-| 1057 | `object_foil_pinwheel_starting` | กังหัน · foil pinwheel — starting | wind, foil_pinwheel, starting |
-| 1058 | `object_foil_pinwheel_catching` | กังหัน · foil pinwheel — catching | wind, foil_pinwheel, catching |
-| 1059 | `object_foil_pinwheel_spinning` | กังหัน · foil pinwheel — spinning | wind, foil_pinwheel, spinning |
-| 1060 | `object_foil_pinwheel_easing` | กังหัน · foil pinwheel — easing | wind, foil_pinwheel, easing |
-| 1061 | `object_flower_whirligig_tethered` | กังหัน · flower whirligig — tethered | wind, flower_whirligig, tethered |
-| 1062 | `object_flower_whirligig_starting` | กังหัน · flower whirligig — starting | wind, flower_whirligig, starting |
-| 1063 | `object_flower_whirligig_catching` | กังหัน · flower whirligig — catching | wind, flower_whirligig, catching |
-| 1064 | `object_flower_whirligig_spinning` | กังหัน · flower whirligig — spinning | wind, flower_whirligig, spinning |
-| 1065 | `object_flower_whirligig_easing` | กังหัน · flower whirligig — easing | wind, flower_whirligig, easing |
-| 1066 | `object_seed_spinner_tethered` | กังหัน · seed spinner — tethered | wind, seed_spinner, tethered |
-| 1067 | `object_seed_spinner_starting` | กังหัน · seed spinner — starting | wind, seed_spinner, starting |
-| 1068 | `object_seed_spinner_catching` | กังหัน · seed spinner — catching | wind, seed_spinner, catching |
-| 1069 | `object_seed_spinner_spinning` | กังหัน · seed spinner — spinning | wind, seed_spinner, spinning |
-| 1070 | `object_seed_spinner_easing` | กังหัน · seed spinner — easing | wind, seed_spinner, easing |
-| 1071 | `object_star_rotor_tethered` | กังหัน · star rotor — tethered | wind, star_rotor, tethered |
-| 1072 | `object_star_rotor_starting` | กังหัน · star rotor — starting | wind, star_rotor, starting |
-| 1073 | `object_star_rotor_catching` | กังหัน · star rotor — catching | wind, star_rotor, catching |
-| 1074 | `object_star_rotor_spinning` | กังหัน · star rotor — spinning | wind, star_rotor, spinning |
-| 1075 | `object_star_rotor_easing` | กังหัน · star rotor — easing | wind, star_rotor, easing |
-| 1076 | `object_brass_chime_still` | โมบายเสียง · brass chime — still | resonance, brass_chime, still |
-| 1077 | `object_brass_chime_stirred` | โมบายเสียง · brass chime — stirred | resonance, brass_chime, stirred |
-| 1078 | `object_brass_chime_ringing` | โมบายเสียง · brass chime — ringing | resonance, brass_chime, ringing |
-| 1079 | `object_brass_chime_backswing` | โมบายเสียง · brass chime — backswing | resonance, brass_chime, backswing |
-| 1080 | `object_brass_chime_settling` | โมบายเสียง · brass chime — settling | resonance, brass_chime, settling |
-| 1081 | `object_glass_chime_still` | โมบายเสียง · glass chime — still | resonance, glass_chime, still |
-| 1082 | `object_glass_chime_stirred` | โมบายเสียง · glass chime — stirred | resonance, glass_chime, stirred |
-| 1083 | `object_glass_chime_ringing` | โมบายเสียง · glass chime — ringing | resonance, glass_chime, ringing |
-| 1084 | `object_glass_chime_backswing` | โมบายเสียง · glass chime — backswing | resonance, glass_chime, backswing |
-| 1085 | `object_glass_chime_settling` | โมบายเสียง · glass chime — settling | resonance, glass_chime, settling |
-| 1086 | `object_reed_chime_still` | โมบายเสียง · reed chime — still | resonance, reed_chime, still |
-| 1087 | `object_reed_chime_stirred` | โมบายเสียง · reed chime — stirred | resonance, reed_chime, stirred |
-| 1088 | `object_reed_chime_ringing` | โมบายเสียง · reed chime — ringing | resonance, reed_chime, ringing |
-| 1089 | `object_reed_chime_backswing` | โมบายเสียง · reed chime — backswing | resonance, reed_chime, backswing |
-| 1090 | `object_reed_chime_settling` | โมบายเสียง · reed chime — settling | resonance, reed_chime, settling |
-| 1091 | `object_shell_chime_still` | โมบายเสียง · shell chime — still | resonance, shell_chime, still |
-| 1092 | `object_shell_chime_stirred` | โมบายเสียง · shell chime — stirred | resonance, shell_chime, stirred |
-| 1093 | `object_shell_chime_ringing` | โมบายเสียง · shell chime — ringing | resonance, shell_chime, ringing |
-| 1094 | `object_shell_chime_backswing` | โมบายเสียง · shell chime — backswing | resonance, shell_chime, backswing |
-| 1095 | `object_shell_chime_settling` | โมบายเสียง · shell chime — settling | resonance, shell_chime, settling |
-| 1096 | `object_silver_chime_still` | โมบายเสียง · silver chime — still | resonance, silver_chime, still |
-| 1097 | `object_silver_chime_stirred` | โมบายเสียง · silver chime — stirred | resonance, silver_chime, stirred |
-| 1098 | `object_silver_chime_ringing` | โมบายเสียง · silver chime — ringing | resonance, silver_chime, ringing |
-| 1099 | `object_silver_chime_backswing` | โมบายเสียง · silver chime — backswing | resonance, silver_chime, backswing |
-| 1100 | `object_silver_chime_settling` | โมบายเสียง · silver chime — settling | resonance, silver_chime, settling |
-| 1101 | `object_kitchen_glass_full` | นาฬิกาทราย · kitchen glass — full | sand, kitchen_glass, full |
-| 1102 | `object_kitchen_glass_started` | นาฬิกาทราย · kitchen glass — started | sand, kitchen_glass, started |
-| 1103 | `object_kitchen_glass_midpoint` | นาฬิกาทราย · kitchen glass — midpoint | sand, kitchen_glass, midpoint |
-| 1104 | `object_kitchen_glass_running_low` | นาฬิกาทราย · kitchen glass — running low | sand, kitchen_glass, running_low |
-| 1105 | `object_kitchen_glass_spent` | นาฬิกาทราย · kitchen glass — spent | sand, kitchen_glass, spent |
-| 1106 | `object_lecture_glass_full` | นาฬิกาทราย · lecture glass — full | sand, lecture_glass, full |
-| 1107 | `object_lecture_glass_started` | นาฬิกาทราย · lecture glass — started | sand, lecture_glass, started |
-| 1108 | `object_lecture_glass_midpoint` | นาฬิกาทราย · lecture glass — midpoint | sand, lecture_glass, midpoint |
-| 1109 | `object_lecture_glass_running_low` | นาฬิกาทราย · lecture glass — running low | sand, lecture_glass, running_low |
-| 1110 | `object_lecture_glass_spent` | นาฬิกาทราย · lecture glass — spent | sand, lecture_glass, spent |
-| 1111 | `object_voyage_glass_full` | นาฬิกาทราย · voyage glass — full | sand, voyage_glass, full |
-| 1112 | `object_voyage_glass_started` | นาฬิกาทราย · voyage glass — started | sand, voyage_glass, started |
-| 1113 | `object_voyage_glass_midpoint` | นาฬิกาทราย · voyage glass — midpoint | sand, voyage_glass, midpoint |
-| 1114 | `object_voyage_glass_running_low` | นาฬิกาทราย · voyage glass — running low | sand, voyage_glass, running_low |
-| 1115 | `object_voyage_glass_spent` | นาฬิกาทราย · voyage glass — spent | sand, voyage_glass, spent |
-| 1116 | `object_watch_glass_full` | นาฬิกาทราย · watch glass — full | sand, watch_glass, full |
-| 1117 | `object_watch_glass_started` | นาฬิกาทราย · watch glass — started | sand, watch_glass, started |
-| 1118 | `object_watch_glass_midpoint` | นาฬิกาทราย · watch glass — midpoint | sand, watch_glass, midpoint |
-| 1119 | `object_watch_glass_running_low` | นาฬิกาทราย · watch glass — running low | sand, watch_glass, running_low |
-| 1120 | `object_watch_glass_spent` | นาฬิกาทราย · watch glass — spent | sand, watch_glass, spent |
-| 1121 | `object_alchemy_glass_full` | นาฬิกาทราย · alchemy glass — full | sand, alchemy_glass, full |
-| 1122 | `object_alchemy_glass_started` | นาฬิกาทราย · alchemy glass — started | sand, alchemy_glass, started |
-| 1123 | `object_alchemy_glass_midpoint` | นาฬิกาทราย · alchemy glass — midpoint | sand, alchemy_glass, midpoint |
-| 1124 | `object_alchemy_glass_running_low` | นาฬิกาทราย · alchemy glass — running low | sand, alchemy_glass, running_low |
-| 1125 | `object_alchemy_glass_spent` | นาฬิกาทราย · alchemy glass — spent | sand, alchemy_glass, spent |
-| 1126 | `object_silk_fan_folded` | พัดพับ · silk fan — folded | festival, silk_fan, folded |
-| 1127 | `object_silk_fan_cracked` | พัดพับ · silk fan — cracked | festival, silk_fan, cracked |
-| 1128 | `object_silk_fan_fanned` | พัดพับ · silk fan — fanned | festival, silk_fan, fanned |
-| 1129 | `object_silk_fan_presenting` | พัดพับ · silk fan — presenting | festival, silk_fan, presenting |
-| 1130 | `object_silk_fan_fully_spread` | พัดพับ · silk fan — fully spread | festival, silk_fan, fully_spread |
-| 1131 | `object_dance_fan_folded` | พัดพับ · dance fan — folded | festival, dance_fan, folded |
-| 1132 | `object_dance_fan_cracked` | พัดพับ · dance fan — cracked | festival, dance_fan, cracked |
-| 1133 | `object_dance_fan_fanned` | พัดพับ · dance fan — fanned | festival, dance_fan, fanned |
-| 1134 | `object_dance_fan_presenting` | พัดพับ · dance fan — presenting | festival, dance_fan, presenting |
-| 1135 | `object_dance_fan_fully_spread` | พัดพับ · dance fan — fully spread | festival, dance_fan, fully_spread |
-| 1136 | `object_reed_fan_folded` | พัดพับ · reed fan — folded | festival, reed_fan, folded |
-| 1137 | `object_reed_fan_cracked` | พัดพับ · reed fan — cracked | festival, reed_fan, cracked |
-| 1138 | `object_reed_fan_fanned` | พัดพับ · reed fan — fanned | festival, reed_fan, fanned |
-| 1139 | `object_reed_fan_presenting` | พัดพับ · reed fan — presenting | festival, reed_fan, presenting |
-| 1140 | `object_reed_fan_fully_spread` | พัดพับ · reed fan — fully spread | festival, reed_fan, fully_spread |
-| 1141 | `object_opera_fan_folded` | พัดพับ · opera fan — folded | festival, opera_fan, folded |
-| 1142 | `object_opera_fan_cracked` | พัดพับ · opera fan — cracked | festival, opera_fan, cracked |
-| 1143 | `object_opera_fan_fanned` | พัดพับ · opera fan — fanned | festival, opera_fan, fanned |
-| 1144 | `object_opera_fan_presenting` | พัดพับ · opera fan — presenting | festival, opera_fan, presenting |
-| 1145 | `object_opera_fan_fully_spread` | พัดพับ · opera fan — fully spread | festival, opera_fan, fully_spread |
-| 1146 | `object_moon_fan_folded` | พัดพับ · moon fan — folded | festival, moon_fan, folded |
-| 1147 | `object_moon_fan_cracked` | พัดพับ · moon fan — cracked | festival, moon_fan, cracked |
-| 1148 | `object_moon_fan_fanned` | พัดพับ · moon fan — fanned | festival, moon_fan, fanned |
-| 1149 | `object_moon_fan_presenting` | พัดพับ · moon fan — presenting | festival, moon_fan, presenting |
-| 1150 | `object_moon_fan_fully_spread` | พัดพับ · moon fan — fully spread | festival, moon_fan, fully_spread |
-| 1151 | `object_moon_quartz_nucleating` | กลุ่มผลึก · moon quartz — nucleating | cavern, moon_quartz, nucleating |
-| 1152 | `object_moon_quartz_budding` | กลุ่มผลึก · moon quartz — budding | cavern, moon_quartz, budding |
-| 1153 | `object_moon_quartz_clustered` | กลุ่มผลึก · moon quartz — clustered | cavern, moon_quartz, clustered |
-| 1154 | `object_moon_quartz_mature` | กลุ่มผลึก · moon quartz — mature | cavern, moon_quartz, mature |
-| 1155 | `object_moon_quartz_towering` | กลุ่มผลึก · moon quartz — towering | cavern, moon_quartz, towering |
-| 1156 | `object_ember_spar_nucleating` | กลุ่มผลึก · ember spar — nucleating | cavern, ember_spar, nucleating |
-| 1157 | `object_ember_spar_budding` | กลุ่มผลึก · ember spar — budding | cavern, ember_spar, budding |
-| 1158 | `object_ember_spar_clustered` | กลุ่มผลึก · ember spar — clustered | cavern, ember_spar, clustered |
-| 1159 | `object_ember_spar_mature` | กลุ่มผลึก · ember spar — mature | cavern, ember_spar, mature |
-| 1160 | `object_ember_spar_towering` | กลุ่มผลึก · ember spar — towering | cavern, ember_spar, towering |
-| 1161 | `object_frost_crystal_nucleating` | กลุ่มผลึก · frost crystal — nucleating | cavern, frost_crystal, nucleating |
-| 1162 | `object_frost_crystal_budding` | กลุ่มผลึก · frost crystal — budding | cavern, frost_crystal, budding |
-| 1163 | `object_frost_crystal_clustered` | กลุ่มผลึก · frost crystal — clustered | cavern, frost_crystal, clustered |
-| 1164 | `object_frost_crystal_mature` | กลุ่มผลึก · frost crystal — mature | cavern, frost_crystal, mature |
-| 1165 | `object_frost_crystal_towering` | กลุ่มผลึก · frost crystal — towering | cavern, frost_crystal, towering |
-| 1166 | `object_dream_amethyst_nucleating` | กลุ่มผลึก · dream amethyst — nucleating | cavern, dream_amethyst, nucleating |
-| 1167 | `object_dream_amethyst_budding` | กลุ่มผลึก · dream amethyst — budding | cavern, dream_amethyst, budding |
-| 1168 | `object_dream_amethyst_clustered` | กลุ่มผลึก · dream amethyst — clustered | cavern, dream_amethyst, clustered |
-| 1169 | `object_dream_amethyst_mature` | กลุ่มผลึก · dream amethyst — mature | cavern, dream_amethyst, mature |
-| 1170 | `object_dream_amethyst_towering` | กลุ่มผลึก · dream amethyst — towering | cavern, dream_amethyst, towering |
-| 1171 | `object_moss_prism_nucleating` | กลุ่มผลึก · moss prism — nucleating | cavern, moss_prism, nucleating |
-| 1172 | `object_moss_prism_budding` | กลุ่มผลึก · moss prism — budding | cavern, moss_prism, budding |
-| 1173 | `object_moss_prism_clustered` | กลุ่มผลึก · moss prism — clustered | cavern, moss_prism, clustered |
-| 1174 | `object_moss_prism_mature` | กลุ่มผลึก · moss prism — mature | cavern, moss_prism, mature |
-| 1175 | `object_moss_prism_towering` | กลุ่มผลึก · moss prism — towering | cavern, moss_prism, towering |
-| 1176 | `object_cycle_pump_rest` | ปั๊มมือ · cycle pump — rest | pneumatics, cycle_pump, rest |
-| 1177 | `object_cycle_pump_lifting` | ปั๊มมือ · cycle pump — lifting | pneumatics, cycle_pump, lifting |
-| 1178 | `object_cycle_pump_drawn` | ปั๊มมือ · cycle pump — drawn | pneumatics, cycle_pump, drawn |
-| 1179 | `object_cycle_pump_returning` | ปั๊มมือ · cycle pump — returning | pneumatics, cycle_pump, returning |
-| 1180 | `object_cycle_pump_pressed` | ปั๊มมือ · cycle pump — pressed | pneumatics, cycle_pump, pressed |
-| 1181 | `object_fountain_primer_rest` | ปั๊มมือ · fountain primer — rest | pneumatics, fountain_primer, rest |
-| 1182 | `object_fountain_primer_lifting` | ปั๊มมือ · fountain primer — lifting | pneumatics, fountain_primer, lifting |
-| 1183 | `object_fountain_primer_drawn` | ปั๊มมือ · fountain primer — drawn | pneumatics, fountain_primer, drawn |
-| 1184 | `object_fountain_primer_returning` | ปั๊มมือ · fountain primer — returning | pneumatics, fountain_primer, returning |
-| 1185 | `object_fountain_primer_pressed` | ปั๊มมือ · fountain primer — pressed | pneumatics, fountain_primer, pressed |
-| 1186 | `object_mattress_pump_rest` | ปั๊มมือ · mattress pump — rest | pneumatics, mattress_pump, rest |
-| 1187 | `object_mattress_pump_lifting` | ปั๊มมือ · mattress pump — lifting | pneumatics, mattress_pump, lifting |
-| 1188 | `object_mattress_pump_drawn` | ปั๊มมือ · mattress pump — drawn | pneumatics, mattress_pump, drawn |
-| 1189 | `object_mattress_pump_returning` | ปั๊มมือ · mattress pump — returning | pneumatics, mattress_pump, returning |
-| 1190 | `object_mattress_pump_pressed` | ปั๊มมือ · mattress pump — pressed | pneumatics, mattress_pump, pressed |
-| 1191 | `object_sample_pump_rest` | ปั๊มมือ · sample pump — rest | pneumatics, sample_pump, rest |
-| 1192 | `object_sample_pump_lifting` | ปั๊มมือ · sample pump — lifting | pneumatics, sample_pump, lifting |
-| 1193 | `object_sample_pump_drawn` | ปั๊มมือ · sample pump — drawn | pneumatics, sample_pump, drawn |
-| 1194 | `object_sample_pump_returning` | ปั๊มมือ · sample pump — returning | pneumatics, sample_pump, returning |
-| 1195 | `object_sample_pump_pressed` | ปั๊มมือ · sample pump — pressed | pneumatics, sample_pump, pressed |
-| 1196 | `object_footbath_pump_rest` | ปั๊มมือ · footbath pump — rest | pneumatics, footbath_pump, rest |
-| 1197 | `object_footbath_pump_lifting` | ปั๊มมือ · footbath pump — lifting | pneumatics, footbath_pump, lifting |
-| 1198 | `object_footbath_pump_drawn` | ปั๊มมือ · footbath pump — drawn | pneumatics, footbath_pump, drawn |
-| 1199 | `object_footbath_pump_returning` | ปั๊มมือ · footbath pump — returning | pneumatics, footbath_pump, returning |
-| 1200 | `object_footbath_pump_pressed` | ปั๊มมือ · footbath pump — pressed | pneumatics, footbath_pump, pressed |
+| 601 | `object_herbal_kettle_covered` | กาชาสมุนไพร — ปิดฝา | tea, herbal_kettle, covered, กาน้ำ |
+| 602 | `object_herbal_kettle_filling` | กาชาสมุนไพร — เติมน้ำ | tea, herbal_kettle, filling, กาน้ำ |
+| 603 | `object_herbal_kettle_steaming` | กาชาสมุนไพร — ไอน้ำขึ้น | tea, herbal_kettle, steaming, กาน้ำ |
+| 604 | `object_herbal_kettle_pouring` | กาชาสมุนไพร — รินน้ำ | tea, herbal_kettle, pouring, กาน้ำ |
+| 605 | `object_herbal_kettle_last_drop` | กาชาสมุนไพร — หยดสุดท้าย | tea, herbal_kettle, last_drop, กาน้ำ |
+| 606 | `object_enamel_pot_covered` | กาเคลือบ — ปิดฝา | tea, enamel_pot, covered, กาน้ำ |
+| 607 | `object_enamel_pot_filling` | กาเคลือบ — เติมน้ำ | tea, enamel_pot, filling, กาน้ำ |
+| 608 | `object_enamel_pot_steaming` | กาเคลือบ — ไอน้ำขึ้น | tea, enamel_pot, steaming, กาน้ำ |
+| 609 | `object_enamel_pot_pouring` | กาเคลือบ — รินน้ำ | tea, enamel_pot, pouring, กาน้ำ |
+| 610 | `object_enamel_pot_last_drop` | กาเคลือบ — หยดสุดท้าย | tea, enamel_pot, last_drop, กาน้ำ |
+| 611 | `object_oolong_ewer_covered` | กาอู่หลง — ปิดฝา | tea, oolong_ewer, covered, กาน้ำ |
+| 612 | `object_oolong_ewer_filling` | กาอู่หลง — เติมน้ำ | tea, oolong_ewer, filling, กาน้ำ |
+| 613 | `object_oolong_ewer_steaming` | กาอู่หลง — ไอน้ำขึ้น | tea, oolong_ewer, steaming, กาน้ำ |
+| 614 | `object_oolong_ewer_pouring` | กาอู่หลง — รินน้ำ | tea, oolong_ewer, pouring, กาน้ำ |
+| 615 | `object_oolong_ewer_last_drop` | กาอู่หลง — หยดสุดท้าย | tea, oolong_ewer, last_drop, กาน้ำ |
+| 616 | `object_travel_kettle_covered` | กาพกพา — ปิดฝา | tea, travel_kettle, covered, กาน้ำ |
+| 617 | `object_travel_kettle_filling` | กาพกพา — เติมน้ำ | tea, travel_kettle, filling, กาน้ำ |
+| 618 | `object_travel_kettle_steaming` | กาพกพา — ไอน้ำขึ้น | tea, travel_kettle, steaming, กาน้ำ |
+| 619 | `object_travel_kettle_pouring` | กาพกพา — รินน้ำ | tea, travel_kettle, pouring, กาน้ำ |
+| 620 | `object_travel_kettle_last_drop` | กาพกพา — หยดสุดท้าย | tea, travel_kettle, last_drop, กาน้ำ |
+| 621 | `object_copper_chaipot_covered` | กาชาทองแดง — ปิดฝา | tea, copper_chaipot, covered, กาน้ำ |
+| 622 | `object_copper_chaipot_filling` | กาชาทองแดง — เติมน้ำ | tea, copper_chaipot, filling, กาน้ำ |
+| 623 | `object_copper_chaipot_steaming` | กาชาทองแดง — ไอน้ำขึ้น | tea, copper_chaipot, steaming, กาน้ำ |
+| 624 | `object_copper_chaipot_pouring` | กาชาทองแดง — รินน้ำ | tea, copper_chaipot, pouring, กาน้ำ |
+| 625 | `object_copper_chaipot_last_drop` | กาชาทองแดง — หยดสุดท้าย | tea, copper_chaipot, last_drop, กาน้ำ |
+| 626 | `object_rye_boule_kneaded` | ขนมปังไรย์ — นวดแล้ว | bakery, rye_boule, kneaded, ขนมอบ |
+| 627 | `object_rye_boule_proofed` | ขนมปังไรย์ — พักแป้ง | bakery, rye_boule, proofed, ขนมอบ |
+| 628 | `object_rye_boule_baked` | ขนมปังไรย์ — อบแล้ว | bakery, rye_boule, baked, ขนมอบ |
+| 629 | `object_rye_boule_sliced` | ขนมปังไรย์ — ตัดแผ่น | bakery, rye_boule, sliced, ขนมอบ |
+| 630 | `object_rye_boule_portioned` | ขนมปังไรย์ — แบ่งเสิร์ฟ | bakery, rye_boule, portioned, ขนมอบ |
+| 631 | `object_sesame_baton_kneaded` | ขนมปังแท่งงา — นวดแล้ว | bakery, sesame_baton, kneaded, ขนมอบ |
+| 632 | `object_sesame_baton_proofed` | ขนมปังแท่งงา — พักแป้ง | bakery, sesame_baton, proofed, ขนมอบ |
+| 633 | `object_sesame_baton_baked` | ขนมปังแท่งงา — อบแล้ว | bakery, sesame_baton, baked, ขนมอบ |
+| 634 | `object_sesame_baton_sliced` | ขนมปังแท่งงา — ตัดแผ่น | bakery, sesame_baton, sliced, ขนมอบ |
+| 635 | `object_sesame_baton_portioned` | ขนมปังแท่งงา — แบ่งเสิร์ฟ | bakery, sesame_baton, portioned, ขนมอบ |
+| 636 | `object_milk_loaf_kneaded` | ขนมปังนม — นวดแล้ว | bakery, milk_loaf, kneaded, ขนมอบ |
+| 637 | `object_milk_loaf_proofed` | ขนมปังนม — พักแป้ง | bakery, milk_loaf, proofed, ขนมอบ |
+| 638 | `object_milk_loaf_baked` | ขนมปังนม — อบแล้ว | bakery, milk_loaf, baked, ขนมอบ |
+| 639 | `object_milk_loaf_sliced` | ขนมปังนม — ตัดแผ่น | bakery, milk_loaf, sliced, ขนมอบ |
+| 640 | `object_milk_loaf_portioned` | ขนมปังนม — แบ่งเสิร์ฟ | bakery, milk_loaf, portioned, ขนมอบ |
+| 641 | `object_corn_roll_kneaded` | ขนมปังข้าวโพด — นวดแล้ว | bakery, corn_roll, kneaded, ขนมอบ |
+| 642 | `object_corn_roll_proofed` | ขนมปังข้าวโพด — พักแป้ง | bakery, corn_roll, proofed, ขนมอบ |
+| 643 | `object_corn_roll_baked` | ขนมปังข้าวโพด — อบแล้ว | bakery, corn_roll, baked, ขนมอบ |
+| 644 | `object_corn_roll_sliced` | ขนมปังข้าวโพด — ตัดแผ่น | bakery, corn_roll, sliced, ขนมอบ |
+| 645 | `object_corn_roll_portioned` | ขนมปังข้าวโพด — แบ่งเสิร์ฟ | bakery, corn_roll, portioned, ขนมอบ |
+| 646 | `object_olive_bread_kneaded` | ขนมปังมะกอก — นวดแล้ว | bakery, olive_bread, kneaded, ขนมอบ |
+| 647 | `object_olive_bread_proofed` | ขนมปังมะกอก — พักแป้ง | bakery, olive_bread, proofed, ขนมอบ |
+| 648 | `object_olive_bread_baked` | ขนมปังมะกอก — อบแล้ว | bakery, olive_bread, baked, ขนมอบ |
+| 649 | `object_olive_bread_sliced` | ขนมปังมะกอก — ตัดแผ่น | bakery, olive_bread, sliced, ขนมอบ |
+| 650 | `object_olive_bread_portioned` | ขนมปังมะกอก — แบ่งเสิร์ฟ | bakery, olive_bread, portioned, ขนมอบ |
+| 651 | `object_oilpaper_parasol_furled` | ร่มกระดาษน้ำมัน — หุบ | weather, oilpaper_parasol, furled, ร่ม |
+| 652 | `object_oilpaper_parasol_loosening` | ร่มกระดาษน้ำมัน — คลายสาย | weather, oilpaper_parasol, loosening, ร่ม |
+| 653 | `object_oilpaper_parasol_half_open` | ร่มกระดาษน้ำมัน — กางครึ่ง | weather, oilpaper_parasol, half_open, ร่ม |
+| 654 | `object_oilpaper_parasol_spread` | ร่มกระดาษน้ำมัน — กางเต็ม | weather, oilpaper_parasol, spread, ร่ม |
+| 655 | `object_oilpaper_parasol_sheltering` | ร่มกระดาษน้ำมัน — กันฝน | weather, oilpaper_parasol, sheltering, ร่ม |
+| 656 | `object_rain_umbrella_furled` | ร่มกันฝน — หุบ | weather, rain_umbrella, furled, ร่ม |
+| 657 | `object_rain_umbrella_loosening` | ร่มกันฝน — คลายสาย | weather, rain_umbrella, loosening, ร่ม |
+| 658 | `object_rain_umbrella_half_open` | ร่มกันฝน — กางครึ่ง | weather, rain_umbrella, half_open, ร่ม |
+| 659 | `object_rain_umbrella_spread` | ร่มกันฝน — กางเต็ม | weather, rain_umbrella, spread, ร่ม |
+| 660 | `object_rain_umbrella_sheltering` | ร่มกันฝน — กันฝน | weather, rain_umbrella, sheltering, ร่ม |
+| 661 | `object_sunshade_furled` | ร่มบังแดด — หุบ | weather, sunshade, furled, ร่ม |
+| 662 | `object_sunshade_loosening` | ร่มบังแดด — คลายสาย | weather, sunshade, loosening, ร่ม |
+| 663 | `object_sunshade_half_open` | ร่มบังแดด — กางครึ่ง | weather, sunshade, half_open, ร่ม |
+| 664 | `object_sunshade_spread` | ร่มบังแดด — กางเต็ม | weather, sunshade, spread, ร่ม |
+| 665 | `object_sunshade_sheltering` | ร่มบังแดด — กันฝน | weather, sunshade, sheltering, ร่ม |
+| 666 | `object_lace_parasol_furled` | ร่มลูกไม้ — หุบ | weather, lace_parasol, furled, ร่ม |
+| 667 | `object_lace_parasol_loosening` | ร่มลูกไม้ — คลายสาย | weather, lace_parasol, loosening, ร่ม |
+| 668 | `object_lace_parasol_half_open` | ร่มลูกไม้ — กางครึ่ง | weather, lace_parasol, half_open, ร่ม |
+| 669 | `object_lace_parasol_spread` | ร่มลูกไม้ — กางเต็ม | weather, lace_parasol, spread, ร่ม |
+| 670 | `object_lace_parasol_sheltering` | ร่มลูกไม้ — กันฝน | weather, lace_parasol, sheltering, ร่ม |
+| 671 | `object_folding_brolly_furled` | ร่มพับ — หุบ | weather, folding_brolly, furled, ร่ม |
+| 672 | `object_folding_brolly_loosening` | ร่มพับ — คลายสาย | weather, folding_brolly, loosening, ร่ม |
+| 673 | `object_folding_brolly_half_open` | ร่มพับ — กางครึ่ง | weather, folding_brolly, half_open, ร่ม |
+| 674 | `object_folding_brolly_spread` | ร่มพับ — กางเต็ม | weather, folding_brolly, spread, ร่ม |
+| 675 | `object_folding_brolly_sheltering` | ร่มพับ — กันฝน | weather, folding_brolly, sheltering, ร่ม |
+| 676 | `object_sash_loom_warped` | กี่ทอสไบ — ขึงเส้นยืน | weaving, sash_loom, warped, กี่ทอผ้า |
+| 677 | `object_sash_loom_cast_on` | กี่ทอสไบ — เริ่มทอ | weaving, sash_loom, cast_on, กี่ทอผ้า |
+| 678 | `object_sash_loom_underway` | กี่ทอสไบ — ทอครึ่งผืน | weaving, sash_loom, underway, กี่ทอผ้า |
+| 679 | `object_sash_loom_patterned` | กี่ทอสไบ — ขึ้นลาย | weaving, sash_loom, patterned, กี่ทอผ้า |
+| 680 | `object_sash_loom_finished` | กี่ทอสไบ — ทอเสร็จ | weaving, sash_loom, finished, กี่ทอผ้า |
+| 681 | `object_sampler_loom_warped` | กี่ฝึกทอ — ขึงเส้นยืน | weaving, sampler_loom, warped, กี่ทอผ้า |
+| 682 | `object_sampler_loom_cast_on` | กี่ฝึกทอ — เริ่มทอ | weaving, sampler_loom, cast_on, กี่ทอผ้า |
+| 683 | `object_sampler_loom_underway` | กี่ฝึกทอ — ทอครึ่งผืน | weaving, sampler_loom, underway, กี่ทอผ้า |
+| 684 | `object_sampler_loom_patterned` | กี่ฝึกทอ — ขึ้นลาย | weaving, sampler_loom, patterned, กี่ทอผ้า |
+| 685 | `object_sampler_loom_finished` | กี่ฝึกทอ — ทอเสร็จ | weaving, sampler_loom, finished, กี่ทอผ้า |
+| 686 | `object_ribbon_loom_warped` | กี่ทอริบบิ้น — ขึงเส้นยืน | weaving, ribbon_loom, warped, กี่ทอผ้า |
+| 687 | `object_ribbon_loom_cast_on` | กี่ทอริบบิ้น — เริ่มทอ | weaving, ribbon_loom, cast_on, กี่ทอผ้า |
+| 688 | `object_ribbon_loom_underway` | กี่ทอริบบิ้น — ทอครึ่งผืน | weaving, ribbon_loom, underway, กี่ทอผ้า |
+| 689 | `object_ribbon_loom_patterned` | กี่ทอริบบิ้น — ขึ้นลาย | weaving, ribbon_loom, patterned, กี่ทอผ้า |
+| 690 | `object_ribbon_loom_finished` | กี่ทอริบบิ้น — ทอเสร็จ | weaving, ribbon_loom, finished, กี่ทอผ้า |
+| 691 | `object_tapestry_frame_warped` | กรอบทอพรม — ขึงเส้นยืน | weaving, tapestry_frame, warped, กี่ทอผ้า |
+| 692 | `object_tapestry_frame_cast_on` | กรอบทอพรม — เริ่มทอ | weaving, tapestry_frame, cast_on, กี่ทอผ้า |
+| 693 | `object_tapestry_frame_underway` | กรอบทอพรม — ทอครึ่งผืน | weaving, tapestry_frame, underway, กี่ทอผ้า |
+| 694 | `object_tapestry_frame_patterned` | กรอบทอพรม — ขึ้นลาย | weaving, tapestry_frame, patterned, กี่ทอผ้า |
+| 695 | `object_tapestry_frame_finished` | กรอบทอพรม — ทอเสร็จ | weaving, tapestry_frame, finished, กี่ทอผ้า |
+| 696 | `object_braid_frame_warped` | กรอบถักเปีย — ขึงเส้นยืน | weaving, braid_frame, warped, กี่ทอผ้า |
+| 697 | `object_braid_frame_cast_on` | กรอบถักเปีย — เริ่มทอ | weaving, braid_frame, cast_on, กี่ทอผ้า |
+| 698 | `object_braid_frame_underway` | กรอบถักเปีย — ทอครึ่งผืน | weaving, braid_frame, underway, กี่ทอผ้า |
+| 699 | `object_braid_frame_patterned` | กรอบถักเปีย — ขึ้นลาย | weaving, braid_frame, patterned, กี่ทอผ้า |
+| 700 | `object_braid_frame_finished` | กรอบถักเปีย — ทอเสร็จ | weaving, braid_frame, finished, กี่ทอผ้า |
+| 701 | `object_bud_vase_centered` | แจกันดอกเดี่ยว — ตั้งก้อนดิน | clay, bud_vase, centered, เครื่องปั้น |
+| 702 | `object_bud_vase_pulled` | แจกันดอกเดี่ยว — ดึงผนัง | clay, bud_vase, pulled, เครื่องปั้น |
+| 703 | `object_bud_vase_shaped` | แจกันดอกเดี่ยว — ขึ้นรูป | clay, bud_vase, shaped, เครื่องปั้น |
+| 704 | `object_bud_vase_banded` | แจกันดอกเดี่ยว — เขียนแถบ | clay, bud_vase, banded, เครื่องปั้น |
+| 705 | `object_bud_vase_glazed` | แจกันดอกเดี่ยว — เคลือบ | clay, bud_vase, glazed, เครื่องปั้น |
+| 706 | `object_soup_coupe_centered` | ชามซุป — ตั้งก้อนดิน | clay, soup_coupe, centered, เครื่องปั้น |
+| 707 | `object_soup_coupe_pulled` | ชามซุป — ดึงผนัง | clay, soup_coupe, pulled, เครื่องปั้น |
+| 708 | `object_soup_coupe_shaped` | ชามซุป — ขึ้นรูป | clay, soup_coupe, shaped, เครื่องปั้น |
+| 709 | `object_soup_coupe_banded` | ชามซุป — เขียนแถบ | clay, soup_coupe, banded, เครื่องปั้น |
+| 710 | `object_soup_coupe_glazed` | ชามซุป — เคลือบ | clay, soup_coupe, glazed, เครื่องปั้น |
+| 711 | `object_bottle_vase_centered` | แจกันคอขวด — ตั้งก้อนดิน | clay, bottle_vase, centered, เครื่องปั้น |
+| 712 | `object_bottle_vase_pulled` | แจกันคอขวด — ดึงผนัง | clay, bottle_vase, pulled, เครื่องปั้น |
+| 713 | `object_bottle_vase_shaped` | แจกันคอขวด — ขึ้นรูป | clay, bottle_vase, shaped, เครื่องปั้น |
+| 714 | `object_bottle_vase_banded` | แจกันคอขวด — เขียนแถบ | clay, bottle_vase, banded, เครื่องปั้น |
+| 715 | `object_bottle_vase_glazed` | แจกันคอขวด — เคลือบ | clay, bottle_vase, glazed, เครื่องปั้น |
+| 716 | `object_water_crock_centered` | ไหใส่น้ำ — ตั้งก้อนดิน | clay, water_crock, centered, เครื่องปั้น |
+| 717 | `object_water_crock_pulled` | ไหใส่น้ำ — ดึงผนัง | clay, water_crock, pulled, เครื่องปั้น |
+| 718 | `object_water_crock_shaped` | ไหใส่น้ำ — ขึ้นรูป | clay, water_crock, shaped, เครื่องปั้น |
+| 719 | `object_water_crock_banded` | ไหใส่น้ำ — เขียนแถบ | clay, water_crock, banded, เครื่องปั้น |
+| 720 | `object_water_crock_glazed` | ไหใส่น้ำ — เคลือบ | clay, water_crock, glazed, เครื่องปั้น |
+| 721 | `object_brush_pot_centered` | กระบอกพู่กัน — ตั้งก้อนดิน | clay, brush_pot, centered, เครื่องปั้น |
+| 722 | `object_brush_pot_pulled` | กระบอกพู่กัน — ดึงผนัง | clay, brush_pot, pulled, เครื่องปั้น |
+| 723 | `object_brush_pot_shaped` | กระบอกพู่กัน — ขึ้นรูป | clay, brush_pot, shaped, เครื่องปั้น |
+| 724 | `object_brush_pot_banded` | กระบอกพู่กัน — เขียนแถบ | clay, brush_pot, banded, เครื่องปั้น |
+| 725 | `object_brush_pot_glazed` | กระบอกพู่กัน — เคลือบ | clay, brush_pot, glazed, เครื่องปั้น |
+| 726 | `object_field_scope_parked` | กล้องภาคสนาม — พักกล้อง | optics, field_scope, parked, กล้องส่อง |
+| 727 | `object_field_scope_extended` | กล้องภาคสนาม — ยืดลำกล้อง | optics, field_scope, extended, กล้องส่อง |
+| 728 | `object_field_scope_sighting` | กล้องภาคสนาม — ตั้งแนว | optics, field_scope, sighting, กล้องส่อง |
+| 729 | `object_field_scope_tracking` | กล้องภาคสนาม — ติดตาม | optics, field_scope, tracking, กล้องส่อง |
+| 730 | `object_field_scope_zenith` | กล้องภาคสนาม — เงยสูง | optics, field_scope, zenith, กล้องส่อง |
+| 731 | `object_comet_finder_parked` | กล้องหาดาวหาง — พักกล้อง | optics, comet_finder, parked, กล้องส่อง |
+| 732 | `object_comet_finder_extended` | กล้องหาดาวหาง — ยืดลำกล้อง | optics, comet_finder, extended, กล้องส่อง |
+| 733 | `object_comet_finder_sighting` | กล้องหาดาวหาง — ตั้งแนว | optics, comet_finder, sighting, กล้องส่อง |
+| 734 | `object_comet_finder_tracking` | กล้องหาดาวหาง — ติดตาม | optics, comet_finder, tracking, กล้องส่อง |
+| 735 | `object_comet_finder_zenith` | กล้องหาดาวหาง — เงยสูง | optics, comet_finder, zenith, กล้องส่อง |
+| 736 | `object_school_refractor_parked` | กล้องหักเหแสง — พักกล้อง | optics, school_refractor, parked, กล้องส่อง |
+| 737 | `object_school_refractor_extended` | กล้องหักเหแสง — ยืดลำกล้อง | optics, school_refractor, extended, กล้องส่อง |
+| 738 | `object_school_refractor_sighting` | กล้องหักเหแสง — ตั้งแนว | optics, school_refractor, sighting, กล้องส่อง |
+| 739 | `object_school_refractor_tracking` | กล้องหักเหแสง — ติดตาม | optics, school_refractor, tracking, กล้องส่อง |
+| 740 | `object_school_refractor_zenith` | กล้องหักเหแสง — เงยสูง | optics, school_refractor, zenith, กล้องส่อง |
+| 741 | `object_cloud_scope_parked` | กล้องดูเมฆ — พักกล้อง | optics, cloud_scope, parked, กล้องส่อง |
+| 742 | `object_cloud_scope_extended` | กล้องดูเมฆ — ยืดลำกล้อง | optics, cloud_scope, extended, กล้องส่อง |
+| 743 | `object_cloud_scope_sighting` | กล้องดูเมฆ — ตั้งแนว | optics, cloud_scope, sighting, กล้องส่อง |
+| 744 | `object_cloud_scope_tracking` | กล้องดูเมฆ — ติดตาม | optics, cloud_scope, tracking, กล้องส่อง |
+| 745 | `object_cloud_scope_zenith` | กล้องดูเมฆ — เงยสูง | optics, cloud_scope, zenith, กล้องส่อง |
+| 746 | `object_birding_scope_parked` | กล้องดูนก — พักกล้อง | optics, birding_scope, parked, กล้องส่อง |
+| 747 | `object_birding_scope_extended` | กล้องดูนก — ยืดลำกล้อง | optics, birding_scope, extended, กล้องส่อง |
+| 748 | `object_birding_scope_sighting` | กล้องดูนก — ตั้งแนว | optics, birding_scope, sighting, กล้องส่อง |
+| 749 | `object_birding_scope_tracking` | กล้องดูนก — ติดตาม | optics, birding_scope, tracking, กล้องส่อง |
+| 750 | `object_birding_scope_zenith` | กล้องดูนก — เงยสูง | optics, birding_scope, zenith, กล้องส่อง |
+| 751 | `object_travel_lute_unstrung` | ลูตเดินทาง — ยังไม่ขึงสาย | music, travel_lute, unstrung, เครื่องสาย |
+| 752 | `object_travel_lute_tuned` | ลูตเดินทาง — ตั้งสาย | music, travel_lute, tuned, เครื่องสาย |
+| 753 | `object_travel_lute_poised` | ลูตเดินทาง — พร้อมเล่น | music, travel_lute, poised, เครื่องสาย |
+| 754 | `object_travel_lute_plucked` | ลูตเดินทาง — ดีดสาย | music, travel_lute, plucked, เครื่องสาย |
+| 755 | `object_travel_lute_slung` | ลูตเดินทาง — คล้องสะพาย | music, travel_lute, slung, เครื่องสาย |
+| 756 | `object_round_mandola_unstrung` | แมนโดลาทรงกลม — ยังไม่ขึงสาย | music, round_mandola, unstrung, เครื่องสาย |
+| 757 | `object_round_mandola_tuned` | แมนโดลาทรงกลม — ตั้งสาย | music, round_mandola, tuned, เครื่องสาย |
+| 758 | `object_round_mandola_poised` | แมนโดลาทรงกลม — พร้อมเล่น | music, round_mandola, poised, เครื่องสาย |
+| 759 | `object_round_mandola_plucked` | แมนโดลาทรงกลม — ดีดสาย | music, round_mandola, plucked, เครื่องสาย |
+| 760 | `object_round_mandola_slung` | แมนโดลาทรงกลม — คล้องสะพาย | music, round_mandola, slung, เครื่องสาย |
+| 761 | `object_spike_fiddle_unstrung` | ซอคันทวน — ยังไม่ขึงสาย | music, spike_fiddle, unstrung, เครื่องสาย |
+| 762 | `object_spike_fiddle_tuned` | ซอคันทวน — ตั้งสาย | music, spike_fiddle, tuned, เครื่องสาย |
+| 763 | `object_spike_fiddle_poised` | ซอคันทวน — พร้อมเล่น | music, spike_fiddle, poised, เครื่องสาย |
+| 764 | `object_spike_fiddle_plucked` | ซอคันทวน — ดีดสาย | music, spike_fiddle, plucked, เครื่องสาย |
+| 765 | `object_spike_fiddle_slung` | ซอคันทวน — คล้องสะพาย | music, spike_fiddle, slung, เครื่องสาย |
+| 766 | `object_parlor_guitar_unstrung` | กีตาร์ห้องรับแขก — ยังไม่ขึงสาย | music, parlor_guitar, unstrung, เครื่องสาย |
+| 767 | `object_parlor_guitar_tuned` | กีตาร์ห้องรับแขก — ตั้งสาย | music, parlor_guitar, tuned, เครื่องสาย |
+| 768 | `object_parlor_guitar_poised` | กีตาร์ห้องรับแขก — พร้อมเล่น | music, parlor_guitar, poised, เครื่องสาย |
+| 769 | `object_parlor_guitar_plucked` | กีตาร์ห้องรับแขก — ดีดสาย | music, parlor_guitar, plucked, เครื่องสาย |
+| 770 | `object_parlor_guitar_slung` | กีตาร์ห้องรับแขก — คล้องสะพาย | music, parlor_guitar, slung, เครื่องสาย |
+| 771 | `object_pocket_viol_unstrung` | ไวโอลจิ๋ว — ยังไม่ขึงสาย | music, pocket_viol, unstrung, เครื่องสาย |
+| 772 | `object_pocket_viol_tuned` | ไวโอลจิ๋ว — ตั้งสาย | music, pocket_viol, tuned, เครื่องสาย |
+| 773 | `object_pocket_viol_poised` | ไวโอลจิ๋ว — พร้อมเล่น | music, pocket_viol, poised, เครื่องสาย |
+| 774 | `object_pocket_viol_plucked` | ไวโอลจิ๋ว — ดีดสาย | music, pocket_viol, plucked, เครื่องสาย |
+| 775 | `object_pocket_viol_slung` | ไวโอลจิ๋ว — คล้องสะพาย | music, pocket_viol, slung, เครื่องสาย |
+| 776 | `object_pond_sloop_reefed` | เรือใบสลูป — รวบใบ | sailing, pond_sloop, reefed, เรือใบจำลอง |
+| 777 | `object_pond_sloop_loosening` | เรือใบสลูป — คลายใบ | sailing, pond_sloop, loosening, เรือใบจำลอง |
+| 778 | `object_pond_sloop_half_sail` | เรือใบสลูป — ครึ่งใบ | sailing, pond_sloop, half_sail, เรือใบจำลอง |
+| 779 | `object_pond_sloop_full_sail` | เรือใบสลูป — เต็มใบ | sailing, pond_sloop, full_sail, เรือใบจำลอง |
+| 780 | `object_pond_sloop_stowed` | เรือใบสลูป — เก็บใบ | sailing, pond_sloop, stowed, เรือใบจำลอง |
+| 781 | `object_toy_cutter_reefed` | เรือคัตเตอร์จิ๋ว — รวบใบ | sailing, toy_cutter, reefed, เรือใบจำลอง |
+| 782 | `object_toy_cutter_loosening` | เรือคัตเตอร์จิ๋ว — คลายใบ | sailing, toy_cutter, loosening, เรือใบจำลอง |
+| 783 | `object_toy_cutter_half_sail` | เรือคัตเตอร์จิ๋ว — ครึ่งใบ | sailing, toy_cutter, half_sail, เรือใบจำลอง |
+| 784 | `object_toy_cutter_full_sail` | เรือคัตเตอร์จิ๋ว — เต็มใบ | sailing, toy_cutter, full_sail, เรือใบจำลอง |
+| 785 | `object_toy_cutter_stowed` | เรือคัตเตอร์จิ๋ว — เก็บใบ | sailing, toy_cutter, stowed, เรือใบจำลอง |
+| 786 | `object_reed_dinghy_reefed` | เรือกก — รวบใบ | sailing, reed_dinghy, reefed, เรือใบจำลอง |
+| 787 | `object_reed_dinghy_loosening` | เรือกก — คลายใบ | sailing, reed_dinghy, loosening, เรือใบจำลอง |
+| 788 | `object_reed_dinghy_half_sail` | เรือกก — ครึ่งใบ | sailing, reed_dinghy, half_sail, เรือใบจำลอง |
+| 789 | `object_reed_dinghy_full_sail` | เรือกก — เต็มใบ | sailing, reed_dinghy, full_sail, เรือใบจำลอง |
+| 790 | `object_reed_dinghy_stowed` | เรือกก — เก็บใบ | sailing, reed_dinghy, stowed, เรือใบจำลอง |
+| 791 | `object_lagoon_skiff_reefed` | เรือเล็กลากูน — รวบใบ | sailing, lagoon_skiff, reefed, เรือใบจำลอง |
+| 792 | `object_lagoon_skiff_loosening` | เรือเล็กลากูน — คลายใบ | sailing, lagoon_skiff, loosening, เรือใบจำลอง |
+| 793 | `object_lagoon_skiff_half_sail` | เรือเล็กลากูน — ครึ่งใบ | sailing, lagoon_skiff, half_sail, เรือใบจำลอง |
+| 794 | `object_lagoon_skiff_full_sail` | เรือเล็กลากูน — เต็มใบ | sailing, lagoon_skiff, full_sail, เรือใบจำลอง |
+| 795 | `object_lagoon_skiff_stowed` | เรือเล็กลากูน — เก็บใบ | sailing, lagoon_skiff, stowed, เรือใบจำลอง |
+| 796 | `object_lake_yawl_reefed` | เรือยอว์ลทะเลสาบ — รวบใบ | sailing, lake_yawl, reefed, เรือใบจำลอง |
+| 797 | `object_lake_yawl_loosening` | เรือยอว์ลทะเลสาบ — คลายใบ | sailing, lake_yawl, loosening, เรือใบจำลอง |
+| 798 | `object_lake_yawl_half_sail` | เรือยอว์ลทะเลสาบ — ครึ่งใบ | sailing, lake_yawl, half_sail, เรือใบจำลอง |
+| 799 | `object_lake_yawl_full_sail` | เรือยอว์ลทะเลสาบ — เต็มใบ | sailing, lake_yawl, full_sail, เรือใบจำลอง |
+| 800 | `object_lake_yawl_stowed` | เรือยอว์ลทะเลสาบ — เก็บใบ | sailing, lake_yawl, stowed, เรือใบจำลอง |
+| 801 | `object_basil_sprig_sprout` | ต้นโหระพา — งอก | garden, basil_sprig, sprout, ไม้ดอก |
+| 802 | `object_basil_sprig_leaf_pair` | ต้นโหระพา — ใบคู่ | garden, basil_sprig, leaf_pair, ไม้ดอก |
+| 803 | `object_basil_sprig_branching` | ต้นโหระพา — แตกกิ่ง | garden, basil_sprig, branching, ไม้ดอก |
+| 804 | `object_basil_sprig_budding` | ต้นโหระพา — ติดตูม | garden, basil_sprig, budding, ไม้ดอก |
+| 805 | `object_basil_sprig_flowering` | ต้นโหระพา — ออกดอก | garden, basil_sprig, flowering, ไม้ดอก |
+| 806 | `object_bean_shoot_sprout` | ต้นถั่ว — งอก | garden, bean_shoot, sprout, ไม้ดอก |
+| 807 | `object_bean_shoot_leaf_pair` | ต้นถั่ว — ใบคู่ | garden, bean_shoot, leaf_pair, ไม้ดอก |
+| 808 | `object_bean_shoot_branching` | ต้นถั่ว — แตกกิ่ง | garden, bean_shoot, branching, ไม้ดอก |
+| 809 | `object_bean_shoot_budding` | ต้นถั่ว — ติดตูม | garden, bean_shoot, budding, ไม้ดอก |
+| 810 | `object_bean_shoot_flowering` | ต้นถั่ว — ออกดอก | garden, bean_shoot, flowering, ไม้ดอก |
+| 811 | `object_flax_stem_sprout` | ต้นแฟลกซ์ — งอก | garden, flax_stem, sprout, ไม้ดอก |
+| 812 | `object_flax_stem_leaf_pair` | ต้นแฟลกซ์ — ใบคู่ | garden, flax_stem, leaf_pair, ไม้ดอก |
+| 813 | `object_flax_stem_branching` | ต้นแฟลกซ์ — แตกกิ่ง | garden, flax_stem, branching, ไม้ดอก |
+| 814 | `object_flax_stem_budding` | ต้นแฟลกซ์ — ติดตูม | garden, flax_stem, budding, ไม้ดอก |
+| 815 | `object_flax_stem_flowering` | ต้นแฟลกซ์ — ออกดอก | garden, flax_stem, flowering, ไม้ดอก |
+| 816 | `object_marsh_aster_sprout` | แอสเตอร์บึง — งอก | garden, marsh_aster, sprout, ไม้ดอก |
+| 817 | `object_marsh_aster_leaf_pair` | แอสเตอร์บึง — ใบคู่ | garden, marsh_aster, leaf_pair, ไม้ดอก |
+| 818 | `object_marsh_aster_branching` | แอสเตอร์บึง — แตกกิ่ง | garden, marsh_aster, branching, ไม้ดอก |
+| 819 | `object_marsh_aster_budding` | แอสเตอร์บึง — ติดตูม | garden, marsh_aster, budding, ไม้ดอก |
+| 820 | `object_marsh_aster_flowering` | แอสเตอร์บึง — ออกดอก | garden, marsh_aster, flowering, ไม้ดอก |
+| 821 | `object_sweet_pea_sprout` | ถั่วลันเตาหอม — งอก | garden, sweet_pea, sprout, ไม้ดอก |
+| 822 | `object_sweet_pea_leaf_pair` | ถั่วลันเตาหอม — ใบคู่ | garden, sweet_pea, leaf_pair, ไม้ดอก |
+| 823 | `object_sweet_pea_branching` | ถั่วลันเตาหอม — แตกกิ่ง | garden, sweet_pea, branching, ไม้ดอก |
+| 824 | `object_sweet_pea_budding` | ถั่วลันเตาหอม — ติดตูม | garden, sweet_pea, budding, ไม้ดอก |
+| 825 | `object_sweet_pea_flowering` | ถั่วลันเตาหอม — ออกดอก | garden, sweet_pea, flowering, ไม้ดอก |
+| 826 | `object_quartz_nodule_rough` | ก้อนควอตซ์ — หินดิบ | geology, quartz_nodule, rough, ตัวอย่างหิน |
+| 827 | `object_quartz_nodule_cleaved` | ก้อนควอตซ์ — ผ่าซีก | geology, quartz_nodule, cleaved, ตัวอย่างหิน |
+| 828 | `object_quartz_nodule_exposed` | ก้อนควอตซ์ — เปิดผลึก | geology, quartz_nodule, exposed, ตัวอย่างหิน |
+| 829 | `object_quartz_nodule_separated` | ก้อนควอตซ์ — แยกก้อน | geology, quartz_nodule, separated, ตัวอย่างหิน |
+| 830 | `object_quartz_nodule_sampled` | ก้อนควอตซ์ — เก็บตัวอย่าง | geology, quartz_nodule, sampled, ตัวอย่างหิน |
+| 831 | `object_agate_pocket_rough` | โพรงอาเกต — หินดิบ | geology, agate_pocket, rough, ตัวอย่างหิน |
+| 832 | `object_agate_pocket_cleaved` | โพรงอาเกต — ผ่าซีก | geology, agate_pocket, cleaved, ตัวอย่างหิน |
+| 833 | `object_agate_pocket_exposed` | โพรงอาเกต — เปิดผลึก | geology, agate_pocket, exposed, ตัวอย่างหิน |
+| 834 | `object_agate_pocket_separated` | โพรงอาเกต — แยกก้อน | geology, agate_pocket, separated, ตัวอย่างหิน |
+| 835 | `object_agate_pocket_sampled` | โพรงอาเกต — เก็บตัวอย่าง | geology, agate_pocket, sampled, ตัวอย่างหิน |
+| 836 | `object_calcite_egg_rough` | ไข่แคลไซต์ — หินดิบ | geology, calcite_egg, rough, ตัวอย่างหิน |
+| 837 | `object_calcite_egg_cleaved` | ไข่แคลไซต์ — ผ่าซีก | geology, calcite_egg, cleaved, ตัวอย่างหิน |
+| 838 | `object_calcite_egg_exposed` | ไข่แคลไซต์ — เปิดผลึก | geology, calcite_egg, exposed, ตัวอย่างหิน |
+| 839 | `object_calcite_egg_separated` | ไข่แคลไซต์ — แยกก้อน | geology, calcite_egg, separated, ตัวอย่างหิน |
+| 840 | `object_calcite_egg_sampled` | ไข่แคลไซต์ — เก็บตัวอย่าง | geology, calcite_egg, sampled, ตัวอย่างหิน |
+| 841 | `object_jasper_seam_rough` | สายแร่แจสเปอร์ — หินดิบ | geology, jasper_seam, rough, ตัวอย่างหิน |
+| 842 | `object_jasper_seam_cleaved` | สายแร่แจสเปอร์ — ผ่าซีก | geology, jasper_seam, cleaved, ตัวอย่างหิน |
+| 843 | `object_jasper_seam_exposed` | สายแร่แจสเปอร์ — เปิดผลึก | geology, jasper_seam, exposed, ตัวอย่างหิน |
+| 844 | `object_jasper_seam_separated` | สายแร่แจสเปอร์ — แยกก้อน | geology, jasper_seam, separated, ตัวอย่างหิน |
+| 845 | `object_jasper_seam_sampled` | สายแร่แจสเปอร์ — เก็บตัวอย่าง | geology, jasper_seam, sampled, ตัวอย่างหิน |
+| 846 | `object_celestine_geode_rough` | จีโอดเซเลสทีน — หินดิบ | geology, celestine_geode, rough, ตัวอย่างหิน |
+| 847 | `object_celestine_geode_cleaved` | จีโอดเซเลสทีน — ผ่าซีก | geology, celestine_geode, cleaved, ตัวอย่างหิน |
+| 848 | `object_celestine_geode_exposed` | จีโอดเซเลสทีน — เปิดผลึก | geology, celestine_geode, exposed, ตัวอย่างหิน |
+| 849 | `object_celestine_geode_separated` | จีโอดเซเลสทีน — แยกก้อน | geology, celestine_geode, separated, ตัวอย่างหิน |
+| 850 | `object_celestine_geode_sampled` | จีโอดเซเลสทีน — เก็บตัวอย่าง | geology, celestine_geode, sampled, ตัวอย่างหิน |
+| 851 | `object_rail_watch_covered` | นาฬิการถไฟ — ปิดฝา | horology, rail_watch, covered, นาฬิกาพก |
+| 852 | `object_rail_watch_opening` | นาฬิการถไฟ — เปิดฝา | horology, rail_watch, opening, นาฬิกาพก |
+| 853 | `object_rail_watch_started` | นาฬิการถไฟ — เริ่มจับเวลา | horology, rail_watch, started, นาฬิกาพก |
+| 854 | `object_rail_watch_elapsed` | นาฬิการถไฟ — เวลาผ่านไป | horology, rail_watch, elapsed, นาฬิกาพก |
+| 855 | `object_rail_watch_servicing` | นาฬิการถไฟ — ถอดซ่อม | horology, rail_watch, servicing, นาฬิกาพก |
+| 856 | `object_brass_timer_covered` | นาฬิกาจับเวลาทองเหลือง — ปิดฝา | horology, brass_timer, covered, นาฬิกาพก |
+| 857 | `object_brass_timer_opening` | นาฬิกาจับเวลาทองเหลือง — เปิดฝา | horology, brass_timer, opening, นาฬิกาพก |
+| 858 | `object_brass_timer_started` | นาฬิกาจับเวลาทองเหลือง — เริ่มจับเวลา | horology, brass_timer, started, นาฬิกาพก |
+| 859 | `object_brass_timer_elapsed` | นาฬิกาจับเวลาทองเหลือง — เวลาผ่านไป | horology, brass_timer, elapsed, นาฬิกาพก |
+| 860 | `object_brass_timer_servicing` | นาฬิกาจับเวลาทองเหลือง — ถอดซ่อม | horology, brass_timer, servicing, นาฬิกาพก |
+| 861 | `object_fob_watch_covered` | นาฬิกาพกสายโซ่ — ปิดฝา | horology, fob_watch, covered, นาฬิกาพก |
+| 862 | `object_fob_watch_opening` | นาฬิกาพกสายโซ่ — เปิดฝา | horology, fob_watch, opening, นาฬิกาพก |
+| 863 | `object_fob_watch_started` | นาฬิกาพกสายโซ่ — เริ่มจับเวลา | horology, fob_watch, started, นาฬิกาพก |
+| 864 | `object_fob_watch_elapsed` | นาฬิกาพกสายโซ่ — เวลาผ่านไป | horology, fob_watch, elapsed, นาฬิกาพก |
+| 865 | `object_fob_watch_servicing` | นาฬิกาพกสายโซ่ — ถอดซ่อม | horology, fob_watch, servicing, นาฬิกาพก |
+| 866 | `object_moon_dial_covered` | นาฬิกาจันทรา — ปิดฝา | horology, moon_dial, covered, นาฬิกาพก |
+| 867 | `object_moon_dial_opening` | นาฬิกาจันทรา — เปิดฝา | horology, moon_dial, opening, นาฬิกาพก |
+| 868 | `object_moon_dial_started` | นาฬิกาจันทรา — เริ่มจับเวลา | horology, moon_dial, started, นาฬิกาพก |
+| 869 | `object_moon_dial_elapsed` | นาฬิกาจันทรา — เวลาผ่านไป | horology, moon_dial, elapsed, นาฬิกาพก |
+| 870 | `object_moon_dial_servicing` | นาฬิกาจันทรา — ถอดซ่อม | horology, moon_dial, servicing, นาฬิกาพก |
+| 871 | `object_pendant_watch_covered` | นาฬิกาจี้ — ปิดฝา | horology, pendant_watch, covered, นาฬิกาพก |
+| 872 | `object_pendant_watch_opening` | นาฬิกาจี้ — เปิดฝา | horology, pendant_watch, opening, นาฬิกาพก |
+| 873 | `object_pendant_watch_started` | นาฬิกาจี้ — เริ่มจับเวลา | horology, pendant_watch, started, นาฬิกาพก |
+| 874 | `object_pendant_watch_elapsed` | นาฬิกาจี้ — เวลาผ่านไป | horology, pendant_watch, elapsed, นาฬิกาพก |
+| 875 | `object_pendant_watch_servicing` | นาฬิกาจี้ — ถอดซ่อม | horology, pendant_watch, servicing, นาฬิกาพก |
+| 876 | `object_field_journal_ajar` | สมุดภาคสนาม — แง้มปก | bindery, field_journal, ajar, สมุดทำมือ |
+| 877 | `object_field_journal_opening` | สมุดภาคสนาม — เปิดเล่ม | bindery, field_journal, opening, สมุดทำมือ |
+| 878 | `object_field_journal_reading` | สมุดภาคสนาม — อ่าน | bindery, field_journal, reading, สมุดทำมือ |
+| 879 | `object_field_journal_turning` | สมุดภาคสนาม — พลิกหน้า | bindery, field_journal, turning, สมุดทำมือ |
+| 880 | `object_field_journal_bookmarked` | สมุดภาคสนาม — คั่นหน้า | bindery, field_journal, bookmarked, สมุดทำมือ |
+| 881 | `object_choir_folio_ajar` | สมุดประสานเสียง — แง้มปก | bindery, choir_folio, ajar, สมุดทำมือ |
+| 882 | `object_choir_folio_opening` | สมุดประสานเสียง — เปิดเล่ม | bindery, choir_folio, opening, สมุดทำมือ |
+| 883 | `object_choir_folio_reading` | สมุดประสานเสียง — อ่าน | bindery, choir_folio, reading, สมุดทำมือ |
+| 884 | `object_choir_folio_turning` | สมุดประสานเสียง — พลิกหน้า | bindery, choir_folio, turning, สมุดทำมือ |
+| 885 | `object_choir_folio_bookmarked` | สมุดประสานเสียง — คั่นหน้า | bindery, choir_folio, bookmarked, สมุดทำมือ |
+| 886 | `object_herbarium_book_ajar` | สมุดพรรณไม้ — แง้มปก | bindery, herbarium_book, ajar, สมุดทำมือ |
+| 887 | `object_herbarium_book_opening` | สมุดพรรณไม้ — เปิดเล่ม | bindery, herbarium_book, opening, สมุดทำมือ |
+| 888 | `object_herbarium_book_reading` | สมุดพรรณไม้ — อ่าน | bindery, herbarium_book, reading, สมุดทำมือ |
+| 889 | `object_herbarium_book_turning` | สมุดพรรณไม้ — พลิกหน้า | bindery, herbarium_book, turning, สมุดทำมือ |
+| 890 | `object_herbarium_book_bookmarked` | สมุดพรรณไม้ — คั่นหน้า | bindery, herbarium_book, bookmarked, สมุดทำมือ |
+| 891 | `object_pocket_atlas_ajar` | แผนที่พกพา — แง้มปก | bindery, pocket_atlas, ajar, สมุดทำมือ |
+| 892 | `object_pocket_atlas_opening` | แผนที่พกพา — เปิดเล่ม | bindery, pocket_atlas, opening, สมุดทำมือ |
+| 893 | `object_pocket_atlas_reading` | แผนที่พกพา — อ่าน | bindery, pocket_atlas, reading, สมุดทำมือ |
+| 894 | `object_pocket_atlas_turning` | แผนที่พกพา — พลิกหน้า | bindery, pocket_atlas, turning, สมุดทำมือ |
+| 895 | `object_pocket_atlas_bookmarked` | แผนที่พกพา — คั่นหน้า | bindery, pocket_atlas, bookmarked, สมุดทำมือ |
+| 896 | `object_sketch_album_ajar` | สมุดวาดเขียน — แง้มปก | bindery, sketch_album, ajar, สมุดทำมือ |
+| 897 | `object_sketch_album_opening` | สมุดวาดเขียน — เปิดเล่ม | bindery, sketch_album, opening, สมุดทำมือ |
+| 898 | `object_sketch_album_reading` | สมุดวาดเขียน — อ่าน | bindery, sketch_album, reading, สมุดทำมือ |
+| 899 | `object_sketch_album_turning` | สมุดวาดเขียน — พลิกหน้า | bindery, sketch_album, turning, สมุดทำมือ |
+| 900 | `object_sketch_album_bookmarked` | สมุดวาดเขียน — คั่นหน้า | bindery, sketch_album, bookmarked, สมุดทำมือ |
+| 901 | `object_reed_lantern_shuttered` | โคมสาน — ปิดบังแสง | lamplight, reed_lantern, shuttered, โคมไฟ |
+| 902 | `object_reed_lantern_kindled` | โคมสาน — จุดไฟ | lamplight, reed_lantern, kindled, โคมไฟ |
+| 903 | `object_reed_lantern_glowing` | โคมสาน — เรืองแสง | lamplight, reed_lantern, glowing, โคมไฟ |
+| 904 | `object_reed_lantern_bright` | โคมสาน — สว่างเต็ม | lamplight, reed_lantern, bright, โคมไฟ |
+| 905 | `object_reed_lantern_damped` | โคมสาน — หรี่ไฟ | lamplight, reed_lantern, damped, โคมไฟ |
+| 906 | `object_melon_lamp_shuttered` | โคมทรงแตง — ปิดบังแสง | lamplight, melon_lamp, shuttered, โคมไฟ |
+| 907 | `object_melon_lamp_kindled` | โคมทรงแตง — จุดไฟ | lamplight, melon_lamp, kindled, โคมไฟ |
+| 908 | `object_melon_lamp_glowing` | โคมทรงแตง — เรืองแสง | lamplight, melon_lamp, glowing, โคมไฟ |
+| 909 | `object_melon_lamp_bright` | โคมทรงแตง — สว่างเต็ม | lamplight, melon_lamp, bright, โคมไฟ |
+| 910 | `object_melon_lamp_damped` | โคมทรงแตง — หรี่ไฟ | lamplight, melon_lamp, damped, โคมไฟ |
+| 911 | `object_signal_lantern_shuttered` | โคมสัญญาณ — ปิดบังแสง | lamplight, signal_lantern, shuttered, โคมไฟ |
+| 912 | `object_signal_lantern_kindled` | โคมสัญญาณ — จุดไฟ | lamplight, signal_lantern, kindled, โคมไฟ |
+| 913 | `object_signal_lantern_glowing` | โคมสัญญาณ — เรืองแสง | lamplight, signal_lantern, glowing, โคมไฟ |
+| 914 | `object_signal_lantern_bright` | โคมสัญญาณ — สว่างเต็ม | lamplight, signal_lantern, bright, โคมไฟ |
+| 915 | `object_signal_lantern_damped` | โคมสัญญาณ — หรี่ไฟ | lamplight, signal_lantern, damped, โคมไฟ |
+| 916 | `object_oil_globe_shuttered` | ตะเกียงแก้ว — ปิดบังแสง | lamplight, oil_globe, shuttered, โคมไฟ |
+| 917 | `object_oil_globe_kindled` | ตะเกียงแก้ว — จุดไฟ | lamplight, oil_globe, kindled, โคมไฟ |
+| 918 | `object_oil_globe_glowing` | ตะเกียงแก้ว — เรืองแสง | lamplight, oil_globe, glowing, โคมไฟ |
+| 919 | `object_oil_globe_bright` | ตะเกียงแก้ว — สว่างเต็ม | lamplight, oil_globe, bright, โคมไฟ |
+| 920 | `object_oil_globe_damped` | ตะเกียงแก้ว — หรี่ไฟ | lamplight, oil_globe, damped, โคมไฟ |
+| 921 | `object_festival_light_shuttered` | โคมเทศกาล — ปิดบังแสง | lamplight, festival_light, shuttered, โคมไฟ |
+| 922 | `object_festival_light_kindled` | โคมเทศกาล — จุดไฟ | lamplight, festival_light, kindled, โคมไฟ |
+| 923 | `object_festival_light_glowing` | โคมเทศกาล — เรืองแสง | lamplight, festival_light, glowing, โคมไฟ |
+| 924 | `object_festival_light_bright` | โคมเทศกาล — สว่างเต็ม | lamplight, festival_light, bright, โคมไฟ |
+| 925 | `object_festival_light_damped` | โคมเทศกาล — หรี่ไฟ | lamplight, festival_light, damped, โคมไฟ |
+| 926 | `object_lino_brayer_inked` | ลูกกลิ้งพิมพ์เสื่อน้ำมัน — ลงหมึก | print, lino_brayer, inked, ลูกกลิ้งพิมพ์ |
+| 927 | `object_lino_brayer_proof_start` | ลูกกลิ้งพิมพ์เสื่อน้ำมัน — เริ่มปรู๊ฟ | print, lino_brayer, proof_start, ลูกกลิ้งพิมพ์ |
+| 928 | `object_lino_brayer_first_pass` | ลูกกลิ้งพิมพ์เสื่อน้ำมัน — รีดครั้งแรก | print, lino_brayer, first_pass, ลูกกลิ้งพิมพ์ |
+| 929 | `object_lino_brayer_double_pass` | ลูกกลิ้งพิมพ์เสื่อน้ำมัน — รีดซ้ำ | print, lino_brayer, double_pass, ลูกกลิ้งพิมพ์ |
+| 930 | `object_lino_brayer_impression` | ลูกกลิ้งพิมพ์เสื่อน้ำมัน — ลายพิมพ์เสร็จ | print, lino_brayer, impression, ลูกกลิ้งพิมพ์ |
+| 931 | `object_wallpaper_roller_inked` | ลูกกลิ้งลายผนัง — ลงหมึก | print, wallpaper_roller, inked, ลูกกลิ้งพิมพ์ |
+| 932 | `object_wallpaper_roller_proof_start` | ลูกกลิ้งลายผนัง — เริ่มปรู๊ฟ | print, wallpaper_roller, proof_start, ลูกกลิ้งพิมพ์ |
+| 933 | `object_wallpaper_roller_first_pass` | ลูกกลิ้งลายผนัง — รีดครั้งแรก | print, wallpaper_roller, first_pass, ลูกกลิ้งพิมพ์ |
+| 934 | `object_wallpaper_roller_double_pass` | ลูกกลิ้งลายผนัง — รีดซ้ำ | print, wallpaper_roller, double_pass, ลูกกลิ้งพิมพ์ |
+| 935 | `object_wallpaper_roller_impression` | ลูกกลิ้งลายผนัง — ลายพิมพ์เสร็จ | print, wallpaper_roller, impression, ลูกกลิ้งพิมพ์ |
+| 936 | `object_bookplate_brayer_inked` | ลูกกลิ้งตราหนังสือ — ลงหมึก | print, bookplate_brayer, inked, ลูกกลิ้งพิมพ์ |
+| 937 | `object_bookplate_brayer_proof_start` | ลูกกลิ้งตราหนังสือ — เริ่มปรู๊ฟ | print, bookplate_brayer, proof_start, ลูกกลิ้งพิมพ์ |
+| 938 | `object_bookplate_brayer_first_pass` | ลูกกลิ้งตราหนังสือ — รีดครั้งแรก | print, bookplate_brayer, first_pass, ลูกกลิ้งพิมพ์ |
+| 939 | `object_bookplate_brayer_double_pass` | ลูกกลิ้งตราหนังสือ — รีดซ้ำ | print, bookplate_brayer, double_pass, ลูกกลิ้งพิมพ์ |
+| 940 | `object_bookplate_brayer_impression` | ลูกกลิ้งตราหนังสือ — ลายพิมพ์เสร็จ | print, bookplate_brayer, impression, ลูกกลิ้งพิมพ์ |
+| 941 | `object_border_wheel_inked` | ล้อพิมพ์ขอบ — ลงหมึก | print, border_wheel, inked, ลูกกลิ้งพิมพ์ |
+| 942 | `object_border_wheel_proof_start` | ล้อพิมพ์ขอบ — เริ่มปรู๊ฟ | print, border_wheel, proof_start, ลูกกลิ้งพิมพ์ |
+| 943 | `object_border_wheel_first_pass` | ล้อพิมพ์ขอบ — รีดครั้งแรก | print, border_wheel, first_pass, ลูกกลิ้งพิมพ์ |
+| 944 | `object_border_wheel_double_pass` | ล้อพิมพ์ขอบ — รีดซ้ำ | print, border_wheel, double_pass, ลูกกลิ้งพิมพ์ |
+| 945 | `object_border_wheel_impression` | ล้อพิมพ์ขอบ — ลายพิมพ์เสร็จ | print, border_wheel, impression, ลูกกลิ้งพิมพ์ |
+| 946 | `object_relief_roller_inked` | ลูกกลิ้งพิมพ์นูน — ลงหมึก | print, relief_roller, inked, ลูกกลิ้งพิมพ์ |
+| 947 | `object_relief_roller_proof_start` | ลูกกลิ้งพิมพ์นูน — เริ่มปรู๊ฟ | print, relief_roller, proof_start, ลูกกลิ้งพิมพ์ |
+| 948 | `object_relief_roller_first_pass` | ลูกกลิ้งพิมพ์นูน — รีดครั้งแรก | print, relief_roller, first_pass, ลูกกลิ้งพิมพ์ |
+| 949 | `object_relief_roller_double_pass` | ลูกกลิ้งพิมพ์นูน — รีดซ้ำ | print, relief_roller, double_pass, ลูกกลิ้งพิมพ์ |
+| 950 | `object_relief_roller_impression` | ลูกกลิ้งพิมพ์นูน — ลายพิมพ์เสร็จ | print, relief_roller, impression, ลูกกลิ้งพิมพ์ |
+| 951 | `object_hearth_bellows_flat` | สูบลมเตาผิง — แฟบ | airflow, hearth_bellows, flat, เครื่องเป่าลม |
+| 952 | `object_hearth_bellows_cracked` | สูบลมเตาผิง — แง้ม | airflow, hearth_bellows, cracked, เครื่องเป่าลม |
+| 953 | `object_hearth_bellows_drawing` | สูบลมเตาผิง — ดูดลม | airflow, hearth_bellows, drawing, เครื่องเป่าลม |
+| 954 | `object_hearth_bellows_full` | สูบลมเตาผิง — พองเต็ม | airflow, hearth_bellows, full, เครื่องเป่าลม |
+| 955 | `object_hearth_bellows_blowing` | สูบลมเตาผิง — เป่าลม | airflow, hearth_bellows, blowing, เครื่องเป่าลม |
+| 956 | `object_glassworkers_bellows_flat` | สูบลมช่างแก้ว — แฟบ | airflow, glassworkers_bellows, flat, เครื่องเป่าลม |
+| 957 | `object_glassworkers_bellows_cracked` | สูบลมช่างแก้ว — แง้ม | airflow, glassworkers_bellows, cracked, เครื่องเป่าลม |
+| 958 | `object_glassworkers_bellows_drawing` | สูบลมช่างแก้ว — ดูดลม | airflow, glassworkers_bellows, drawing, เครื่องเป่าลม |
+| 959 | `object_glassworkers_bellows_full` | สูบลมช่างแก้ว — พองเต็ม | airflow, glassworkers_bellows, full, เครื่องเป่าลม |
+| 960 | `object_glassworkers_bellows_blowing` | สูบลมช่างแก้ว — เป่าลม | airflow, glassworkers_bellows, blowing, เครื่องเป่าลม |
+| 961 | `object_reed_bellows_flat` | สูบลมลิ้นปี่ — แฟบ | airflow, reed_bellows, flat, เครื่องเป่าลม |
+| 962 | `object_reed_bellows_cracked` | สูบลมลิ้นปี่ — แง้ม | airflow, reed_bellows, cracked, เครื่องเป่าลม |
+| 963 | `object_reed_bellows_drawing` | สูบลมลิ้นปี่ — ดูดลม | airflow, reed_bellows, drawing, เครื่องเป่าลม |
+| 964 | `object_reed_bellows_full` | สูบลมลิ้นปี่ — พองเต็ม | airflow, reed_bellows, full, เครื่องเป่าลม |
+| 965 | `object_reed_bellows_blowing` | สูบลมลิ้นปี่ — เป่าลม | airflow, reed_bellows, blowing, เครื่องเป่าลม |
+| 966 | `object_kiln_bellows_flat` | สูบลมเตาเผา — แฟบ | airflow, kiln_bellows, flat, เครื่องเป่าลม |
+| 967 | `object_kiln_bellows_cracked` | สูบลมเตาเผา — แง้ม | airflow, kiln_bellows, cracked, เครื่องเป่าลม |
+| 968 | `object_kiln_bellows_drawing` | สูบลมเตาเผา — ดูดลม | airflow, kiln_bellows, drawing, เครื่องเป่าลม |
+| 969 | `object_kiln_bellows_full` | สูบลมเตาเผา — พองเต็ม | airflow, kiln_bellows, full, เครื่องเป่าลม |
+| 970 | `object_kiln_bellows_blowing` | สูบลมเตาเผา — เป่าลม | airflow, kiln_bellows, blowing, เครื่องเป่าลม |
+| 971 | `object_hearthside_puffer_flat` | สูบลมข้างเตา — แฟบ | airflow, hearthside_puffer, flat, เครื่องเป่าลม |
+| 972 | `object_hearthside_puffer_cracked` | สูบลมข้างเตา — แง้ม | airflow, hearthside_puffer, cracked, เครื่องเป่าลม |
+| 973 | `object_hearthside_puffer_drawing` | สูบลมข้างเตา — ดูดลม | airflow, hearthside_puffer, drawing, เครื่องเป่าลม |
+| 974 | `object_hearthside_puffer_full` | สูบลมข้างเตา — พองเต็ม | airflow, hearthside_puffer, full, เครื่องเป่าลม |
+| 975 | `object_hearthside_puffer_blowing` | สูบลมข้างเตา — เป่าลม | airflow, hearthside_puffer, blowing, เครื่องเป่าลม |
+| 976 | `object_silk_spool_wound` | หลอดไหม — ม้วนแน่น | fiber, silk_spool, wound, หลอดม้วน |
+| 977 | `object_silk_spool_loose` | หลอดไหม — คลาย | fiber, silk_spool, loose, หลอดม้วน |
+| 978 | `object_silk_spool_drawn` | หลอดไหม — ดึงสาย | fiber, silk_spool, drawn, หลอดม้วน |
+| 979 | `object_silk_spool_paying_out` | หลอดไหม — ปล่อยสาย | fiber, silk_spool, paying_out, หลอดม้วน |
+| 980 | `object_silk_spool_threaded` | หลอดไหม — ร้อยปลาย | fiber, silk_spool, threaded, หลอดม้วน |
+| 981 | `object_cable_bobbin_wound` | กระสวยสายเคเบิล — ม้วนแน่น | fiber, cable_bobbin, wound, หลอดม้วน |
+| 982 | `object_cable_bobbin_loose` | กระสวยสายเคเบิล — คลาย | fiber, cable_bobbin, loose, หลอดม้วน |
+| 983 | `object_cable_bobbin_drawn` | กระสวยสายเคเบิล — ดึงสาย | fiber, cable_bobbin, drawn, หลอดม้วน |
+| 984 | `object_cable_bobbin_paying_out` | กระสวยสายเคเบิล — ปล่อยสาย | fiber, cable_bobbin, paying_out, หลอดม้วน |
+| 985 | `object_cable_bobbin_threaded` | กระสวยสายเคเบิล — ร้อยปลาย | fiber, cable_bobbin, threaded, หลอดม้วน |
+| 986 | `object_lace_bobbin_wound` | กระสวยลูกไม้ — ม้วนแน่น | fiber, lace_bobbin, wound, หลอดม้วน |
+| 987 | `object_lace_bobbin_loose` | กระสวยลูกไม้ — คลาย | fiber, lace_bobbin, loose, หลอดม้วน |
+| 988 | `object_lace_bobbin_drawn` | กระสวยลูกไม้ — ดึงสาย | fiber, lace_bobbin, drawn, หลอดม้วน |
+| 989 | `object_lace_bobbin_paying_out` | กระสวยลูกไม้ — ปล่อยสาย | fiber, lace_bobbin, paying_out, หลอดม้วน |
+| 990 | `object_lace_bobbin_threaded` | กระสวยลูกไม้ — ร้อยปลาย | fiber, lace_bobbin, threaded, หลอดม้วน |
+| 991 | `object_kite_reel_wound` | รอกเชือกว่าว — ม้วนแน่น | fiber, kite_reel, wound, หลอดม้วน |
+| 992 | `object_kite_reel_loose` | รอกเชือกว่าว — คลาย | fiber, kite_reel, loose, หลอดม้วน |
+| 993 | `object_kite_reel_drawn` | รอกเชือกว่าว — ดึงสาย | fiber, kite_reel, drawn, หลอดม้วน |
+| 994 | `object_kite_reel_paying_out` | รอกเชือกว่าว — ปล่อยสาย | fiber, kite_reel, paying_out, หลอดม้วน |
+| 995 | `object_kite_reel_threaded` | รอกเชือกว่าว — ร้อยปลาย | fiber, kite_reel, threaded, หลอดม้วน |
+| 996 | `object_waxed_thread_wound` | หลอดด้ายเคลือบ — ม้วนแน่น | fiber, waxed_thread, wound, หลอดม้วน |
+| 997 | `object_waxed_thread_loose` | หลอดด้ายเคลือบ — คลาย | fiber, waxed_thread, loose, หลอดม้วน |
+| 998 | `object_waxed_thread_drawn` | หลอดด้ายเคลือบ — ดึงสาย | fiber, waxed_thread, drawn, หลอดม้วน |
+| 999 | `object_waxed_thread_paying_out` | หลอดด้ายเคลือบ — ปล่อยสาย | fiber, waxed_thread, paying_out, หลอดม้วน |
+| 1000 | `object_waxed_thread_threaded` | หลอดด้ายเคลือบ — ร้อยปลาย | fiber, waxed_thread, threaded, หลอดม้วน |
+| 1001 | `object_post_satchel_latched` | กระเป๋าไปรษณีย์ — ติดสลัก | travel, post_satchel, latched, กระเป๋า |
+| 1002 | `object_post_satchel_open` | กระเป๋าไปรษณีย์ — เปิดฝา | travel, post_satchel, open, กระเป๋า |
+| 1003 | `object_post_satchel_packing` | กระเป๋าไปรษณีย์ — เริ่มบรรจุ | travel, post_satchel, packing, กระเป๋า |
+| 1004 | `object_post_satchel_loaded` | กระเป๋าไปรษณีย์ — เต็มใบ | travel, post_satchel, loaded, กระเป๋า |
+| 1005 | `object_post_satchel_strapped` | กระเป๋าไปรษณีย์ — รัดเสร็จ | travel, post_satchel, strapped, กระเป๋า |
+| 1006 | `object_picnic_pannier_latched` | ตะกร้าปิกนิก — ติดสลัก | travel, picnic_pannier, latched, กระเป๋า |
+| 1007 | `object_picnic_pannier_open` | ตะกร้าปิกนิก — เปิดฝา | travel, picnic_pannier, open, กระเป๋า |
+| 1008 | `object_picnic_pannier_packing` | ตะกร้าปิกนิก — เริ่มบรรจุ | travel, picnic_pannier, packing, กระเป๋า |
+| 1009 | `object_picnic_pannier_loaded` | ตะกร้าปิกนิก — เต็มใบ | travel, picnic_pannier, loaded, กระเป๋า |
+| 1010 | `object_picnic_pannier_strapped` | ตะกร้าปิกนิก — รัดเสร็จ | travel, picnic_pannier, strapped, กระเป๋า |
+| 1011 | `object_climbing_pack_latched` | เป้ปีนเขา — ติดสลัก | travel, climbing_pack, latched, กระเป๋า |
+| 1012 | `object_climbing_pack_open` | เป้ปีนเขา — เปิดฝา | travel, climbing_pack, open, กระเป๋า |
+| 1013 | `object_climbing_pack_packing` | เป้ปีนเขา — เริ่มบรรจุ | travel, climbing_pack, packing, กระเป๋า |
+| 1014 | `object_climbing_pack_loaded` | เป้ปีนเขา — เต็มใบ | travel, climbing_pack, loaded, กระเป๋า |
+| 1015 | `object_climbing_pack_strapped` | เป้ปีนเขา — รัดเสร็จ | travel, climbing_pack, strapped, กระเป๋า |
+| 1016 | `object_tackle_creel_latched` | ตะกร้าตกปลา — ติดสลัก | travel, tackle_creel, latched, กระเป๋า |
+| 1017 | `object_tackle_creel_open` | ตะกร้าตกปลา — เปิดฝา | travel, tackle_creel, open, กระเป๋า |
+| 1018 | `object_tackle_creel_packing` | ตะกร้าตกปลา — เริ่มบรรจุ | travel, tackle_creel, packing, กระเป๋า |
+| 1019 | `object_tackle_creel_loaded` | ตะกร้าตกปลา — เต็มใบ | travel, tackle_creel, loaded, กระเป๋า |
+| 1020 | `object_tackle_creel_strapped` | ตะกร้าตกปลา — รัดเสร็จ | travel, tackle_creel, strapped, กระเป๋า |
+| 1021 | `object_survey_bag_latched` | กระเป๋าสำรวจ — ติดสลัก | travel, survey_bag, latched, กระเป๋า |
+| 1022 | `object_survey_bag_open` | กระเป๋าสำรวจ — เปิดฝา | travel, survey_bag, open, กระเป๋า |
+| 1023 | `object_survey_bag_packing` | กระเป๋าสำรวจ — เริ่มบรรจุ | travel, survey_bag, packing, กระเป๋า |
+| 1024 | `object_survey_bag_loaded` | กระเป๋าสำรวจ — เต็มใบ | travel, survey_bag, loaded, กระเป๋า |
+| 1025 | `object_survey_bag_strapped` | กระเป๋าสำรวจ — รัดเสร็จ | travel, survey_bag, strapped, กระเป๋า |
+| 1026 | `object_coffee_mill_parked` | โม่กาแฟ — จอดมือหมุน | pantry, coffee_mill, parked, โม่มือ |
+| 1027 | `object_coffee_mill_turning` | โม่กาแฟ — เริ่มหมุน | pantry, coffee_mill, turning, โม่มือ |
+| 1028 | `object_coffee_mill_grinding` | โม่กาแฟ — บด | pantry, coffee_mill, grinding, โม่มือ |
+| 1029 | `object_coffee_mill_collecting` | โม่กาแฟ — รองผง | pantry, coffee_mill, collecting, โม่มือ |
+| 1030 | `object_coffee_mill_drawer_out` | โม่กาแฟ — ดึงลิ้นชัก | pantry, coffee_mill, drawer_out, โม่มือ |
+| 1031 | `object_spice_grinder_parked` | โม่เครื่องเทศ — จอดมือหมุน | pantry, spice_grinder, parked, โม่มือ |
+| 1032 | `object_spice_grinder_turning` | โม่เครื่องเทศ — เริ่มหมุน | pantry, spice_grinder, turning, โม่มือ |
+| 1033 | `object_spice_grinder_grinding` | โม่เครื่องเทศ — บด | pantry, spice_grinder, grinding, โม่มือ |
+| 1034 | `object_spice_grinder_collecting` | โม่เครื่องเทศ — รองผง | pantry, spice_grinder, collecting, โม่มือ |
+| 1035 | `object_spice_grinder_drawer_out` | โม่เครื่องเทศ — ดึงลิ้นชัก | pantry, spice_grinder, drawer_out, โม่มือ |
+| 1036 | `object_pepper_mill_parked` | โม่พริกไทย — จอดมือหมุน | pantry, pepper_mill, parked, โม่มือ |
+| 1037 | `object_pepper_mill_turning` | โม่พริกไทย — เริ่มหมุน | pantry, pepper_mill, turning, โม่มือ |
+| 1038 | `object_pepper_mill_grinding` | โม่พริกไทย — บด | pantry, pepper_mill, grinding, โม่มือ |
+| 1039 | `object_pepper_mill_collecting` | โม่พริกไทย — รองผง | pantry, pepper_mill, collecting, โม่มือ |
+| 1040 | `object_pepper_mill_drawer_out` | โม่พริกไทย — ดึงลิ้นชัก | pantry, pepper_mill, drawer_out, โม่มือ |
+| 1041 | `object_grain_mill_parked` | โม่ธัญพืช — จอดมือหมุน | pantry, grain_mill, parked, โม่มือ |
+| 1042 | `object_grain_mill_turning` | โม่ธัญพืช — เริ่มหมุน | pantry, grain_mill, turning, โม่มือ |
+| 1043 | `object_grain_mill_grinding` | โม่ธัญพืช — บด | pantry, grain_mill, grinding, โม่มือ |
+| 1044 | `object_grain_mill_collecting` | โม่ธัญพืช — รองผง | pantry, grain_mill, collecting, โม่มือ |
+| 1045 | `object_grain_mill_drawer_out` | โม่ธัญพืช — ดึงลิ้นชัก | pantry, grain_mill, drawer_out, โม่มือ |
+| 1046 | `object_salt_grinder_parked` | โม่เกลือ — จอดมือหมุน | pantry, salt_grinder, parked, โม่มือ |
+| 1047 | `object_salt_grinder_turning` | โม่เกลือ — เริ่มหมุน | pantry, salt_grinder, turning, โม่มือ |
+| 1048 | `object_salt_grinder_grinding` | โม่เกลือ — บด | pantry, salt_grinder, grinding, โม่มือ |
+| 1049 | `object_salt_grinder_collecting` | โม่เกลือ — รองผง | pantry, salt_grinder, collecting, โม่มือ |
+| 1050 | `object_salt_grinder_drawer_out` | โม่เกลือ — ดึงลิ้นชัก | pantry, salt_grinder, drawer_out, โม่มือ |
+| 1051 | `object_meadow_spinner_tethered` | กังหันทุ่งหญ้า — ผูกไว้ | wind, meadow_spinner, tethered, กังหัน |
+| 1052 | `object_meadow_spinner_starting` | กังหันทุ่งหญ้า — เริ่มหมุน | wind, meadow_spinner, starting, กังหัน |
+| 1053 | `object_meadow_spinner_catching` | กังหันทุ่งหญ้า — รับลม | wind, meadow_spinner, catching, กังหัน |
+| 1054 | `object_meadow_spinner_spinning` | กังหันทุ่งหญ้า — หมุนเต็ม | wind, meadow_spinner, spinning, กังหัน |
+| 1055 | `object_meadow_spinner_easing` | กังหันทุ่งหญ้า — ชะลอ | wind, meadow_spinner, easing, กังหัน |
+| 1056 | `object_foil_pinwheel_tethered` | กังหันฟอยล์ — ผูกไว้ | wind, foil_pinwheel, tethered, กังหัน |
+| 1057 | `object_foil_pinwheel_starting` | กังหันฟอยล์ — เริ่มหมุน | wind, foil_pinwheel, starting, กังหัน |
+| 1058 | `object_foil_pinwheel_catching` | กังหันฟอยล์ — รับลม | wind, foil_pinwheel, catching, กังหัน |
+| 1059 | `object_foil_pinwheel_spinning` | กังหันฟอยล์ — หมุนเต็ม | wind, foil_pinwheel, spinning, กังหัน |
+| 1060 | `object_foil_pinwheel_easing` | กังหันฟอยล์ — ชะลอ | wind, foil_pinwheel, easing, กังหัน |
+| 1061 | `object_flower_whirligig_tethered` | กังหันดอกไม้ — ผูกไว้ | wind, flower_whirligig, tethered, กังหัน |
+| 1062 | `object_flower_whirligig_starting` | กังหันดอกไม้ — เริ่มหมุน | wind, flower_whirligig, starting, กังหัน |
+| 1063 | `object_flower_whirligig_catching` | กังหันดอกไม้ — รับลม | wind, flower_whirligig, catching, กังหัน |
+| 1064 | `object_flower_whirligig_spinning` | กังหันดอกไม้ — หมุนเต็ม | wind, flower_whirligig, spinning, กังหัน |
+| 1065 | `object_flower_whirligig_easing` | กังหันดอกไม้ — ชะลอ | wind, flower_whirligig, easing, กังหัน |
+| 1066 | `object_seed_spinner_tethered` | กังหันเมล็ด — ผูกไว้ | wind, seed_spinner, tethered, กังหัน |
+| 1067 | `object_seed_spinner_starting` | กังหันเมล็ด — เริ่มหมุน | wind, seed_spinner, starting, กังหัน |
+| 1068 | `object_seed_spinner_catching` | กังหันเมล็ด — รับลม | wind, seed_spinner, catching, กังหัน |
+| 1069 | `object_seed_spinner_spinning` | กังหันเมล็ด — หมุนเต็ม | wind, seed_spinner, spinning, กังหัน |
+| 1070 | `object_seed_spinner_easing` | กังหันเมล็ด — ชะลอ | wind, seed_spinner, easing, กังหัน |
+| 1071 | `object_star_rotor_tethered` | กังหันดาว — ผูกไว้ | wind, star_rotor, tethered, กังหัน |
+| 1072 | `object_star_rotor_starting` | กังหันดาว — เริ่มหมุน | wind, star_rotor, starting, กังหัน |
+| 1073 | `object_star_rotor_catching` | กังหันดาว — รับลม | wind, star_rotor, catching, กังหัน |
+| 1074 | `object_star_rotor_spinning` | กังหันดาว — หมุนเต็ม | wind, star_rotor, spinning, กังหัน |
+| 1075 | `object_star_rotor_easing` | กังหันดาว — ชะลอ | wind, star_rotor, easing, กังหัน |
+| 1076 | `object_brass_chime_still` | กระดิ่งทองเหลือง — นิ่ง | resonance, brass_chime, still, โมบายเสียง |
+| 1077 | `object_brass_chime_stirred` | กระดิ่งทองเหลือง — ไหว | resonance, brass_chime, stirred, โมบายเสียง |
+| 1078 | `object_brass_chime_ringing` | กระดิ่งทองเหลือง — กระทบเสียง | resonance, brass_chime, ringing, โมบายเสียง |
+| 1079 | `object_brass_chime_backswing` | กระดิ่งทองเหลือง — แกว่งกลับ | resonance, brass_chime, backswing, โมบายเสียง |
+| 1080 | `object_brass_chime_settling` | กระดิ่งทองเหลือง — สงบ | resonance, brass_chime, settling, โมบายเสียง |
+| 1081 | `object_glass_chime_still` | กระดิ่งแก้ว — นิ่ง | resonance, glass_chime, still, โมบายเสียง |
+| 1082 | `object_glass_chime_stirred` | กระดิ่งแก้ว — ไหว | resonance, glass_chime, stirred, โมบายเสียง |
+| 1083 | `object_glass_chime_ringing` | กระดิ่งแก้ว — กระทบเสียง | resonance, glass_chime, ringing, โมบายเสียง |
+| 1084 | `object_glass_chime_backswing` | กระดิ่งแก้ว — แกว่งกลับ | resonance, glass_chime, backswing, โมบายเสียง |
+| 1085 | `object_glass_chime_settling` | กระดิ่งแก้ว — สงบ | resonance, glass_chime, settling, โมบายเสียง |
+| 1086 | `object_reed_chime_still` | กระดิ่งกก — นิ่ง | resonance, reed_chime, still, โมบายเสียง |
+| 1087 | `object_reed_chime_stirred` | กระดิ่งกก — ไหว | resonance, reed_chime, stirred, โมบายเสียง |
+| 1088 | `object_reed_chime_ringing` | กระดิ่งกก — กระทบเสียง | resonance, reed_chime, ringing, โมบายเสียง |
+| 1089 | `object_reed_chime_backswing` | กระดิ่งกก — แกว่งกลับ | resonance, reed_chime, backswing, โมบายเสียง |
+| 1090 | `object_reed_chime_settling` | กระดิ่งกก — สงบ | resonance, reed_chime, settling, โมบายเสียง |
+| 1091 | `object_shell_chime_still` | โมบายเปลือกหอย — นิ่ง | resonance, shell_chime, still, โมบายเสียง |
+| 1092 | `object_shell_chime_stirred` | โมบายเปลือกหอย — ไหว | resonance, shell_chime, stirred, โมบายเสียง |
+| 1093 | `object_shell_chime_ringing` | โมบายเปลือกหอย — กระทบเสียง | resonance, shell_chime, ringing, โมบายเสียง |
+| 1094 | `object_shell_chime_backswing` | โมบายเปลือกหอย — แกว่งกลับ | resonance, shell_chime, backswing, โมบายเสียง |
+| 1095 | `object_shell_chime_settling` | โมบายเปลือกหอย — สงบ | resonance, shell_chime, settling, โมบายเสียง |
+| 1096 | `object_silver_chime_still` | กระดิ่งเงิน — นิ่ง | resonance, silver_chime, still, โมบายเสียง |
+| 1097 | `object_silver_chime_stirred` | กระดิ่งเงิน — ไหว | resonance, silver_chime, stirred, โมบายเสียง |
+| 1098 | `object_silver_chime_ringing` | กระดิ่งเงิน — กระทบเสียง | resonance, silver_chime, ringing, โมบายเสียง |
+| 1099 | `object_silver_chime_backswing` | กระดิ่งเงิน — แกว่งกลับ | resonance, silver_chime, backswing, โมบายเสียง |
+| 1100 | `object_silver_chime_settling` | กระดิ่งเงิน — สงบ | resonance, silver_chime, settling, โมบายเสียง |
+| 1101 | `object_kitchen_glass_full` | นาฬิกาทรายครัว — ทรายเต็ม | sand, kitchen_glass, full, นาฬิกาทราย |
+| 1102 | `object_kitchen_glass_started` | นาฬิกาทรายครัว — เริ่มไหล | sand, kitchen_glass, started, นาฬิกาทราย |
+| 1103 | `object_kitchen_glass_midpoint` | นาฬิกาทรายครัว — ครึ่งเวลา | sand, kitchen_glass, midpoint, นาฬิกาทราย |
+| 1104 | `object_kitchen_glass_running_low` | นาฬิกาทรายครัว — ใกล้หมด | sand, kitchen_glass, running_low, นาฬิกาทราย |
+| 1105 | `object_kitchen_glass_spent` | นาฬิกาทรายครัว — หมดเวลา | sand, kitchen_glass, spent, นาฬิกาทราย |
+| 1106 | `object_lecture_glass_full` | นาฬิกาทรายห้องเรียน — ทรายเต็ม | sand, lecture_glass, full, นาฬิกาทราย |
+| 1107 | `object_lecture_glass_started` | นาฬิกาทรายห้องเรียน — เริ่มไหล | sand, lecture_glass, started, นาฬิกาทราย |
+| 1108 | `object_lecture_glass_midpoint` | นาฬิกาทรายห้องเรียน — ครึ่งเวลา | sand, lecture_glass, midpoint, นาฬิกาทราย |
+| 1109 | `object_lecture_glass_running_low` | นาฬิกาทรายห้องเรียน — ใกล้หมด | sand, lecture_glass, running_low, นาฬิกาทราย |
+| 1110 | `object_lecture_glass_spent` | นาฬิกาทรายห้องเรียน — หมดเวลา | sand, lecture_glass, spent, นาฬิกาทราย |
+| 1111 | `object_voyage_glass_full` | นาฬิกาทรายเดินเรือ — ทรายเต็ม | sand, voyage_glass, full, นาฬิกาทราย |
+| 1112 | `object_voyage_glass_started` | นาฬิกาทรายเดินเรือ — เริ่มไหล | sand, voyage_glass, started, นาฬิกาทราย |
+| 1113 | `object_voyage_glass_midpoint` | นาฬิกาทรายเดินเรือ — ครึ่งเวลา | sand, voyage_glass, midpoint, นาฬิกาทราย |
+| 1114 | `object_voyage_glass_running_low` | นาฬิกาทรายเดินเรือ — ใกล้หมด | sand, voyage_glass, running_low, นาฬิกาทราย |
+| 1115 | `object_voyage_glass_spent` | นาฬิกาทรายเดินเรือ — หมดเวลา | sand, voyage_glass, spent, นาฬิกาทราย |
+| 1116 | `object_watch_glass_full` | นาฬิกาทรายยาม — ทรายเต็ม | sand, watch_glass, full, นาฬิกาทราย |
+| 1117 | `object_watch_glass_started` | นาฬิกาทรายยาม — เริ่มไหล | sand, watch_glass, started, นาฬิกาทราย |
+| 1118 | `object_watch_glass_midpoint` | นาฬิกาทรายยาม — ครึ่งเวลา | sand, watch_glass, midpoint, นาฬิกาทราย |
+| 1119 | `object_watch_glass_running_low` | นาฬิกาทรายยาม — ใกล้หมด | sand, watch_glass, running_low, นาฬิกาทราย |
+| 1120 | `object_watch_glass_spent` | นาฬิกาทรายยาม — หมดเวลา | sand, watch_glass, spent, นาฬิกาทราย |
+| 1121 | `object_alchemy_glass_full` | นาฬิกาทรายนักแปรธาตุ — ทรายเต็ม | sand, alchemy_glass, full, นาฬิกาทราย |
+| 1122 | `object_alchemy_glass_started` | นาฬิกาทรายนักแปรธาตุ — เริ่มไหล | sand, alchemy_glass, started, นาฬิกาทราย |
+| 1123 | `object_alchemy_glass_midpoint` | นาฬิกาทรายนักแปรธาตุ — ครึ่งเวลา | sand, alchemy_glass, midpoint, นาฬิกาทราย |
+| 1124 | `object_alchemy_glass_running_low` | นาฬิกาทรายนักแปรธาตุ — ใกล้หมด | sand, alchemy_glass, running_low, นาฬิกาทราย |
+| 1125 | `object_alchemy_glass_spent` | นาฬิกาทรายนักแปรธาตุ — หมดเวลา | sand, alchemy_glass, spent, นาฬิกาทราย |
+| 1126 | `object_silk_fan_folded` | พัดไหม — พับ | festival, silk_fan, folded, พัดพับ |
+| 1127 | `object_silk_fan_cracked` | พัดไหม — แง้ม | festival, silk_fan, cracked, พัดพับ |
+| 1128 | `object_silk_fan_fanned` | พัดไหม — คลี่ | festival, silk_fan, fanned, พัดพับ |
+| 1129 | `object_silk_fan_presenting` | พัดไหม — ยกแสดง | festival, silk_fan, presenting, พัดพับ |
+| 1130 | `object_silk_fan_fully_spread` | พัดไหม — กางสุด | festival, silk_fan, fully_spread, พัดพับ |
+| 1131 | `object_dance_fan_folded` | พัดรำ — พับ | festival, dance_fan, folded, พัดพับ |
+| 1132 | `object_dance_fan_cracked` | พัดรำ — แง้ม | festival, dance_fan, cracked, พัดพับ |
+| 1133 | `object_dance_fan_fanned` | พัดรำ — คลี่ | festival, dance_fan, fanned, พัดพับ |
+| 1134 | `object_dance_fan_presenting` | พัดรำ — ยกแสดง | festival, dance_fan, presenting, พัดพับ |
+| 1135 | `object_dance_fan_fully_spread` | พัดรำ — กางสุด | festival, dance_fan, fully_spread, พัดพับ |
+| 1136 | `object_reed_fan_folded` | พัดกก — พับ | festival, reed_fan, folded, พัดพับ |
+| 1137 | `object_reed_fan_cracked` | พัดกก — แง้ม | festival, reed_fan, cracked, พัดพับ |
+| 1138 | `object_reed_fan_fanned` | พัดกก — คลี่ | festival, reed_fan, fanned, พัดพับ |
+| 1139 | `object_reed_fan_presenting` | พัดกก — ยกแสดง | festival, reed_fan, presenting, พัดพับ |
+| 1140 | `object_reed_fan_fully_spread` | พัดกก — กางสุด | festival, reed_fan, fully_spread, พัดพับ |
+| 1141 | `object_opera_fan_folded` | พัดงิ้ว — พับ | festival, opera_fan, folded, พัดพับ |
+| 1142 | `object_opera_fan_cracked` | พัดงิ้ว — แง้ม | festival, opera_fan, cracked, พัดพับ |
+| 1143 | `object_opera_fan_fanned` | พัดงิ้ว — คลี่ | festival, opera_fan, fanned, พัดพับ |
+| 1144 | `object_opera_fan_presenting` | พัดงิ้ว — ยกแสดง | festival, opera_fan, presenting, พัดพับ |
+| 1145 | `object_opera_fan_fully_spread` | พัดงิ้ว — กางสุด | festival, opera_fan, fully_spread, พัดพับ |
+| 1146 | `object_moon_fan_folded` | พัดจันทรา — พับ | festival, moon_fan, folded, พัดพับ |
+| 1147 | `object_moon_fan_cracked` | พัดจันทรา — แง้ม | festival, moon_fan, cracked, พัดพับ |
+| 1148 | `object_moon_fan_fanned` | พัดจันทรา — คลี่ | festival, moon_fan, fanned, พัดพับ |
+| 1149 | `object_moon_fan_presenting` | พัดจันทรา — ยกแสดง | festival, moon_fan, presenting, พัดพับ |
+| 1150 | `object_moon_fan_fully_spread` | พัดจันทรา — กางสุด | festival, moon_fan, fully_spread, พัดพับ |
+| 1151 | `object_moon_quartz_nucleating` | ควอตซ์จันทรา — ก่อตัว | cavern, moon_quartz, nucleating, กลุ่มผลึก |
+| 1152 | `object_moon_quartz_budding` | ควอตซ์จันทรา — แตกยอด | cavern, moon_quartz, budding, กลุ่มผลึก |
+| 1153 | `object_moon_quartz_clustered` | ควอตซ์จันทรา — จับกลุ่ม | cavern, moon_quartz, clustered, กลุ่มผลึก |
+| 1154 | `object_moon_quartz_mature` | ควอตซ์จันทรา — โตเต็ม | cavern, moon_quartz, mature, กลุ่มผลึก |
+| 1155 | `object_moon_quartz_towering` | ควอตซ์จันทรา — สูงตระหง่าน | cavern, moon_quartz, towering, กลุ่มผลึก |
+| 1156 | `object_ember_spar_nucleating` | สปาร์ถ่านไฟ — ก่อตัว | cavern, ember_spar, nucleating, กลุ่มผลึก |
+| 1157 | `object_ember_spar_budding` | สปาร์ถ่านไฟ — แตกยอด | cavern, ember_spar, budding, กลุ่มผลึก |
+| 1158 | `object_ember_spar_clustered` | สปาร์ถ่านไฟ — จับกลุ่ม | cavern, ember_spar, clustered, กลุ่มผลึก |
+| 1159 | `object_ember_spar_mature` | สปาร์ถ่านไฟ — โตเต็ม | cavern, ember_spar, mature, กลุ่มผลึก |
+| 1160 | `object_ember_spar_towering` | สปาร์ถ่านไฟ — สูงตระหง่าน | cavern, ember_spar, towering, กลุ่มผลึก |
+| 1161 | `object_frost_crystal_nucleating` | ผลึกน้ำค้างแข็ง — ก่อตัว | cavern, frost_crystal, nucleating, กลุ่มผลึก |
+| 1162 | `object_frost_crystal_budding` | ผลึกน้ำค้างแข็ง — แตกยอด | cavern, frost_crystal, budding, กลุ่มผลึก |
+| 1163 | `object_frost_crystal_clustered` | ผลึกน้ำค้างแข็ง — จับกลุ่ม | cavern, frost_crystal, clustered, กลุ่มผลึก |
+| 1164 | `object_frost_crystal_mature` | ผลึกน้ำค้างแข็ง — โตเต็ม | cavern, frost_crystal, mature, กลุ่มผลึก |
+| 1165 | `object_frost_crystal_towering` | ผลึกน้ำค้างแข็ง — สูงตระหง่าน | cavern, frost_crystal, towering, กลุ่มผลึก |
+| 1166 | `object_dream_amethyst_nucleating` | แอเมทิสต์นิทรา — ก่อตัว | cavern, dream_amethyst, nucleating, กลุ่มผลึก |
+| 1167 | `object_dream_amethyst_budding` | แอเมทิสต์นิทรา — แตกยอด | cavern, dream_amethyst, budding, กลุ่มผลึก |
+| 1168 | `object_dream_amethyst_clustered` | แอเมทิสต์นิทรา — จับกลุ่ม | cavern, dream_amethyst, clustered, กลุ่มผลึก |
+| 1169 | `object_dream_amethyst_mature` | แอเมทิสต์นิทรา — โตเต็ม | cavern, dream_amethyst, mature, กลุ่มผลึก |
+| 1170 | `object_dream_amethyst_towering` | แอเมทิสต์นิทรา — สูงตระหง่าน | cavern, dream_amethyst, towering, กลุ่มผลึก |
+| 1171 | `object_moss_prism_nucleating` | ปริซึมมอส — ก่อตัว | cavern, moss_prism, nucleating, กลุ่มผลึก |
+| 1172 | `object_moss_prism_budding` | ปริซึมมอส — แตกยอด | cavern, moss_prism, budding, กลุ่มผลึก |
+| 1173 | `object_moss_prism_clustered` | ปริซึมมอส — จับกลุ่ม | cavern, moss_prism, clustered, กลุ่มผลึก |
+| 1174 | `object_moss_prism_mature` | ปริซึมมอส — โตเต็ม | cavern, moss_prism, mature, กลุ่มผลึก |
+| 1175 | `object_moss_prism_towering` | ปริซึมมอส — สูงตระหง่าน | cavern, moss_prism, towering, กลุ่มผลึก |
+| 1176 | `object_cycle_pump_rest` | สูบจักรยาน — พัก | pneumatics, cycle_pump, rest, ปั๊มมือ |
+| 1177 | `object_cycle_pump_lifting` | สูบจักรยาน — ยกขึ้น | pneumatics, cycle_pump, lifting, ปั๊มมือ |
+| 1178 | `object_cycle_pump_drawn` | สูบจักรยาน — ดึงสุด | pneumatics, cycle_pump, drawn, ปั๊มมือ |
+| 1179 | `object_cycle_pump_returning` | สูบจักรยาน — กดกลับ | pneumatics, cycle_pump, returning, ปั๊มมือ |
+| 1180 | `object_cycle_pump_pressed` | สูบจักรยาน — กดสุด | pneumatics, cycle_pump, pressed, ปั๊มมือ |
+| 1181 | `object_fountain_primer_rest` | สูบนำน้ำพุ — พัก | pneumatics, fountain_primer, rest, ปั๊มมือ |
+| 1182 | `object_fountain_primer_lifting` | สูบนำน้ำพุ — ยกขึ้น | pneumatics, fountain_primer, lifting, ปั๊มมือ |
+| 1183 | `object_fountain_primer_drawn` | สูบนำน้ำพุ — ดึงสุด | pneumatics, fountain_primer, drawn, ปั๊มมือ |
+| 1184 | `object_fountain_primer_returning` | สูบนำน้ำพุ — กดกลับ | pneumatics, fountain_primer, returning, ปั๊มมือ |
+| 1185 | `object_fountain_primer_pressed` | สูบนำน้ำพุ — กดสุด | pneumatics, fountain_primer, pressed, ปั๊มมือ |
+| 1186 | `object_mattress_pump_rest` | สูบที่นอน — พัก | pneumatics, mattress_pump, rest, ปั๊มมือ |
+| 1187 | `object_mattress_pump_lifting` | สูบที่นอน — ยกขึ้น | pneumatics, mattress_pump, lifting, ปั๊มมือ |
+| 1188 | `object_mattress_pump_drawn` | สูบที่นอน — ดึงสุด | pneumatics, mattress_pump, drawn, ปั๊มมือ |
+| 1189 | `object_mattress_pump_returning` | สูบที่นอน — กดกลับ | pneumatics, mattress_pump, returning, ปั๊มมือ |
+| 1190 | `object_mattress_pump_pressed` | สูบที่นอน — กดสุด | pneumatics, mattress_pump, pressed, ปั๊มมือ |
+| 1191 | `object_sample_pump_rest` | สูบเก็บตัวอย่าง — พัก | pneumatics, sample_pump, rest, ปั๊มมือ |
+| 1192 | `object_sample_pump_lifting` | สูบเก็บตัวอย่าง — ยกขึ้น | pneumatics, sample_pump, lifting, ปั๊มมือ |
+| 1193 | `object_sample_pump_drawn` | สูบเก็บตัวอย่าง — ดึงสุด | pneumatics, sample_pump, drawn, ปั๊มมือ |
+| 1194 | `object_sample_pump_returning` | สูบเก็บตัวอย่าง — กดกลับ | pneumatics, sample_pump, returning, ปั๊มมือ |
+| 1195 | `object_sample_pump_pressed` | สูบเก็บตัวอย่าง — กดสุด | pneumatics, sample_pump, pressed, ปั๊มมือ |
+| 1196 | `object_footbath_pump_rest` | สูบอ่างแช่เท้า — พัก | pneumatics, footbath_pump, rest, ปั๊มมือ |
+| 1197 | `object_footbath_pump_lifting` | สูบอ่างแช่เท้า — ยกขึ้น | pneumatics, footbath_pump, lifting, ปั๊มมือ |
+| 1198 | `object_footbath_pump_drawn` | สูบอ่างแช่เท้า — ดึงสุด | pneumatics, footbath_pump, drawn, ปั๊มมือ |
+| 1199 | `object_footbath_pump_returning` | สูบอ่างแช่เท้า — กดกลับ | pneumatics, footbath_pump, returning, ปั๊มมือ |
+| 1200 | `object_footbath_pump_pressed` | สูบอ่างแช่เท้า — กดสุด | pneumatics, footbath_pump, pressed, ปั๊มมือ |
+| 1201 | `car_sedan` | รถเก๋ง | transport, city, modern, car |
+| 1202 | `taxi_car` | รถแท็กซี่ (หลังคาป้ายไฟ) | transport, city, modern, car, thai |
+| 1203 | `van_passenger` | รถตู้โดยสาร | transport, city, modern, car, thai |
+| 1204 | `city_bus` | รถเมล์ประจำทาง | transport, city, thai, bus |
+| 1205 | `songthaew` | รถสองแถว | transport, thai, village, city |
+| 1206 | `longtail_boat` | เรือหางยาว | transport, thai, river, boat, water |
+| 1207 | `wheelchair` | รถเข็นผู้ป่วย (วีลแชร์) | hospital, modern, elder |
+| 1208 | `motorbike_helmet` | หมวกกันน็อก | transport, city, modern |
+| 1209 | `fridge` | ตู้เย็น | house, kitchen, modern |
+| 1210 | `drink_fridge` | ตู้แช่เครื่องดื่มประตูกระจก | shop, store, modern, light |
+| 1211 | `vending_machine` | ตู้กดน้ำอัตโนมัติ | city, modern, light, station |
+| 1212 | `ice_chest` | กระติกน้ำแข็ง | house, market, food, thai |
+| 1213 | `gas_cylinder` | ถังแก๊สหุงต้ม | kitchen, house, thai |
+| 1214 | `rice_cooker` | หม้อหุงข้าวไฟฟ้า | kitchen, house, food |
+| 1215 | `ceiling_fan` | พัดลมเพดาน (ติดเพดาน ใช้ y=เพดาน, วาดห้อยลง) | house, shop, mounted |
+| 1216 | `ac_unit` | แอร์ติดผนัง | house, office, modern, mounted |
+| 1217 | `ac_outdoor` | คอมเพรสเซอร์แอร์ (นอกอาคาร) | city, building, modern |
+| 1218 | `laptop` | โน้ตบุ๊ก | office, modern, school |
+| 1219 | `desktop_computer` | คอมพิวเตอร์ตั้งโต๊ะ | office, modern |
+| 1220 | `office_desk` | โต๊ะทำงานออฟฟิศ | office, modern, furniture |
+| 1221 | `office_chair` | เก้าอี้สำนักงาน | office, modern, furniture |
+| 1222 | `plastic_table_round` | โต๊ะพลาสติกกลม | market, food, thai, street |
+| 1223 | `plastic_chair` | เก้าอี้พลาสติก | market, food, thai, street, furniture |
+| 1224 | `locker_row` | ตู้ล็อกเกอร์ | school, office, hospital |
+| 1225 | `newspaper` | หนังสือพิมพ์ | paper, clue, news |
+| 1226 | `pinto` | ปิ่นโต | food, thai, temple, house |
+| 1227 | `store_shelf` | ชั้นวางสินค้า | shop, store, market |
+| 1228 | `cash_counter` | เคาน์เตอร์คิดเงิน | shop, store |
+| 1229 | `shop_shutter` | ประตูเหล็กม้วนหน้าร้าน | city, shop, thai, building |
+| 1230 | `string_lights` | ไฟระย้าสายไฟ (แขวน) | light, market, festival, night, mounted |
+| 1231 | `potted_plants_row` | กระถางต้นไม้หน้าบ้าน | house, city, plant, thai |
+| 1232 | `laundry_rack` | ราวตากผ้า | house, city, rooftop, thai |
+| 1233 | `water_tank_roof` | แท็งก์น้ำบนขาตั้ง | rooftop, city, house, thai |
+| 1234 | `funeral_wreath` | พวงหรีด | funeral, thai, temple, flower |
+| 1235 | `funeral_portrait` | รูปผู้วายชนม์บนขาตั้ง | funeral, thai, photo, temple |
+| 1236 | `toilet_bowl` | โถส้วมชักโครก | bathroom, house, modern |
+| 1237 | `wash_basin` | อ่างล้างหน้ากับกระจก | bathroom, house |
+| 1238 | `traffic_light` | สัญญาณไฟจราจร | city, road, modern, light |
+| 1239 | `road_barrier` | แผงกั้นถนนลายขาวแดง | city, road, construction |
+| 1240 | `metal_bench` | ม้านั่งเหล็กสถานี | station, city, furniture |
+| 1241 | `bed_curtain_screen` | ม่านกั้นเตียงคนไข้ | hospital |
+| 1242 | `gas_pump` | ตู้จ่ายน้ำมัน | city, road, gas_station, modern |
+| 1243 | `plastic_crate` | ลังพลาสติกซ้อน | market, shop, street |
 
 ## scenery (1200)
 
@@ -5679,608 +5765,608 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 598 | `frost_vane_cart` | รถเข็น — ใบพัดเกล็ดน้ำค้าง | frost_vane, cart, set |
 | 599 | `frost_vane_hanging_sign` | ป้ายแขวน — ใบพัดเกล็ดน้ำค้าง | frost_vane, hanging_sign, set |
 | 600 | `frost_vane_workbench` | โต๊ะปฏิบัติงาน — ใบพัดเกล็ดน้ำค้าง | frost_vane, workbench, set |
-| 601 | `setpiece_canal_drawbridge_level` | สะพานยก · canal drawbridge — level | crossing, canal_drawbridge, level |
-| 602 | `setpiece_canal_drawbridge_releasing` | สะพานยก · canal drawbridge — releasing | crossing, canal_drawbridge, releasing |
-| 603 | `setpiece_canal_drawbridge_part_raised` | สะพานยก · canal drawbridge — part raised | crossing, canal_drawbridge, part_raised |
-| 604 | `setpiece_canal_drawbridge_lifting` | สะพานยก · canal drawbridge — lifting | crossing, canal_drawbridge, lifting |
-| 605 | `setpiece_canal_drawbridge_upright` | สะพานยก · canal drawbridge — upright | crossing, canal_drawbridge, upright |
-| 606 | `setpiece_mill_liftbridge_level` | สะพานยก · mill liftbridge — level | crossing, mill_liftbridge, level |
-| 607 | `setpiece_mill_liftbridge_releasing` | สะพานยก · mill liftbridge — releasing | crossing, mill_liftbridge, releasing |
-| 608 | `setpiece_mill_liftbridge_part_raised` | สะพานยก · mill liftbridge — part raised | crossing, mill_liftbridge, part_raised |
-| 609 | `setpiece_mill_liftbridge_lifting` | สะพานยก · mill liftbridge — lifting | crossing, mill_liftbridge, lifting |
-| 610 | `setpiece_mill_liftbridge_upright` | สะพานยก · mill liftbridge — upright | crossing, mill_liftbridge, upright |
-| 611 | `setpiece_garden_bascule_level` | สะพานยก · garden bascule — level | crossing, garden_bascule, level |
-| 612 | `setpiece_garden_bascule_releasing` | สะพานยก · garden bascule — releasing | crossing, garden_bascule, releasing |
-| 613 | `setpiece_garden_bascule_part_raised` | สะพานยก · garden bascule — part raised | crossing, garden_bascule, part_raised |
-| 614 | `setpiece_garden_bascule_lifting` | สะพานยก · garden bascule — lifting | crossing, garden_bascule, lifting |
-| 615 | `setpiece_garden_bascule_upright` | สะพานยก · garden bascule — upright | crossing, garden_bascule, upright |
-| 616 | `setpiece_harbor_drawspan_level` | สะพานยก · harbor drawspan — level | crossing, harbor_drawspan, level |
-| 617 | `setpiece_harbor_drawspan_releasing` | สะพานยก · harbor drawspan — releasing | crossing, harbor_drawspan, releasing |
-| 618 | `setpiece_harbor_drawspan_part_raised` | สะพานยก · harbor drawspan — part raised | crossing, harbor_drawspan, part_raised |
-| 619 | `setpiece_harbor_drawspan_lifting` | สะพานยก · harbor drawspan — lifting | crossing, harbor_drawspan, lifting |
-| 620 | `setpiece_harbor_drawspan_upright` | สะพานยก · harbor drawspan — upright | crossing, harbor_drawspan, upright |
-| 621 | `setpiece_castle_footbridge_level` | สะพานยก · castle footbridge — level | crossing, castle_footbridge, level |
-| 622 | `setpiece_castle_footbridge_releasing` | สะพานยก · castle footbridge — releasing | crossing, castle_footbridge, releasing |
-| 623 | `setpiece_castle_footbridge_part_raised` | สะพานยก · castle footbridge — part raised | crossing, castle_footbridge, part_raised |
-| 624 | `setpiece_castle_footbridge_lifting` | สะพานยก · castle footbridge — lifting | crossing, castle_footbridge, lifting |
-| 625 | `setpiece_castle_footbridge_upright` | สะพานยก · castle footbridge — upright | crossing, castle_footbridge, upright |
-| 626 | `setpiece_orchard_bread_oven_sealed` | เตาอบ · orchard bread oven — sealed | baking, orchard_bread_oven, sealed |
-| 627 | `setpiece_orchard_bread_oven_kindling` | เตาอบ · orchard bread oven — kindling | baking, orchard_bread_oven, kindling |
-| 628 | `setpiece_orchard_bread_oven_firing` | เตาอบ · orchard bread oven — firing | baking, orchard_bread_oven, firing |
-| 629 | `setpiece_orchard_bread_oven_baking` | เตาอบ · orchard bread oven — baking | baking, orchard_bread_oven, baking |
-| 630 | `setpiece_orchard_bread_oven_unloading` | เตาอบ · orchard bread oven — unloading | baking, orchard_bread_oven, unloading |
-| 631 | `setpiece_village_clay_oven_sealed` | เตาอบ · village clay oven — sealed | baking, village_clay_oven, sealed |
-| 632 | `setpiece_village_clay_oven_kindling` | เตาอบ · village clay oven — kindling | baking, village_clay_oven, kindling |
-| 633 | `setpiece_village_clay_oven_firing` | เตาอบ · village clay oven — firing | baking, village_clay_oven, firing |
-| 634 | `setpiece_village_clay_oven_baking` | เตาอบ · village clay oven — baking | baking, village_clay_oven, baking |
-| 635 | `setpiece_village_clay_oven_unloading` | เตาอบ · village clay oven — unloading | baking, village_clay_oven, unloading |
-| 636 | `setpiece_hillside_bakehouse_sealed` | เตาอบ · hillside bakehouse — sealed | baking, hillside_bakehouse, sealed |
-| 637 | `setpiece_hillside_bakehouse_kindling` | เตาอบ · hillside bakehouse — kindling | baking, hillside_bakehouse, kindling |
-| 638 | `setpiece_hillside_bakehouse_firing` | เตาอบ · hillside bakehouse — firing | baking, hillside_bakehouse, firing |
-| 639 | `setpiece_hillside_bakehouse_baking` | เตาอบ · hillside bakehouse — baking | baking, hillside_bakehouse, baking |
-| 640 | `setpiece_hillside_bakehouse_unloading` | เตาอบ · hillside bakehouse — unloading | baking, hillside_bakehouse, unloading |
-| 641 | `setpiece_monastery_oven_sealed` | เตาอบ · monastery oven — sealed | baking, monastery_oven, sealed |
-| 642 | `setpiece_monastery_oven_kindling` | เตาอบ · monastery oven — kindling | baking, monastery_oven, kindling |
-| 643 | `setpiece_monastery_oven_firing` | เตาอบ · monastery oven — firing | baking, monastery_oven, firing |
-| 644 | `setpiece_monastery_oven_baking` | เตาอบ · monastery oven — baking | baking, monastery_oven, baking |
-| 645 | `setpiece_monastery_oven_unloading` | เตาอบ · monastery oven — unloading | baking, monastery_oven, unloading |
-| 646 | `setpiece_market_bread_hearth_sealed` | เตาอบ · market bread hearth — sealed | baking, market_bread_hearth, sealed |
-| 647 | `setpiece_market_bread_hearth_kindling` | เตาอบ · market bread hearth — kindling | baking, market_bread_hearth, kindling |
-| 648 | `setpiece_market_bread_hearth_firing` | เตาอบ · market bread hearth — firing | baking, market_bread_hearth, firing |
-| 649 | `setpiece_market_bread_hearth_baking` | เตาอบ · market bread hearth — baking | baking, market_bread_hearth, baking |
-| 650 | `setpiece_market_bread_hearth_unloading` | เตาอบ · market bread hearth — unloading | baking, market_bread_hearth, unloading |
-| 651 | `setpiece_reed_flats_ebb` | ชายฝั่ง · reed flats — ebb | tidal, reed_flats, ebb |
-| 652 | `setpiece_reed_flats_shallows` | ชายฝั่ง · reed flats — shallows | tidal, reed_flats, shallows |
-| 653 | `setpiece_reed_flats_advancing` | ชายฝั่ง · reed flats — advancing | tidal, reed_flats, advancing |
-| 654 | `setpiece_reed_flats_rising` | ชายฝั่ง · reed flats — rising | tidal, reed_flats, rising |
-| 655 | `setpiece_reed_flats_highwater` | ชายฝั่ง · reed flats — highwater | tidal, reed_flats, highwater |
-| 656 | `setpiece_basalt_shore_ebb` | ชายฝั่ง · basalt shore — ebb | tidal, basalt_shore, ebb |
-| 657 | `setpiece_basalt_shore_shallows` | ชายฝั่ง · basalt shore — shallows | tidal, basalt_shore, shallows |
-| 658 | `setpiece_basalt_shore_advancing` | ชายฝั่ง · basalt shore — advancing | tidal, basalt_shore, advancing |
-| 659 | `setpiece_basalt_shore_rising` | ชายฝั่ง · basalt shore — rising | tidal, basalt_shore, rising |
-| 660 | `setpiece_basalt_shore_highwater` | ชายฝั่ง · basalt shore — highwater | tidal, basalt_shore, highwater |
-| 661 | `setpiece_estuary_marker_ebb` | ชายฝั่ง · estuary marker — ebb | tidal, estuary_marker, ebb |
-| 662 | `setpiece_estuary_marker_shallows` | ชายฝั่ง · estuary marker — shallows | tidal, estuary_marker, shallows |
-| 663 | `setpiece_estuary_marker_advancing` | ชายฝั่ง · estuary marker — advancing | tidal, estuary_marker, advancing |
-| 664 | `setpiece_estuary_marker_rising` | ชายฝั่ง · estuary marker — rising | tidal, estuary_marker, rising |
-| 665 | `setpiece_estuary_marker_highwater` | ชายฝั่ง · estuary marker — highwater | tidal, estuary_marker, highwater |
-| 666 | `setpiece_marsh_tidepool_ebb` | ชายฝั่ง · marsh tidepool — ebb | tidal, marsh_tidepool, ebb |
-| 667 | `setpiece_marsh_tidepool_shallows` | ชายฝั่ง · marsh tidepool — shallows | tidal, marsh_tidepool, shallows |
-| 668 | `setpiece_marsh_tidepool_advancing` | ชายฝั่ง · marsh tidepool — advancing | tidal, marsh_tidepool, advancing |
-| 669 | `setpiece_marsh_tidepool_rising` | ชายฝั่ง · marsh tidepool — rising | tidal, marsh_tidepool, rising |
-| 670 | `setpiece_marsh_tidepool_highwater` | ชายฝั่ง · marsh tidepool — highwater | tidal, marsh_tidepool, highwater |
-| 671 | `setpiece_cockle_bank_ebb` | ชายฝั่ง · cockle bank — ebb | tidal, cockle_bank, ebb |
-| 672 | `setpiece_cockle_bank_shallows` | ชายฝั่ง · cockle bank — shallows | tidal, cockle_bank, shallows |
-| 673 | `setpiece_cockle_bank_advancing` | ชายฝั่ง · cockle bank — advancing | tidal, cockle_bank, advancing |
-| 674 | `setpiece_cockle_bank_rising` | ชายฝั่ง · cockle bank — rising | tidal, cockle_bank, rising |
-| 675 | `setpiece_cockle_bank_highwater` | ชายฝั่ง · cockle bank — highwater | tidal, cockle_bank, highwater |
-| 676 | `setpiece_school_bleachers_folded` | อัฒจันทร์ · school bleachers — folded | performance, school_bleachers, folded |
-| 677 | `setpiece_school_bleachers_admitting` | อัฒจันทร์ · school bleachers — admitting | performance, school_bleachers, admitting |
-| 678 | `setpiece_school_bleachers_first_rows` | อัฒจันทร์ · school bleachers — first rows | performance, school_bleachers, first_rows |
-| 679 | `setpiece_school_bleachers_filling` | อัฒจันทร์ · school bleachers — filling | performance, school_bleachers, filling |
-| 680 | `setpiece_school_bleachers_ready` | อัฒจันทร์ · school bleachers — ready | performance, school_bleachers, ready |
-| 681 | `setpiece_recital_seating_folded` | อัฒจันทร์ · recital seating — folded | performance, recital_seating, folded |
-| 682 | `setpiece_recital_seating_admitting` | อัฒจันทร์ · recital seating — admitting | performance, recital_seating, admitting |
-| 683 | `setpiece_recital_seating_first_rows` | อัฒจันทร์ · recital seating — first rows | performance, recital_seating, first_rows |
-| 684 | `setpiece_recital_seating_filling` | อัฒจันทร์ · recital seating — filling | performance, recital_seating, filling |
-| 685 | `setpiece_recital_seating_ready` | อัฒจันทร์ · recital seating — ready | performance, recital_seating, ready |
-| 686 | `setpiece_garden_grandstand_folded` | อัฒจันทร์ · garden grandstand — folded | performance, garden_grandstand, folded |
-| 687 | `setpiece_garden_grandstand_admitting` | อัฒจันทร์ · garden grandstand — admitting | performance, garden_grandstand, admitting |
-| 688 | `setpiece_garden_grandstand_first_rows` | อัฒจันทร์ · garden grandstand — first rows | performance, garden_grandstand, first_rows |
-| 689 | `setpiece_garden_grandstand_filling` | อัฒจันทร์ · garden grandstand — filling | performance, garden_grandstand, filling |
-| 690 | `setpiece_garden_grandstand_ready` | อัฒจันทร์ · garden grandstand — ready | performance, garden_grandstand, ready |
-| 691 | `setpiece_festival_gallery_folded` | อัฒจันทร์ · festival gallery — folded | performance, festival_gallery, folded |
-| 692 | `setpiece_festival_gallery_admitting` | อัฒจันทร์ · festival gallery — admitting | performance, festival_gallery, admitting |
-| 693 | `setpiece_festival_gallery_first_rows` | อัฒจันทร์ · festival gallery — first rows | performance, festival_gallery, first_rows |
-| 694 | `setpiece_festival_gallery_filling` | อัฒจันทร์ · festival gallery — filling | performance, festival_gallery, filling |
-| 695 | `setpiece_festival_gallery_ready` | อัฒจันทร์ · festival gallery — ready | performance, festival_gallery, ready |
-| 696 | `setpiece_rehearsal_terraces_folded` | อัฒจันทร์ · rehearsal terraces — folded | performance, rehearsal_terraces, folded |
-| 697 | `setpiece_rehearsal_terraces_admitting` | อัฒจันทร์ · rehearsal terraces — admitting | performance, rehearsal_terraces, admitting |
-| 698 | `setpiece_rehearsal_terraces_first_rows` | อัฒจันทร์ · rehearsal terraces — first rows | performance, rehearsal_terraces, first_rows |
-| 699 | `setpiece_rehearsal_terraces_filling` | อัฒจันทร์ · rehearsal terraces — filling | performance, rehearsal_terraces, filling |
-| 700 | `setpiece_rehearsal_terraces_ready` | อัฒจันทร์ · rehearsal terraces — ready | performance, rehearsal_terraces, ready |
-| 701 | `setpiece_indigo_dye_yard_first_hung` | ราวตาก · indigo dye yard — first hung | craft, indigo_dye_yard, first_hung |
-| 702 | `setpiece_indigo_dye_yard_second_hung` | ราวตาก · indigo dye yard — second hung | craft, indigo_dye_yard, second_hung |
-| 703 | `setpiece_indigo_dye_yard_half_loaded` | ราวตาก · indigo dye yard — half loaded | craft, indigo_dye_yard, half_loaded |
-| 704 | `setpiece_indigo_dye_yard_filling` | ราวตาก · indigo dye yard — filling | craft, indigo_dye_yard, filling |
-| 705 | `setpiece_indigo_dye_yard_fully_loaded` | ราวตาก · indigo dye yard — fully loaded | craft, indigo_dye_yard, fully_loaded |
-| 706 | `setpiece_herb_drying_line_first_hung` | ราวตาก · herb drying line — first hung | craft, herb_drying_line, first_hung |
-| 707 | `setpiece_herb_drying_line_second_hung` | ราวตาก · herb drying line — second hung | craft, herb_drying_line, second_hung |
-| 708 | `setpiece_herb_drying_line_half_loaded` | ราวตาก · herb drying line — half loaded | craft, herb_drying_line, half_loaded |
-| 709 | `setpiece_herb_drying_line_filling` | ราวตาก · herb drying line — filling | craft, herb_drying_line, filling |
-| 710 | `setpiece_herb_drying_line_fully_loaded` | ราวตาก · herb drying line — fully loaded | craft, herb_drying_line, fully_loaded |
-| 711 | `setpiece_sailcloth_yard_first_hung` | ราวตาก · sailcloth yard — first hung | craft, sailcloth_yard, first_hung |
-| 712 | `setpiece_sailcloth_yard_second_hung` | ราวตาก · sailcloth yard — second hung | craft, sailcloth_yard, second_hung |
-| 713 | `setpiece_sailcloth_yard_half_loaded` | ราวตาก · sailcloth yard — half loaded | craft, sailcloth_yard, half_loaded |
-| 714 | `setpiece_sailcloth_yard_filling` | ราวตาก · sailcloth yard — filling | craft, sailcloth_yard, filling |
-| 715 | `setpiece_sailcloth_yard_fully_loaded` | ราวตาก · sailcloth yard — fully loaded | craft, sailcloth_yard, fully_loaded |
-| 716 | `setpiece_flax_drying_yard_first_hung` | ราวตาก · flax drying yard — first hung | craft, flax_drying_yard, first_hung |
-| 717 | `setpiece_flax_drying_yard_second_hung` | ราวตาก · flax drying yard — second hung | craft, flax_drying_yard, second_hung |
-| 718 | `setpiece_flax_drying_yard_half_loaded` | ราวตาก · flax drying yard — half loaded | craft, flax_drying_yard, half_loaded |
-| 719 | `setpiece_flax_drying_yard_filling` | ราวตาก · flax drying yard — filling | craft, flax_drying_yard, filling |
-| 720 | `setpiece_flax_drying_yard_fully_loaded` | ราวตาก · flax drying yard — fully loaded | craft, flax_drying_yard, fully_loaded |
-| 721 | `setpiece_paper_drying_line_first_hung` | ราวตาก · paper drying line — first hung | craft, paper_drying_line, first_hung |
-| 722 | `setpiece_paper_drying_line_second_hung` | ราวตาก · paper drying line — second hung | craft, paper_drying_line, second_hung |
-| 723 | `setpiece_paper_drying_line_half_loaded` | ราวตาก · paper drying line — half loaded | craft, paper_drying_line, half_loaded |
-| 724 | `setpiece_paper_drying_line_filling` | ราวตาก · paper drying line — filling | craft, paper_drying_line, filling |
-| 725 | `setpiece_paper_drying_line_fully_loaded` | ราวตาก · paper drying line — fully loaded | craft, paper_drying_line, fully_loaded |
-| 726 | `setpiece_orchid_glasshouse_closed` | เรือนกระจก · orchid glasshouse — closed | horticulture, orchid_glasshouse, closed |
-| 727 | `setpiece_orchid_glasshouse_vent_cracked` | เรือนกระจก · orchid glasshouse — vent cracked | horticulture, orchid_glasshouse, vent_cracked |
-| 728 | `setpiece_orchid_glasshouse_venting` | เรือนกระจก · orchid glasshouse — venting | horticulture, orchid_glasshouse, venting |
-| 729 | `setpiece_orchid_glasshouse_aired` | เรือนกระจก · orchid glasshouse — aired | horticulture, orchid_glasshouse, aired |
-| 730 | `setpiece_orchid_glasshouse_fully_open` | เรือนกระจก · orchid glasshouse — fully open | horticulture, orchid_glasshouse, fully_open |
-| 731 | `setpiece_fern_house_closed` | เรือนกระจก · fern house — closed | horticulture, fern_house, closed |
-| 732 | `setpiece_fern_house_vent_cracked` | เรือนกระจก · fern house — vent cracked | horticulture, fern_house, vent_cracked |
-| 733 | `setpiece_fern_house_venting` | เรือนกระจก · fern house — venting | horticulture, fern_house, venting |
-| 734 | `setpiece_fern_house_aired` | เรือนกระจก · fern house — aired | horticulture, fern_house, aired |
-| 735 | `setpiece_fern_house_fully_open` | เรือนกระจก · fern house — fully open | horticulture, fern_house, fully_open |
-| 736 | `setpiece_alpine_coldframe_closed` | เรือนกระจก · alpine coldframe — closed | horticulture, alpine_coldframe, closed |
-| 737 | `setpiece_alpine_coldframe_vent_cracked` | เรือนกระจก · alpine coldframe — vent cracked | horticulture, alpine_coldframe, vent_cracked |
-| 738 | `setpiece_alpine_coldframe_venting` | เรือนกระจก · alpine coldframe — venting | horticulture, alpine_coldframe, venting |
-| 739 | `setpiece_alpine_coldframe_aired` | เรือนกระจก · alpine coldframe — aired | horticulture, alpine_coldframe, aired |
-| 740 | `setpiece_alpine_coldframe_fully_open` | เรือนกระจก · alpine coldframe — fully open | horticulture, alpine_coldframe, fully_open |
-| 741 | `setpiece_citrus_house_closed` | เรือนกระจก · citrus house — closed | horticulture, citrus_house, closed |
-| 742 | `setpiece_citrus_house_vent_cracked` | เรือนกระจก · citrus house — vent cracked | horticulture, citrus_house, vent_cracked |
-| 743 | `setpiece_citrus_house_venting` | เรือนกระจก · citrus house — venting | horticulture, citrus_house, venting |
-| 744 | `setpiece_citrus_house_aired` | เรือนกระจก · citrus house — aired | horticulture, citrus_house, aired |
-| 745 | `setpiece_citrus_house_fully_open` | เรือนกระจก · citrus house — fully open | horticulture, citrus_house, fully_open |
-| 746 | `setpiece_seedling_house_closed` | เรือนกระจก · seedling house — closed | horticulture, seedling_house, closed |
-| 747 | `setpiece_seedling_house_vent_cracked` | เรือนกระจก · seedling house — vent cracked | horticulture, seedling_house, vent_cracked |
-| 748 | `setpiece_seedling_house_venting` | เรือนกระจก · seedling house — venting | horticulture, seedling_house, venting |
-| 749 | `setpiece_seedling_house_aired` | เรือนกระจก · seedling house — aired | horticulture, seedling_house, aired |
-| 750 | `setpiece_seedling_house_fully_open` | เรือนกระจก · seedling house — fully open | horticulture, seedling_house, fully_open |
-| 751 | `setpiece_alpine_gondola_lower_stop` | กระเช้า · alpine gondola — lower stop | transport, alpine_gondola, lower_stop |
-| 752 | `setpiece_alpine_gondola_departing` | กระเช้า · alpine gondola — departing | transport, alpine_gondola, departing |
-| 753 | `setpiece_alpine_gondola_midspan` | กระเช้า · alpine gondola — midspan | transport, alpine_gondola, midspan |
-| 754 | `setpiece_alpine_gondola_approaching` | กระเช้า · alpine gondola — approaching | transport, alpine_gondola, approaching |
-| 755 | `setpiece_alpine_gondola_upper_stop` | กระเช้า · alpine gondola — upper stop | transport, alpine_gondola, upper_stop |
-| 756 | `setpiece_orchard_cableway_lower_stop` | กระเช้า · orchard cableway — lower stop | transport, orchard_cableway, lower_stop |
-| 757 | `setpiece_orchard_cableway_departing` | กระเช้า · orchard cableway — departing | transport, orchard_cableway, departing |
-| 758 | `setpiece_orchard_cableway_midspan` | กระเช้า · orchard cableway — midspan | transport, orchard_cableway, midspan |
-| 759 | `setpiece_orchard_cableway_approaching` | กระเช้า · orchard cableway — approaching | transport, orchard_cableway, approaching |
-| 760 | `setpiece_orchard_cableway_upper_stop` | กระเช้า · orchard cableway — upper stop | transport, orchard_cableway, upper_stop |
-| 761 | `setpiece_cliff_funicular_lower_stop` | กระเช้า · cliff funicular — lower stop | transport, cliff_funicular, lower_stop |
-| 762 | `setpiece_cliff_funicular_departing` | กระเช้า · cliff funicular — departing | transport, cliff_funicular, departing |
-| 763 | `setpiece_cliff_funicular_midspan` | กระเช้า · cliff funicular — midspan | transport, cliff_funicular, midspan |
-| 764 | `setpiece_cliff_funicular_approaching` | กระเช้า · cliff funicular — approaching | transport, cliff_funicular, approaching |
-| 765 | `setpiece_cliff_funicular_upper_stop` | กระเช้า · cliff funicular — upper stop | transport, cliff_funicular, upper_stop |
-| 766 | `setpiece_ravine_skycar_lower_stop` | กระเช้า · ravine skycar — lower stop | transport, ravine_skycar, lower_stop |
-| 767 | `setpiece_ravine_skycar_departing` | กระเช้า · ravine skycar — departing | transport, ravine_skycar, departing |
-| 768 | `setpiece_ravine_skycar_midspan` | กระเช้า · ravine skycar — midspan | transport, ravine_skycar, midspan |
-| 769 | `setpiece_ravine_skycar_approaching` | กระเช้า · ravine skycar — approaching | transport, ravine_skycar, approaching |
-| 770 | `setpiece_ravine_skycar_upper_stop` | กระเช้า · ravine skycar — upper stop | transport, ravine_skycar, upper_stop |
-| 771 | `setpiece_glacier_lift_lower_stop` | กระเช้า · glacier lift — lower stop | transport, glacier_lift, lower_stop |
-| 772 | `setpiece_glacier_lift_departing` | กระเช้า · glacier lift — departing | transport, glacier_lift, departing |
-| 773 | `setpiece_glacier_lift_midspan` | กระเช้า · glacier lift — midspan | transport, glacier_lift, midspan |
-| 774 | `setpiece_glacier_lift_approaching` | กระเช้า · glacier lift — approaching | transport, glacier_lift, approaching |
-| 775 | `setpiece_glacier_lift_upper_stop` | กระเช้า · glacier lift — upper stop | transport, glacier_lift, upper_stop |
-| 776 | `setpiece_hill_observatory_sealed` | หอดูดาว · hill observatory — sealed | astronomy, hill_observatory, sealed |
-| 777 | `setpiece_hill_observatory_unlatching` | หอดูดาว · hill observatory — unlatching | astronomy, hill_observatory, unlatching |
-| 778 | `setpiece_hill_observatory_slit_open` | หอดูดาว · hill observatory — slit open | astronomy, hill_observatory, slit_open |
-| 779 | `setpiece_hill_observatory_sighting` | หอดูดาว · hill observatory — sighting | astronomy, hill_observatory, sighting |
-| 780 | `setpiece_hill_observatory_surveying` | หอดูดาว · hill observatory — surveying | astronomy, hill_observatory, surveying |
-| 781 | `setpiece_lunar_dome_sealed` | หอดูดาว · lunar dome — sealed | astronomy, lunar_dome, sealed |
-| 782 | `setpiece_lunar_dome_unlatching` | หอดูดาว · lunar dome — unlatching | astronomy, lunar_dome, unlatching |
-| 783 | `setpiece_lunar_dome_slit_open` | หอดูดาว · lunar dome — slit open | astronomy, lunar_dome, slit_open |
-| 784 | `setpiece_lunar_dome_sighting` | หอดูดาว · lunar dome — sighting | astronomy, lunar_dome, sighting |
-| 785 | `setpiece_lunar_dome_surveying` | หอดูดาว · lunar dome — surveying | astronomy, lunar_dome, surveying |
-| 786 | `setpiece_solar_dome_sealed` | หอดูดาว · solar dome — sealed | astronomy, solar_dome, sealed |
-| 787 | `setpiece_solar_dome_unlatching` | หอดูดาว · solar dome — unlatching | astronomy, solar_dome, unlatching |
-| 788 | `setpiece_solar_dome_slit_open` | หอดูดาว · solar dome — slit open | astronomy, solar_dome, slit_open |
-| 789 | `setpiece_solar_dome_sighting` | หอดูดาว · solar dome — sighting | astronomy, solar_dome, sighting |
-| 790 | `setpiece_solar_dome_surveying` | หอดูดาว · solar dome — surveying | astronomy, solar_dome, surveying |
-| 791 | `setpiece_comet_station_sealed` | หอดูดาว · comet station — sealed | astronomy, comet_station, sealed |
-| 792 | `setpiece_comet_station_unlatching` | หอดูดาว · comet station — unlatching | astronomy, comet_station, unlatching |
-| 793 | `setpiece_comet_station_slit_open` | หอดูดาว · comet station — slit open | astronomy, comet_station, slit_open |
-| 794 | `setpiece_comet_station_sighting` | หอดูดาว · comet station — sighting | astronomy, comet_station, sighting |
-| 795 | `setpiece_comet_station_surveying` | หอดูดาว · comet station — surveying | astronomy, comet_station, surveying |
-| 796 | `setpiece_polar_observatory_sealed` | หอดูดาว · polar observatory — sealed | astronomy, polar_observatory, sealed |
-| 797 | `setpiece_polar_observatory_unlatching` | หอดูดาว · polar observatory — unlatching | astronomy, polar_observatory, unlatching |
-| 798 | `setpiece_polar_observatory_slit_open` | หอดูดาว · polar observatory — slit open | astronomy, polar_observatory, slit_open |
-| 799 | `setpiece_polar_observatory_sighting` | หอดูดาว · polar observatory — sighting | astronomy, polar_observatory, sighting |
-| 800 | `setpiece_polar_observatory_surveying` | หอดูดาว · polar observatory — surveying | astronomy, polar_observatory, surveying |
-| 801 | `setpiece_marionette_booth_curtained` | โรงหุ่น · marionette booth — curtained | puppetry, marionette_booth, curtained |
-| 802 | `setpiece_marionette_booth_opening` | โรงหุ่น · marionette booth — opening | puppetry, marionette_booth, opening |
-| 803 | `setpiece_marionette_booth_entrance` | โรงหุ่น · marionette booth — entrance | puppetry, marionette_booth, entrance |
-| 804 | `setpiece_marionette_booth_duet` | โรงหุ่น · marionette booth — duet | puppetry, marionette_booth, duet |
-| 805 | `setpiece_marionette_booth_ensemble` | โรงหุ่น · marionette booth — ensemble | puppetry, marionette_booth, ensemble |
-| 806 | `setpiece_shadow_play_stage_curtained` | โรงหุ่น · shadow play stage — curtained | puppetry, shadow_play_stage, curtained |
-| 807 | `setpiece_shadow_play_stage_opening` | โรงหุ่น · shadow play stage — opening | puppetry, shadow_play_stage, opening |
-| 808 | `setpiece_shadow_play_stage_entrance` | โรงหุ่น · shadow play stage — entrance | puppetry, shadow_play_stage, entrance |
-| 809 | `setpiece_shadow_play_stage_duet` | โรงหุ่น · shadow play stage — duet | puppetry, shadow_play_stage, duet |
-| 810 | `setpiece_shadow_play_stage_ensemble` | โรงหุ่น · shadow play stage — ensemble | puppetry, shadow_play_stage, ensemble |
-| 811 | `setpiece_fairy_puppet_tent_curtained` | โรงหุ่น · fairy puppet tent — curtained | puppetry, fairy_puppet_tent, curtained |
-| 812 | `setpiece_fairy_puppet_tent_opening` | โรงหุ่น · fairy puppet tent — opening | puppetry, fairy_puppet_tent, opening |
-| 813 | `setpiece_fairy_puppet_tent_entrance` | โรงหุ่น · fairy puppet tent — entrance | puppetry, fairy_puppet_tent, entrance |
-| 814 | `setpiece_fairy_puppet_tent_duet` | โรงหุ่น · fairy puppet tent — duet | puppetry, fairy_puppet_tent, duet |
-| 815 | `setpiece_fairy_puppet_tent_ensemble` | โรงหุ่น · fairy puppet tent — ensemble | puppetry, fairy_puppet_tent, ensemble |
-| 816 | `setpiece_street_puppet_stage_curtained` | โรงหุ่น · street puppet stage — curtained | puppetry, street_puppet_stage, curtained |
-| 817 | `setpiece_street_puppet_stage_opening` | โรงหุ่น · street puppet stage — opening | puppetry, street_puppet_stage, opening |
-| 818 | `setpiece_street_puppet_stage_entrance` | โรงหุ่น · street puppet stage — entrance | puppetry, street_puppet_stage, entrance |
-| 819 | `setpiece_street_puppet_stage_duet` | โรงหุ่น · street puppet stage — duet | puppetry, street_puppet_stage, duet |
-| 820 | `setpiece_street_puppet_stage_ensemble` | โรงหุ่น · street puppet stage — ensemble | puppetry, street_puppet_stage, ensemble |
-| 821 | `setpiece_court_mini_theatre_curtained` | โรงหุ่น · court mini theatre — curtained | puppetry, court_mini_theatre, curtained |
-| 822 | `setpiece_court_mini_theatre_opening` | โรงหุ่น · court mini theatre — opening | puppetry, court_mini_theatre, opening |
-| 823 | `setpiece_court_mini_theatre_entrance` | โรงหุ่น · court mini theatre — entrance | puppetry, court_mini_theatre, entrance |
-| 824 | `setpiece_court_mini_theatre_duet` | โรงหุ่น · court mini theatre — duet | puppetry, court_mini_theatre, duet |
-| 825 | `setpiece_court_mini_theatre_ensemble` | โรงหุ่น · court mini theatre — ensemble | puppetry, court_mini_theatre, ensemble |
-| 826 | `setpiece_bookbinders_press_raised` | แท่นอัด · bookbinders press — raised | printing, bookbinders_press, raised |
-| 827 | `setpiece_bookbinders_press_lowering` | แท่นอัด · bookbinders press — lowering | printing, bookbinders_press, lowering |
-| 828 | `setpiece_bookbinders_press_contacting` | แท่นอัด · bookbinders press — contacting | printing, bookbinders_press, contacting |
-| 829 | `setpiece_bookbinders_press_pressed` | แท่นอัด · bookbinders press — pressed | printing, bookbinders_press, pressed |
-| 830 | `setpiece_bookbinders_press_released` | แท่นอัด · bookbinders press — released | printing, bookbinders_press, released |
-| 831 | `setpiece_woodcut_press_raised` | แท่นอัด · woodcut press — raised | printing, woodcut_press, raised |
-| 832 | `setpiece_woodcut_press_lowering` | แท่นอัด · woodcut press — lowering | printing, woodcut_press, lowering |
-| 833 | `setpiece_woodcut_press_contacting` | แท่นอัด · woodcut press — contacting | printing, woodcut_press, contacting |
-| 834 | `setpiece_woodcut_press_pressed` | แท่นอัด · woodcut press — pressed | printing, woodcut_press, pressed |
-| 835 | `setpiece_woodcut_press_released` | แท่นอัด · woodcut press — released | printing, woodcut_press, released |
-| 836 | `setpiece_herbarium_press_raised` | แท่นอัด · herbarium press — raised | printing, herbarium_press, raised |
-| 837 | `setpiece_herbarium_press_lowering` | แท่นอัด · herbarium press — lowering | printing, herbarium_press, lowering |
-| 838 | `setpiece_herbarium_press_contacting` | แท่นอัด · herbarium press — contacting | printing, herbarium_press, contacting |
-| 839 | `setpiece_herbarium_press_pressed` | แท่นอัด · herbarium press — pressed | printing, herbarium_press, pressed |
-| 840 | `setpiece_herbarium_press_released` | แท่นอัด · herbarium press — released | printing, herbarium_press, released |
-| 841 | `setpiece_etching_press_raised` | แท่นอัด · etching press — raised | printing, etching_press, raised |
-| 842 | `setpiece_etching_press_lowering` | แท่นอัด · etching press — lowering | printing, etching_press, lowering |
-| 843 | `setpiece_etching_press_contacting` | แท่นอัด · etching press — contacting | printing, etching_press, contacting |
-| 844 | `setpiece_etching_press_pressed` | แท่นอัด · etching press — pressed | printing, etching_press, pressed |
-| 845 | `setpiece_etching_press_released` | แท่นอัด · etching press — released | printing, etching_press, released |
-| 846 | `setpiece_paper_sizing_press_raised` | แท่นอัด · paper sizing press — raised | printing, paper_sizing_press, raised |
-| 847 | `setpiece_paper_sizing_press_lowering` | แท่นอัด · paper sizing press — lowering | printing, paper_sizing_press, lowering |
-| 848 | `setpiece_paper_sizing_press_contacting` | แท่นอัด · paper sizing press — contacting | printing, paper_sizing_press, contacting |
-| 849 | `setpiece_paper_sizing_press_pressed` | แท่นอัด · paper sizing press — pressed | printing, paper_sizing_press, pressed |
-| 850 | `setpiece_paper_sizing_press_released` | แท่นอัด · paper sizing press — released | printing, paper_sizing_press, released |
-| 851 | `setpiece_garden_roundabout_boarding` | ม้าหมุน · garden roundabout — boarding | fairground, garden_roundabout, boarding |
-| 852 | `setpiece_garden_roundabout_departing` | ม้าหมุน · garden roundabout — departing | fairground, garden_roundabout, departing |
-| 853 | `setpiece_garden_roundabout_circling` | ม้าหมุน · garden roundabout — circling | fairground, garden_roundabout, circling |
-| 854 | `setpiece_garden_roundabout_coasting` | ม้าหมุน · garden roundabout — coasting | fairground, garden_roundabout, coasting |
-| 855 | `setpiece_garden_roundabout_arrived` | ม้าหมุน · garden roundabout — arrived | fairground, garden_roundabout, arrived |
-| 856 | `setpiece_fairground_carousel_boarding` | ม้าหมุน · fairground carousel — boarding | fairground, fairground_carousel, boarding |
-| 857 | `setpiece_fairground_carousel_departing` | ม้าหมุน · fairground carousel — departing | fairground, fairground_carousel, departing |
-| 858 | `setpiece_fairground_carousel_circling` | ม้าหมุน · fairground carousel — circling | fairground, fairground_carousel, circling |
-| 859 | `setpiece_fairground_carousel_coasting` | ม้าหมุน · fairground carousel — coasting | fairground, fairground_carousel, coasting |
-| 860 | `setpiece_fairground_carousel_arrived` | ม้าหมุน · fairground carousel — arrived | fairground, fairground_carousel, arrived |
-| 861 | `setpiece_seaside_gallopers_boarding` | ม้าหมุน · seaside gallopers — boarding | fairground, seaside_gallopers, boarding |
-| 862 | `setpiece_seaside_gallopers_departing` | ม้าหมุน · seaside gallopers — departing | fairground, seaside_gallopers, departing |
-| 863 | `setpiece_seaside_gallopers_circling` | ม้าหมุน · seaside gallopers — circling | fairground, seaside_gallopers, circling |
-| 864 | `setpiece_seaside_gallopers_coasting` | ม้าหมุน · seaside gallopers — coasting | fairground, seaside_gallopers, coasting |
-| 865 | `setpiece_seaside_gallopers_arrived` | ม้าหมุน · seaside gallopers — arrived | fairground, seaside_gallopers, arrived |
-| 866 | `setpiece_toyland_carousel_boarding` | ม้าหมุน · toyland carousel — boarding | fairground, toyland_carousel, boarding |
-| 867 | `setpiece_toyland_carousel_departing` | ม้าหมุน · toyland carousel — departing | fairground, toyland_carousel, departing |
-| 868 | `setpiece_toyland_carousel_circling` | ม้าหมุน · toyland carousel — circling | fairground, toyland_carousel, circling |
-| 869 | `setpiece_toyland_carousel_coasting` | ม้าหมุน · toyland carousel — coasting | fairground, toyland_carousel, coasting |
-| 870 | `setpiece_toyland_carousel_arrived` | ม้าหมุน · toyland carousel — arrived | fairground, toyland_carousel, arrived |
-| 871 | `setpiece_lantern_roundabout_boarding` | ม้าหมุน · lantern roundabout — boarding | fairground, lantern_roundabout, boarding |
-| 872 | `setpiece_lantern_roundabout_departing` | ม้าหมุน · lantern roundabout — departing | fairground, lantern_roundabout, departing |
-| 873 | `setpiece_lantern_roundabout_circling` | ม้าหมุน · lantern roundabout — circling | fairground, lantern_roundabout, circling |
-| 874 | `setpiece_lantern_roundabout_coasting` | ม้าหมุน · lantern roundabout — coasting | fairground, lantern_roundabout, coasting |
-| 875 | `setpiece_lantern_roundabout_arrived` | ม้าหมุน · lantern roundabout — arrived | fairground, lantern_roundabout, arrived |
-| 876 | `setpiece_overshot_millwheel_idle` | ระหัดน้ำ · overshot millwheel — idle | hydraulics, overshot_millwheel, idle |
-| 877 | `setpiece_overshot_millwheel_trickling` | ระหัดน้ำ · overshot millwheel — trickling | hydraulics, overshot_millwheel, trickling |
-| 878 | `setpiece_overshot_millwheel_turning` | ระหัดน้ำ · overshot millwheel — turning | hydraulics, overshot_millwheel, turning |
-| 879 | `setpiece_overshot_millwheel_full_flow` | ระหัดน้ำ · overshot millwheel — full flow | hydraulics, overshot_millwheel, full_flow |
-| 880 | `setpiece_overshot_millwheel_spillway` | ระหัดน้ำ · overshot millwheel — spillway | hydraulics, overshot_millwheel, spillway |
-| 881 | `setpiece_paddy_waterwheel_idle` | ระหัดน้ำ · paddy waterwheel — idle | hydraulics, paddy_waterwheel, idle |
-| 882 | `setpiece_paddy_waterwheel_trickling` | ระหัดน้ำ · paddy waterwheel — trickling | hydraulics, paddy_waterwheel, trickling |
-| 883 | `setpiece_paddy_waterwheel_turning` | ระหัดน้ำ · paddy waterwheel — turning | hydraulics, paddy_waterwheel, turning |
-| 884 | `setpiece_paddy_waterwheel_full_flow` | ระหัดน้ำ · paddy waterwheel — full flow | hydraulics, paddy_waterwheel, full_flow |
-| 885 | `setpiece_paddy_waterwheel_spillway` | ระหัดน้ำ · paddy waterwheel — spillway | hydraulics, paddy_waterwheel, spillway |
-| 886 | `setpiece_pottery_watermill_idle` | ระหัดน้ำ · pottery watermill — idle | hydraulics, pottery_watermill, idle |
-| 887 | `setpiece_pottery_watermill_trickling` | ระหัดน้ำ · pottery watermill — trickling | hydraulics, pottery_watermill, trickling |
-| 888 | `setpiece_pottery_watermill_turning` | ระหัดน้ำ · pottery watermill — turning | hydraulics, pottery_watermill, turning |
-| 889 | `setpiece_pottery_watermill_full_flow` | ระหัดน้ำ · pottery watermill — full flow | hydraulics, pottery_watermill, full_flow |
-| 890 | `setpiece_pottery_watermill_spillway` | ระหัดน้ำ · pottery watermill — spillway | hydraulics, pottery_watermill, spillway |
-| 891 | `setpiece_alpine_paddlewheel_idle` | ระหัดน้ำ · alpine paddlewheel — idle | hydraulics, alpine_paddlewheel, idle |
-| 892 | `setpiece_alpine_paddlewheel_trickling` | ระหัดน้ำ · alpine paddlewheel — trickling | hydraulics, alpine_paddlewheel, trickling |
-| 893 | `setpiece_alpine_paddlewheel_turning` | ระหัดน้ำ · alpine paddlewheel — turning | hydraulics, alpine_paddlewheel, turning |
-| 894 | `setpiece_alpine_paddlewheel_full_flow` | ระหัดน้ำ · alpine paddlewheel — full flow | hydraulics, alpine_paddlewheel, full_flow |
-| 895 | `setpiece_alpine_paddlewheel_spillway` | ระหัดน้ำ · alpine paddlewheel — spillway | hydraulics, alpine_paddlewheel, spillway |
-| 896 | `setpiece_canal_scoopwheel_idle` | ระหัดน้ำ · canal scoopwheel — idle | hydraulics, canal_scoopwheel, idle |
-| 897 | `setpiece_canal_scoopwheel_trickling` | ระหัดน้ำ · canal scoopwheel — trickling | hydraulics, canal_scoopwheel, trickling |
-| 898 | `setpiece_canal_scoopwheel_turning` | ระหัดน้ำ · canal scoopwheel — turning | hydraulics, canal_scoopwheel, turning |
-| 899 | `setpiece_canal_scoopwheel_full_flow` | ระหัดน้ำ · canal scoopwheel — full flow | hydraulics, canal_scoopwheel, full_flow |
-| 900 | `setpiece_canal_scoopwheel_spillway` | ระหัดน้ำ · canal scoopwheel — spillway | hydraulics, canal_scoopwheel, spillway |
-| 901 | `setpiece_moonstone_arch_dormant` | ซุ้มประตูเวท · moonstone arch — dormant | fantasy, moonstone_arch, dormant |
-| 902 | `setpiece_moonstone_arch_awakened` | ซุ้มประตูเวท · moonstone arch — awakened | fantasy, moonstone_arch, awakened |
-| 903 | `setpiece_moonstone_arch_attuning` | ซุ้มประตูเวท · moonstone arch — attuning | fantasy, moonstone_arch, attuning |
-| 904 | `setpiece_moonstone_arch_crossing` | ซุ้มประตูเวท · moonstone arch — crossing | fantasy, moonstone_arch, crossing |
-| 905 | `setpiece_moonstone_arch_resonance` | ซุ้มประตูเวท · moonstone arch — resonance | fantasy, moonstone_arch, resonance |
-| 906 | `setpiece_dreaming_threshold_dormant` | ซุ้มประตูเวท · dreaming threshold — dormant | fantasy, dreaming_threshold, dormant |
-| 907 | `setpiece_dreaming_threshold_awakened` | ซุ้มประตูเวท · dreaming threshold — awakened | fantasy, dreaming_threshold, awakened |
-| 908 | `setpiece_dreaming_threshold_attuning` | ซุ้มประตูเวท · dreaming threshold — attuning | fantasy, dreaming_threshold, attuning |
-| 909 | `setpiece_dreaming_threshold_crossing` | ซุ้มประตูเวท · dreaming threshold — crossing | fantasy, dreaming_threshold, crossing |
-| 910 | `setpiece_dreaming_threshold_resonance` | ซุ้มประตูเวท · dreaming threshold — resonance | fantasy, dreaming_threshold, resonance |
-| 911 | `setpiece_frostgate_dormant` | ซุ้มประตูเวท · frostgate — dormant | fantasy, frostgate, dormant |
-| 912 | `setpiece_frostgate_awakened` | ซุ้มประตูเวท · frostgate — awakened | fantasy, frostgate, awakened |
-| 913 | `setpiece_frostgate_attuning` | ซุ้มประตูเวท · frostgate — attuning | fantasy, frostgate, attuning |
-| 914 | `setpiece_frostgate_crossing` | ซุ้มประตูเวท · frostgate — crossing | fantasy, frostgate, crossing |
-| 915 | `setpiece_frostgate_resonance` | ซุ้มประตูเวท · frostgate — resonance | fantasy, frostgate, resonance |
-| 916 | `setpiece_sunken_star_arch_dormant` | ซุ้มประตูเวท · sunken star arch — dormant | fantasy, sunken_star_arch, dormant |
-| 917 | `setpiece_sunken_star_arch_awakened` | ซุ้มประตูเวท · sunken star arch — awakened | fantasy, sunken_star_arch, awakened |
-| 918 | `setpiece_sunken_star_arch_attuning` | ซุ้มประตูเวท · sunken star arch — attuning | fantasy, sunken_star_arch, attuning |
-| 919 | `setpiece_sunken_star_arch_crossing` | ซุ้มประตูเวท · sunken star arch — crossing | fantasy, sunken_star_arch, crossing |
-| 920 | `setpiece_sunken_star_arch_resonance` | ซุ้มประตูเวท · sunken star arch — resonance | fantasy, sunken_star_arch, resonance |
-| 921 | `setpiece_ember_portal_dormant` | ซุ้มประตูเวท · ember portal — dormant | fantasy, ember_portal, dormant |
-| 922 | `setpiece_ember_portal_awakened` | ซุ้มประตูเวท · ember portal — awakened | fantasy, ember_portal, awakened |
-| 923 | `setpiece_ember_portal_attuning` | ซุ้มประตูเวท · ember portal — attuning | fantasy, ember_portal, attuning |
-| 924 | `setpiece_ember_portal_crossing` | ซุ้มประตูเวท · ember portal — crossing | fantasy, ember_portal, crossing |
-| 925 | `setpiece_ember_portal_resonance` | ซุ้มประตูเวท · ember portal — resonance | fantasy, ember_portal, resonance |
-| 926 | `setpiece_courtyard_fountain_still` | น้ำพุ · courtyard fountain — still | waterworks, courtyard_fountain, still |
-| 927 | `setpiece_courtyard_fountain_primed` | น้ำพุ · courtyard fountain — primed | waterworks, courtyard_fountain, primed |
-| 928 | `setpiece_courtyard_fountain_bubbling` | น้ำพุ · courtyard fountain — bubbling | waterworks, courtyard_fountain, bubbling |
-| 929 | `setpiece_courtyard_fountain_flowing` | น้ำพุ · courtyard fountain — flowing | waterworks, courtyard_fountain, flowing |
-| 930 | `setpiece_courtyard_fountain_cascading` | น้ำพุ · courtyard fountain — cascading | waterworks, courtyard_fountain, cascading |
-| 931 | `setpiece_spa_cascade_still` | น้ำพุ · spa cascade — still | waterworks, spa_cascade, still |
-| 932 | `setpiece_spa_cascade_primed` | น้ำพุ · spa cascade — primed | waterworks, spa_cascade, primed |
-| 933 | `setpiece_spa_cascade_bubbling` | น้ำพุ · spa cascade — bubbling | waterworks, spa_cascade, bubbling |
-| 934 | `setpiece_spa_cascade_flowing` | น้ำพุ · spa cascade — flowing | waterworks, spa_cascade, flowing |
-| 935 | `setpiece_spa_cascade_cascading` | น้ำพุ · spa cascade — cascading | waterworks, spa_cascade, cascading |
-| 936 | `setpiece_cloister_fountain_still` | น้ำพุ · cloister fountain — still | waterworks, cloister_fountain, still |
-| 937 | `setpiece_cloister_fountain_primed` | น้ำพุ · cloister fountain — primed | waterworks, cloister_fountain, primed |
-| 938 | `setpiece_cloister_fountain_bubbling` | น้ำพุ · cloister fountain — bubbling | waterworks, cloister_fountain, bubbling |
-| 939 | `setpiece_cloister_fountain_flowing` | น้ำพุ · cloister fountain — flowing | waterworks, cloister_fountain, flowing |
-| 940 | `setpiece_cloister_fountain_cascading` | น้ำพุ · cloister fountain — cascading | waterworks, cloister_fountain, cascading |
-| 941 | `setpiece_springhouse_basin_still` | น้ำพุ · springhouse basin — still | waterworks, springhouse_basin, still |
-| 942 | `setpiece_springhouse_basin_primed` | น้ำพุ · springhouse basin — primed | waterworks, springhouse_basin, primed |
-| 943 | `setpiece_springhouse_basin_bubbling` | น้ำพุ · springhouse basin — bubbling | waterworks, springhouse_basin, bubbling |
-| 944 | `setpiece_springhouse_basin_flowing` | น้ำพุ · springhouse basin — flowing | waterworks, springhouse_basin, flowing |
-| 945 | `setpiece_springhouse_basin_cascading` | น้ำพุ · springhouse basin — cascading | waterworks, springhouse_basin, cascading |
-| 946 | `setpiece_moonwell_cascade_still` | น้ำพุ · moonwell cascade — still | waterworks, moonwell_cascade, still |
-| 947 | `setpiece_moonwell_cascade_primed` | น้ำพุ · moonwell cascade — primed | waterworks, moonwell_cascade, primed |
-| 948 | `setpiece_moonwell_cascade_bubbling` | น้ำพุ · moonwell cascade — bubbling | waterworks, moonwell_cascade, bubbling |
-| 949 | `setpiece_moonwell_cascade_flowing` | น้ำพุ · moonwell cascade — flowing | waterworks, moonwell_cascade, flowing |
-| 950 | `setpiece_moonwell_cascade_cascading` | น้ำพุ · moonwell cascade — cascading | waterworks, moonwell_cascade, cascading |
-| 951 | `setpiece_tea_terraces_planted` | แปลงขั้นบันได · tea terraces — planted | agriculture, tea_terraces, planted |
-| 952 | `setpiece_tea_terraces_emerging` | แปลงขั้นบันได · tea terraces — emerging | agriculture, tea_terraces, emerging |
-| 953 | `setpiece_tea_terraces_leafing` | แปลงขั้นบันได · tea terraces — leafing | agriculture, tea_terraces, leafing |
-| 954 | `setpiece_tea_terraces_flourishing` | แปลงขั้นบันได · tea terraces — flourishing | agriculture, tea_terraces, flourishing |
-| 955 | `setpiece_tea_terraces_flowering` | แปลงขั้นบันได · tea terraces — flowering | agriculture, tea_terraces, flowering |
-| 956 | `setpiece_herb_steps_planted` | แปลงขั้นบันได · herb steps — planted | agriculture, herb_steps, planted |
-| 957 | `setpiece_herb_steps_emerging` | แปลงขั้นบันได · herb steps — emerging | agriculture, herb_steps, emerging |
-| 958 | `setpiece_herb_steps_leafing` | แปลงขั้นบันได · herb steps — leafing | agriculture, herb_steps, leafing |
-| 959 | `setpiece_herb_steps_flourishing` | แปลงขั้นบันได · herb steps — flourishing | agriculture, herb_steps, flourishing |
-| 960 | `setpiece_herb_steps_flowering` | แปลงขั้นบันได · herb steps — flowering | agriculture, herb_steps, flowering |
-| 961 | `setpiece_alpine_nursery_planted` | แปลงขั้นบันได · alpine nursery — planted | agriculture, alpine_nursery, planted |
-| 962 | `setpiece_alpine_nursery_emerging` | แปลงขั้นบันได · alpine nursery — emerging | agriculture, alpine_nursery, emerging |
-| 963 | `setpiece_alpine_nursery_leafing` | แปลงขั้นบันได · alpine nursery — leafing | agriculture, alpine_nursery, leafing |
-| 964 | `setpiece_alpine_nursery_flourishing` | แปลงขั้นบันได · alpine nursery — flourishing | agriculture, alpine_nursery, flourishing |
-| 965 | `setpiece_alpine_nursery_flowering` | แปลงขั้นบันได · alpine nursery — flowering | agriculture, alpine_nursery, flowering |
-| 966 | `setpiece_rice_seedbeds_planted` | แปลงขั้นบันได · rice seedbeds — planted | agriculture, rice_seedbeds, planted |
-| 967 | `setpiece_rice_seedbeds_emerging` | แปลงขั้นบันได · rice seedbeds — emerging | agriculture, rice_seedbeds, emerging |
-| 968 | `setpiece_rice_seedbeds_leafing` | แปลงขั้นบันได · rice seedbeds — leafing | agriculture, rice_seedbeds, leafing |
-| 969 | `setpiece_rice_seedbeds_flourishing` | แปลงขั้นบันได · rice seedbeds — flourishing | agriculture, rice_seedbeds, flourishing |
-| 970 | `setpiece_rice_seedbeds_flowering` | แปลงขั้นบันได · rice seedbeds — flowering | agriculture, rice_seedbeds, flowering |
-| 971 | `setpiece_hillside_blossom_rows_planted` | แปลงขั้นบันได · hillside blossom rows — planted | agriculture, hillside_blossom_rows, planted |
-| 972 | `setpiece_hillside_blossom_rows_emerging` | แปลงขั้นบันได · hillside blossom rows — emerging | agriculture, hillside_blossom_rows, emerging |
-| 973 | `setpiece_hillside_blossom_rows_leafing` | แปลงขั้นบันได · hillside blossom rows — leafing | agriculture, hillside_blossom_rows, leafing |
-| 974 | `setpiece_hillside_blossom_rows_flourishing` | แปลงขั้นบันได · hillside blossom rows — flourishing | agriculture, hillside_blossom_rows, flourishing |
-| 975 | `setpiece_hillside_blossom_rows_flowering` | แปลงขั้นบันได · hillside blossom rows — flowering | agriculture, hillside_blossom_rows, flowering |
-| 976 | `setpiece_limestone_grotto_dry` | โพรงหิน · limestone grotto — dry | underground, limestone_grotto, dry |
-| 977 | `setpiece_limestone_grotto_condensing` | โพรงหิน · limestone grotto — condensing | underground, limestone_grotto, condensing |
-| 978 | `setpiece_limestone_grotto_dripping` | โพรงหิน · limestone grotto — dripping | underground, limestone_grotto, dripping |
-| 979 | `setpiece_limestone_grotto_trickling` | โพรงหิน · limestone grotto — trickling | underground, limestone_grotto, trickling |
-| 980 | `setpiece_limestone_grotto_seepage` | โพรงหิน · limestone grotto — seepage | underground, limestone_grotto, seepage |
-| 981 | `setpiece_salt_cavern_dry` | โพรงหิน · salt cavern — dry | underground, salt_cavern, dry |
-| 982 | `setpiece_salt_cavern_condensing` | โพรงหิน · salt cavern — condensing | underground, salt_cavern, condensing |
-| 983 | `setpiece_salt_cavern_dripping` | โพรงหิน · salt cavern — dripping | underground, salt_cavern, dripping |
-| 984 | `setpiece_salt_cavern_trickling` | โพรงหิน · salt cavern — trickling | underground, salt_cavern, trickling |
-| 985 | `setpiece_salt_cavern_seepage` | โพรงหิน · salt cavern — seepage | underground, salt_cavern, seepage |
-| 986 | `setpiece_ice_gallery_dry` | โพรงหิน · ice gallery — dry | underground, ice_gallery, dry |
-| 987 | `setpiece_ice_gallery_condensing` | โพรงหิน · ice gallery — condensing | underground, ice_gallery, condensing |
-| 988 | `setpiece_ice_gallery_dripping` | โพรงหิน · ice gallery — dripping | underground, ice_gallery, dripping |
-| 989 | `setpiece_ice_gallery_trickling` | โพรงหิน · ice gallery — trickling | underground, ice_gallery, trickling |
-| 990 | `setpiece_ice_gallery_seepage` | โพรงหิน · ice gallery — seepage | underground, ice_gallery, seepage |
-| 991 | `setpiece_quartz_chamber_dry` | โพรงหิน · quartz chamber — dry | underground, quartz_chamber, dry |
-| 992 | `setpiece_quartz_chamber_condensing` | โพรงหิน · quartz chamber — condensing | underground, quartz_chamber, condensing |
-| 993 | `setpiece_quartz_chamber_dripping` | โพรงหิน · quartz chamber — dripping | underground, quartz_chamber, dripping |
-| 994 | `setpiece_quartz_chamber_trickling` | โพรงหิน · quartz chamber — trickling | underground, quartz_chamber, trickling |
-| 995 | `setpiece_quartz_chamber_seepage` | โพรงหิน · quartz chamber — seepage | underground, quartz_chamber, seepage |
-| 996 | `setpiece_glowstone_hollow_dry` | โพรงหิน · glowstone hollow — dry | underground, glowstone_hollow, dry |
-| 997 | `setpiece_glowstone_hollow_condensing` | โพรงหิน · glowstone hollow — condensing | underground, glowstone_hollow, condensing |
-| 998 | `setpiece_glowstone_hollow_dripping` | โพรงหิน · glowstone hollow — dripping | underground, glowstone_hollow, dripping |
-| 999 | `setpiece_glowstone_hollow_trickling` | โพรงหิน · glowstone hollow — trickling | underground, glowstone_hollow, trickling |
-| 1000 | `setpiece_glowstone_hollow_seepage` | โพรงหิน · glowstone hollow — seepage | underground, glowstone_hollow, seepage |
-| 1001 | `setpiece_ridge_bivouac_laced` | กระโจม · ridge bivouac — laced | shelter, ridge_bivouac, laced |
-| 1002 | `setpiece_ridge_bivouac_unfastened` | กระโจม · ridge bivouac — unfastened | shelter, ridge_bivouac, unfastened |
-| 1003 | `setpiece_ridge_bivouac_parted` | กระโจม · ridge bivouac — parted | shelter, ridge_bivouac, parted |
-| 1004 | `setpiece_ridge_bivouac_drawn` | กระโจม · ridge bivouac — drawn | shelter, ridge_bivouac, drawn |
-| 1005 | `setpiece_ridge_bivouac_open` | กระโจม · ridge bivouac — open | shelter, ridge_bivouac, open |
-| 1006 | `setpiece_expedition_tent_laced` | กระโจม · expedition tent — laced | shelter, expedition_tent, laced |
-| 1007 | `setpiece_expedition_tent_unfastened` | กระโจม · expedition tent — unfastened | shelter, expedition_tent, unfastened |
-| 1008 | `setpiece_expedition_tent_parted` | กระโจม · expedition tent — parted | shelter, expedition_tent, parted |
-| 1009 | `setpiece_expedition_tent_drawn` | กระโจม · expedition tent — drawn | shelter, expedition_tent, drawn |
-| 1010 | `setpiece_expedition_tent_open` | กระโจม · expedition tent — open | shelter, expedition_tent, open |
-| 1011 | `setpiece_desert_pavilion_laced` | กระโจม · desert pavilion — laced | shelter, desert_pavilion, laced |
-| 1012 | `setpiece_desert_pavilion_unfastened` | กระโจม · desert pavilion — unfastened | shelter, desert_pavilion, unfastened |
-| 1013 | `setpiece_desert_pavilion_parted` | กระโจม · desert pavilion — parted | shelter, desert_pavilion, parted |
-| 1014 | `setpiece_desert_pavilion_drawn` | กระโจม · desert pavilion — drawn | shelter, desert_pavilion, drawn |
-| 1015 | `setpiece_desert_pavilion_open` | กระโจม · desert pavilion — open | shelter, desert_pavilion, open |
-| 1016 | `setpiece_shepherd_tent_laced` | กระโจม · shepherd tent — laced | shelter, shepherd_tent, laced |
-| 1017 | `setpiece_shepherd_tent_unfastened` | กระโจม · shepherd tent — unfastened | shelter, shepherd_tent, unfastened |
-| 1018 | `setpiece_shepherd_tent_parted` | กระโจม · shepherd tent — parted | shelter, shepherd_tent, parted |
-| 1019 | `setpiece_shepherd_tent_drawn` | กระโจม · shepherd tent — drawn | shelter, shepherd_tent, drawn |
-| 1020 | `setpiece_shepherd_tent_open` | กระโจม · shepherd tent — open | shelter, shepherd_tent, open |
-| 1021 | `setpiece_pilgrim_shelter_laced` | กระโจม · pilgrim shelter — laced | shelter, pilgrim_shelter, laced |
-| 1022 | `setpiece_pilgrim_shelter_unfastened` | กระโจม · pilgrim shelter — unfastened | shelter, pilgrim_shelter, unfastened |
-| 1023 | `setpiece_pilgrim_shelter_parted` | กระโจม · pilgrim shelter — parted | shelter, pilgrim_shelter, parted |
-| 1024 | `setpiece_pilgrim_shelter_drawn` | กระโจม · pilgrim shelter — drawn | shelter, pilgrim_shelter, drawn |
-| 1025 | `setpiece_pilgrim_shelter_open` | กระโจม · pilgrim shelter — open | shelter, pilgrim_shelter, open |
-| 1026 | `setpiece_village_kickwheel_centering` | แป้นหมุน · village kickwheel — centering | ceramics, village_kickwheel, centering |
-| 1027 | `setpiece_village_kickwheel_opening` | แป้นหมุน · village kickwheel — opening | ceramics, village_kickwheel, opening |
-| 1028 | `setpiece_village_kickwheel_pulling` | แป้นหมุน · village kickwheel — pulling | ceramics, village_kickwheel, pulling |
-| 1029 | `setpiece_village_kickwheel_necking` | แป้นหมุน · village kickwheel — necking | ceramics, village_kickwheel, necking |
-| 1030 | `setpiece_village_kickwheel_trimming` | แป้นหมุน · village kickwheel — trimming | ceramics, village_kickwheel, trimming |
-| 1031 | `setpiece_stoneware_wheel_centering` | แป้นหมุน · stoneware wheel — centering | ceramics, stoneware_wheel, centering |
-| 1032 | `setpiece_stoneware_wheel_opening` | แป้นหมุน · stoneware wheel — opening | ceramics, stoneware_wheel, opening |
-| 1033 | `setpiece_stoneware_wheel_pulling` | แป้นหมุน · stoneware wheel — pulling | ceramics, stoneware_wheel, pulling |
-| 1034 | `setpiece_stoneware_wheel_necking` | แป้นหมุน · stoneware wheel — necking | ceramics, stoneware_wheel, necking |
-| 1035 | `setpiece_stoneware_wheel_trimming` | แป้นหมุน · stoneware wheel — trimming | ceramics, stoneware_wheel, trimming |
-| 1036 | `setpiece_slipware_wheel_centering` | แป้นหมุน · slipware wheel — centering | ceramics, slipware_wheel, centering |
-| 1037 | `setpiece_slipware_wheel_opening` | แป้นหมุน · slipware wheel — opening | ceramics, slipware_wheel, opening |
-| 1038 | `setpiece_slipware_wheel_pulling` | แป้นหมุน · slipware wheel — pulling | ceramics, slipware_wheel, pulling |
-| 1039 | `setpiece_slipware_wheel_necking` | แป้นหมุน · slipware wheel — necking | ceramics, slipware_wheel, necking |
-| 1040 | `setpiece_slipware_wheel_trimming` | แป้นหมุน · slipware wheel — trimming | ceramics, slipware_wheel, trimming |
-| 1041 | `setpiece_porcelain_wheel_centering` | แป้นหมุน · porcelain wheel — centering | ceramics, porcelain_wheel, centering |
-| 1042 | `setpiece_porcelain_wheel_opening` | แป้นหมุน · porcelain wheel — opening | ceramics, porcelain_wheel, opening |
-| 1043 | `setpiece_porcelain_wheel_pulling` | แป้นหมุน · porcelain wheel — pulling | ceramics, porcelain_wheel, pulling |
-| 1044 | `setpiece_porcelain_wheel_necking` | แป้นหมุน · porcelain wheel — necking | ceramics, porcelain_wheel, necking |
-| 1045 | `setpiece_porcelain_wheel_trimming` | แป้นหมุน · porcelain wheel — trimming | ceramics, porcelain_wheel, trimming |
-| 1046 | `setpiece_raku_throwing_wheel_centering` | แป้นหมุน · raku throwing wheel — centering | ceramics, raku_throwing_wheel, centering |
-| 1047 | `setpiece_raku_throwing_wheel_opening` | แป้นหมุน · raku throwing wheel — opening | ceramics, raku_throwing_wheel, opening |
-| 1048 | `setpiece_raku_throwing_wheel_pulling` | แป้นหมุน · raku throwing wheel — pulling | ceramics, raku_throwing_wheel, pulling |
-| 1049 | `setpiece_raku_throwing_wheel_necking` | แป้นหมุน · raku throwing wheel — necking | ceramics, raku_throwing_wheel, necking |
-| 1050 | `setpiece_raku_throwing_wheel_trimming` | แป้นหมุน · raku throwing wheel — trimming | ceramics, raku_throwing_wheel, trimming |
-| 1051 | `setpiece_quarry_hoist_lowered` | รอกยก · quarry hoist — lowered | lifting, quarry_hoist, lowered |
-| 1052 | `setpiece_quarry_hoist_tensioned` | รอกยก · quarry hoist — tensioned | lifting, quarry_hoist, tensioned |
-| 1053 | `setpiece_quarry_hoist_lifting` | รอกยก · quarry hoist — lifting | lifting, quarry_hoist, lifting |
-| 1054 | `setpiece_quarry_hoist_halfway` | รอกยก · quarry hoist — halfway | lifting, quarry_hoist, halfway |
-| 1055 | `setpiece_quarry_hoist_aloft` | รอกยก · quarry hoist — aloft | lifting, quarry_hoist, aloft |
-| 1056 | `setpiece_dock_sling_lowered` | รอกยก · dock sling — lowered | lifting, dock_sling, lowered |
-| 1057 | `setpiece_dock_sling_tensioned` | รอกยก · dock sling — tensioned | lifting, dock_sling, tensioned |
-| 1058 | `setpiece_dock_sling_lifting` | รอกยก · dock sling — lifting | lifting, dock_sling, lifting |
-| 1059 | `setpiece_dock_sling_halfway` | รอกยก · dock sling — halfway | lifting, dock_sling, halfway |
-| 1060 | `setpiece_dock_sling_aloft` | รอกยก · dock sling — aloft | lifting, dock_sling, aloft |
-| 1061 | `setpiece_well_windlass_lowered` | รอกยก · well windlass — lowered | lifting, well_windlass, lowered |
-| 1062 | `setpiece_well_windlass_tensioned` | รอกยก · well windlass — tensioned | lifting, well_windlass, tensioned |
-| 1063 | `setpiece_well_windlass_lifting` | รอกยก · well windlass — lifting | lifting, well_windlass, lifting |
-| 1064 | `setpiece_well_windlass_halfway` | รอกยก · well windlass — halfway | lifting, well_windlass, halfway |
-| 1065 | `setpiece_well_windlass_aloft` | รอกยก · well windlass — aloft | lifting, well_windlass, aloft |
-| 1066 | `setpiece_orchard_hoist_lowered` | รอกยก · orchard hoist — lowered | lifting, orchard_hoist, lowered |
-| 1067 | `setpiece_orchard_hoist_tensioned` | รอกยก · orchard hoist — tensioned | lifting, orchard_hoist, tensioned |
-| 1068 | `setpiece_orchard_hoist_lifting` | รอกยก · orchard hoist — lifting | lifting, orchard_hoist, lifting |
-| 1069 | `setpiece_orchard_hoist_halfway` | รอกยก · orchard hoist — halfway | lifting, orchard_hoist, halfway |
-| 1070 | `setpiece_orchard_hoist_aloft` | รอกยก · orchard hoist — aloft | lifting, orchard_hoist, aloft |
-| 1071 | `setpiece_cavern_winch_lowered` | รอกยก · cavern winch — lowered | lifting, cavern_winch, lowered |
-| 1072 | `setpiece_cavern_winch_tensioned` | รอกยก · cavern winch — tensioned | lifting, cavern_winch, tensioned |
-| 1073 | `setpiece_cavern_winch_lifting` | รอกยก · cavern winch — lifting | lifting, cavern_winch, lifting |
-| 1074 | `setpiece_cavern_winch_halfway` | รอกยก · cavern winch — halfway | lifting, cavern_winch, halfway |
-| 1075 | `setpiece_cavern_winch_aloft` | รอกยก · cavern winch — aloft | lifting, cavern_winch, aloft |
-| 1076 | `setpiece_garden_belfry_rest` | หอระฆัง · garden belfry — rest | bells, garden_belfry, rest |
-| 1077 | `setpiece_garden_belfry_drawing` | หอระฆัง · garden belfry — drawing | bells, garden_belfry, drawing |
-| 1078 | `setpiece_garden_belfry_first_strike` | หอระฆัง · garden belfry — first strike | bells, garden_belfry, first_strike |
-| 1079 | `setpiece_garden_belfry_return_swing` | หอระฆัง · garden belfry — return swing | bells, garden_belfry, return_swing |
-| 1080 | `setpiece_garden_belfry_damping` | หอระฆัง · garden belfry — damping | bells, garden_belfry, damping |
-| 1081 | `setpiece_monastery_bellgate_rest` | หอระฆัง · monastery bellgate — rest | bells, monastery_bellgate, rest |
-| 1082 | `setpiece_monastery_bellgate_drawing` | หอระฆัง · monastery bellgate — drawing | bells, monastery_bellgate, drawing |
-| 1083 | `setpiece_monastery_bellgate_first_strike` | หอระฆัง · monastery bellgate — first strike | bells, monastery_bellgate, first_strike |
-| 1084 | `setpiece_monastery_bellgate_return_swing` | หอระฆัง · monastery bellgate — return swing | bells, monastery_bellgate, return_swing |
-| 1085 | `setpiece_monastery_bellgate_damping` | หอระฆัง · monastery bellgate — damping | bells, monastery_bellgate, damping |
-| 1086 | `setpiece_harbor_mistbell_rest` | หอระฆัง · harbor mistbell — rest | bells, harbor_mistbell, rest |
-| 1087 | `setpiece_harbor_mistbell_drawing` | หอระฆัง · harbor mistbell — drawing | bells, harbor_mistbell, drawing |
-| 1088 | `setpiece_harbor_mistbell_first_strike` | หอระฆัง · harbor mistbell — first strike | bells, harbor_mistbell, first_strike |
-| 1089 | `setpiece_harbor_mistbell_return_swing` | หอระฆัง · harbor mistbell — return swing | bells, harbor_mistbell, return_swing |
-| 1090 | `setpiece_harbor_mistbell_damping` | หอระฆัง · harbor mistbell — damping | bells, harbor_mistbell, damping |
-| 1091 | `setpiece_shrine_bellframe_rest` | หอระฆัง · shrine bellframe — rest | bells, shrine_bellframe, rest |
-| 1092 | `setpiece_shrine_bellframe_drawing` | หอระฆัง · shrine bellframe — drawing | bells, shrine_bellframe, drawing |
-| 1093 | `setpiece_shrine_bellframe_first_strike` | หอระฆัง · shrine bellframe — first strike | bells, shrine_bellframe, first_strike |
-| 1094 | `setpiece_shrine_bellframe_return_swing` | หอระฆัง · shrine bellframe — return swing | bells, shrine_bellframe, return_swing |
-| 1095 | `setpiece_shrine_bellframe_damping` | หอระฆัง · shrine bellframe — damping | bells, shrine_bellframe, damping |
-| 1096 | `setpiece_alpine_campanile_rest` | หอระฆัง · alpine campanile — rest | bells, alpine_campanile, rest |
-| 1097 | `setpiece_alpine_campanile_drawing` | หอระฆัง · alpine campanile — drawing | bells, alpine_campanile, drawing |
-| 1098 | `setpiece_alpine_campanile_first_strike` | หอระฆัง · alpine campanile — first strike | bells, alpine_campanile, first_strike |
-| 1099 | `setpiece_alpine_campanile_return_swing` | หอระฆัง · alpine campanile — return swing | bells, alpine_campanile, return_swing |
-| 1100 | `setpiece_alpine_campanile_damping` | หอระฆัง · alpine campanile — damping | bells, alpine_campanile, damping |
-| 1101 | `setpiece_hill_tram_viaduct_entering` | สะพานโค้ง · hill tram viaduct — entering | transit, hill_tram_viaduct, entering |
-| 1102 | `setpiece_hill_tram_viaduct_first_arch` | สะพานโค้ง · hill tram viaduct — first arch | transit, hill_tram_viaduct, first_arch |
-| 1103 | `setpiece_hill_tram_viaduct_midspan` | สะพานโค้ง · hill tram viaduct — midspan | transit, hill_tram_viaduct, midspan |
-| 1104 | `setpiece_hill_tram_viaduct_last_arch` | สะพานโค้ง · hill tram viaduct — last arch | transit, hill_tram_viaduct, last_arch |
-| 1105 | `setpiece_hill_tram_viaduct_leaving` | สะพานโค้ง · hill tram viaduct — leaving | transit, hill_tram_viaduct, leaving |
-| 1106 | `setpiece_coast_rail_arch_entering` | สะพานโค้ง · coast rail arch — entering | transit, coast_rail_arch, entering |
-| 1107 | `setpiece_coast_rail_arch_first_arch` | สะพานโค้ง · coast rail arch — first arch | transit, coast_rail_arch, first_arch |
-| 1108 | `setpiece_coast_rail_arch_midspan` | สะพานโค้ง · coast rail arch — midspan | transit, coast_rail_arch, midspan |
-| 1109 | `setpiece_coast_rail_arch_last_arch` | สะพานโค้ง · coast rail arch — last arch | transit, coast_rail_arch, last_arch |
-| 1110 | `setpiece_coast_rail_arch_leaving` | สะพานโค้ง · coast rail arch — leaving | transit, coast_rail_arch, leaving |
-| 1111 | `setpiece_quarry_tramway_entering` | สะพานโค้ง · quarry tramway — entering | transit, quarry_tramway, entering |
-| 1112 | `setpiece_quarry_tramway_first_arch` | สะพานโค้ง · quarry tramway — first arch | transit, quarry_tramway, first_arch |
-| 1113 | `setpiece_quarry_tramway_midspan` | สะพานโค้ง · quarry tramway — midspan | transit, quarry_tramway, midspan |
-| 1114 | `setpiece_quarry_tramway_last_arch` | สะพานโค้ง · quarry tramway — last arch | transit, quarry_tramway, last_arch |
-| 1115 | `setpiece_quarry_tramway_leaving` | สะพานโค้ง · quarry tramway — leaving | transit, quarry_tramway, leaving |
-| 1116 | `setpiece_valley_mail_viaduct_entering` | สะพานโค้ง · valley mail viaduct — entering | transit, valley_mail_viaduct, entering |
-| 1117 | `setpiece_valley_mail_viaduct_first_arch` | สะพานโค้ง · valley mail viaduct — first arch | transit, valley_mail_viaduct, first_arch |
-| 1118 | `setpiece_valley_mail_viaduct_midspan` | สะพานโค้ง · valley mail viaduct — midspan | transit, valley_mail_viaduct, midspan |
-| 1119 | `setpiece_valley_mail_viaduct_last_arch` | สะพานโค้ง · valley mail viaduct — last arch | transit, valley_mail_viaduct, last_arch |
-| 1120 | `setpiece_valley_mail_viaduct_leaving` | สะพานโค้ง · valley mail viaduct — leaving | transit, valley_mail_viaduct, leaving |
-| 1121 | `setpiece_festival_minirail_entering` | สะพานโค้ง · festival minirail — entering | transit, festival_minirail, entering |
-| 1122 | `setpiece_festival_minirail_first_arch` | สะพานโค้ง · festival minirail — first arch | transit, festival_minirail, first_arch |
-| 1123 | `setpiece_festival_minirail_midspan` | สะพานโค้ง · festival minirail — midspan | transit, festival_minirail, midspan |
-| 1124 | `setpiece_festival_minirail_last_arch` | สะพานโค้ง · festival minirail — last arch | transit, festival_minirail, last_arch |
-| 1125 | `setpiece_festival_minirail_leaving` | สะพานโค้ง · festival minirail — leaving | transit, festival_minirail, leaving |
-| 1126 | `setpiece_finch_flight_first_perch` | เรือนนก · finch flight — first perch | aviary, finch_flight, first_perch |
-| 1127 | `setpiece_finch_flight_pair` | เรือนนก · finch flight — pair | aviary, finch_flight, pair |
-| 1128 | `setpiece_finch_flight_trio` | เรือนนก · finch flight — trio | aviary, finch_flight, trio |
-| 1129 | `setpiece_finch_flight_gathering` | เรือนนก · finch flight — gathering | aviary, finch_flight, gathering |
-| 1130 | `setpiece_finch_flight_flock` | เรือนนก · finch flight — flock | aviary, finch_flight, flock |
-| 1131 | `setpiece_dove_court_first_perch` | เรือนนก · dove court — first perch | aviary, dove_court, first_perch |
-| 1132 | `setpiece_dove_court_pair` | เรือนนก · dove court — pair | aviary, dove_court, pair |
-| 1133 | `setpiece_dove_court_trio` | เรือนนก · dove court — trio | aviary, dove_court, trio |
-| 1134 | `setpiece_dove_court_gathering` | เรือนนก · dove court — gathering | aviary, dove_court, gathering |
-| 1135 | `setpiece_dove_court_flock` | เรือนนก · dove court — flock | aviary, dove_court, flock |
-| 1136 | `setpiece_songbird_pavilion_first_perch` | เรือนนก · songbird pavilion — first perch | aviary, songbird_pavilion, first_perch |
-| 1137 | `setpiece_songbird_pavilion_pair` | เรือนนก · songbird pavilion — pair | aviary, songbird_pavilion, pair |
-| 1138 | `setpiece_songbird_pavilion_trio` | เรือนนก · songbird pavilion — trio | aviary, songbird_pavilion, trio |
-| 1139 | `setpiece_songbird_pavilion_gathering` | เรือนนก · songbird pavilion — gathering | aviary, songbird_pavilion, gathering |
-| 1140 | `setpiece_songbird_pavilion_flock` | เรือนนก · songbird pavilion — flock | aviary, songbird_pavilion, flock |
-| 1141 | `setpiece_canary_veranda_first_perch` | เรือนนก · canary veranda — first perch | aviary, canary_veranda, first_perch |
-| 1142 | `setpiece_canary_veranda_pair` | เรือนนก · canary veranda — pair | aviary, canary_veranda, pair |
-| 1143 | `setpiece_canary_veranda_trio` | เรือนนก · canary veranda — trio | aviary, canary_veranda, trio |
-| 1144 | `setpiece_canary_veranda_gathering` | เรือนนก · canary veranda — gathering | aviary, canary_veranda, gathering |
-| 1145 | `setpiece_canary_veranda_flock` | เรือนนก · canary veranda — flock | aviary, canary_veranda, flock |
-| 1146 | `setpiece_sparrow_shelter_first_perch` | เรือนนก · sparrow shelter — first perch | aviary, sparrow_shelter, first_perch |
-| 1147 | `setpiece_sparrow_shelter_pair` | เรือนนก · sparrow shelter — pair | aviary, sparrow_shelter, pair |
-| 1148 | `setpiece_sparrow_shelter_trio` | เรือนนก · sparrow shelter — trio | aviary, sparrow_shelter, trio |
-| 1149 | `setpiece_sparrow_shelter_gathering` | เรือนนก · sparrow shelter — gathering | aviary, sparrow_shelter, gathering |
-| 1150 | `setpiece_sparrow_shelter_flock` | เรือนนก · sparrow shelter — flock | aviary, sparrow_shelter, flock |
-| 1151 | `setpiece_lotus_pool_first_pad` | อ่างไม้น้ำ · lotus pool — first pad | watergarden, lotus_pool, first_pad |
-| 1152 | `setpiece_lotus_pool_twin_pads` | อ่างไม้น้ำ · lotus pool — twin pads | watergarden, lotus_pool, twin_pads |
-| 1153 | `setpiece_lotus_pool_budding` | อ่างไม้น้ำ · lotus pool — budding | watergarden, lotus_pool, budding |
-| 1154 | `setpiece_lotus_pool_blooming` | อ่างไม้น้ำ · lotus pool — blooming | watergarden, lotus_pool, blooming |
-| 1155 | `setpiece_lotus_pool_flower_drift` | อ่างไม้น้ำ · lotus pool — flower drift | watergarden, lotus_pool, flower_drift |
-| 1156 | `setpiece_reed_basin_first_pad` | อ่างไม้น้ำ · reed basin — first pad | watergarden, reed_basin, first_pad |
-| 1157 | `setpiece_reed_basin_twin_pads` | อ่างไม้น้ำ · reed basin — twin pads | watergarden, reed_basin, twin_pads |
-| 1158 | `setpiece_reed_basin_budding` | อ่างไม้น้ำ · reed basin — budding | watergarden, reed_basin, budding |
-| 1159 | `setpiece_reed_basin_blooming` | อ่างไม้น้ำ · reed basin — blooming | watergarden, reed_basin, blooming |
-| 1160 | `setpiece_reed_basin_flower_drift` | อ่างไม้น้ำ · reed basin — flower drift | watergarden, reed_basin, flower_drift |
-| 1161 | `setpiece_lily_court_first_pad` | อ่างไม้น้ำ · lily court — first pad | watergarden, lily_court, first_pad |
-| 1162 | `setpiece_lily_court_twin_pads` | อ่างไม้น้ำ · lily court — twin pads | watergarden, lily_court, twin_pads |
-| 1163 | `setpiece_lily_court_budding` | อ่างไม้น้ำ · lily court — budding | watergarden, lily_court, budding |
-| 1164 | `setpiece_lily_court_blooming` | อ่างไม้น้ำ · lily court — blooming | watergarden, lily_court, blooming |
-| 1165 | `setpiece_lily_court_flower_drift` | อ่างไม้น้ำ · lily court — flower drift | watergarden, lily_court, flower_drift |
-| 1166 | `setpiece_spring_marsh_pool_first_pad` | อ่างไม้น้ำ · spring marsh pool — first pad | watergarden, spring_marsh_pool, first_pad |
-| 1167 | `setpiece_spring_marsh_pool_twin_pads` | อ่างไม้น้ำ · spring marsh pool — twin pads | watergarden, spring_marsh_pool, twin_pads |
-| 1168 | `setpiece_spring_marsh_pool_budding` | อ่างไม้น้ำ · spring marsh pool — budding | watergarden, spring_marsh_pool, budding |
-| 1169 | `setpiece_spring_marsh_pool_blooming` | อ่างไม้น้ำ · spring marsh pool — blooming | watergarden, spring_marsh_pool, blooming |
-| 1170 | `setpiece_spring_marsh_pool_flower_drift` | อ่างไม้น้ำ · spring marsh pool — flower drift | watergarden, spring_marsh_pool, flower_drift |
-| 1171 | `setpiece_enchanted_watergarden_first_pad` | อ่างไม้น้ำ · enchanted watergarden — first pad | watergarden, enchanted_watergarden, first_pad |
-| 1172 | `setpiece_enchanted_watergarden_twin_pads` | อ่างไม้น้ำ · enchanted watergarden — twin pads | watergarden, enchanted_watergarden, twin_pads |
-| 1173 | `setpiece_enchanted_watergarden_budding` | อ่างไม้น้ำ · enchanted watergarden — budding | watergarden, enchanted_watergarden, budding |
-| 1174 | `setpiece_enchanted_watergarden_blooming` | อ่างไม้น้ำ · enchanted watergarden — blooming | watergarden, enchanted_watergarden, blooming |
-| 1175 | `setpiece_enchanted_watergarden_flower_drift` | อ่างไม้น้ำ · enchanted watergarden — flower drift | watergarden, enchanted_watergarden, flower_drift |
-| 1176 | `setpiece_summit_cairns_foundation` | หลักหิน · summit cairns — foundation | wayfinding, summit_cairns, foundation |
-| 1177 | `setpiece_summit_cairns_stacking` | หลักหิน · summit cairns — stacking | wayfinding, summit_cairns, stacking |
-| 1178 | `setpiece_summit_cairns_balanced` | หลักหิน · summit cairns — balanced | wayfinding, summit_cairns, balanced |
-| 1179 | `setpiece_summit_cairns_flagged` | หลักหิน · summit cairns — flagged | wayfinding, summit_cairns, flagged |
-| 1180 | `setpiece_summit_cairns_completed` | หลักหิน · summit cairns — completed | wayfinding, summit_cairns, completed |
-| 1181 | `setpiece_trail_marker_cairns_foundation` | หลักหิน · trail marker cairns — foundation | wayfinding, trail_marker_cairns, foundation |
-| 1182 | `setpiece_trail_marker_cairns_stacking` | หลักหิน · trail marker cairns — stacking | wayfinding, trail_marker_cairns, stacking |
-| 1183 | `setpiece_trail_marker_cairns_balanced` | หลักหิน · trail marker cairns — balanced | wayfinding, trail_marker_cairns, balanced |
-| 1184 | `setpiece_trail_marker_cairns_flagged` | หลักหิน · trail marker cairns — flagged | wayfinding, trail_marker_cairns, flagged |
-| 1185 | `setpiece_trail_marker_cairns_completed` | หลักหิน · trail marker cairns — completed | wayfinding, trail_marker_cairns, completed |
-| 1186 | `setpiece_pilgrim_stone_piles_foundation` | หลักหิน · pilgrim stone piles — foundation | wayfinding, pilgrim_stone_piles, foundation |
-| 1187 | `setpiece_pilgrim_stone_piles_stacking` | หลักหิน · pilgrim stone piles — stacking | wayfinding, pilgrim_stone_piles, stacking |
-| 1188 | `setpiece_pilgrim_stone_piles_balanced` | หลักหิน · pilgrim stone piles — balanced | wayfinding, pilgrim_stone_piles, balanced |
-| 1189 | `setpiece_pilgrim_stone_piles_flagged` | หลักหิน · pilgrim stone piles — flagged | wayfinding, pilgrim_stone_piles, flagged |
-| 1190 | `setpiece_pilgrim_stone_piles_completed` | หลักหิน · pilgrim stone piles — completed | wayfinding, pilgrim_stone_piles, completed |
-| 1191 | `setpiece_tundra_waystones_foundation` | หลักหิน · tundra waystones — foundation | wayfinding, tundra_waystones, foundation |
-| 1192 | `setpiece_tundra_waystones_stacking` | หลักหิน · tundra waystones — stacking | wayfinding, tundra_waystones, stacking |
-| 1193 | `setpiece_tundra_waystones_balanced` | หลักหิน · tundra waystones — balanced | wayfinding, tundra_waystones, balanced |
-| 1194 | `setpiece_tundra_waystones_flagged` | หลักหิน · tundra waystones — flagged | wayfinding, tundra_waystones, flagged |
-| 1195 | `setpiece_tundra_waystones_completed` | หลักหิน · tundra waystones — completed | wayfinding, tundra_waystones, completed |
-| 1196 | `setpiece_dream_path_cairns_foundation` | หลักหิน · dream path cairns — foundation | wayfinding, dream_path_cairns, foundation |
-| 1197 | `setpiece_dream_path_cairns_stacking` | หลักหิน · dream path cairns — stacking | wayfinding, dream_path_cairns, stacking |
-| 1198 | `setpiece_dream_path_cairns_balanced` | หลักหิน · dream path cairns — balanced | wayfinding, dream_path_cairns, balanced |
-| 1199 | `setpiece_dream_path_cairns_flagged` | หลักหิน · dream path cairns — flagged | wayfinding, dream_path_cairns, flagged |
-| 1200 | `setpiece_dream_path_cairns_completed` | หลักหิน · dream path cairns — completed | wayfinding, dream_path_cairns, completed |
+| 601 | `setpiece_canal_drawbridge_level` | สะพานยกข้ามคลอง — ราบ | crossing, canal_drawbridge, level, สะพานยก |
+| 602 | `setpiece_canal_drawbridge_releasing` | สะพานยกข้ามคลอง — ปลดล็อก | crossing, canal_drawbridge, releasing, สะพานยก |
+| 603 | `setpiece_canal_drawbridge_part_raised` | สะพานยกข้ามคลอง — ยกบางส่วน | crossing, canal_drawbridge, part_raised, สะพานยก |
+| 604 | `setpiece_canal_drawbridge_lifting` | สะพานยกข้ามคลอง — กำลังยก | crossing, canal_drawbridge, lifting, สะพานยก |
+| 605 | `setpiece_canal_drawbridge_upright` | สะพานยกข้ามคลอง — ยกสุด | crossing, canal_drawbridge, upright, สะพานยก |
+| 606 | `setpiece_mill_liftbridge_level` | สะพานโรงสี — ราบ | crossing, mill_liftbridge, level, สะพานยก |
+| 607 | `setpiece_mill_liftbridge_releasing` | สะพานโรงสี — ปลดล็อก | crossing, mill_liftbridge, releasing, สะพานยก |
+| 608 | `setpiece_mill_liftbridge_part_raised` | สะพานโรงสี — ยกบางส่วน | crossing, mill_liftbridge, part_raised, สะพานยก |
+| 609 | `setpiece_mill_liftbridge_lifting` | สะพานโรงสี — กำลังยก | crossing, mill_liftbridge, lifting, สะพานยก |
+| 610 | `setpiece_mill_liftbridge_upright` | สะพานโรงสี — ยกสุด | crossing, mill_liftbridge, upright, สะพานยก |
+| 611 | `setpiece_garden_bascule_level` | สะพานกระดกในสวน — ราบ | crossing, garden_bascule, level, สะพานยก |
+| 612 | `setpiece_garden_bascule_releasing` | สะพานกระดกในสวน — ปลดล็อก | crossing, garden_bascule, releasing, สะพานยก |
+| 613 | `setpiece_garden_bascule_part_raised` | สะพานกระดกในสวน — ยกบางส่วน | crossing, garden_bascule, part_raised, สะพานยก |
+| 614 | `setpiece_garden_bascule_lifting` | สะพานกระดกในสวน — กำลังยก | crossing, garden_bascule, lifting, สะพานยก |
+| 615 | `setpiece_garden_bascule_upright` | สะพานกระดกในสวน — ยกสุด | crossing, garden_bascule, upright, สะพานยก |
+| 616 | `setpiece_harbor_drawspan_level` | สะพานท่าเรือ — ราบ | crossing, harbor_drawspan, level, สะพานยก |
+| 617 | `setpiece_harbor_drawspan_releasing` | สะพานท่าเรือ — ปลดล็อก | crossing, harbor_drawspan, releasing, สะพานยก |
+| 618 | `setpiece_harbor_drawspan_part_raised` | สะพานท่าเรือ — ยกบางส่วน | crossing, harbor_drawspan, part_raised, สะพานยก |
+| 619 | `setpiece_harbor_drawspan_lifting` | สะพานท่าเรือ — กำลังยก | crossing, harbor_drawspan, lifting, สะพานยก |
+| 620 | `setpiece_harbor_drawspan_upright` | สะพานท่าเรือ — ยกสุด | crossing, harbor_drawspan, upright, สะพานยก |
+| 621 | `setpiece_castle_footbridge_level` | สะพานปราสาท — ราบ | crossing, castle_footbridge, level, สะพานยก |
+| 622 | `setpiece_castle_footbridge_releasing` | สะพานปราสาท — ปลดล็อก | crossing, castle_footbridge, releasing, สะพานยก |
+| 623 | `setpiece_castle_footbridge_part_raised` | สะพานปราสาท — ยกบางส่วน | crossing, castle_footbridge, part_raised, สะพานยก |
+| 624 | `setpiece_castle_footbridge_lifting` | สะพานปราสาท — กำลังยก | crossing, castle_footbridge, lifting, สะพานยก |
+| 625 | `setpiece_castle_footbridge_upright` | สะพานปราสาท — ยกสุด | crossing, castle_footbridge, upright, สะพานยก |
+| 626 | `setpiece_orchard_bread_oven_sealed` | เตาขนมปังสวนผลไม้ — ปิดเตา | baking, orchard_bread_oven, sealed, เตาอบ |
+| 627 | `setpiece_orchard_bread_oven_kindling` | เตาขนมปังสวนผลไม้ — ก่อไฟ | baking, orchard_bread_oven, kindling, เตาอบ |
+| 628 | `setpiece_orchard_bread_oven_firing` | เตาขนมปังสวนผลไม้ — เร่งไฟ | baking, orchard_bread_oven, firing, เตาอบ |
+| 629 | `setpiece_orchard_bread_oven_baking` | เตาขนมปังสวนผลไม้ — อบขนม | baking, orchard_bread_oven, baking, เตาอบ |
+| 630 | `setpiece_orchard_bread_oven_unloading` | เตาขนมปังสวนผลไม้ — นำออก | baking, orchard_bread_oven, unloading, เตาอบ |
+| 631 | `setpiece_village_clay_oven_sealed` | เตาดินหมู่บ้าน — ปิดเตา | baking, village_clay_oven, sealed, เตาอบ |
+| 632 | `setpiece_village_clay_oven_kindling` | เตาดินหมู่บ้าน — ก่อไฟ | baking, village_clay_oven, kindling, เตาอบ |
+| 633 | `setpiece_village_clay_oven_firing` | เตาดินหมู่บ้าน — เร่งไฟ | baking, village_clay_oven, firing, เตาอบ |
+| 634 | `setpiece_village_clay_oven_baking` | เตาดินหมู่บ้าน — อบขนม | baking, village_clay_oven, baking, เตาอบ |
+| 635 | `setpiece_village_clay_oven_unloading` | เตาดินหมู่บ้าน — นำออก | baking, village_clay_oven, unloading, เตาอบ |
+| 636 | `setpiece_hillside_bakehouse_sealed` | เตาอบไหล่เขา — ปิดเตา | baking, hillside_bakehouse, sealed, เตาอบ |
+| 637 | `setpiece_hillside_bakehouse_kindling` | เตาอบไหล่เขา — ก่อไฟ | baking, hillside_bakehouse, kindling, เตาอบ |
+| 638 | `setpiece_hillside_bakehouse_firing` | เตาอบไหล่เขา — เร่งไฟ | baking, hillside_bakehouse, firing, เตาอบ |
+| 639 | `setpiece_hillside_bakehouse_baking` | เตาอบไหล่เขา — อบขนม | baking, hillside_bakehouse, baking, เตาอบ |
+| 640 | `setpiece_hillside_bakehouse_unloading` | เตาอบไหล่เขา — นำออก | baking, hillside_bakehouse, unloading, เตาอบ |
+| 641 | `setpiece_monastery_oven_sealed` | เตาอบอาราม — ปิดเตา | baking, monastery_oven, sealed, เตาอบ |
+| 642 | `setpiece_monastery_oven_kindling` | เตาอบอาราม — ก่อไฟ | baking, monastery_oven, kindling, เตาอบ |
+| 643 | `setpiece_monastery_oven_firing` | เตาอบอาราม — เร่งไฟ | baking, monastery_oven, firing, เตาอบ |
+| 644 | `setpiece_monastery_oven_baking` | เตาอบอาราม — อบขนม | baking, monastery_oven, baking, เตาอบ |
+| 645 | `setpiece_monastery_oven_unloading` | เตาอบอาราม — นำออก | baking, monastery_oven, unloading, เตาอบ |
+| 646 | `setpiece_market_bread_hearth_sealed` | เตาขนมปังตลาด — ปิดเตา | baking, market_bread_hearth, sealed, เตาอบ |
+| 647 | `setpiece_market_bread_hearth_kindling` | เตาขนมปังตลาด — ก่อไฟ | baking, market_bread_hearth, kindling, เตาอบ |
+| 648 | `setpiece_market_bread_hearth_firing` | เตาขนมปังตลาด — เร่งไฟ | baking, market_bread_hearth, firing, เตาอบ |
+| 649 | `setpiece_market_bread_hearth_baking` | เตาขนมปังตลาด — อบขนม | baking, market_bread_hearth, baking, เตาอบ |
+| 650 | `setpiece_market_bread_hearth_unloading` | เตาขนมปังตลาด — นำออก | baking, market_bread_hearth, unloading, เตาอบ |
+| 651 | `setpiece_reed_flats_ebb` | หาดกออ้อ — น้ำลง | tidal, reed_flats, ebb, ชายฝั่ง |
+| 652 | `setpiece_reed_flats_shallows` | หาดกออ้อ — น้ำตื้น | tidal, reed_flats, shallows, ชายฝั่ง |
+| 653 | `setpiece_reed_flats_advancing` | หาดกออ้อ — น้ำเริ่มมา | tidal, reed_flats, advancing, ชายฝั่ง |
+| 654 | `setpiece_reed_flats_rising` | หาดกออ้อ — น้ำขึ้น | tidal, reed_flats, rising, ชายฝั่ง |
+| 655 | `setpiece_reed_flats_highwater` | หาดกออ้อ — น้ำเต็ม | tidal, reed_flats, highwater, ชายฝั่ง |
+| 656 | `setpiece_basalt_shore_ebb` | ชายฝั่งบะซอลต์ — น้ำลง | tidal, basalt_shore, ebb, ชายฝั่ง |
+| 657 | `setpiece_basalt_shore_shallows` | ชายฝั่งบะซอลต์ — น้ำตื้น | tidal, basalt_shore, shallows, ชายฝั่ง |
+| 658 | `setpiece_basalt_shore_advancing` | ชายฝั่งบะซอลต์ — น้ำเริ่มมา | tidal, basalt_shore, advancing, ชายฝั่ง |
+| 659 | `setpiece_basalt_shore_rising` | ชายฝั่งบะซอลต์ — น้ำขึ้น | tidal, basalt_shore, rising, ชายฝั่ง |
+| 660 | `setpiece_basalt_shore_highwater` | ชายฝั่งบะซอลต์ — น้ำเต็ม | tidal, basalt_shore, highwater, ชายฝั่ง |
+| 661 | `setpiece_estuary_marker_ebb` | หลักวัดปากน้ำ — น้ำลง | tidal, estuary_marker, ebb, ชายฝั่ง |
+| 662 | `setpiece_estuary_marker_shallows` | หลักวัดปากน้ำ — น้ำตื้น | tidal, estuary_marker, shallows, ชายฝั่ง |
+| 663 | `setpiece_estuary_marker_advancing` | หลักวัดปากน้ำ — น้ำเริ่มมา | tidal, estuary_marker, advancing, ชายฝั่ง |
+| 664 | `setpiece_estuary_marker_rising` | หลักวัดปากน้ำ — น้ำขึ้น | tidal, estuary_marker, rising, ชายฝั่ง |
+| 665 | `setpiece_estuary_marker_highwater` | หลักวัดปากน้ำ — น้ำเต็ม | tidal, estuary_marker, highwater, ชายฝั่ง |
+| 666 | `setpiece_marsh_tidepool_ebb` | แอ่งน้ำชายเลน — น้ำลง | tidal, marsh_tidepool, ebb, ชายฝั่ง |
+| 667 | `setpiece_marsh_tidepool_shallows` | แอ่งน้ำชายเลน — น้ำตื้น | tidal, marsh_tidepool, shallows, ชายฝั่ง |
+| 668 | `setpiece_marsh_tidepool_advancing` | แอ่งน้ำชายเลน — น้ำเริ่มมา | tidal, marsh_tidepool, advancing, ชายฝั่ง |
+| 669 | `setpiece_marsh_tidepool_rising` | แอ่งน้ำชายเลน — น้ำขึ้น | tidal, marsh_tidepool, rising, ชายฝั่ง |
+| 670 | `setpiece_marsh_tidepool_highwater` | แอ่งน้ำชายเลน — น้ำเต็ม | tidal, marsh_tidepool, highwater, ชายฝั่ง |
+| 671 | `setpiece_cockle_bank_ebb` | สันดอนหอยแครง — น้ำลง | tidal, cockle_bank, ebb, ชายฝั่ง |
+| 672 | `setpiece_cockle_bank_shallows` | สันดอนหอยแครง — น้ำตื้น | tidal, cockle_bank, shallows, ชายฝั่ง |
+| 673 | `setpiece_cockle_bank_advancing` | สันดอนหอยแครง — น้ำเริ่มมา | tidal, cockle_bank, advancing, ชายฝั่ง |
+| 674 | `setpiece_cockle_bank_rising` | สันดอนหอยแครง — น้ำขึ้น | tidal, cockle_bank, rising, ชายฝั่ง |
+| 675 | `setpiece_cockle_bank_highwater` | สันดอนหอยแครง — น้ำเต็ม | tidal, cockle_bank, highwater, ชายฝั่ง |
+| 676 | `setpiece_school_bleachers_folded` | อัฒจันทร์โรงเรียน — พับเก็บ | performance, school_bleachers, folded, อัฒจันทร์ |
+| 677 | `setpiece_school_bleachers_admitting` | อัฒจันทร์โรงเรียน — เริ่มรับผู้ชม | performance, school_bleachers, admitting, อัฒจันทร์ |
+| 678 | `setpiece_school_bleachers_first_rows` | อัฒจันทร์โรงเรียน — เปิดแถวแรก | performance, school_bleachers, first_rows, อัฒจันทร์ |
+| 679 | `setpiece_school_bleachers_filling` | อัฒจันทร์โรงเรียน — ทยอยเปิด | performance, school_bleachers, filling, อัฒจันทร์ |
+| 680 | `setpiece_school_bleachers_ready` | อัฒจันทร์โรงเรียน — พร้อมนั่ง | performance, school_bleachers, ready, อัฒจันทร์ |
+| 681 | `setpiece_recital_seating_folded` | ที่นั่งห้องดนตรี — พับเก็บ | performance, recital_seating, folded, อัฒจันทร์ |
+| 682 | `setpiece_recital_seating_admitting` | ที่นั่งห้องดนตรี — เริ่มรับผู้ชม | performance, recital_seating, admitting, อัฒจันทร์ |
+| 683 | `setpiece_recital_seating_first_rows` | ที่นั่งห้องดนตรี — เปิดแถวแรก | performance, recital_seating, first_rows, อัฒจันทร์ |
+| 684 | `setpiece_recital_seating_filling` | ที่นั่งห้องดนตรี — ทยอยเปิด | performance, recital_seating, filling, อัฒจันทร์ |
+| 685 | `setpiece_recital_seating_ready` | ที่นั่งห้องดนตรี — พร้อมนั่ง | performance, recital_seating, ready, อัฒจันทร์ |
+| 686 | `setpiece_garden_grandstand_folded` | อัฒจันทร์สวน — พับเก็บ | performance, garden_grandstand, folded, อัฒจันทร์ |
+| 687 | `setpiece_garden_grandstand_admitting` | อัฒจันทร์สวน — เริ่มรับผู้ชม | performance, garden_grandstand, admitting, อัฒจันทร์ |
+| 688 | `setpiece_garden_grandstand_first_rows` | อัฒจันทร์สวน — เปิดแถวแรก | performance, garden_grandstand, first_rows, อัฒจันทร์ |
+| 689 | `setpiece_garden_grandstand_filling` | อัฒจันทร์สวน — ทยอยเปิด | performance, garden_grandstand, filling, อัฒจันทร์ |
+| 690 | `setpiece_garden_grandstand_ready` | อัฒจันทร์สวน — พร้อมนั่ง | performance, garden_grandstand, ready, อัฒจันทร์ |
+| 691 | `setpiece_festival_gallery_folded` | ที่นั่งงานเทศกาล — พับเก็บ | performance, festival_gallery, folded, อัฒจันทร์ |
+| 692 | `setpiece_festival_gallery_admitting` | ที่นั่งงานเทศกาล — เริ่มรับผู้ชม | performance, festival_gallery, admitting, อัฒจันทร์ |
+| 693 | `setpiece_festival_gallery_first_rows` | ที่นั่งงานเทศกาล — เปิดแถวแรก | performance, festival_gallery, first_rows, อัฒจันทร์ |
+| 694 | `setpiece_festival_gallery_filling` | ที่นั่งงานเทศกาล — ทยอยเปิด | performance, festival_gallery, filling, อัฒจันทร์ |
+| 695 | `setpiece_festival_gallery_ready` | ที่นั่งงานเทศกาล — พร้อมนั่ง | performance, festival_gallery, ready, อัฒจันทร์ |
+| 696 | `setpiece_rehearsal_terraces_folded` | ที่นั่งลานซ้อม — พับเก็บ | performance, rehearsal_terraces, folded, อัฒจันทร์ |
+| 697 | `setpiece_rehearsal_terraces_admitting` | ที่นั่งลานซ้อม — เริ่มรับผู้ชม | performance, rehearsal_terraces, admitting, อัฒจันทร์ |
+| 698 | `setpiece_rehearsal_terraces_first_rows` | ที่นั่งลานซ้อม — เปิดแถวแรก | performance, rehearsal_terraces, first_rows, อัฒจันทร์ |
+| 699 | `setpiece_rehearsal_terraces_filling` | ที่นั่งลานซ้อม — ทยอยเปิด | performance, rehearsal_terraces, filling, อัฒจันทร์ |
+| 700 | `setpiece_rehearsal_terraces_ready` | ที่นั่งลานซ้อม — พร้อมนั่ง | performance, rehearsal_terraces, ready, อัฒจันทร์ |
+| 701 | `setpiece_indigo_dye_yard_first_hung` | ลานตากคราม — แขวนชิ้นแรก | craft, indigo_dye_yard, first_hung, ราวตาก |
+| 702 | `setpiece_indigo_dye_yard_second_hung` | ลานตากคราม — แขวนชิ้นที่สอง | craft, indigo_dye_yard, second_hung, ราวตาก |
+| 703 | `setpiece_indigo_dye_yard_half_loaded` | ลานตากคราม — ครึ่งราว | craft, indigo_dye_yard, half_loaded, ราวตาก |
+| 704 | `setpiece_indigo_dye_yard_filling` | ลานตากคราม — เกือบเต็ม | craft, indigo_dye_yard, filling, ราวตาก |
+| 705 | `setpiece_indigo_dye_yard_fully_loaded` | ลานตากคราม — เต็มราว | craft, indigo_dye_yard, fully_loaded, ราวตาก |
+| 706 | `setpiece_herb_drying_line_first_hung` | ราวตากสมุนไพร — แขวนชิ้นแรก | craft, herb_drying_line, first_hung, ราวตาก |
+| 707 | `setpiece_herb_drying_line_second_hung` | ราวตากสมุนไพร — แขวนชิ้นที่สอง | craft, herb_drying_line, second_hung, ราวตาก |
+| 708 | `setpiece_herb_drying_line_half_loaded` | ราวตากสมุนไพร — ครึ่งราว | craft, herb_drying_line, half_loaded, ราวตาก |
+| 709 | `setpiece_herb_drying_line_filling` | ราวตากสมุนไพร — เกือบเต็ม | craft, herb_drying_line, filling, ราวตาก |
+| 710 | `setpiece_herb_drying_line_fully_loaded` | ราวตากสมุนไพร — เต็มราว | craft, herb_drying_line, fully_loaded, ราวตาก |
+| 711 | `setpiece_sailcloth_yard_first_hung` | ลานตากผ้าใบเรือ — แขวนชิ้นแรก | craft, sailcloth_yard, first_hung, ราวตาก |
+| 712 | `setpiece_sailcloth_yard_second_hung` | ลานตากผ้าใบเรือ — แขวนชิ้นที่สอง | craft, sailcloth_yard, second_hung, ราวตาก |
+| 713 | `setpiece_sailcloth_yard_half_loaded` | ลานตากผ้าใบเรือ — ครึ่งราว | craft, sailcloth_yard, half_loaded, ราวตาก |
+| 714 | `setpiece_sailcloth_yard_filling` | ลานตากผ้าใบเรือ — เกือบเต็ม | craft, sailcloth_yard, filling, ราวตาก |
+| 715 | `setpiece_sailcloth_yard_fully_loaded` | ลานตากผ้าใบเรือ — เต็มราว | craft, sailcloth_yard, fully_loaded, ราวตาก |
+| 716 | `setpiece_flax_drying_yard_first_hung` | ลานตากแฟลกซ์ — แขวนชิ้นแรก | craft, flax_drying_yard, first_hung, ราวตาก |
+| 717 | `setpiece_flax_drying_yard_second_hung` | ลานตากแฟลกซ์ — แขวนชิ้นที่สอง | craft, flax_drying_yard, second_hung, ราวตาก |
+| 718 | `setpiece_flax_drying_yard_half_loaded` | ลานตากแฟลกซ์ — ครึ่งราว | craft, flax_drying_yard, half_loaded, ราวตาก |
+| 719 | `setpiece_flax_drying_yard_filling` | ลานตากแฟลกซ์ — เกือบเต็ม | craft, flax_drying_yard, filling, ราวตาก |
+| 720 | `setpiece_flax_drying_yard_fully_loaded` | ลานตากแฟลกซ์ — เต็มราว | craft, flax_drying_yard, fully_loaded, ราวตาก |
+| 721 | `setpiece_paper_drying_line_first_hung` | ราวตากกระดาษ — แขวนชิ้นแรก | craft, paper_drying_line, first_hung, ราวตาก |
+| 722 | `setpiece_paper_drying_line_second_hung` | ราวตากกระดาษ — แขวนชิ้นที่สอง | craft, paper_drying_line, second_hung, ราวตาก |
+| 723 | `setpiece_paper_drying_line_half_loaded` | ราวตากกระดาษ — ครึ่งราว | craft, paper_drying_line, half_loaded, ราวตาก |
+| 724 | `setpiece_paper_drying_line_filling` | ราวตากกระดาษ — เกือบเต็ม | craft, paper_drying_line, filling, ราวตาก |
+| 725 | `setpiece_paper_drying_line_fully_loaded` | ราวตากกระดาษ — เต็มราว | craft, paper_drying_line, fully_loaded, ราวตาก |
+| 726 | `setpiece_orchid_glasshouse_closed` | โรงกล้วยไม้ — ปิดช่องลม | horticulture, orchid_glasshouse, closed, เรือนกระจก |
+| 727 | `setpiece_orchid_glasshouse_vent_cracked` | โรงกล้วยไม้ — แง้ม | horticulture, orchid_glasshouse, vent_cracked, เรือนกระจก |
+| 728 | `setpiece_orchid_glasshouse_venting` | โรงกล้วยไม้ — ระบายอากาศ | horticulture, orchid_glasshouse, venting, เรือนกระจก |
+| 729 | `setpiece_orchid_glasshouse_aired` | โรงกล้วยไม้ — เปิดกว้าง | horticulture, orchid_glasshouse, aired, เรือนกระจก |
+| 730 | `setpiece_orchid_glasshouse_fully_open` | โรงกล้วยไม้ — เปิดสุด | horticulture, orchid_glasshouse, fully_open, เรือนกระจก |
+| 731 | `setpiece_fern_house_closed` | โรงเฟิน — ปิดช่องลม | horticulture, fern_house, closed, เรือนกระจก |
+| 732 | `setpiece_fern_house_vent_cracked` | โรงเฟิน — แง้ม | horticulture, fern_house, vent_cracked, เรือนกระจก |
+| 733 | `setpiece_fern_house_venting` | โรงเฟิน — ระบายอากาศ | horticulture, fern_house, venting, เรือนกระจก |
+| 734 | `setpiece_fern_house_aired` | โรงเฟิน — เปิดกว้าง | horticulture, fern_house, aired, เรือนกระจก |
+| 735 | `setpiece_fern_house_fully_open` | โรงเฟิน — เปิดสุด | horticulture, fern_house, fully_open, เรือนกระจก |
+| 736 | `setpiece_alpine_coldframe_closed` | แปลงกระจกพืชภูเขา — ปิดช่องลม | horticulture, alpine_coldframe, closed, เรือนกระจก |
+| 737 | `setpiece_alpine_coldframe_vent_cracked` | แปลงกระจกพืชภูเขา — แง้ม | horticulture, alpine_coldframe, vent_cracked, เรือนกระจก |
+| 738 | `setpiece_alpine_coldframe_venting` | แปลงกระจกพืชภูเขา — ระบายอากาศ | horticulture, alpine_coldframe, venting, เรือนกระจก |
+| 739 | `setpiece_alpine_coldframe_aired` | แปลงกระจกพืชภูเขา — เปิดกว้าง | horticulture, alpine_coldframe, aired, เรือนกระจก |
+| 740 | `setpiece_alpine_coldframe_fully_open` | แปลงกระจกพืชภูเขา — เปิดสุด | horticulture, alpine_coldframe, fully_open, เรือนกระจก |
+| 741 | `setpiece_citrus_house_closed` | โรงส้ม — ปิดช่องลม | horticulture, citrus_house, closed, เรือนกระจก |
+| 742 | `setpiece_citrus_house_vent_cracked` | โรงส้ม — แง้ม | horticulture, citrus_house, vent_cracked, เรือนกระจก |
+| 743 | `setpiece_citrus_house_venting` | โรงส้ม — ระบายอากาศ | horticulture, citrus_house, venting, เรือนกระจก |
+| 744 | `setpiece_citrus_house_aired` | โรงส้ม — เปิดกว้าง | horticulture, citrus_house, aired, เรือนกระจก |
+| 745 | `setpiece_citrus_house_fully_open` | โรงส้ม — เปิดสุด | horticulture, citrus_house, fully_open, เรือนกระจก |
+| 746 | `setpiece_seedling_house_closed` | โรงกล้าไม้ — ปิดช่องลม | horticulture, seedling_house, closed, เรือนกระจก |
+| 747 | `setpiece_seedling_house_vent_cracked` | โรงกล้าไม้ — แง้ม | horticulture, seedling_house, vent_cracked, เรือนกระจก |
+| 748 | `setpiece_seedling_house_venting` | โรงกล้าไม้ — ระบายอากาศ | horticulture, seedling_house, venting, เรือนกระจก |
+| 749 | `setpiece_seedling_house_aired` | โรงกล้าไม้ — เปิดกว้าง | horticulture, seedling_house, aired, เรือนกระจก |
+| 750 | `setpiece_seedling_house_fully_open` | โรงกล้าไม้ — เปิดสุด | horticulture, seedling_house, fully_open, เรือนกระจก |
+| 751 | `setpiece_alpine_gondola_lower_stop` | กระเช้าแอลป์ — สถานีล่าง | transport, alpine_gondola, lower_stop, กระเช้า |
+| 752 | `setpiece_alpine_gondola_departing` | กระเช้าแอลป์ — ออกตัว | transport, alpine_gondola, departing, กระเช้า |
+| 753 | `setpiece_alpine_gondola_midspan` | กระเช้าแอลป์ — กลางสาย | transport, alpine_gondola, midspan, กระเช้า |
+| 754 | `setpiece_alpine_gondola_approaching` | กระเช้าแอลป์ — ใกล้ถึง | transport, alpine_gondola, approaching, กระเช้า |
+| 755 | `setpiece_alpine_gondola_upper_stop` | กระเช้าแอลป์ — สถานีบน | transport, alpine_gondola, upper_stop, กระเช้า |
+| 756 | `setpiece_orchard_cableway_lower_stop` | กระเช้าสวนผลไม้ — สถานีล่าง | transport, orchard_cableway, lower_stop, กระเช้า |
+| 757 | `setpiece_orchard_cableway_departing` | กระเช้าสวนผลไม้ — ออกตัว | transport, orchard_cableway, departing, กระเช้า |
+| 758 | `setpiece_orchard_cableway_midspan` | กระเช้าสวนผลไม้ — กลางสาย | transport, orchard_cableway, midspan, กระเช้า |
+| 759 | `setpiece_orchard_cableway_approaching` | กระเช้าสวนผลไม้ — ใกล้ถึง | transport, orchard_cableway, approaching, กระเช้า |
+| 760 | `setpiece_orchard_cableway_upper_stop` | กระเช้าสวนผลไม้ — สถานีบน | transport, orchard_cableway, upper_stop, กระเช้า |
+| 761 | `setpiece_cliff_funicular_lower_stop` | กระเช้าหน้าผา — สถานีล่าง | transport, cliff_funicular, lower_stop, กระเช้า |
+| 762 | `setpiece_cliff_funicular_departing` | กระเช้าหน้าผา — ออกตัว | transport, cliff_funicular, departing, กระเช้า |
+| 763 | `setpiece_cliff_funicular_midspan` | กระเช้าหน้าผา — กลางสาย | transport, cliff_funicular, midspan, กระเช้า |
+| 764 | `setpiece_cliff_funicular_approaching` | กระเช้าหน้าผา — ใกล้ถึง | transport, cliff_funicular, approaching, กระเช้า |
+| 765 | `setpiece_cliff_funicular_upper_stop` | กระเช้าหน้าผา — สถานีบน | transport, cliff_funicular, upper_stop, กระเช้า |
+| 766 | `setpiece_ravine_skycar_lower_stop` | กระเช้าข้ามหุบเหว — สถานีล่าง | transport, ravine_skycar, lower_stop, กระเช้า |
+| 767 | `setpiece_ravine_skycar_departing` | กระเช้าข้ามหุบเหว — ออกตัว | transport, ravine_skycar, departing, กระเช้า |
+| 768 | `setpiece_ravine_skycar_midspan` | กระเช้าข้ามหุบเหว — กลางสาย | transport, ravine_skycar, midspan, กระเช้า |
+| 769 | `setpiece_ravine_skycar_approaching` | กระเช้าข้ามหุบเหว — ใกล้ถึง | transport, ravine_skycar, approaching, กระเช้า |
+| 770 | `setpiece_ravine_skycar_upper_stop` | กระเช้าข้ามหุบเหว — สถานีบน | transport, ravine_skycar, upper_stop, กระเช้า |
+| 771 | `setpiece_glacier_lift_lower_stop` | กระเช้าธารน้ำแข็ง — สถานีล่าง | transport, glacier_lift, lower_stop, กระเช้า |
+| 772 | `setpiece_glacier_lift_departing` | กระเช้าธารน้ำแข็ง — ออกตัว | transport, glacier_lift, departing, กระเช้า |
+| 773 | `setpiece_glacier_lift_midspan` | กระเช้าธารน้ำแข็ง — กลางสาย | transport, glacier_lift, midspan, กระเช้า |
+| 774 | `setpiece_glacier_lift_approaching` | กระเช้าธารน้ำแข็ง — ใกล้ถึง | transport, glacier_lift, approaching, กระเช้า |
+| 775 | `setpiece_glacier_lift_upper_stop` | กระเช้าธารน้ำแข็ง — สถานีบน | transport, glacier_lift, upper_stop, กระเช้า |
+| 776 | `setpiece_hill_observatory_sealed` | หอดูดาวบนเขา — ปิดโดม | astronomy, hill_observatory, sealed, หอดูดาว |
+| 777 | `setpiece_hill_observatory_unlatching` | หอดูดาวบนเขา — ปลดกลอน | astronomy, hill_observatory, unlatching, หอดูดาว |
+| 778 | `setpiece_hill_observatory_slit_open` | หอดูดาวบนเขา — เปิดช่อง | astronomy, hill_observatory, slit_open, หอดูดาว |
+| 779 | `setpiece_hill_observatory_sighting` | หอดูดาวบนเขา — ตั้งกล้อง | astronomy, hill_observatory, sighting, หอดูดาว |
+| 780 | `setpiece_hill_observatory_surveying` | หอดูดาวบนเขา — สำรวจฟ้า | astronomy, hill_observatory, surveying, หอดูดาว |
+| 781 | `setpiece_lunar_dome_sealed` | โดมดูดวงจันทร์ — ปิดโดม | astronomy, lunar_dome, sealed, หอดูดาว |
+| 782 | `setpiece_lunar_dome_unlatching` | โดมดูดวงจันทร์ — ปลดกลอน | astronomy, lunar_dome, unlatching, หอดูดาว |
+| 783 | `setpiece_lunar_dome_slit_open` | โดมดูดวงจันทร์ — เปิดช่อง | astronomy, lunar_dome, slit_open, หอดูดาว |
+| 784 | `setpiece_lunar_dome_sighting` | โดมดูดวงจันทร์ — ตั้งกล้อง | astronomy, lunar_dome, sighting, หอดูดาว |
+| 785 | `setpiece_lunar_dome_surveying` | โดมดูดวงจันทร์ — สำรวจฟ้า | astronomy, lunar_dome, surveying, หอดูดาว |
+| 786 | `setpiece_solar_dome_sealed` | โดมดูดวงอาทิตย์ — ปิดโดม | astronomy, solar_dome, sealed, หอดูดาว |
+| 787 | `setpiece_solar_dome_unlatching` | โดมดูดวงอาทิตย์ — ปลดกลอน | astronomy, solar_dome, unlatching, หอดูดาว |
+| 788 | `setpiece_solar_dome_slit_open` | โดมดูดวงอาทิตย์ — เปิดช่อง | astronomy, solar_dome, slit_open, หอดูดาว |
+| 789 | `setpiece_solar_dome_sighting` | โดมดูดวงอาทิตย์ — ตั้งกล้อง | astronomy, solar_dome, sighting, หอดูดาว |
+| 790 | `setpiece_solar_dome_surveying` | โดมดูดวงอาทิตย์ — สำรวจฟ้า | astronomy, solar_dome, surveying, หอดูดาว |
+| 791 | `setpiece_comet_station_sealed` | สถานีดาวหาง — ปิดโดม | astronomy, comet_station, sealed, หอดูดาว |
+| 792 | `setpiece_comet_station_unlatching` | สถานีดาวหาง — ปลดกลอน | astronomy, comet_station, unlatching, หอดูดาว |
+| 793 | `setpiece_comet_station_slit_open` | สถานีดาวหาง — เปิดช่อง | astronomy, comet_station, slit_open, หอดูดาว |
+| 794 | `setpiece_comet_station_sighting` | สถานีดาวหาง — ตั้งกล้อง | astronomy, comet_station, sighting, หอดูดาว |
+| 795 | `setpiece_comet_station_surveying` | สถานีดาวหาง — สำรวจฟ้า | astronomy, comet_station, surveying, หอดูดาว |
+| 796 | `setpiece_polar_observatory_sealed` | หอดูดาวขั้วโลก — ปิดโดม | astronomy, polar_observatory, sealed, หอดูดาว |
+| 797 | `setpiece_polar_observatory_unlatching` | หอดูดาวขั้วโลก — ปลดกลอน | astronomy, polar_observatory, unlatching, หอดูดาว |
+| 798 | `setpiece_polar_observatory_slit_open` | หอดูดาวขั้วโลก — เปิดช่อง | astronomy, polar_observatory, slit_open, หอดูดาว |
+| 799 | `setpiece_polar_observatory_sighting` | หอดูดาวขั้วโลก — ตั้งกล้อง | astronomy, polar_observatory, sighting, หอดูดาว |
+| 800 | `setpiece_polar_observatory_surveying` | หอดูดาวขั้วโลก — สำรวจฟ้า | astronomy, polar_observatory, surveying, หอดูดาว |
+| 801 | `setpiece_marionette_booth_curtained` | เวทีหุ่นชัก — ปิดม่าน | puppetry, marionette_booth, curtained, โรงหุ่น |
+| 802 | `setpiece_marionette_booth_opening` | เวทีหุ่นชัก — เปิดม่าน | puppetry, marionette_booth, opening, โรงหุ่น |
+| 803 | `setpiece_marionette_booth_entrance` | เวทีหุ่นชัก — ตัวแรกออก | puppetry, marionette_booth, entrance, โรงหุ่น |
+| 804 | `setpiece_marionette_booth_duet` | เวทีหุ่นชัก — คู่แสดง | puppetry, marionette_booth, duet, โรงหุ่น |
+| 805 | `setpiece_marionette_booth_ensemble` | เวทีหุ่นชัก — ครบคณะ | puppetry, marionette_booth, ensemble, โรงหุ่น |
+| 806 | `setpiece_shadow_play_stage_curtained` | โรงหนังเงา — ปิดม่าน | puppetry, shadow_play_stage, curtained, โรงหุ่น |
+| 807 | `setpiece_shadow_play_stage_opening` | โรงหนังเงา — เปิดม่าน | puppetry, shadow_play_stage, opening, โรงหุ่น |
+| 808 | `setpiece_shadow_play_stage_entrance` | โรงหนังเงา — ตัวแรกออก | puppetry, shadow_play_stage, entrance, โรงหุ่น |
+| 809 | `setpiece_shadow_play_stage_duet` | โรงหนังเงา — คู่แสดง | puppetry, shadow_play_stage, duet, โรงหุ่น |
+| 810 | `setpiece_shadow_play_stage_ensemble` | โรงหนังเงา — ครบคณะ | puppetry, shadow_play_stage, ensemble, โรงหุ่น |
+| 811 | `setpiece_fairy_puppet_tent_curtained` | เต็นท์หุ่นนางฟ้า — ปิดม่าน | puppetry, fairy_puppet_tent, curtained, โรงหุ่น |
+| 812 | `setpiece_fairy_puppet_tent_opening` | เต็นท์หุ่นนางฟ้า — เปิดม่าน | puppetry, fairy_puppet_tent, opening, โรงหุ่น |
+| 813 | `setpiece_fairy_puppet_tent_entrance` | เต็นท์หุ่นนางฟ้า — ตัวแรกออก | puppetry, fairy_puppet_tent, entrance, โรงหุ่น |
+| 814 | `setpiece_fairy_puppet_tent_duet` | เต็นท์หุ่นนางฟ้า — คู่แสดง | puppetry, fairy_puppet_tent, duet, โรงหุ่น |
+| 815 | `setpiece_fairy_puppet_tent_ensemble` | เต็นท์หุ่นนางฟ้า — ครบคณะ | puppetry, fairy_puppet_tent, ensemble, โรงหุ่น |
+| 816 | `setpiece_street_puppet_stage_curtained` | โรงหุ่นริมทาง — ปิดม่าน | puppetry, street_puppet_stage, curtained, โรงหุ่น |
+| 817 | `setpiece_street_puppet_stage_opening` | โรงหุ่นริมทาง — เปิดม่าน | puppetry, street_puppet_stage, opening, โรงหุ่น |
+| 818 | `setpiece_street_puppet_stage_entrance` | โรงหุ่นริมทาง — ตัวแรกออก | puppetry, street_puppet_stage, entrance, โรงหุ่น |
+| 819 | `setpiece_street_puppet_stage_duet` | โรงหุ่นริมทาง — คู่แสดง | puppetry, street_puppet_stage, duet, โรงหุ่น |
+| 820 | `setpiece_street_puppet_stage_ensemble` | โรงหุ่นริมทาง — ครบคณะ | puppetry, street_puppet_stage, ensemble, โรงหุ่น |
+| 821 | `setpiece_court_mini_theatre_curtained` | โรงละครจิ๋วราชสำนัก — ปิดม่าน | puppetry, court_mini_theatre, curtained, โรงหุ่น |
+| 822 | `setpiece_court_mini_theatre_opening` | โรงละครจิ๋วราชสำนัก — เปิดม่าน | puppetry, court_mini_theatre, opening, โรงหุ่น |
+| 823 | `setpiece_court_mini_theatre_entrance` | โรงละครจิ๋วราชสำนัก — ตัวแรกออก | puppetry, court_mini_theatre, entrance, โรงหุ่น |
+| 824 | `setpiece_court_mini_theatre_duet` | โรงละครจิ๋วราชสำนัก — คู่แสดง | puppetry, court_mini_theatre, duet, โรงหุ่น |
+| 825 | `setpiece_court_mini_theatre_ensemble` | โรงละครจิ๋วราชสำนัก — ครบคณะ | puppetry, court_mini_theatre, ensemble, โรงหุ่น |
+| 826 | `setpiece_bookbinders_press_raised` | แท่นอัดปกหนังสือ — ยกแท่น | printing, bookbinders_press, raised, แท่นอัด |
+| 827 | `setpiece_bookbinders_press_lowering` | แท่นอัดปกหนังสือ — ลดระดับ | printing, bookbinders_press, lowering, แท่นอัด |
+| 828 | `setpiece_bookbinders_press_contacting` | แท่นอัดปกหนังสือ — แตะชิ้นงาน | printing, bookbinders_press, contacting, แท่นอัด |
+| 829 | `setpiece_bookbinders_press_pressed` | แท่นอัดปกหนังสือ — อัดแน่น | printing, bookbinders_press, pressed, แท่นอัด |
+| 830 | `setpiece_bookbinders_press_released` | แท่นอัดปกหนังสือ — คลายแท่น | printing, bookbinders_press, released, แท่นอัด |
+| 831 | `setpiece_woodcut_press_raised` | แท่นพิมพ์แกะไม้ — ยกแท่น | printing, woodcut_press, raised, แท่นอัด |
+| 832 | `setpiece_woodcut_press_lowering` | แท่นพิมพ์แกะไม้ — ลดระดับ | printing, woodcut_press, lowering, แท่นอัด |
+| 833 | `setpiece_woodcut_press_contacting` | แท่นพิมพ์แกะไม้ — แตะชิ้นงาน | printing, woodcut_press, contacting, แท่นอัด |
+| 834 | `setpiece_woodcut_press_pressed` | แท่นพิมพ์แกะไม้ — อัดแน่น | printing, woodcut_press, pressed, แท่นอัด |
+| 835 | `setpiece_woodcut_press_released` | แท่นพิมพ์แกะไม้ — คลายแท่น | printing, woodcut_press, released, แท่นอัด |
+| 836 | `setpiece_herbarium_press_raised` | แท่นอัดพรรณไม้ — ยกแท่น | printing, herbarium_press, raised, แท่นอัด |
+| 837 | `setpiece_herbarium_press_lowering` | แท่นอัดพรรณไม้ — ลดระดับ | printing, herbarium_press, lowering, แท่นอัด |
+| 838 | `setpiece_herbarium_press_contacting` | แท่นอัดพรรณไม้ — แตะชิ้นงาน | printing, herbarium_press, contacting, แท่นอัด |
+| 839 | `setpiece_herbarium_press_pressed` | แท่นอัดพรรณไม้ — อัดแน่น | printing, herbarium_press, pressed, แท่นอัด |
+| 840 | `setpiece_herbarium_press_released` | แท่นอัดพรรณไม้ — คลายแท่น | printing, herbarium_press, released, แท่นอัด |
+| 841 | `setpiece_etching_press_raised` | แท่นพิมพ์กัดกรด — ยกแท่น | printing, etching_press, raised, แท่นอัด |
+| 842 | `setpiece_etching_press_lowering` | แท่นพิมพ์กัดกรด — ลดระดับ | printing, etching_press, lowering, แท่นอัด |
+| 843 | `setpiece_etching_press_contacting` | แท่นพิมพ์กัดกรด — แตะชิ้นงาน | printing, etching_press, contacting, แท่นอัด |
+| 844 | `setpiece_etching_press_pressed` | แท่นพิมพ์กัดกรด — อัดแน่น | printing, etching_press, pressed, แท่นอัด |
+| 845 | `setpiece_etching_press_released` | แท่นพิมพ์กัดกรด — คลายแท่น | printing, etching_press, released, แท่นอัด |
+| 846 | `setpiece_paper_sizing_press_raised` | แท่นอัดกระดาษ — ยกแท่น | printing, paper_sizing_press, raised, แท่นอัด |
+| 847 | `setpiece_paper_sizing_press_lowering` | แท่นอัดกระดาษ — ลดระดับ | printing, paper_sizing_press, lowering, แท่นอัด |
+| 848 | `setpiece_paper_sizing_press_contacting` | แท่นอัดกระดาษ — แตะชิ้นงาน | printing, paper_sizing_press, contacting, แท่นอัด |
+| 849 | `setpiece_paper_sizing_press_pressed` | แท่นอัดกระดาษ — อัดแน่น | printing, paper_sizing_press, pressed, แท่นอัด |
+| 850 | `setpiece_paper_sizing_press_released` | แท่นอัดกระดาษ — คลายแท่น | printing, paper_sizing_press, released, แท่นอัด |
+| 851 | `setpiece_garden_roundabout_boarding` | ม้าหมุนในสวน — ขึ้นประจำที่ | fairground, garden_roundabout, boarding, ม้าหมุน |
+| 852 | `setpiece_garden_roundabout_departing` | ม้าหมุนในสวน — ออกตัว | fairground, garden_roundabout, departing, ม้าหมุน |
+| 853 | `setpiece_garden_roundabout_circling` | ม้าหมุนในสวน — หมุนรอบ | fairground, garden_roundabout, circling, ม้าหมุน |
+| 854 | `setpiece_garden_roundabout_coasting` | ม้าหมุนในสวน — ชะลอ | fairground, garden_roundabout, coasting, ม้าหมุน |
+| 855 | `setpiece_garden_roundabout_arrived` | ม้าหมุนในสวน — ถึงจุดจอด | fairground, garden_roundabout, arrived, ม้าหมุน |
+| 856 | `setpiece_fairground_carousel_boarding` | ม้าหมุนงานวัด — ขึ้นประจำที่ | fairground, fairground_carousel, boarding, ม้าหมุน |
+| 857 | `setpiece_fairground_carousel_departing` | ม้าหมุนงานวัด — ออกตัว | fairground, fairground_carousel, departing, ม้าหมุน |
+| 858 | `setpiece_fairground_carousel_circling` | ม้าหมุนงานวัด — หมุนรอบ | fairground, fairground_carousel, circling, ม้าหมุน |
+| 859 | `setpiece_fairground_carousel_coasting` | ม้าหมุนงานวัด — ชะลอ | fairground, fairground_carousel, coasting, ม้าหมุน |
+| 860 | `setpiece_fairground_carousel_arrived` | ม้าหมุนงานวัด — ถึงจุดจอด | fairground, fairground_carousel, arrived, ม้าหมุน |
+| 861 | `setpiece_seaside_gallopers_boarding` | ม้าหมุนริมทะเล — ขึ้นประจำที่ | fairground, seaside_gallopers, boarding, ม้าหมุน |
+| 862 | `setpiece_seaside_gallopers_departing` | ม้าหมุนริมทะเล — ออกตัว | fairground, seaside_gallopers, departing, ม้าหมุน |
+| 863 | `setpiece_seaside_gallopers_circling` | ม้าหมุนริมทะเล — หมุนรอบ | fairground, seaside_gallopers, circling, ม้าหมุน |
+| 864 | `setpiece_seaside_gallopers_coasting` | ม้าหมุนริมทะเล — ชะลอ | fairground, seaside_gallopers, coasting, ม้าหมุน |
+| 865 | `setpiece_seaside_gallopers_arrived` | ม้าหมุนริมทะเล — ถึงจุดจอด | fairground, seaside_gallopers, arrived, ม้าหมุน |
+| 866 | `setpiece_toyland_carousel_boarding` | ม้าหมุนเมืองของเล่น — ขึ้นประจำที่ | fairground, toyland_carousel, boarding, ม้าหมุน |
+| 867 | `setpiece_toyland_carousel_departing` | ม้าหมุนเมืองของเล่น — ออกตัว | fairground, toyland_carousel, departing, ม้าหมุน |
+| 868 | `setpiece_toyland_carousel_circling` | ม้าหมุนเมืองของเล่น — หมุนรอบ | fairground, toyland_carousel, circling, ม้าหมุน |
+| 869 | `setpiece_toyland_carousel_coasting` | ม้าหมุนเมืองของเล่น — ชะลอ | fairground, toyland_carousel, coasting, ม้าหมุน |
+| 870 | `setpiece_toyland_carousel_arrived` | ม้าหมุนเมืองของเล่น — ถึงจุดจอด | fairground, toyland_carousel, arrived, ม้าหมุน |
+| 871 | `setpiece_lantern_roundabout_boarding` | ม้าหมุนประดับโคม — ขึ้นประจำที่ | fairground, lantern_roundabout, boarding, ม้าหมุน |
+| 872 | `setpiece_lantern_roundabout_departing` | ม้าหมุนประดับโคม — ออกตัว | fairground, lantern_roundabout, departing, ม้าหมุน |
+| 873 | `setpiece_lantern_roundabout_circling` | ม้าหมุนประดับโคม — หมุนรอบ | fairground, lantern_roundabout, circling, ม้าหมุน |
+| 874 | `setpiece_lantern_roundabout_coasting` | ม้าหมุนประดับโคม — ชะลอ | fairground, lantern_roundabout, coasting, ม้าหมุน |
+| 875 | `setpiece_lantern_roundabout_arrived` | ม้าหมุนประดับโคม — ถึงจุดจอด | fairground, lantern_roundabout, arrived, ม้าหมุน |
+| 876 | `setpiece_overshot_millwheel_idle` | กังหันรับน้ำด้านบน — หยุดนิ่ง | hydraulics, overshot_millwheel, idle, ระหัดน้ำ |
+| 877 | `setpiece_overshot_millwheel_trickling` | กังหันรับน้ำด้านบน — น้ำหยด | hydraulics, overshot_millwheel, trickling, ระหัดน้ำ |
+| 878 | `setpiece_overshot_millwheel_turning` | กังหันรับน้ำด้านบน — เริ่มหมุน | hydraulics, overshot_millwheel, turning, ระหัดน้ำ |
+| 879 | `setpiece_overshot_millwheel_full_flow` | กังหันรับน้ำด้านบน — น้ำเต็มราง | hydraulics, overshot_millwheel, full_flow, ระหัดน้ำ |
+| 880 | `setpiece_overshot_millwheel_spillway` | กังหันรับน้ำด้านบน — ระบายน้ำ | hydraulics, overshot_millwheel, spillway, ระหัดน้ำ |
+| 881 | `setpiece_paddy_waterwheel_idle` | ระหัดวิดนาน้ำ — หยุดนิ่ง | hydraulics, paddy_waterwheel, idle, ระหัดน้ำ |
+| 882 | `setpiece_paddy_waterwheel_trickling` | ระหัดวิดนาน้ำ — น้ำหยด | hydraulics, paddy_waterwheel, trickling, ระหัดน้ำ |
+| 883 | `setpiece_paddy_waterwheel_turning` | ระหัดวิดนาน้ำ — เริ่มหมุน | hydraulics, paddy_waterwheel, turning, ระหัดน้ำ |
+| 884 | `setpiece_paddy_waterwheel_full_flow` | ระหัดวิดนาน้ำ — น้ำเต็มราง | hydraulics, paddy_waterwheel, full_flow, ระหัดน้ำ |
+| 885 | `setpiece_paddy_waterwheel_spillway` | ระหัดวิดนาน้ำ — ระบายน้ำ | hydraulics, paddy_waterwheel, spillway, ระหัดน้ำ |
+| 886 | `setpiece_pottery_watermill_idle` | กังหันโรงปั้น — หยุดนิ่ง | hydraulics, pottery_watermill, idle, ระหัดน้ำ |
+| 887 | `setpiece_pottery_watermill_trickling` | กังหันโรงปั้น — น้ำหยด | hydraulics, pottery_watermill, trickling, ระหัดน้ำ |
+| 888 | `setpiece_pottery_watermill_turning` | กังหันโรงปั้น — เริ่มหมุน | hydraulics, pottery_watermill, turning, ระหัดน้ำ |
+| 889 | `setpiece_pottery_watermill_full_flow` | กังหันโรงปั้น — น้ำเต็มราง | hydraulics, pottery_watermill, full_flow, ระหัดน้ำ |
+| 890 | `setpiece_pottery_watermill_spillway` | กังหันโรงปั้น — ระบายน้ำ | hydraulics, pottery_watermill, spillway, ระหัดน้ำ |
+| 891 | `setpiece_alpine_paddlewheel_idle` | กังหันลำธารเขา — หยุดนิ่ง | hydraulics, alpine_paddlewheel, idle, ระหัดน้ำ |
+| 892 | `setpiece_alpine_paddlewheel_trickling` | กังหันลำธารเขา — น้ำหยด | hydraulics, alpine_paddlewheel, trickling, ระหัดน้ำ |
+| 893 | `setpiece_alpine_paddlewheel_turning` | กังหันลำธารเขา — เริ่มหมุน | hydraulics, alpine_paddlewheel, turning, ระหัดน้ำ |
+| 894 | `setpiece_alpine_paddlewheel_full_flow` | กังหันลำธารเขา — น้ำเต็มราง | hydraulics, alpine_paddlewheel, full_flow, ระหัดน้ำ |
+| 895 | `setpiece_alpine_paddlewheel_spillway` | กังหันลำธารเขา — ระบายน้ำ | hydraulics, alpine_paddlewheel, spillway, ระหัดน้ำ |
+| 896 | `setpiece_canal_scoopwheel_idle` | ระหัดตักน้ำคลอง — หยุดนิ่ง | hydraulics, canal_scoopwheel, idle, ระหัดน้ำ |
+| 897 | `setpiece_canal_scoopwheel_trickling` | ระหัดตักน้ำคลอง — น้ำหยด | hydraulics, canal_scoopwheel, trickling, ระหัดน้ำ |
+| 898 | `setpiece_canal_scoopwheel_turning` | ระหัดตักน้ำคลอง — เริ่มหมุน | hydraulics, canal_scoopwheel, turning, ระหัดน้ำ |
+| 899 | `setpiece_canal_scoopwheel_full_flow` | ระหัดตักน้ำคลอง — น้ำเต็มราง | hydraulics, canal_scoopwheel, full_flow, ระหัดน้ำ |
+| 900 | `setpiece_canal_scoopwheel_spillway` | ระหัดตักน้ำคลอง — ระบายน้ำ | hydraulics, canal_scoopwheel, spillway, ระหัดน้ำ |
+| 901 | `setpiece_moonstone_arch_dormant` | ซุ้มหินจันทรา — หลับใหล | fantasy, moonstone_arch, dormant, ซุ้มประตูเวท |
+| 902 | `setpiece_moonstone_arch_awakened` | ซุ้มหินจันทรา — ตื่น | fantasy, moonstone_arch, awakened, ซุ้มประตูเวท |
+| 903 | `setpiece_moonstone_arch_attuning` | ซุ้มหินจันทรา — ปรับคลื่น | fantasy, moonstone_arch, attuning, ซุ้มประตูเวท |
+| 904 | `setpiece_moonstone_arch_crossing` | ซุ้มหินจันทรา — เปิดทาง | fantasy, moonstone_arch, crossing, ซุ้มประตูเวท |
+| 905 | `setpiece_moonstone_arch_resonance` | ซุ้มหินจันทรา — สะท้อนพลัง | fantasy, moonstone_arch, resonance, ซุ้มประตูเวท |
+| 906 | `setpiece_dreaming_threshold_dormant` | ธรณีประตูนิทรา — หลับใหล | fantasy, dreaming_threshold, dormant, ซุ้มประตูเวท |
+| 907 | `setpiece_dreaming_threshold_awakened` | ธรณีประตูนิทรา — ตื่น | fantasy, dreaming_threshold, awakened, ซุ้มประตูเวท |
+| 908 | `setpiece_dreaming_threshold_attuning` | ธรณีประตูนิทรา — ปรับคลื่น | fantasy, dreaming_threshold, attuning, ซุ้มประตูเวท |
+| 909 | `setpiece_dreaming_threshold_crossing` | ธรณีประตูนิทรา — เปิดทาง | fantasy, dreaming_threshold, crossing, ซุ้มประตูเวท |
+| 910 | `setpiece_dreaming_threshold_resonance` | ธรณีประตูนิทรา — สะท้อนพลัง | fantasy, dreaming_threshold, resonance, ซุ้มประตูเวท |
+| 911 | `setpiece_frostgate_dormant` | ประตูน้ำค้างแข็ง — หลับใหล | fantasy, frostgate, dormant, ซุ้มประตูเวท |
+| 912 | `setpiece_frostgate_awakened` | ประตูน้ำค้างแข็ง — ตื่น | fantasy, frostgate, awakened, ซุ้มประตูเวท |
+| 913 | `setpiece_frostgate_attuning` | ประตูน้ำค้างแข็ง — ปรับคลื่น | fantasy, frostgate, attuning, ซุ้มประตูเวท |
+| 914 | `setpiece_frostgate_crossing` | ประตูน้ำค้างแข็ง — เปิดทาง | fantasy, frostgate, crossing, ซุ้มประตูเวท |
+| 915 | `setpiece_frostgate_resonance` | ประตูน้ำค้างแข็ง — สะท้อนพลัง | fantasy, frostgate, resonance, ซุ้มประตูเวท |
+| 916 | `setpiece_sunken_star_arch_dormant` | ซุ้มดาวจมน้ำ — หลับใหล | fantasy, sunken_star_arch, dormant, ซุ้มประตูเวท |
+| 917 | `setpiece_sunken_star_arch_awakened` | ซุ้มดาวจมน้ำ — ตื่น | fantasy, sunken_star_arch, awakened, ซุ้มประตูเวท |
+| 918 | `setpiece_sunken_star_arch_attuning` | ซุ้มดาวจมน้ำ — ปรับคลื่น | fantasy, sunken_star_arch, attuning, ซุ้มประตูเวท |
+| 919 | `setpiece_sunken_star_arch_crossing` | ซุ้มดาวจมน้ำ — เปิดทาง | fantasy, sunken_star_arch, crossing, ซุ้มประตูเวท |
+| 920 | `setpiece_sunken_star_arch_resonance` | ซุ้มดาวจมน้ำ — สะท้อนพลัง | fantasy, sunken_star_arch, resonance, ซุ้มประตูเวท |
+| 921 | `setpiece_ember_portal_dormant` | ประตูเถ้าถ่าน — หลับใหล | fantasy, ember_portal, dormant, ซุ้มประตูเวท |
+| 922 | `setpiece_ember_portal_awakened` | ประตูเถ้าถ่าน — ตื่น | fantasy, ember_portal, awakened, ซุ้มประตูเวท |
+| 923 | `setpiece_ember_portal_attuning` | ประตูเถ้าถ่าน — ปรับคลื่น | fantasy, ember_portal, attuning, ซุ้มประตูเวท |
+| 924 | `setpiece_ember_portal_crossing` | ประตูเถ้าถ่าน — เปิดทาง | fantasy, ember_portal, crossing, ซุ้มประตูเวท |
+| 925 | `setpiece_ember_portal_resonance` | ประตูเถ้าถ่าน — สะท้อนพลัง | fantasy, ember_portal, resonance, ซุ้มประตูเวท |
+| 926 | `setpiece_courtyard_fountain_still` | น้ำพุลานบ้าน — น้ำนิ่ง | waterworks, courtyard_fountain, still, น้ำพุ |
+| 927 | `setpiece_courtyard_fountain_primed` | น้ำพุลานบ้าน — เตรียมน้ำ | waterworks, courtyard_fountain, primed, น้ำพุ |
+| 928 | `setpiece_courtyard_fountain_bubbling` | น้ำพุลานบ้าน — ผุดฟอง | waterworks, courtyard_fountain, bubbling, น้ำพุ |
+| 929 | `setpiece_courtyard_fountain_flowing` | น้ำพุลานบ้าน — ไหล | waterworks, courtyard_fountain, flowing, น้ำพุ |
+| 930 | `setpiece_courtyard_fountain_cascading` | น้ำพุลานบ้าน — พวยพุ่ง | waterworks, courtyard_fountain, cascading, น้ำพุ |
+| 931 | `setpiece_spa_cascade_still` | น้ำตกขั้นโรงอาบน้ำ — น้ำนิ่ง | waterworks, spa_cascade, still, น้ำพุ |
+| 932 | `setpiece_spa_cascade_primed` | น้ำตกขั้นโรงอาบน้ำ — เตรียมน้ำ | waterworks, spa_cascade, primed, น้ำพุ |
+| 933 | `setpiece_spa_cascade_bubbling` | น้ำตกขั้นโรงอาบน้ำ — ผุดฟอง | waterworks, spa_cascade, bubbling, น้ำพุ |
+| 934 | `setpiece_spa_cascade_flowing` | น้ำตกขั้นโรงอาบน้ำ — ไหล | waterworks, spa_cascade, flowing, น้ำพุ |
+| 935 | `setpiece_spa_cascade_cascading` | น้ำตกขั้นโรงอาบน้ำ — พวยพุ่ง | waterworks, spa_cascade, cascading, น้ำพุ |
+| 936 | `setpiece_cloister_fountain_still` | น้ำพุระเบียงอาราม — น้ำนิ่ง | waterworks, cloister_fountain, still, น้ำพุ |
+| 937 | `setpiece_cloister_fountain_primed` | น้ำพุระเบียงอาราม — เตรียมน้ำ | waterworks, cloister_fountain, primed, น้ำพุ |
+| 938 | `setpiece_cloister_fountain_bubbling` | น้ำพุระเบียงอาราม — ผุดฟอง | waterworks, cloister_fountain, bubbling, น้ำพุ |
+| 939 | `setpiece_cloister_fountain_flowing` | น้ำพุระเบียงอาราม — ไหล | waterworks, cloister_fountain, flowing, น้ำพุ |
+| 940 | `setpiece_cloister_fountain_cascading` | น้ำพุระเบียงอาราม — พวยพุ่ง | waterworks, cloister_fountain, cascading, น้ำพุ |
+| 941 | `setpiece_springhouse_basin_still` | อ่างต้นน้ำ — น้ำนิ่ง | waterworks, springhouse_basin, still, น้ำพุ |
+| 942 | `setpiece_springhouse_basin_primed` | อ่างต้นน้ำ — เตรียมน้ำ | waterworks, springhouse_basin, primed, น้ำพุ |
+| 943 | `setpiece_springhouse_basin_bubbling` | อ่างต้นน้ำ — ผุดฟอง | waterworks, springhouse_basin, bubbling, น้ำพุ |
+| 944 | `setpiece_springhouse_basin_flowing` | อ่างต้นน้ำ — ไหล | waterworks, springhouse_basin, flowing, น้ำพุ |
+| 945 | `setpiece_springhouse_basin_cascading` | อ่างต้นน้ำ — พวยพุ่ง | waterworks, springhouse_basin, cascading, น้ำพุ |
+| 946 | `setpiece_moonwell_cascade_still` | น้ำตกบ่อจันทรา — น้ำนิ่ง | waterworks, moonwell_cascade, still, น้ำพุ |
+| 947 | `setpiece_moonwell_cascade_primed` | น้ำตกบ่อจันทรา — เตรียมน้ำ | waterworks, moonwell_cascade, primed, น้ำพุ |
+| 948 | `setpiece_moonwell_cascade_bubbling` | น้ำตกบ่อจันทรา — ผุดฟอง | waterworks, moonwell_cascade, bubbling, น้ำพุ |
+| 949 | `setpiece_moonwell_cascade_flowing` | น้ำตกบ่อจันทรา — ไหล | waterworks, moonwell_cascade, flowing, น้ำพุ |
+| 950 | `setpiece_moonwell_cascade_cascading` | น้ำตกบ่อจันทรา — พวยพุ่ง | waterworks, moonwell_cascade, cascading, น้ำพุ |
+| 951 | `setpiece_tea_terraces_planted` | ไร่ชาขั้นบันได — ลงกล้า | agriculture, tea_terraces, planted, แปลงขั้นบันได |
+| 952 | `setpiece_tea_terraces_emerging` | ไร่ชาขั้นบันได — แทงยอด | agriculture, tea_terraces, emerging, แปลงขั้นบันได |
+| 953 | `setpiece_tea_terraces_leafing` | ไร่ชาขั้นบันได — แตกใบ | agriculture, tea_terraces, leafing, แปลงขั้นบันได |
+| 954 | `setpiece_tea_terraces_flourishing` | ไร่ชาขั้นบันได — งอกงาม | agriculture, tea_terraces, flourishing, แปลงขั้นบันได |
+| 955 | `setpiece_tea_terraces_flowering` | ไร่ชาขั้นบันได — ออกดอก | agriculture, tea_terraces, flowering, แปลงขั้นบันได |
+| 956 | `setpiece_herb_steps_planted` | สวนสมุนไพรขั้นบันได — ลงกล้า | agriculture, herb_steps, planted, แปลงขั้นบันได |
+| 957 | `setpiece_herb_steps_emerging` | สวนสมุนไพรขั้นบันได — แทงยอด | agriculture, herb_steps, emerging, แปลงขั้นบันได |
+| 958 | `setpiece_herb_steps_leafing` | สวนสมุนไพรขั้นบันได — แตกใบ | agriculture, herb_steps, leafing, แปลงขั้นบันได |
+| 959 | `setpiece_herb_steps_flourishing` | สวนสมุนไพรขั้นบันได — งอกงาม | agriculture, herb_steps, flourishing, แปลงขั้นบันได |
+| 960 | `setpiece_herb_steps_flowering` | สวนสมุนไพรขั้นบันได — ออกดอก | agriculture, herb_steps, flowering, แปลงขั้นบันได |
+| 961 | `setpiece_alpine_nursery_planted` | เรือนเพาะพืชภูเขา — ลงกล้า | agriculture, alpine_nursery, planted, แปลงขั้นบันได |
+| 962 | `setpiece_alpine_nursery_emerging` | เรือนเพาะพืชภูเขา — แทงยอด | agriculture, alpine_nursery, emerging, แปลงขั้นบันได |
+| 963 | `setpiece_alpine_nursery_leafing` | เรือนเพาะพืชภูเขา — แตกใบ | agriculture, alpine_nursery, leafing, แปลงขั้นบันได |
+| 964 | `setpiece_alpine_nursery_flourishing` | เรือนเพาะพืชภูเขา — งอกงาม | agriculture, alpine_nursery, flourishing, แปลงขั้นบันได |
+| 965 | `setpiece_alpine_nursery_flowering` | เรือนเพาะพืชภูเขา — ออกดอก | agriculture, alpine_nursery, flowering, แปลงขั้นบันได |
+| 966 | `setpiece_rice_seedbeds_planted` | แปลงกล้าข้าว — ลงกล้า | agriculture, rice_seedbeds, planted, แปลงขั้นบันได |
+| 967 | `setpiece_rice_seedbeds_emerging` | แปลงกล้าข้าว — แทงยอด | agriculture, rice_seedbeds, emerging, แปลงขั้นบันได |
+| 968 | `setpiece_rice_seedbeds_leafing` | แปลงกล้าข้าว — แตกใบ | agriculture, rice_seedbeds, leafing, แปลงขั้นบันได |
+| 969 | `setpiece_rice_seedbeds_flourishing` | แปลงกล้าข้าว — งอกงาม | agriculture, rice_seedbeds, flourishing, แปลงขั้นบันได |
+| 970 | `setpiece_rice_seedbeds_flowering` | แปลงกล้าข้าว — ออกดอก | agriculture, rice_seedbeds, flowering, แปลงขั้นบันได |
+| 971 | `setpiece_hillside_blossom_rows_planted` | แปลงดอกไม้ไหล่เขา — ลงกล้า | agriculture, hillside_blossom_rows, planted, แปลงขั้นบันได |
+| 972 | `setpiece_hillside_blossom_rows_emerging` | แปลงดอกไม้ไหล่เขา — แทงยอด | agriculture, hillside_blossom_rows, emerging, แปลงขั้นบันได |
+| 973 | `setpiece_hillside_blossom_rows_leafing` | แปลงดอกไม้ไหล่เขา — แตกใบ | agriculture, hillside_blossom_rows, leafing, แปลงขั้นบันได |
+| 974 | `setpiece_hillside_blossom_rows_flourishing` | แปลงดอกไม้ไหล่เขา — งอกงาม | agriculture, hillside_blossom_rows, flourishing, แปลงขั้นบันได |
+| 975 | `setpiece_hillside_blossom_rows_flowering` | แปลงดอกไม้ไหล่เขา — ออกดอก | agriculture, hillside_blossom_rows, flowering, แปลงขั้นบันได |
+| 976 | `setpiece_limestone_grotto_dry` | ถ้ำหินปูน — แห้ง | underground, limestone_grotto, dry, โพรงหิน |
+| 977 | `setpiece_limestone_grotto_condensing` | ถ้ำหินปูน — จับไอ | underground, limestone_grotto, condensing, โพรงหิน |
+| 978 | `setpiece_limestone_grotto_dripping` | ถ้ำหินปูน — หยดน้ำ | underground, limestone_grotto, dripping, โพรงหิน |
+| 979 | `setpiece_limestone_grotto_trickling` | ถ้ำหินปูน — หยดถี่ | underground, limestone_grotto, trickling, โพรงหิน |
+| 980 | `setpiece_limestone_grotto_seepage` | ถ้ำหินปูน — น้ำซึม | underground, limestone_grotto, seepage, โพรงหิน |
+| 981 | `setpiece_salt_cavern_dry` | ถ้ำเกลือ — แห้ง | underground, salt_cavern, dry, โพรงหิน |
+| 982 | `setpiece_salt_cavern_condensing` | ถ้ำเกลือ — จับไอ | underground, salt_cavern, condensing, โพรงหิน |
+| 983 | `setpiece_salt_cavern_dripping` | ถ้ำเกลือ — หยดน้ำ | underground, salt_cavern, dripping, โพรงหิน |
+| 984 | `setpiece_salt_cavern_trickling` | ถ้ำเกลือ — หยดถี่ | underground, salt_cavern, trickling, โพรงหิน |
+| 985 | `setpiece_salt_cavern_seepage` | ถ้ำเกลือ — น้ำซึม | underground, salt_cavern, seepage, โพรงหิน |
+| 986 | `setpiece_ice_gallery_dry` | โถงน้ำแข็ง — แห้ง | underground, ice_gallery, dry, โพรงหิน |
+| 987 | `setpiece_ice_gallery_condensing` | โถงน้ำแข็ง — จับไอ | underground, ice_gallery, condensing, โพรงหิน |
+| 988 | `setpiece_ice_gallery_dripping` | โถงน้ำแข็ง — หยดน้ำ | underground, ice_gallery, dripping, โพรงหิน |
+| 989 | `setpiece_ice_gallery_trickling` | โถงน้ำแข็ง — หยดถี่ | underground, ice_gallery, trickling, โพรงหิน |
+| 990 | `setpiece_ice_gallery_seepage` | โถงน้ำแข็ง — น้ำซึม | underground, ice_gallery, seepage, โพรงหิน |
+| 991 | `setpiece_quartz_chamber_dry` | ห้องผลึกควอตซ์ — แห้ง | underground, quartz_chamber, dry, โพรงหิน |
+| 992 | `setpiece_quartz_chamber_condensing` | ห้องผลึกควอตซ์ — จับไอ | underground, quartz_chamber, condensing, โพรงหิน |
+| 993 | `setpiece_quartz_chamber_dripping` | ห้องผลึกควอตซ์ — หยดน้ำ | underground, quartz_chamber, dripping, โพรงหิน |
+| 994 | `setpiece_quartz_chamber_trickling` | ห้องผลึกควอตซ์ — หยดถี่ | underground, quartz_chamber, trickling, โพรงหิน |
+| 995 | `setpiece_quartz_chamber_seepage` | ห้องผลึกควอตซ์ — น้ำซึม | underground, quartz_chamber, seepage, โพรงหิน |
+| 996 | `setpiece_glowstone_hollow_dry` | โพรงหินเรืองแสง — แห้ง | underground, glowstone_hollow, dry, โพรงหิน |
+| 997 | `setpiece_glowstone_hollow_condensing` | โพรงหินเรืองแสง — จับไอ | underground, glowstone_hollow, condensing, โพรงหิน |
+| 998 | `setpiece_glowstone_hollow_dripping` | โพรงหินเรืองแสง — หยดน้ำ | underground, glowstone_hollow, dripping, โพรงหิน |
+| 999 | `setpiece_glowstone_hollow_trickling` | โพรงหินเรืองแสง — หยดถี่ | underground, glowstone_hollow, trickling, โพรงหิน |
+| 1000 | `setpiece_glowstone_hollow_seepage` | โพรงหินเรืองแสง — น้ำซึม | underground, glowstone_hollow, seepage, โพรงหิน |
+| 1001 | `setpiece_ridge_bivouac_laced` | เต็นท์สันเขา — ผูกปิด | shelter, ridge_bivouac, laced, กระโจม |
+| 1002 | `setpiece_ridge_bivouac_unfastened` | เต็นท์สันเขา — แก้เชือก | shelter, ridge_bivouac, unfastened, กระโจม |
+| 1003 | `setpiece_ridge_bivouac_parted` | เต็นท์สันเขา — แหวกม่าน | shelter, ridge_bivouac, parted, กระโจม |
+| 1004 | `setpiece_ridge_bivouac_drawn` | เต็นท์สันเขา — รั้งม่าน | shelter, ridge_bivouac, drawn, กระโจม |
+| 1005 | `setpiece_ridge_bivouac_open` | เต็นท์สันเขา — เปิดเต็ม | shelter, ridge_bivouac, open, กระโจม |
+| 1006 | `setpiece_expedition_tent_laced` | เต็นท์สำรวจ — ผูกปิด | shelter, expedition_tent, laced, กระโจม |
+| 1007 | `setpiece_expedition_tent_unfastened` | เต็นท์สำรวจ — แก้เชือก | shelter, expedition_tent, unfastened, กระโจม |
+| 1008 | `setpiece_expedition_tent_parted` | เต็นท์สำรวจ — แหวกม่าน | shelter, expedition_tent, parted, กระโจม |
+| 1009 | `setpiece_expedition_tent_drawn` | เต็นท์สำรวจ — รั้งม่าน | shelter, expedition_tent, drawn, กระโจม |
+| 1010 | `setpiece_expedition_tent_open` | เต็นท์สำรวจ — เปิดเต็ม | shelter, expedition_tent, open, กระโจม |
+| 1011 | `setpiece_desert_pavilion_laced` | กระโจมทะเลทราย — ผูกปิด | shelter, desert_pavilion, laced, กระโจม |
+| 1012 | `setpiece_desert_pavilion_unfastened` | กระโจมทะเลทราย — แก้เชือก | shelter, desert_pavilion, unfastened, กระโจม |
+| 1013 | `setpiece_desert_pavilion_parted` | กระโจมทะเลทราย — แหวกม่าน | shelter, desert_pavilion, parted, กระโจม |
+| 1014 | `setpiece_desert_pavilion_drawn` | กระโจมทะเลทราย — รั้งม่าน | shelter, desert_pavilion, drawn, กระโจม |
+| 1015 | `setpiece_desert_pavilion_open` | กระโจมทะเลทราย — เปิดเต็ม | shelter, desert_pavilion, open, กระโจม |
+| 1016 | `setpiece_shepherd_tent_laced` | เต็นท์คนเลี้ยงแกะ — ผูกปิด | shelter, shepherd_tent, laced, กระโจม |
+| 1017 | `setpiece_shepherd_tent_unfastened` | เต็นท์คนเลี้ยงแกะ — แก้เชือก | shelter, shepherd_tent, unfastened, กระโจม |
+| 1018 | `setpiece_shepherd_tent_parted` | เต็นท์คนเลี้ยงแกะ — แหวกม่าน | shelter, shepherd_tent, parted, กระโจม |
+| 1019 | `setpiece_shepherd_tent_drawn` | เต็นท์คนเลี้ยงแกะ — รั้งม่าน | shelter, shepherd_tent, drawn, กระโจม |
+| 1020 | `setpiece_shepherd_tent_open` | เต็นท์คนเลี้ยงแกะ — เปิดเต็ม | shelter, shepherd_tent, open, กระโจม |
+| 1021 | `setpiece_pilgrim_shelter_laced` | เต็นท์นักแสวงบุญ — ผูกปิด | shelter, pilgrim_shelter, laced, กระโจม |
+| 1022 | `setpiece_pilgrim_shelter_unfastened` | เต็นท์นักแสวงบุญ — แก้เชือก | shelter, pilgrim_shelter, unfastened, กระโจม |
+| 1023 | `setpiece_pilgrim_shelter_parted` | เต็นท์นักแสวงบุญ — แหวกม่าน | shelter, pilgrim_shelter, parted, กระโจม |
+| 1024 | `setpiece_pilgrim_shelter_drawn` | เต็นท์นักแสวงบุญ — รั้งม่าน | shelter, pilgrim_shelter, drawn, กระโจม |
+| 1025 | `setpiece_pilgrim_shelter_open` | เต็นท์นักแสวงบุญ — เปิดเต็ม | shelter, pilgrim_shelter, open, กระโจม |
+| 1026 | `setpiece_village_kickwheel_centering` | แป้นถีบหมู่บ้าน — ตั้งศูนย์ | ceramics, village_kickwheel, centering, แป้นหมุน |
+| 1027 | `setpiece_village_kickwheel_opening` | แป้นถีบหมู่บ้าน — เปิดโพรง | ceramics, village_kickwheel, opening, แป้นหมุน |
+| 1028 | `setpiece_village_kickwheel_pulling` | แป้นถีบหมู่บ้าน — ดึงผนัง | ceramics, village_kickwheel, pulling, แป้นหมุน |
+| 1029 | `setpiece_village_kickwheel_necking` | แป้นถีบหมู่บ้าน — ขึ้นคอ | ceramics, village_kickwheel, necking, แป้นหมุน |
+| 1030 | `setpiece_village_kickwheel_trimming` | แป้นถีบหมู่บ้าน — แต่งขอบ | ceramics, village_kickwheel, trimming, แป้นหมุน |
+| 1031 | `setpiece_stoneware_wheel_centering` | แป้นปั้นสโตนแวร์ — ตั้งศูนย์ | ceramics, stoneware_wheel, centering, แป้นหมุน |
+| 1032 | `setpiece_stoneware_wheel_opening` | แป้นปั้นสโตนแวร์ — เปิดโพรง | ceramics, stoneware_wheel, opening, แป้นหมุน |
+| 1033 | `setpiece_stoneware_wheel_pulling` | แป้นปั้นสโตนแวร์ — ดึงผนัง | ceramics, stoneware_wheel, pulling, แป้นหมุน |
+| 1034 | `setpiece_stoneware_wheel_necking` | แป้นปั้นสโตนแวร์ — ขึ้นคอ | ceramics, stoneware_wheel, necking, แป้นหมุน |
+| 1035 | `setpiece_stoneware_wheel_trimming` | แป้นปั้นสโตนแวร์ — แต่งขอบ | ceramics, stoneware_wheel, trimming, แป้นหมุน |
+| 1036 | `setpiece_slipware_wheel_centering` | แป้นปั้นน้ำดิน — ตั้งศูนย์ | ceramics, slipware_wheel, centering, แป้นหมุน |
+| 1037 | `setpiece_slipware_wheel_opening` | แป้นปั้นน้ำดิน — เปิดโพรง | ceramics, slipware_wheel, opening, แป้นหมุน |
+| 1038 | `setpiece_slipware_wheel_pulling` | แป้นปั้นน้ำดิน — ดึงผนัง | ceramics, slipware_wheel, pulling, แป้นหมุน |
+| 1039 | `setpiece_slipware_wheel_necking` | แป้นปั้นน้ำดิน — ขึ้นคอ | ceramics, slipware_wheel, necking, แป้นหมุน |
+| 1040 | `setpiece_slipware_wheel_trimming` | แป้นปั้นน้ำดิน — แต่งขอบ | ceramics, slipware_wheel, trimming, แป้นหมุน |
+| 1041 | `setpiece_porcelain_wheel_centering` | แป้นปั้นพอร์ซเลน — ตั้งศูนย์ | ceramics, porcelain_wheel, centering, แป้นหมุน |
+| 1042 | `setpiece_porcelain_wheel_opening` | แป้นปั้นพอร์ซเลน — เปิดโพรง | ceramics, porcelain_wheel, opening, แป้นหมุน |
+| 1043 | `setpiece_porcelain_wheel_pulling` | แป้นปั้นพอร์ซเลน — ดึงผนัง | ceramics, porcelain_wheel, pulling, แป้นหมุน |
+| 1044 | `setpiece_porcelain_wheel_necking` | แป้นปั้นพอร์ซเลน — ขึ้นคอ | ceramics, porcelain_wheel, necking, แป้นหมุน |
+| 1045 | `setpiece_porcelain_wheel_trimming` | แป้นปั้นพอร์ซเลน — แต่งขอบ | ceramics, porcelain_wheel, trimming, แป้นหมุน |
+| 1046 | `setpiece_raku_throwing_wheel_centering` | แป้นปั้นรากุ — ตั้งศูนย์ | ceramics, raku_throwing_wheel, centering, แป้นหมุน |
+| 1047 | `setpiece_raku_throwing_wheel_opening` | แป้นปั้นรากุ — เปิดโพรง | ceramics, raku_throwing_wheel, opening, แป้นหมุน |
+| 1048 | `setpiece_raku_throwing_wheel_pulling` | แป้นปั้นรากุ — ดึงผนัง | ceramics, raku_throwing_wheel, pulling, แป้นหมุน |
+| 1049 | `setpiece_raku_throwing_wheel_necking` | แป้นปั้นรากุ — ขึ้นคอ | ceramics, raku_throwing_wheel, necking, แป้นหมุน |
+| 1050 | `setpiece_raku_throwing_wheel_trimming` | แป้นปั้นรากุ — แต่งขอบ | ceramics, raku_throwing_wheel, trimming, แป้นหมุน |
+| 1051 | `setpiece_quarry_hoist_lowered` | รอกเหมืองหิน — ลดลง | lifting, quarry_hoist, lowered, รอกยก |
+| 1052 | `setpiece_quarry_hoist_tensioned` | รอกเหมืองหิน — ขึงเชือก | lifting, quarry_hoist, tensioned, รอกยก |
+| 1053 | `setpiece_quarry_hoist_lifting` | รอกเหมืองหิน — เริ่มยก | lifting, quarry_hoist, lifting, รอกยก |
+| 1054 | `setpiece_quarry_hoist_halfway` | รอกเหมืองหิน — ครึ่งระยะ | lifting, quarry_hoist, halfway, รอกยก |
+| 1055 | `setpiece_quarry_hoist_aloft` | รอกเหมืองหิน — ลอยสูง | lifting, quarry_hoist, aloft, รอกยก |
+| 1056 | `setpiece_dock_sling_lowered` | รอกท่าเรือ — ลดลง | lifting, dock_sling, lowered, รอกยก |
+| 1057 | `setpiece_dock_sling_tensioned` | รอกท่าเรือ — ขึงเชือก | lifting, dock_sling, tensioned, รอกยก |
+| 1058 | `setpiece_dock_sling_lifting` | รอกท่าเรือ — เริ่มยก | lifting, dock_sling, lifting, รอกยก |
+| 1059 | `setpiece_dock_sling_halfway` | รอกท่าเรือ — ครึ่งระยะ | lifting, dock_sling, halfway, รอกยก |
+| 1060 | `setpiece_dock_sling_aloft` | รอกท่าเรือ — ลอยสูง | lifting, dock_sling, aloft, รอกยก |
+| 1061 | `setpiece_well_windlass_lowered` | กว้านบ่อน้ำ — ลดลง | lifting, well_windlass, lowered, รอกยก |
+| 1062 | `setpiece_well_windlass_tensioned` | กว้านบ่อน้ำ — ขึงเชือก | lifting, well_windlass, tensioned, รอกยก |
+| 1063 | `setpiece_well_windlass_lifting` | กว้านบ่อน้ำ — เริ่มยก | lifting, well_windlass, lifting, รอกยก |
+| 1064 | `setpiece_well_windlass_halfway` | กว้านบ่อน้ำ — ครึ่งระยะ | lifting, well_windlass, halfway, รอกยก |
+| 1065 | `setpiece_well_windlass_aloft` | กว้านบ่อน้ำ — ลอยสูง | lifting, well_windlass, aloft, รอกยก |
+| 1066 | `setpiece_orchard_hoist_lowered` | รอกสวนผลไม้ — ลดลง | lifting, orchard_hoist, lowered, รอกยก |
+| 1067 | `setpiece_orchard_hoist_tensioned` | รอกสวนผลไม้ — ขึงเชือก | lifting, orchard_hoist, tensioned, รอกยก |
+| 1068 | `setpiece_orchard_hoist_lifting` | รอกสวนผลไม้ — เริ่มยก | lifting, orchard_hoist, lifting, รอกยก |
+| 1069 | `setpiece_orchard_hoist_halfway` | รอกสวนผลไม้ — ครึ่งระยะ | lifting, orchard_hoist, halfway, รอกยก |
+| 1070 | `setpiece_orchard_hoist_aloft` | รอกสวนผลไม้ — ลอยสูง | lifting, orchard_hoist, aloft, รอกยก |
+| 1071 | `setpiece_cavern_winch_lowered` | กว้านถ้ำ — ลดลง | lifting, cavern_winch, lowered, รอกยก |
+| 1072 | `setpiece_cavern_winch_tensioned` | กว้านถ้ำ — ขึงเชือก | lifting, cavern_winch, tensioned, รอกยก |
+| 1073 | `setpiece_cavern_winch_lifting` | กว้านถ้ำ — เริ่มยก | lifting, cavern_winch, lifting, รอกยก |
+| 1074 | `setpiece_cavern_winch_halfway` | กว้านถ้ำ — ครึ่งระยะ | lifting, cavern_winch, halfway, รอกยก |
+| 1075 | `setpiece_cavern_winch_aloft` | กว้านถ้ำ — ลอยสูง | lifting, cavern_winch, aloft, รอกยก |
+| 1076 | `setpiece_garden_belfry_rest` | หอระฆังสวน — นิ่ง | bells, garden_belfry, rest, หอระฆัง |
+| 1077 | `setpiece_garden_belfry_drawing` | หอระฆังสวน — เหนี่ยวเชือก | bells, garden_belfry, drawing, หอระฆัง |
+| 1078 | `setpiece_garden_belfry_first_strike` | หอระฆังสวน — ตีครั้งแรก | bells, garden_belfry, first_strike, หอระฆัง |
+| 1079 | `setpiece_garden_belfry_return_swing` | หอระฆังสวน — แกว่งกลับ | bells, garden_belfry, return_swing, หอระฆัง |
+| 1080 | `setpiece_garden_belfry_damping` | หอระฆังสวน — ผ่อนเสียง | bells, garden_belfry, damping, หอระฆัง |
+| 1081 | `setpiece_monastery_bellgate_rest` | ซุ้มระฆังอาราม — นิ่ง | bells, monastery_bellgate, rest, หอระฆัง |
+| 1082 | `setpiece_monastery_bellgate_drawing` | ซุ้มระฆังอาราม — เหนี่ยวเชือก | bells, monastery_bellgate, drawing, หอระฆัง |
+| 1083 | `setpiece_monastery_bellgate_first_strike` | ซุ้มระฆังอาราม — ตีครั้งแรก | bells, monastery_bellgate, first_strike, หอระฆัง |
+| 1084 | `setpiece_monastery_bellgate_return_swing` | ซุ้มระฆังอาราม — แกว่งกลับ | bells, monastery_bellgate, return_swing, หอระฆัง |
+| 1085 | `setpiece_monastery_bellgate_damping` | ซุ้มระฆังอาราม — ผ่อนเสียง | bells, monastery_bellgate, damping, หอระฆัง |
+| 1086 | `setpiece_harbor_mistbell_rest` | ระฆังหมอกท่าเรือ — นิ่ง | bells, harbor_mistbell, rest, หอระฆัง |
+| 1087 | `setpiece_harbor_mistbell_drawing` | ระฆังหมอกท่าเรือ — เหนี่ยวเชือก | bells, harbor_mistbell, drawing, หอระฆัง |
+| 1088 | `setpiece_harbor_mistbell_first_strike` | ระฆังหมอกท่าเรือ — ตีครั้งแรก | bells, harbor_mistbell, first_strike, หอระฆัง |
+| 1089 | `setpiece_harbor_mistbell_return_swing` | ระฆังหมอกท่าเรือ — แกว่งกลับ | bells, harbor_mistbell, return_swing, หอระฆัง |
+| 1090 | `setpiece_harbor_mistbell_damping` | ระฆังหมอกท่าเรือ — ผ่อนเสียง | bells, harbor_mistbell, damping, หอระฆัง |
+| 1091 | `setpiece_shrine_bellframe_rest` | คานระฆังศาลเจ้า — นิ่ง | bells, shrine_bellframe, rest, หอระฆัง |
+| 1092 | `setpiece_shrine_bellframe_drawing` | คานระฆังศาลเจ้า — เหนี่ยวเชือก | bells, shrine_bellframe, drawing, หอระฆัง |
+| 1093 | `setpiece_shrine_bellframe_first_strike` | คานระฆังศาลเจ้า — ตีครั้งแรก | bells, shrine_bellframe, first_strike, หอระฆัง |
+| 1094 | `setpiece_shrine_bellframe_return_swing` | คานระฆังศาลเจ้า — แกว่งกลับ | bells, shrine_bellframe, return_swing, หอระฆัง |
+| 1095 | `setpiece_shrine_bellframe_damping` | คานระฆังศาลเจ้า — ผ่อนเสียง | bells, shrine_bellframe, damping, หอระฆัง |
+| 1096 | `setpiece_alpine_campanile_rest` | หอระฆังภูเขา — นิ่ง | bells, alpine_campanile, rest, หอระฆัง |
+| 1097 | `setpiece_alpine_campanile_drawing` | หอระฆังภูเขา — เหนี่ยวเชือก | bells, alpine_campanile, drawing, หอระฆัง |
+| 1098 | `setpiece_alpine_campanile_first_strike` | หอระฆังภูเขา — ตีครั้งแรก | bells, alpine_campanile, first_strike, หอระฆัง |
+| 1099 | `setpiece_alpine_campanile_return_swing` | หอระฆังภูเขา — แกว่งกลับ | bells, alpine_campanile, return_swing, หอระฆัง |
+| 1100 | `setpiece_alpine_campanile_damping` | หอระฆังภูเขา — ผ่อนเสียง | bells, alpine_campanile, damping, หอระฆัง |
+| 1101 | `setpiece_hill_tram_viaduct_entering` | สะพานรถรางภูเขา — เข้าสะพาน | transit, hill_tram_viaduct, entering, สะพานโค้ง |
+| 1102 | `setpiece_hill_tram_viaduct_first_arch` | สะพานรถรางภูเขา — ซุ้มแรก | transit, hill_tram_viaduct, first_arch, สะพานโค้ง |
+| 1103 | `setpiece_hill_tram_viaduct_midspan` | สะพานรถรางภูเขา — กลางช่วง | transit, hill_tram_viaduct, midspan, สะพานโค้ง |
+| 1104 | `setpiece_hill_tram_viaduct_last_arch` | สะพานรถรางภูเขา — ซุ้มท้าย | transit, hill_tram_viaduct, last_arch, สะพานโค้ง |
+| 1105 | `setpiece_hill_tram_viaduct_leaving` | สะพานรถรางภูเขา — ออกจากสะพาน | transit, hill_tram_viaduct, leaving, สะพานโค้ง |
+| 1106 | `setpiece_coast_rail_arch_entering` | สะพานรถไฟชายทะเล — เข้าสะพาน | transit, coast_rail_arch, entering, สะพานโค้ง |
+| 1107 | `setpiece_coast_rail_arch_first_arch` | สะพานรถไฟชายทะเล — ซุ้มแรก | transit, coast_rail_arch, first_arch, สะพานโค้ง |
+| 1108 | `setpiece_coast_rail_arch_midspan` | สะพานรถไฟชายทะเล — กลางช่วง | transit, coast_rail_arch, midspan, สะพานโค้ง |
+| 1109 | `setpiece_coast_rail_arch_last_arch` | สะพานรถไฟชายทะเล — ซุ้มท้าย | transit, coast_rail_arch, last_arch, สะพานโค้ง |
+| 1110 | `setpiece_coast_rail_arch_leaving` | สะพานรถไฟชายทะเล — ออกจากสะพาน | transit, coast_rail_arch, leaving, สะพานโค้ง |
+| 1111 | `setpiece_quarry_tramway_entering` | รางเหมืองหิน — เข้าสะพาน | transit, quarry_tramway, entering, สะพานโค้ง |
+| 1112 | `setpiece_quarry_tramway_first_arch` | รางเหมืองหิน — ซุ้มแรก | transit, quarry_tramway, first_arch, สะพานโค้ง |
+| 1113 | `setpiece_quarry_tramway_midspan` | รางเหมืองหิน — กลางช่วง | transit, quarry_tramway, midspan, สะพานโค้ง |
+| 1114 | `setpiece_quarry_tramway_last_arch` | รางเหมืองหิน — ซุ้มท้าย | transit, quarry_tramway, last_arch, สะพานโค้ง |
+| 1115 | `setpiece_quarry_tramway_leaving` | รางเหมืองหิน — ออกจากสะพาน | transit, quarry_tramway, leaving, สะพานโค้ง |
+| 1116 | `setpiece_valley_mail_viaduct_entering` | สะพานรถไปรษณีย์ — เข้าสะพาน | transit, valley_mail_viaduct, entering, สะพานโค้ง |
+| 1117 | `setpiece_valley_mail_viaduct_first_arch` | สะพานรถไปรษณีย์ — ซุ้มแรก | transit, valley_mail_viaduct, first_arch, สะพานโค้ง |
+| 1118 | `setpiece_valley_mail_viaduct_midspan` | สะพานรถไปรษณีย์ — กลางช่วง | transit, valley_mail_viaduct, midspan, สะพานโค้ง |
+| 1119 | `setpiece_valley_mail_viaduct_last_arch` | สะพานรถไปรษณีย์ — ซุ้มท้าย | transit, valley_mail_viaduct, last_arch, สะพานโค้ง |
+| 1120 | `setpiece_valley_mail_viaduct_leaving` | สะพานรถไปรษณีย์ — ออกจากสะพาน | transit, valley_mail_viaduct, leaving, สะพานโค้ง |
+| 1121 | `setpiece_festival_minirail_entering` | รถไฟจิ๋วงานวัด — เข้าสะพาน | transit, festival_minirail, entering, สะพานโค้ง |
+| 1122 | `setpiece_festival_minirail_first_arch` | รถไฟจิ๋วงานวัด — ซุ้มแรก | transit, festival_minirail, first_arch, สะพานโค้ง |
+| 1123 | `setpiece_festival_minirail_midspan` | รถไฟจิ๋วงานวัด — กลางช่วง | transit, festival_minirail, midspan, สะพานโค้ง |
+| 1124 | `setpiece_festival_minirail_last_arch` | รถไฟจิ๋วงานวัด — ซุ้มท้าย | transit, festival_minirail, last_arch, สะพานโค้ง |
+| 1125 | `setpiece_festival_minirail_leaving` | รถไฟจิ๋วงานวัด — ออกจากสะพาน | transit, festival_minirail, leaving, สะพานโค้ง |
+| 1126 | `setpiece_finch_flight_first_perch` | กรงนกฟินช์ — เกาะตัวแรก | aviary, finch_flight, first_perch, เรือนนก |
+| 1127 | `setpiece_finch_flight_pair` | กรงนกฟินช์ — เกาะคู่ | aviary, finch_flight, pair, เรือนนก |
+| 1128 | `setpiece_finch_flight_trio` | กรงนกฟินช์ — สามตัว | aviary, finch_flight, trio, เรือนนก |
+| 1129 | `setpiece_finch_flight_gathering` | กรงนกฟินช์ — รวมฝูง | aviary, finch_flight, gathering, เรือนนก |
+| 1130 | `setpiece_finch_flight_flock` | กรงนกฟินช์ — เต็มคอน | aviary, finch_flight, flock, เรือนนก |
+| 1131 | `setpiece_dove_court_first_perch` | ลานนกพิราบ — เกาะตัวแรก | aviary, dove_court, first_perch, เรือนนก |
+| 1132 | `setpiece_dove_court_pair` | ลานนกพิราบ — เกาะคู่ | aviary, dove_court, pair, เรือนนก |
+| 1133 | `setpiece_dove_court_trio` | ลานนกพิราบ — สามตัว | aviary, dove_court, trio, เรือนนก |
+| 1134 | `setpiece_dove_court_gathering` | ลานนกพิราบ — รวมฝูง | aviary, dove_court, gathering, เรือนนก |
+| 1135 | `setpiece_dove_court_flock` | ลานนกพิราบ — เต็มคอน | aviary, dove_court, flock, เรือนนก |
+| 1136 | `setpiece_songbird_pavilion_first_perch` | ศาลานกเพลง — เกาะตัวแรก | aviary, songbird_pavilion, first_perch, เรือนนก |
+| 1137 | `setpiece_songbird_pavilion_pair` | ศาลานกเพลง — เกาะคู่ | aviary, songbird_pavilion, pair, เรือนนก |
+| 1138 | `setpiece_songbird_pavilion_trio` | ศาลานกเพลง — สามตัว | aviary, songbird_pavilion, trio, เรือนนก |
+| 1139 | `setpiece_songbird_pavilion_gathering` | ศาลานกเพลง — รวมฝูง | aviary, songbird_pavilion, gathering, เรือนนก |
+| 1140 | `setpiece_songbird_pavilion_flock` | ศาลานกเพลง — เต็มคอน | aviary, songbird_pavilion, flock, เรือนนก |
+| 1141 | `setpiece_canary_veranda_first_perch` | ระเบียงนกคีรีบูน — เกาะตัวแรก | aviary, canary_veranda, first_perch, เรือนนก |
+| 1142 | `setpiece_canary_veranda_pair` | ระเบียงนกคีรีบูน — เกาะคู่ | aviary, canary_veranda, pair, เรือนนก |
+| 1143 | `setpiece_canary_veranda_trio` | ระเบียงนกคีรีบูน — สามตัว | aviary, canary_veranda, trio, เรือนนก |
+| 1144 | `setpiece_canary_veranda_gathering` | ระเบียงนกคีรีบูน — รวมฝูง | aviary, canary_veranda, gathering, เรือนนก |
+| 1145 | `setpiece_canary_veranda_flock` | ระเบียงนกคีรีบูน — เต็มคอน | aviary, canary_veranda, flock, เรือนนก |
+| 1146 | `setpiece_sparrow_shelter_first_perch` | ที่พักนกกระจอก — เกาะตัวแรก | aviary, sparrow_shelter, first_perch, เรือนนก |
+| 1147 | `setpiece_sparrow_shelter_pair` | ที่พักนกกระจอก — เกาะคู่ | aviary, sparrow_shelter, pair, เรือนนก |
+| 1148 | `setpiece_sparrow_shelter_trio` | ที่พักนกกระจอก — สามตัว | aviary, sparrow_shelter, trio, เรือนนก |
+| 1149 | `setpiece_sparrow_shelter_gathering` | ที่พักนกกระจอก — รวมฝูง | aviary, sparrow_shelter, gathering, เรือนนก |
+| 1150 | `setpiece_sparrow_shelter_flock` | ที่พักนกกระจอก — เต็มคอน | aviary, sparrow_shelter, flock, เรือนนก |
+| 1151 | `setpiece_lotus_pool_first_pad` | สระบัวหลวง — ใบแรก | watergarden, lotus_pool, first_pad, อ่างไม้น้ำ |
+| 1152 | `setpiece_lotus_pool_twin_pads` | สระบัวหลวง — ใบคู่ | watergarden, lotus_pool, twin_pads, อ่างไม้น้ำ |
+| 1153 | `setpiece_lotus_pool_budding` | สระบัวหลวง — ตูม | watergarden, lotus_pool, budding, อ่างไม้น้ำ |
+| 1154 | `setpiece_lotus_pool_blooming` | สระบัวหลวง — เริ่มบาน | watergarden, lotus_pool, blooming, อ่างไม้น้ำ |
+| 1155 | `setpiece_lotus_pool_flower_drift` | สระบัวหลวง — ดอกลอยเต็ม | watergarden, lotus_pool, flower_drift, อ่างไม้น้ำ |
+| 1156 | `setpiece_reed_basin_first_pad` | อ่างกออ้อ — ใบแรก | watergarden, reed_basin, first_pad, อ่างไม้น้ำ |
+| 1157 | `setpiece_reed_basin_twin_pads` | อ่างกออ้อ — ใบคู่ | watergarden, reed_basin, twin_pads, อ่างไม้น้ำ |
+| 1158 | `setpiece_reed_basin_budding` | อ่างกออ้อ — ตูม | watergarden, reed_basin, budding, อ่างไม้น้ำ |
+| 1159 | `setpiece_reed_basin_blooming` | อ่างกออ้อ — เริ่มบาน | watergarden, reed_basin, blooming, อ่างไม้น้ำ |
+| 1160 | `setpiece_reed_basin_flower_drift` | อ่างกออ้อ — ดอกลอยเต็ม | watergarden, reed_basin, flower_drift, อ่างไม้น้ำ |
+| 1161 | `setpiece_lily_court_first_pad` | ลานบัวสาย — ใบแรก | watergarden, lily_court, first_pad, อ่างไม้น้ำ |
+| 1162 | `setpiece_lily_court_twin_pads` | ลานบัวสาย — ใบคู่ | watergarden, lily_court, twin_pads, อ่างไม้น้ำ |
+| 1163 | `setpiece_lily_court_budding` | ลานบัวสาย — ตูม | watergarden, lily_court, budding, อ่างไม้น้ำ |
+| 1164 | `setpiece_lily_court_blooming` | ลานบัวสาย — เริ่มบาน | watergarden, lily_court, blooming, อ่างไม้น้ำ |
+| 1165 | `setpiece_lily_court_flower_drift` | ลานบัวสาย — ดอกลอยเต็ม | watergarden, lily_court, flower_drift, อ่างไม้น้ำ |
+| 1166 | `setpiece_spring_marsh_pool_first_pad` | แอ่งบึงน้ำพุ — ใบแรก | watergarden, spring_marsh_pool, first_pad, อ่างไม้น้ำ |
+| 1167 | `setpiece_spring_marsh_pool_twin_pads` | แอ่งบึงน้ำพุ — ใบคู่ | watergarden, spring_marsh_pool, twin_pads, อ่างไม้น้ำ |
+| 1168 | `setpiece_spring_marsh_pool_budding` | แอ่งบึงน้ำพุ — ตูม | watergarden, spring_marsh_pool, budding, อ่างไม้น้ำ |
+| 1169 | `setpiece_spring_marsh_pool_blooming` | แอ่งบึงน้ำพุ — เริ่มบาน | watergarden, spring_marsh_pool, blooming, อ่างไม้น้ำ |
+| 1170 | `setpiece_spring_marsh_pool_flower_drift` | แอ่งบึงน้ำพุ — ดอกลอยเต็ม | watergarden, spring_marsh_pool, flower_drift, อ่างไม้น้ำ |
+| 1171 | `setpiece_enchanted_watergarden_first_pad` | สวนน้ำต้องมนตร์ — ใบแรก | watergarden, enchanted_watergarden, first_pad, อ่างไม้น้ำ |
+| 1172 | `setpiece_enchanted_watergarden_twin_pads` | สวนน้ำต้องมนตร์ — ใบคู่ | watergarden, enchanted_watergarden, twin_pads, อ่างไม้น้ำ |
+| 1173 | `setpiece_enchanted_watergarden_budding` | สวนน้ำต้องมนตร์ — ตูม | watergarden, enchanted_watergarden, budding, อ่างไม้น้ำ |
+| 1174 | `setpiece_enchanted_watergarden_blooming` | สวนน้ำต้องมนตร์ — เริ่มบาน | watergarden, enchanted_watergarden, blooming, อ่างไม้น้ำ |
+| 1175 | `setpiece_enchanted_watergarden_flower_drift` | สวนน้ำต้องมนตร์ — ดอกลอยเต็ม | watergarden, enchanted_watergarden, flower_drift, อ่างไม้น้ำ |
+| 1176 | `setpiece_summit_cairns_foundation` | กองหินยอดเขา — วางฐาน | wayfinding, summit_cairns, foundation, หลักหิน |
+| 1177 | `setpiece_summit_cairns_stacking` | กองหินยอดเขา — ซ้อนชั้น | wayfinding, summit_cairns, stacking, หลักหิน |
+| 1178 | `setpiece_summit_cairns_balanced` | กองหินยอดเขา — จัดสมดุล | wayfinding, summit_cairns, balanced, หลักหิน |
+| 1179 | `setpiece_summit_cairns_flagged` | กองหินยอดเขา — ปักธง | wayfinding, summit_cairns, flagged, หลักหิน |
+| 1180 | `setpiece_summit_cairns_completed` | กองหินยอดเขา — เสร็จสมบูรณ์ | wayfinding, summit_cairns, completed, หลักหิน |
+| 1181 | `setpiece_trail_marker_cairns_foundation` | หลักหินริมทาง — วางฐาน | wayfinding, trail_marker_cairns, foundation, หลักหิน |
+| 1182 | `setpiece_trail_marker_cairns_stacking` | หลักหินริมทาง — ซ้อนชั้น | wayfinding, trail_marker_cairns, stacking, หลักหิน |
+| 1183 | `setpiece_trail_marker_cairns_balanced` | หลักหินริมทาง — จัดสมดุล | wayfinding, trail_marker_cairns, balanced, หลักหิน |
+| 1184 | `setpiece_trail_marker_cairns_flagged` | หลักหินริมทาง — ปักธง | wayfinding, trail_marker_cairns, flagged, หลักหิน |
+| 1185 | `setpiece_trail_marker_cairns_completed` | หลักหินริมทาง — เสร็จสมบูรณ์ | wayfinding, trail_marker_cairns, completed, หลักหิน |
+| 1186 | `setpiece_pilgrim_stone_piles_foundation` | กองหินผู้แสวงบุญ — วางฐาน | wayfinding, pilgrim_stone_piles, foundation, หลักหิน |
+| 1187 | `setpiece_pilgrim_stone_piles_stacking` | กองหินผู้แสวงบุญ — ซ้อนชั้น | wayfinding, pilgrim_stone_piles, stacking, หลักหิน |
+| 1188 | `setpiece_pilgrim_stone_piles_balanced` | กองหินผู้แสวงบุญ — จัดสมดุล | wayfinding, pilgrim_stone_piles, balanced, หลักหิน |
+| 1189 | `setpiece_pilgrim_stone_piles_flagged` | กองหินผู้แสวงบุญ — ปักธง | wayfinding, pilgrim_stone_piles, flagged, หลักหิน |
+| 1190 | `setpiece_pilgrim_stone_piles_completed` | กองหินผู้แสวงบุญ — เสร็จสมบูรณ์ | wayfinding, pilgrim_stone_piles, completed, หลักหิน |
+| 1191 | `setpiece_tundra_waystones_foundation` | หินบอกทางทุนดรา — วางฐาน | wayfinding, tundra_waystones, foundation, หลักหิน |
+| 1192 | `setpiece_tundra_waystones_stacking` | หินบอกทางทุนดรา — ซ้อนชั้น | wayfinding, tundra_waystones, stacking, หลักหิน |
+| 1193 | `setpiece_tundra_waystones_balanced` | หินบอกทางทุนดรา — จัดสมดุล | wayfinding, tundra_waystones, balanced, หลักหิน |
+| 1194 | `setpiece_tundra_waystones_flagged` | หินบอกทางทุนดรา — ปักธง | wayfinding, tundra_waystones, flagged, หลักหิน |
+| 1195 | `setpiece_tundra_waystones_completed` | หินบอกทางทุนดรา — เสร็จสมบูรณ์ | wayfinding, tundra_waystones, completed, หลักหิน |
+| 1196 | `setpiece_dream_path_cairns_foundation` | หลักหินทางฝัน — วางฐาน | wayfinding, dream_path_cairns, foundation, หลักหิน |
+| 1197 | `setpiece_dream_path_cairns_stacking` | หลักหินทางฝัน — ซ้อนชั้น | wayfinding, dream_path_cairns, stacking, หลักหิน |
+| 1198 | `setpiece_dream_path_cairns_balanced` | หลักหินทางฝัน — จัดสมดุล | wayfinding, dream_path_cairns, balanced, หลักหิน |
+| 1199 | `setpiece_dream_path_cairns_flagged` | หลักหินทางฝัน — ปักธง | wayfinding, dream_path_cairns, flagged, หลักหิน |
+| 1200 | `setpiece_dream_path_cairns_completed` | หลักหินทางฝัน — เสร็จสมบูรณ์ | wayfinding, dream_path_cairns, completed, หลักหิน |
 
-## locations (1200)
+## locations (1370)
 
 ![locations_1.png](locations_1.png)
 ![locations_2.png](locations_2.png)
@@ -6342,6 +6428,15 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![locations_58.png](locations_58.png)
 ![locations_59.png](locations_59.png)
 ![locations_60.png](locations_60.png)
+![locations_61.png](locations_61.png)
+![locations_62.png](locations_62.png)
+![locations_63.png](locations_63.png)
+![locations_64.png](locations_64.png)
+![locations_65.png](locations_65.png)
+![locations_66.png](locations_66.png)
+![locations_67.png](locations_67.png)
+![locations_68.png](locations_68.png)
+![locations_69.png](locations_69.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -7545,8 +7640,178 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1198 | `atlas_sundial_court_golden` | ลานนาฬิกาเงาต้นไม้ (แดดสีทอง) | atlas, mesa, exterior, golden |
 | 1199 | `atlas_sundial_court_bluehour` | ลานนาฬิกาเงาต้นไม้ (ฟ้าสีน้ำเงินหลังตะวันตก) | atlas, mesa, exterior, bluehour |
 | 1200 | `atlas_sundial_court_misty` | ลานนาฬิกาเงาต้นไม้ (เช้าหมอกลง) | atlas, mesa, exterior, misty |
+| 1201 | `soi_alley_day` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (กลางวัน) | exterior, city, street, thai, one-point, day |
+| 1202 | `soi_alley_dusk` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (เย็น/โพล้เพล้) | exterior, city, street, thai, one-point, dusk |
+| 1203 | `soi_alley_night` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (กลางคืน) | exterior, city, street, thai, one-point, night |
+| 1204 | `soi_alley_horror` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (สยองขวัญ) | exterior, city, street, thai, one-point, horror |
+| 1205 | `soi_alley_memory` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (ความทรงจำ (ซีเปีย)) | exterior, city, street, thai, one-point, memory |
+| 1206 | `soi_alley_firstlight` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (แสงแรก) | exterior, city, street, thai, one-point, firstlight |
+| 1207 | `soi_alley_overcast` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (ฟ้าครึ้ม) | exterior, city, street, thai, one-point, overcast |
+| 1208 | `soi_alley_golden` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (แดดสีทอง) | exterior, city, street, thai, one-point, golden |
+| 1209 | `soi_alley_bluehour` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, city, street, thai, one-point, bluehour |
+| 1210 | `soi_alley_misty` | ซอยตึกแถว (มุมมองลึกเข้าซอย) (เช้าหมอกลง) | exterior, city, street, thai, one-point, misty |
+| 1211 | `night_market_day` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (กลางวัน) | exterior, market, food, thai, city, festival, day |
+| 1212 | `night_market_dusk` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (เย็น/โพล้เพล้) | exterior, market, food, thai, city, festival, dusk |
+| 1213 | `night_market_night` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (กลางคืน) | exterior, market, food, thai, city, festival, night |
+| 1214 | `night_market_horror` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (สยองขวัญ) | exterior, market, food, thai, city, festival, horror |
+| 1215 | `night_market_memory` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (ความทรงจำ (ซีเปีย)) | exterior, market, food, thai, city, festival, memory |
+| 1216 | `night_market_firstlight` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (แสงแรก) | exterior, market, food, thai, city, festival, firstlight |
+| 1217 | `night_market_overcast` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (ฟ้าครึ้ม) | exterior, market, food, thai, city, festival, overcast |
+| 1218 | `night_market_golden` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (แดดสีทอง) | exterior, market, food, thai, city, festival, golden |
+| 1219 | `night_market_bluehour` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, market, food, thai, city, festival, bluehour |
+| 1220 | `night_market_misty` | ตลาดนัดกลางคืน (เต็นท์ ไฟระย้า โต๊ะพลาสติก) (เช้าหมอกลง) | exterior, market, food, thai, city, festival, misty |
+| 1221 | `convenience_store_day` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (กลางวัน) | interior, shop, store, city, modern, day |
+| 1222 | `convenience_store_dusk` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (เย็น/โพล้เพล้) | interior, shop, store, city, modern, dusk |
+| 1223 | `convenience_store_night` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (กลางคืน) | interior, shop, store, city, modern, night |
+| 1224 | `convenience_store_horror` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (สยองขวัญ) | interior, shop, store, city, modern, horror |
+| 1225 | `convenience_store_memory` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (ความทรงจำ (ซีเปีย)) | interior, shop, store, city, modern, memory |
+| 1226 | `convenience_store_firstlight` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (แสงแรก) | interior, shop, store, city, modern, firstlight |
+| 1227 | `convenience_store_overcast` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (ฟ้าครึ้ม) | interior, shop, store, city, modern, overcast |
+| 1228 | `convenience_store_golden` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (แดดสีทอง) | interior, shop, store, city, modern, golden |
+| 1229 | `convenience_store_bluehour` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, shop, store, city, modern, bluehour |
+| 1230 | `convenience_store_misty` | ร้านสะดวกซื้อ 24 ชม. (ภายใน) (เช้าหมอกลง) | interior, shop, store, city, modern, misty |
+| 1231 | `grocery_shop_day` | ร้านโชห่วยห้องแถวไม้ (กลางวัน) | interior, shop, thai, village, retro, day |
+| 1232 | `grocery_shop_dusk` | ร้านโชห่วยห้องแถวไม้ (เย็น/โพล้เพล้) | interior, shop, thai, village, retro, dusk |
+| 1233 | `grocery_shop_night` | ร้านโชห่วยห้องแถวไม้ (กลางคืน) | interior, shop, thai, village, retro, night |
+| 1234 | `grocery_shop_horror` | ร้านโชห่วยห้องแถวไม้ (สยองขวัญ) | interior, shop, thai, village, retro, horror |
+| 1235 | `grocery_shop_memory` | ร้านโชห่วยห้องแถวไม้ (ความทรงจำ (ซีเปีย)) | interior, shop, thai, village, retro, memory |
+| 1236 | `grocery_shop_firstlight` | ร้านโชห่วยห้องแถวไม้ (แสงแรก) | interior, shop, thai, village, retro, firstlight |
+| 1237 | `grocery_shop_overcast` | ร้านโชห่วยห้องแถวไม้ (ฟ้าครึ้ม) | interior, shop, thai, village, retro, overcast |
+| 1238 | `grocery_shop_golden` | ร้านโชห่วยห้องแถวไม้ (แดดสีทอง) | interior, shop, thai, village, retro, golden |
+| 1239 | `grocery_shop_bluehour` | ร้านโชห่วยห้องแถวไม้ (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, shop, thai, village, retro, bluehour |
+| 1240 | `grocery_shop_misty` | ร้านโชห่วยห้องแถวไม้ (เช้าหมอกลง) | interior, shop, thai, village, retro, misty |
+| 1241 | `overpass_day` | บนสะพานลอยข้ามถนน (เมือง) (กลางวัน) | exterior, city, road, bridge, modern, day |
+| 1242 | `overpass_dusk` | บนสะพานลอยข้ามถนน (เมือง) (เย็น/โพล้เพล้) | exterior, city, road, bridge, modern, dusk |
+| 1243 | `overpass_night` | บนสะพานลอยข้ามถนน (เมือง) (กลางคืน) | exterior, city, road, bridge, modern, night |
+| 1244 | `overpass_horror` | บนสะพานลอยข้ามถนน (เมือง) (สยองขวัญ) | exterior, city, road, bridge, modern, horror |
+| 1245 | `overpass_memory` | บนสะพานลอยข้ามถนน (เมือง) (ความทรงจำ (ซีเปีย)) | exterior, city, road, bridge, modern, memory |
+| 1246 | `overpass_firstlight` | บนสะพานลอยข้ามถนน (เมือง) (แสงแรก) | exterior, city, road, bridge, modern, firstlight |
+| 1247 | `overpass_overcast` | บนสะพานลอยข้ามถนน (เมือง) (ฟ้าครึ้ม) | exterior, city, road, bridge, modern, overcast |
+| 1248 | `overpass_golden` | บนสะพานลอยข้ามถนน (เมือง) (แดดสีทอง) | exterior, city, road, bridge, modern, golden |
+| 1249 | `overpass_bluehour` | บนสะพานลอยข้ามถนน (เมือง) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, city, road, bridge, modern, bluehour |
+| 1250 | `overpass_misty` | บนสะพานลอยข้ามถนน (เมือง) (เช้าหมอกลง) | exterior, city, road, bridge, modern, misty |
+| 1251 | `train_platform_day` | ชานชาลาสถานีรถไฟ (มุมลึก) (กลางวัน) | exterior, station, train, travel, one-point, thai, day |
+| 1252 | `train_platform_dusk` | ชานชาลาสถานีรถไฟ (มุมลึก) (เย็น/โพล้เพล้) | exterior, station, train, travel, one-point, thai, dusk |
+| 1253 | `train_platform_night` | ชานชาลาสถานีรถไฟ (มุมลึก) (กลางคืน) | exterior, station, train, travel, one-point, thai, night |
+| 1254 | `train_platform_horror` | ชานชาลาสถานีรถไฟ (มุมลึก) (สยองขวัญ) | exterior, station, train, travel, one-point, thai, horror |
+| 1255 | `train_platform_memory` | ชานชาลาสถานีรถไฟ (มุมลึก) (ความทรงจำ (ซีเปีย)) | exterior, station, train, travel, one-point, thai, memory |
+| 1256 | `train_platform_firstlight` | ชานชาลาสถานีรถไฟ (มุมลึก) (แสงแรก) | exterior, station, train, travel, one-point, thai, firstlight |
+| 1257 | `train_platform_overcast` | ชานชาลาสถานีรถไฟ (มุมลึก) (ฟ้าครึ้ม) | exterior, station, train, travel, one-point, thai, overcast |
+| 1258 | `train_platform_golden` | ชานชาลาสถานีรถไฟ (มุมลึก) (แดดสีทอง) | exterior, station, train, travel, one-point, thai, golden |
+| 1259 | `train_platform_bluehour` | ชานชาลาสถานีรถไฟ (มุมลึก) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, station, train, travel, one-point, thai, bluehour |
+| 1260 | `train_platform_misty` | ชานชาลาสถานีรถไฟ (มุมลึก) (เช้าหมอกลง) | exterior, station, train, travel, one-point, thai, misty |
+| 1261 | `canal_houses_day` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (กลางวัน) | exterior, river, canal, water, thai, village, one-point, day |
+| 1262 | `canal_houses_dusk` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (เย็น/โพล้เพล้) | exterior, river, canal, water, thai, village, one-point, dusk |
+| 1263 | `canal_houses_night` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (กลางคืน) | exterior, river, canal, water, thai, village, one-point, night |
+| 1264 | `canal_houses_horror` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (สยองขวัญ) | exterior, river, canal, water, thai, village, one-point, horror |
+| 1265 | `canal_houses_memory` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (ความทรงจำ (ซีเปีย)) | exterior, river, canal, water, thai, village, one-point, memory |
+| 1266 | `canal_houses_firstlight` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (แสงแรก) | exterior, river, canal, water, thai, village, one-point, firstlight |
+| 1267 | `canal_houses_overcast` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (ฟ้าครึ้ม) | exterior, river, canal, water, thai, village, one-point, overcast |
+| 1268 | `canal_houses_golden` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (แดดสีทอง) | exterior, river, canal, water, thai, village, one-point, golden |
+| 1269 | `canal_houses_bluehour` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, river, canal, water, thai, village, one-point, bluehour |
+| 1270 | `canal_houses_misty` | คลองบ้านริมน้ำ (เรือหางยาว ท่าน้ำ) (เช้าหมอกลง) | exterior, river, canal, water, thai, village, one-point, misty |
+| 1271 | `rooftop_day` | ดาดฟ้าตึกกลางเมือง (กลางวัน) | exterior, city, rooftop, modern, sky, day |
+| 1272 | `rooftop_dusk` | ดาดฟ้าตึกกลางเมือง (เย็น/โพล้เพล้) | exterior, city, rooftop, modern, sky, dusk |
+| 1273 | `rooftop_night` | ดาดฟ้าตึกกลางเมือง (กลางคืน) | exterior, city, rooftop, modern, sky, night |
+| 1274 | `rooftop_horror` | ดาดฟ้าตึกกลางเมือง (สยองขวัญ) | exterior, city, rooftop, modern, sky, horror |
+| 1275 | `rooftop_memory` | ดาดฟ้าตึกกลางเมือง (ความทรงจำ (ซีเปีย)) | exterior, city, rooftop, modern, sky, memory |
+| 1276 | `rooftop_firstlight` | ดาดฟ้าตึกกลางเมือง (แสงแรก) | exterior, city, rooftop, modern, sky, firstlight |
+| 1277 | `rooftop_overcast` | ดาดฟ้าตึกกลางเมือง (ฟ้าครึ้ม) | exterior, city, rooftop, modern, sky, overcast |
+| 1278 | `rooftop_golden` | ดาดฟ้าตึกกลางเมือง (แดดสีทอง) | exterior, city, rooftop, modern, sky, golden |
+| 1279 | `rooftop_bluehour` | ดาดฟ้าตึกกลางเมือง (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, city, rooftop, modern, sky, bluehour |
+| 1280 | `rooftop_misty` | ดาดฟ้าตึกกลางเมือง (เช้าหมอกลง) | exterior, city, rooftop, modern, sky, misty |
+| 1281 | `temple_hall_inside_day` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (กลางวัน) | interior, temple, thai, spiritual, one-point, day |
+| 1282 | `temple_hall_inside_dusk` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (เย็น/โพล้เพล้) | interior, temple, thai, spiritual, one-point, dusk |
+| 1283 | `temple_hall_inside_night` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (กลางคืน) | interior, temple, thai, spiritual, one-point, night |
+| 1284 | `temple_hall_inside_horror` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (สยองขวัญ) | interior, temple, thai, spiritual, one-point, horror |
+| 1285 | `temple_hall_inside_memory` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (ความทรงจำ (ซีเปีย)) | interior, temple, thai, spiritual, one-point, memory |
+| 1286 | `temple_hall_inside_firstlight` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (แสงแรก) | interior, temple, thai, spiritual, one-point, firstlight |
+| 1287 | `temple_hall_inside_overcast` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (ฟ้าครึ้ม) | interior, temple, thai, spiritual, one-point, overcast |
+| 1288 | `temple_hall_inside_golden` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (แดดสีทอง) | interior, temple, thai, spiritual, one-point, golden |
+| 1289 | `temple_hall_inside_bluehour` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, temple, thai, spiritual, one-point, bluehour |
+| 1290 | `temple_hall_inside_misty` | ภายในวิหาร (เสาแดง พระประธาน มุมลึก) (เช้าหมอกลง) | interior, temple, thai, spiritual, one-point, misty |
+| 1291 | `funeral_sala_day` | ศาลาสวดอภิธรรม (งานศพ) (กลางวัน) | exterior, temple, funeral, thai, spiritual, horror, day |
+| 1292 | `funeral_sala_dusk` | ศาลาสวดอภิธรรม (งานศพ) (เย็น/โพล้เพล้) | exterior, temple, funeral, thai, spiritual, horror, dusk |
+| 1293 | `funeral_sala_night` | ศาลาสวดอภิธรรม (งานศพ) (กลางคืน) | exterior, temple, funeral, thai, spiritual, horror, night |
+| 1294 | `funeral_sala_horror` | ศาลาสวดอภิธรรม (งานศพ) (สยองขวัญ) | exterior, temple, funeral, thai, spiritual, horror, horror |
+| 1295 | `funeral_sala_memory` | ศาลาสวดอภิธรรม (งานศพ) (ความทรงจำ (ซีเปีย)) | exterior, temple, funeral, thai, spiritual, horror, memory |
+| 1296 | `funeral_sala_firstlight` | ศาลาสวดอภิธรรม (งานศพ) (แสงแรก) | exterior, temple, funeral, thai, spiritual, horror, firstlight |
+| 1297 | `funeral_sala_overcast` | ศาลาสวดอภิธรรม (งานศพ) (ฟ้าครึ้ม) | exterior, temple, funeral, thai, spiritual, horror, overcast |
+| 1298 | `funeral_sala_golden` | ศาลาสวดอภิธรรม (งานศพ) (แดดสีทอง) | exterior, temple, funeral, thai, spiritual, horror, golden |
+| 1299 | `funeral_sala_bluehour` | ศาลาสวดอภิธรรม (งานศพ) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, temple, funeral, thai, spiritual, horror, bluehour |
+| 1300 | `funeral_sala_misty` | ศาลาสวดอภิธรรม (งานศพ) (เช้าหมอกลง) | exterior, temple, funeral, thai, spiritual, horror, misty |
+| 1301 | `hospital_ward_day` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (กลางวัน) | interior, hospital, modern, day |
+| 1302 | `hospital_ward_dusk` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (เย็น/โพล้เพล้) | interior, hospital, modern, dusk |
+| 1303 | `hospital_ward_night` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (กลางคืน) | interior, hospital, modern, night |
+| 1304 | `hospital_ward_horror` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (สยองขวัญ) | interior, hospital, modern, horror |
+| 1305 | `hospital_ward_memory` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (ความทรงจำ (ซีเปีย)) | interior, hospital, modern, memory |
+| 1306 | `hospital_ward_firstlight` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (แสงแรก) | interior, hospital, modern, firstlight |
+| 1307 | `hospital_ward_overcast` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (ฟ้าครึ้ม) | interior, hospital, modern, overcast |
+| 1308 | `hospital_ward_golden` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (แดดสีทอง) | interior, hospital, modern, golden |
+| 1309 | `hospital_ward_bluehour` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, hospital, modern, bluehour |
+| 1310 | `hospital_ward_misty` | หอผู้ป่วยรวม (เตียงเรียง ม่านกั้น) (เช้าหมอกลง) | interior, hospital, modern, misty |
+| 1311 | `attic_day` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (กลางวัน) | interior, house, horror, mystery, abandoned, day |
+| 1312 | `attic_dusk` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (เย็น/โพล้เพล้) | interior, house, horror, mystery, abandoned, dusk |
+| 1313 | `attic_night` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (กลางคืน) | interior, house, horror, mystery, abandoned, night |
+| 1314 | `attic_horror` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (สยองขวัญ) | interior, house, horror, mystery, abandoned, horror |
+| 1315 | `attic_memory` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (ความทรงจำ (ซีเปีย)) | interior, house, horror, mystery, abandoned, memory |
+| 1316 | `attic_firstlight` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (แสงแรก) | interior, house, horror, mystery, abandoned, firstlight |
+| 1317 | `attic_overcast` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (ฟ้าครึ้ม) | interior, house, horror, mystery, abandoned, overcast |
+| 1318 | `attic_golden` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (แดดสีทอง) | interior, house, horror, mystery, abandoned, golden |
+| 1319 | `attic_bluehour` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, house, horror, mystery, abandoned, bluehour |
+| 1320 | `attic_misty` | ห้องใต้หลังคา (คานเอียง หน้าต่างกลม) (เช้าหมอกลง) | interior, house, horror, mystery, abandoned, misty |
+| 1321 | `thai_bathroom_day` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (กลางวัน) | interior, house, bathroom, thai, horror, day |
+| 1322 | `thai_bathroom_dusk` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (เย็น/โพล้เพล้) | interior, house, bathroom, thai, horror, dusk |
+| 1323 | `thai_bathroom_night` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (กลางคืน) | interior, house, bathroom, thai, horror, night |
+| 1324 | `thai_bathroom_horror` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (สยองขวัญ) | interior, house, bathroom, thai, horror, horror |
+| 1325 | `thai_bathroom_memory` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (ความทรงจำ (ซีเปีย)) | interior, house, bathroom, thai, horror, memory |
+| 1326 | `thai_bathroom_firstlight` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (แสงแรก) | interior, house, bathroom, thai, horror, firstlight |
+| 1327 | `thai_bathroom_overcast` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (ฟ้าครึ้ม) | interior, house, bathroom, thai, horror, overcast |
+| 1328 | `thai_bathroom_golden` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (แดดสีทอง) | interior, house, bathroom, thai, horror, golden |
+| 1329 | `thai_bathroom_bluehour` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, house, bathroom, thai, horror, bluehour |
+| 1330 | `thai_bathroom_misty` | ห้องน้ำบ้าน (โอ่ง ขัน กระเบื้อง) (เช้าหมอกลง) | interior, house, bathroom, thai, horror, misty |
+| 1331 | `roadside_gas_station_day` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (กลางวัน) | exterior, road, gas_station, travel, modern, day |
+| 1332 | `roadside_gas_station_dusk` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (เย็น/โพล้เพล้) | exterior, road, gas_station, travel, modern, dusk |
+| 1333 | `roadside_gas_station_night` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (กลางคืน) | exterior, road, gas_station, travel, modern, night |
+| 1334 | `roadside_gas_station_horror` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (สยองขวัญ) | exterior, road, gas_station, travel, modern, horror |
+| 1335 | `roadside_gas_station_memory` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (ความทรงจำ (ซีเปีย)) | exterior, road, gas_station, travel, modern, memory |
+| 1336 | `roadside_gas_station_firstlight` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (แสงแรก) | exterior, road, gas_station, travel, modern, firstlight |
+| 1337 | `roadside_gas_station_overcast` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (ฟ้าครึ้ม) | exterior, road, gas_station, travel, modern, overcast |
+| 1338 | `roadside_gas_station_golden` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (แดดสีทอง) | exterior, road, gas_station, travel, modern, golden |
+| 1339 | `roadside_gas_station_bluehour` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (ฟ้าสีน้ำเงินหลังตะวันตก) | exterior, road, gas_station, travel, modern, bluehour |
+| 1340 | `roadside_gas_station_misty` | ปั๊มน้ำมันริมทาง (หลังคาไฟสว่าง) (เช้าหมอกลง) | exterior, road, gas_station, travel, modern, misty |
+| 1341 | `bus_interior_day` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (กลางวัน) | interior, bus, travel, city, transport, day |
+| 1342 | `bus_interior_dusk` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (เย็น/โพล้เพล้) | interior, bus, travel, city, transport, dusk |
+| 1343 | `bus_interior_night` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (กลางคืน) | interior, bus, travel, city, transport, night |
+| 1344 | `bus_interior_horror` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (สยองขวัญ) | interior, bus, travel, city, transport, horror |
+| 1345 | `bus_interior_memory` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (ความทรงจำ (ซีเปีย)) | interior, bus, travel, city, transport, memory |
+| 1346 | `bus_interior_firstlight` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (แสงแรก) | interior, bus, travel, city, transport, firstlight |
+| 1347 | `bus_interior_overcast` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (ฟ้าครึ้ม) | interior, bus, travel, city, transport, overcast |
+| 1348 | `bus_interior_golden` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (แดดสีทอง) | interior, bus, travel, city, transport, golden |
+| 1349 | `bus_interior_bluehour` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, bus, travel, city, transport, bluehour |
+| 1350 | `bus_interior_misty` | ในรถเมล์ (ที่นั่ง ราวจับ หน้าต่าง) (เช้าหมอกลง) | interior, bus, travel, city, transport, misty |
+| 1351 | `office_floor_day` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (กลางวัน) | interior, office, city, modern, work, day |
+| 1352 | `office_floor_dusk` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (เย็น/โพล้เพล้) | interior, office, city, modern, work, dusk |
+| 1353 | `office_floor_night` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (กลางคืน) | interior, office, city, modern, work, night |
+| 1354 | `office_floor_horror` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (สยองขวัญ) | interior, office, city, modern, work, horror |
+| 1355 | `office_floor_memory` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (ความทรงจำ (ซีเปีย)) | interior, office, city, modern, work, memory |
+| 1356 | `office_floor_firstlight` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (แสงแรก) | interior, office, city, modern, work, firstlight |
+| 1357 | `office_floor_overcast` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (ฟ้าครึ้ม) | interior, office, city, modern, work, overcast |
+| 1358 | `office_floor_golden` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (แดดสีทอง) | interior, office, city, modern, work, golden |
+| 1359 | `office_floor_bluehour` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, office, city, modern, work, bluehour |
+| 1360 | `office_floor_misty` | ออฟฟิศชั้นสูง (โต๊ะทำงาน วิวเมือง) (เช้าหมอกลง) | interior, office, city, modern, work, misty |
+| 1361 | `dorm_room_day` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (กลางวัน) | interior, house, city, modern, teen, university, day |
+| 1362 | `dorm_room_dusk` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (เย็น/โพล้เพล้) | interior, house, city, modern, teen, university, dusk |
+| 1363 | `dorm_room_night` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (กลางคืน) | interior, house, city, modern, teen, university, night |
+| 1364 | `dorm_room_horror` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (สยองขวัญ) | interior, house, city, modern, teen, university, horror |
+| 1365 | `dorm_room_memory` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (ความทรงจำ (ซีเปีย)) | interior, house, city, modern, teen, university, memory |
+| 1366 | `dorm_room_firstlight` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (แสงแรก) | interior, house, city, modern, teen, university, firstlight |
+| 1367 | `dorm_room_overcast` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (ฟ้าครึ้ม) | interior, house, city, modern, teen, university, overcast |
+| 1368 | `dorm_room_golden` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (แดดสีทอง) | interior, house, city, modern, teen, university, golden |
+| 1369 | `dorm_room_bluehour` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (ฟ้าสีน้ำเงินหลังตะวันตก) | interior, house, city, modern, teen, university, bluehour |
+| 1370 | `dorm_room_misty` | ห้องหอพักนักศึกษา (เตียง โต๊ะ โน้ตบุ๊ก) (เช้าหมอกลง) | interior, house, city, modern, teen, university, misty |
 
-## effects (1200)
+## effects (1223)
 
 ![effects_1.png](effects_1.png)
 ![effects_2.png](effects_2.png)
@@ -7608,6 +7873,8 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 ![effects_58.png](effects_58.png)
 ![effects_59.png](effects_59.png)
 ![effects_60.png](effects_60.png)
+![effects_61.png](effects_61.png)
+![effects_62.png](effects_62.png)
 
 | # | id | ชื่อไทย | tags |
 |---|---|---|---|
@@ -8811,6 +9078,29 @@ Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/0
 | 1198 | `visual_deckle_wipe_linen_rolling` | ขอบกระดาษบรรจบ linen · ระลอก | effect, transition, linen, rolling |
 | 1199 | `visual_deckle_wipe_linen_parting` | ขอบกระดาษบรรจบ linen · แยกทาง | effect, transition, linen, parting |
 | 1200 | `visual_deckle_wipe_linen_syncopated` | ขอบกระดาษบรรจบ linen · สลับจังหวะ | effect, transition, linen, syncopated |
+| 1201 | `frame_doorway` | มองผ่านช่องประตู (กรอบประตูมืดด้านหน้า) | effect, frame, framing, pov, interior |
+| 1202 | `frame_window` | มองผ่านหน้าต่าง (กรอบไม้ + ผ้าม่าน) | effect, frame, framing, pov, interior |
+| 1203 | `frame_foliage` | แอบมองผ่านพุ่มไม้ใบไม้ (ขอบจอ) | effect, frame, framing, pov, nature, forest |
+| 1204 | `frame_keyhole` | มองผ่านรูกุญแจ | effect, frame, framing, pov, mystery, horror |
+| 1205 | `frame_binoculars` | มองผ่านกล้องส่องทางไกล | effect, frame, framing, pov, mystery |
+| 1206 | `frame_car_window` | มองจากในรถ (เสา A คอนโซล กระจกมองหลัง) | effect, frame, framing, pov, city, road |
+| 1207 | `frame_fence_slats` | แอบมองผ่านร่องรั้วไม้ | effect, frame, framing, pov, village, mystery |
+| 1208 | `frame_curtain_peek` | แอบมองจากหลังผ้าม่าน | effect, frame, framing, pov, interior, horror |
+| 1209 | `frame_over_shoulder` | มุมข้ามไหล่ (หัว-ไหล่เบลอด้านหน้า) | effect, frame, framing, dialogue |
+| 1210 | `frame_mirror` | ภาพสะท้อนในกระจกเงาวงรี (ขอบไม้แกะ) | effect, frame, framing, horror, interior |
+| 1211 | `frame_phone_screen` | มองผ่านจอมือถือกำลังถ่าย | effect, frame, framing, pov, modern, ui |
+| 1212 | `frame_grass_hide` | ซุ่มดูจากในพงหญ้า (หญ้าสูงขอบล่าง) | effect, frame, framing, pov, nature, field |
+| 1213 | `window_light` | แสงลอดหน้าต่างเป็นช่องตกบนพื้น/ผนัง | effect, light, interior, mood, positional |
+| 1214 | `leaf_shadow_dapple` | เงาใบไม้ไหวบนฉาก (แดดลอดต้นไม้) | effect, light, nature, mood, day |
+| 1215 | `rain_on_glass` | หยดฝนไหลบนกระจก (หน้าเลนส์) | effect, weather, rain, mood, window |
+| 1216 | `flashback_frame` | โหมดย้อนอดีต (ซีเปีย ขอบนวล รอยฟิล์ม) | effect, memory, frame, flashback, retro |
+| 1217 | `whip_pan` | แพนกล้องเร็ว (เส้นเบลอปาดจอ - เปลี่ยนฉาก) | effect, transition, camera, comic |
+| 1218 | `split_divider` | เส้นแบ่งจอสองฝั่ง (คุยโทรศัพท์/ต่างสถานที่) | effect, ui, frame, comic, dialogue |
+| 1219 | `idea_bulb` | หลอดไฟความคิด (นึกออก!) | effect, comic, positional, emotion |
+| 1220 | `dizzy_stars` | ดาวหมุนรอบหัว (มึน) | effect, comic, positional, emotion |
+| 1221 | `gloom_cloud` | เมฆฝนเศร้าเหนือหัว | effect, comic, positional, emotion, sad |
+| 1222 | `shock_lines` | เส้นช็อกพุ่งรอบตัว (ตกใจ) | effect, comic, positional, emotion, surprise |
+| 1223 | `focus_lines` | เส้นโฟกัสแบบมังงะ (รวมสายตาเข้ากลาง) | effect, comic, positional, emphasis |
 
 Listen to every sound in order: [sounds_all_preview.mp3](sounds_all_preview.mp3) (same order as the table).
 ## sounds (1200)

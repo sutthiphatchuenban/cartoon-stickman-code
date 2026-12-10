@@ -1274,4 +1274,6 @@ for team,(_,_,i,j) in TEAMS.items():
             _instrument(team,kind,part,label,version,thai)
 from .folio_objects import install as _install_folio
 _install_folio(prop)
+from .city_life_props import install as _install_city_life
+_install_city_life(prop)
 REG_COUNT = len(REG)

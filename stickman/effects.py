@@ -899,4 +899,6 @@ for world,(theme,col,icons,*_) in (*WORLDS.items(), *hero_worlds()):
             elemental_cue(effect,world,theme,col,mode,label)
 from .visual_scores import install as _install_visual_scores
 _install_visual_scores(REG, _thumb)
+from .framing_fx import install as _install_framing
+_install_framing(effect)
 REG_COUNT = len(REG)

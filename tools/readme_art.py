@@ -78,13 +78,13 @@ def demo_clip(mp4, start=74.5, dur=7.0):
 # ---------------------------------------------------------------- category cards
 CW, CH, STRIP = 800, 440, 290
 CARDS = [  # (category, item numbers from catalog/index.md (1-based), EN, TH, count)
-    ("characters", (717, 301, 1114), "Characters", "ตัวละคร ทีมฮีโร่ และนักเล่าเรื่อง", 1204),
+    ("characters", (717, 301, 1114), "Characters", "ตัวละคร ทีมฮีโร่ และนักเล่าเรื่อง", 1242),
     ("acting", (68, 724, 1086), "Acting & expressions", "ท่าทาง สีหน้า และจังหวะเข้าฉาก", 1200),
     ("creatures", (63, 782, 1073), "Creatures & animals", "สัตว์ ผี และสิ่งมีชีวิตในโลกนิทาน", 1200),
-    ("props", (81, 778, 1127), "Story props", "ของใช้ เครื่องมือ และเบาะแส", 1200),
+    ("props", (81, 778, 1127), "Story props", "ของใช้ เครื่องมือ และเบาะแส", 1243),
     ("scenery", (6, 794, 1110), "Scenery & set pieces", "ชิ้นฉากและสิ่งปลูกสร้าง", 1200),
-    ("locations", (1, 606, 918, 1096), "Locations", "120 สถานที่ × 10 บรรยากาศแสง", 1200),
-    ("effects", (8, 705, 922, 1184), "Visual effects", "ปรากฏการณ์ แสง และเอฟเฟกต์เล่าเรื่อง", 1200),
+    ("locations", (1, 606, 918, 1096), "Locations", "137 สถานที่ × 10 บรรยากาศแสง", 1370),
+    ("effects", (8, 705, 922, 1184), "Visual effects", "ปรากฏการณ์ แสง และเอฟเฟกต์เล่าเรื่อง", 1223),
 ]
 WIDE = {"locations", "effects"}  # 4 x 5 cells of 480 x 200; others are 5 x 5 cells of 384 x 384
 

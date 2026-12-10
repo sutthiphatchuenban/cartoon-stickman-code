@@ -7,7 +7,7 @@
 
 <p>
 <img alt="Output 1920×1080 at 60 fps" src="https://img.shields.io/badge/output-1920%C3%971080%20%C2%B7%2060%20fps-e9c07c?style=flat-square&labelColor=11181c">
-<img alt="9,604 assets" src="https://img.shields.io/badge/library-9%2C604%20assets-e9c07c?style=flat-square&labelColor=11181c">
+<img alt="9,878 assets" src="https://img.shields.io/badge/library-9%2C878%20assets-e9c07c?style=flat-square&labelColor=11181c">
 <img alt="Voice: PyThaiTTS, no API key" src="https://img.shields.io/badge/voice-PyThaiTTS%20%C2%B7%20no%20API%20key-e9c07c?style=flat-square&labelColor=11181c">
 <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-e9c07c?style=flat-square&labelColor=11181c">
 </p>
@@ -29,7 +29,7 @@
 
 <img src="docs/readme/frames.jpg" alt="Six frames from the finished film, with Thai subtitles in the lower cinema bar" width="100%">
 
-## 🧰 The library · คลังสำเร็จรูป 9,604 ชิ้น
+## 🧰 The library · คลังสำเร็จรูป 9,878 ชิ้น
 
 Click a card to see every plate and ID. · กดการ์ดเพื่อดูภาพทุกแผ่นพร้อมรหัส
 
@@ -40,7 +40,7 @@ Click a card to see every plate and ID. · กดการ์ดเพื่อ�
 
 [![ตัวอย่างชุด Story Atlas ทั้งตัวละครใหม่ ท่าทาง สัตว์ ของใช้ ชิ้นฉาก สถานที่ และเอฟเฟกต์](catalog/atlas_sampler.jpg)](catalog/gallery/atlas.md)
 
-[เปิดเฉพาะชุดใหม่: ตัวอย่าง ID ภาพ 60 สถานที่ และเสียงสั้น](catalog/gallery/atlas.md)
+[เปิดเฉพาะชุดใหม่: ตัวอย่าง ID ภาพ 60 สถานที่ และเสียงสั้น](catalog/gallery/atlas.md) · [ชุดชีวิตไทยร่วมสมัย: 17 สถานที่ 43 ของใช้ 38 อาชีพ และมุมกล้องผ่านกรอบ](catalog/gallery/thai_life.md)
 
 [![หกฉากตัวอย่าง: ถ้ำสังข์ โรงหลอม สะพานยอดไม้ ช่องเขาระฆัง ท่าเรือทราย และโถงปริซึม](catalog/workshop_preview.jpg)](catalog/gallery/README.md)
 
@@ -48,19 +48,19 @@ Click a card to see every plate and ID. · กดการ์ดเพื่อ�
 
 <table>
 <tr>
-<td width="50%"><a href="catalog/gallery/characters.md"><img src="docs/readme/card_characters.jpg" alt="Characters: 1204"></a></td>
+<td width="50%"><a href="catalog/gallery/characters.md"><img src="docs/readme/card_characters.jpg" alt="Characters: 1242"></a></td>
 <td width="50%"><a href="catalog/gallery/acting.md"><img src="docs/readme/card_acting.jpg" alt="Acting and expressions: 1200"></a></td>
 </tr>
 <tr>
 <td><a href="catalog/gallery/creatures.md"><img src="docs/readme/card_creatures.jpg" alt="Creatures and animals: 1200"></a></td>
-<td><a href="catalog/gallery/props.md"><img src="docs/readme/card_props.jpg" alt="Story props: 1200"></a></td>
+<td><a href="catalog/gallery/props.md"><img src="docs/readme/card_props.jpg" alt="Story props: 1243"></a></td>
 </tr>
 <tr>
 <td><a href="catalog/gallery/scenery.md"><img src="docs/readme/card_scenery.jpg" alt="Scenery and set pieces: 1200"></a></td>
-<td><a href="catalog/gallery/locations.md"><img src="docs/readme/card_locations.jpg" alt="Locations: 1200"></a></td>
+<td><a href="catalog/gallery/locations.md"><img src="docs/readme/card_locations.jpg" alt="Locations: 1370"></a></td>
 </tr>
 <tr>
-<td><a href="catalog/gallery/effects.md"><img src="docs/readme/card_effects.jpg" alt="Visual effects: 1200"></a></td>
+<td><a href="catalog/gallery/effects.md"><img src="docs/readme/card_effects.jpg" alt="Visual effects: 1223"></a></td>
 <td><a href="catalog/gallery/sounds.md"><img src="docs/readme/card_sounds.jpg" alt="Sounds and music: 1200"></a></td>
 </tr>
 </table>
@@ -74,8 +74,8 @@ Turn a premise into a finished, narrated short: a **1080p60 MP4** with cinema ba
 | Feature | What you get |
 |---|---|
 | 🎭 **Readable acting** | 1200 gesture and facial-expression presets, with eye-lines and contact with props |
-| 🏡 **Layered worlds** | 120 locations × 10 lighting moods, with parallax depth, fog, dust and film grain |
-| 🎥 **Film-style editing** | Camera moves, focus, transitions, title cards and unboxed location captions |
+| 🏡 **Layered worlds** | 137 locations × 10 lighting moods, with parallax depth, fog, dust and film grain; one-point Thai streets, canals and platforms with `@N` dressing variants |
+| 🎥 **Film-style editing** | Camera moves, focus, transitions, title cards, unboxed location captions, and doorway / over-the-shoulder / binocular framings |
 | 🗣️ **Thai voice, no key** | PyThaiTTS on your machine first; Edge TTS only as a fallback |
 | 🔊 **Balanced mix** | Tonal ambience without hiss; music and effects dip under narration |
 | ✅ **Built-in QA** | Still sheets for review and automatic checks on the final render |
@@ -119,8 +119,8 @@ PyThaiTTS runs locally and needs **no API key**. Its MakHam model is downloaded 
 | จุดเด่น | ได้อะไรบ้าง |
 |---|---|
 | 🎭 **การแสดงอ่านง่าย** | ท่าทางและสีหน้า 1200 แบบ ทิศสายตา และการสัมผัสสิ่งของ |
-| 🏡 **โลกที่มีมิติ** | 120 สถานที่ × 10 บรรยากาศแสง มีพารัลแลกซ์ หมอก ฝุ่น และเกรนฟิล์ม |
-| 🎥 **ตัดต่อแบบหนัง** | กล้องเคลื่อน โฟกัส ทรานสิชัน การ์ดชื่อเรื่อง และไตเติลสถานที่แบบไม่มีกรอบ |
+| 🏡 **โลกที่มีมิติ** | 137 สถานที่ × 10 บรรยากาศแสง มีพารัลแลกซ์ หมอก ฝุ่น และเกรนฟิล์ม ฉากมุมลึกอย่างซอย คลอง ชานชาลา และสุ่มของตกแต่งด้วย `@N` |
+| 🎥 **ตัดต่อแบบหนัง** | กล้องเคลื่อน โฟกัส ทรานสิชัน การ์ดชื่อเรื่อง ไตเติลสถานที่แบบไม่มีกรอบ และมุมมองผ่านประตู ข้ามไหล่ กล้องส่องทางไกล |
 | 🗣️ **เสียงไทย ไม่ต้องใช้คีย์** | ใช้ PyThaiTTS ในเครื่องก่อน และใช้ Edge TTS เมื่อจำเป็นเท่านั้น |
 | 🔊 **มิกซ์เสียงสมดุล** | เสียงบรรยากาศไม่มีเสียงซ่า ดนตรีและเสียงประกอบลดลงเองเมื่อมีเสียงพากย์ |
 | ✅ **ตรวจงานในตัว** | มีภาพรวมช็อตให้ตรวจ และระบบเช็กคลิปสุดท้ายอัตโนมัติ |

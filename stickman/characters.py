@@ -277,6 +277,18 @@ def hair_back(c, P, s, L, length=None):
         P.circ(0, -.25, 1.15, hc, False)
     elif st == "bun":
         P.circ(0, -1.15, .36, hc)
+    elif st == "twin_buns":
+        for side in (-1, 1):
+            P.circ(side * .72, -1.0, .3, hc)
+            round_line(c, [(side * .5, -.86), (side * .58, -.78)], lit((200, 70, 80), P.k), .07)
+    elif st == "side_ponytail":
+        sw = math.sin(t * 2.1) * .1
+        P.taper([(-.75, -.55), (-1.2, -.25), (-1.32 + sw * .5, .35), (-1.2 + sw, .95)], .42, .1, hc, outline=True)
+        P.circ(-.86, -.5, .1, (240, 200, 70))
+    elif st == "half_up":
+        ln = s.get("hair_len", 1.7)
+        P.curve([(-1.0, -.3), (-1.12, .5), (-1.08, ln), (-.4, ln + .1), (.4, ln + .1), (1.08, ln), (1.12, .5), (1.0, -.3), (0, -1.1)], hc)
+        P.circ(0, -1.1, .22, hc)
     elif st == "braid":
         pass
 
@@ -337,7 +349,7 @@ def hair_front(c, P, s, L, view="front"):
                 P.circ(0, -.05, .97, (90, 90, 96), False, a=.08)
             return
         P.curve([(-1.04, .2), (-1.1, -.6), (0, -1.17), (1.1, -.6), (1.04, .2), (.6, .55), (0, .62), (-.6, .55)], hc)
-        if st in ("long", "long_fringe", "wavy"):
+        if st in ("long", "long_fringe", "wavy", "twin_buns", "side_ponytail", "half_up"):
             hair_back(c, P, s, L)
         return
     if st == "spiky":
@@ -409,6 +421,24 @@ def hair_front(c, P, s, L, view="front"):
             P.curve([(side * 1.02, -.15), (side * .92, .15), (side * .8, -.25)], hc)
     elif st == "grey_bun":
         _hair_cap(c, P, hc, [(1.0, -.15), (.6, -.42), (0, -.5), (-.6, -.42), (-1.0, -.15)])
+    elif st == "twin_buns":
+        _hair_cap(c, P, hc, [(1.02, -.05), (.7, -.34), (.3, -.4), (0, -.36), (-.3, -.4), (-.7, -.34), (-1.02, -.05)])
+    elif st == "side_ponytail":
+        _hair_cap(c, P, hc, [(1.0, -.2), (.6, -.5), (.1, -.52), (-.4, -.4), (-.85, -.18), (-1.02, .0)])
+        smooth_line(c, [(.45, -1.05), (.0, -.8), (-.6, -.5)], hl, .025, .8)
+    elif st == "half_up":
+        _hair_cap(c, P, hc, [(1.04, .4), (.86, -.2), (.5, -.42), (0, -.36), (-.5, -.42), (-.86, -.2), (-1.04, .4)])
+        round_line(c, [(-.2, -1.18), (.2, -1.2)], lit((220, 120, 140), k), .05)
+    elif st == "pixie":
+        # Cropped sides with a long side-swept fringe falling over one brow.
+        _hair_cap(c, P, hc, [(1.02, -.2), (.82, -.46), (.55, -.5), (.25, -.34), (-.1, -.2), (-.45, -.24),
+                             (-.7, -.4), (-.92, -.3), (-1.02, -.1)])
+        smooth_line(c, [(.7, -1.0), (.2, -.75), (-.3, -.35)], hl, .03, .85)
+    elif st == "undercut":
+        P.circ(0, -.05, .98, (90, 90, 96), False, a=.1)
+        P.curve([(-.92, -.42), (-1.0, -.9), (-.55, -1.26), (.15, -1.45), (.85, -1.24), (1.02, -.82), (.92, -.42),
+                 (.45, -.66), (-.1, -.7), (-.55, -.62)], hc)
+        smooth_line(c, [(-.5, -1.1), (.2, -1.3), (.8, -1.05)], hl, .035, .85)
 
 def draw_hat(c, P, s, L):
     if s.get("milliner"):
@@ -419,7 +449,9 @@ def draw_hat(c, P, s, L):
     hcol = _c(s.get("hat_col", {"cap": "brick", "straw": (190, 164, 112), "conical": (206, 184, 132), "beanie": "teal",
                                 "helmet": (226, 186, 60), "police": "police", "nurse": "white", "headband": (196, 120, 128),
                                 "headlamp": (40, 40, 44), "flower": (230, 120, 140), "cloth": (200, 120, 120),
-                                "crown": (210, 170, 70), "hood": "slate", "mongkol": (220, 220, 210), "bandana": "red"}[hat]), COL)
+                                "crown": (210, 170, 70), "hood": "slate", "mongkol": (220, 220, 210), "bandana": "red",
+                                "bucket": "khaki", "beret": "maroon", "chef": "white", "grad_cap": "black",
+                                "fedora": (70, 60, 52), "hardhat_white": "white"}[hat]), COL)
     if hat == "cap":
         P.curve([(-1.06, -.3), (-1.0, -1.0), (0, -1.25), (1.0, -1.0), (1.06, -.3)], hcol, shade=.5)
         P.ell(-.25, -.3, 1.0, .13, shade(hcol, .8))
@@ -478,6 +510,32 @@ def draw_hat(c, P, s, L):
         P.poly([(-.75, -.8), (-.6, -1.7), (-.3, -1.2), (0, -1.95), (.3, -1.2), (.6, -1.7), (.75, -.8)], hcol, shade=.6)
         for x in (-.45, 0, .45):
             P.circ(x, -.95, .08, (200, 60, 70))
+    elif hat == "bucket":
+        P.poly([(-1.35, -.42), (-.9, -.72), (.9, -.72), (1.35, -.42), (.9, -.5), (-.9, -.5)], shade(hcol, .9), shade=.4)
+        P.curve([(-.92, -.62), (-.86, -1.12), (0, -1.3), (.86, -1.12), (.92, -.62)], hcol, shade=.5)
+        round_line(c, [(-.9, -.72), (.9, -.72)], lit(shade(hcol, .7), k), .05)
+    elif hat == "beret":
+        P.curve([(-1.05, -.6), (-1.2, -1.0), (-.3, -1.34), (.8, -1.24), (1.25, -.9), (1.0, -.62)], hcol, shade=.5)
+        P.rect(-.98, -.7, 1.96, .12, shade(hcol, .75), True, r=.05)
+        round_line(c, [(.05, -1.3), (.1, -1.44)], lit(shade(hcol, .7), k), .05)
+    elif hat == "chef":
+        P.rect(-.78, -1.2, 1.56, .6, hcol, True, shade=.3)
+        for x in (-.55, 0, .55):
+            P.circ(x, -1.35, .4, hcol, True, shade=.3)
+        P.rect(-.8, -.74, 1.6, .16, shade(hcol, .9), True)
+    elif hat == "grad_cap":
+        P.curve([(-.95, -.55), (-.92, -1.0), (0, -1.15), (.92, -1.0), (.95, -.55)], hcol, shade=.4)
+        P.poly([(-1.4, -1.18), (0, -1.45), (1.4, -1.18), (0, -.95)], hcol, shade=.5)
+        smooth_line(c, [(0, -1.2), (.9, -1.18), (1.0, -.7)], lit((230, 190, 70), k), .04)
+        P.circ(1.0, -.66, .07, (230, 190, 70))
+    elif hat == "fedora":
+        P.ell(0, -.62, 1.5, .2, shade(hcol, .85), shade=.4)
+        P.curve([(-.85, -.66), (-.8, -1.2), (-.3, -1.32), (0, -1.2), (.3, -1.32), (.8, -1.2), (.85, -.66)], hcol, shade=.5)
+        P.rect(-.85, -.86, 1.7, .16, (40, 34, 30), False)
+    elif hat == "hardhat_white":
+        P.curve([(-1.1, -.32), (-1.02, -1.05), (0, -1.38), (1.02, -1.05), (1.1, -.32)], hcol, shade=.6)
+        P.ell(.2, -.32, 1.35, .12, shade(hcol, .85))
+        P.rect(-.25, -1.05, .5, .22, (40, 110, 180), False, r=.04)
     elif hat == "hood":
         pass
 
@@ -1562,5 +1620,7 @@ _p("lantern_stitch","ผู้เย็บแสงโคม",["superhero","host
    bottom_col="plum",hat="headlamp",glasses="wire",age="teen")
 
 ensemble_costume.install(_p,CHARACTERS)
+from .cast_thai import install as _install_cast_thai, random_cast
+_install_cast_thai(_p)
 
 

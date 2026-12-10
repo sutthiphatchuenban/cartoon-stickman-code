@@ -10,7 +10,7 @@
 
 ## ตัวละคร · 602 รายการใหม่
 
-ค้นด้วย `ensemble_` ใน [ตาราง characters](../index.md#characters-1204)
+ค้นด้วย `ensemble_` ใน [ตาราง characters](../index.md#characters-1242)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../characters_25.png) · [แผ่นทั้งหมด](./characters.md)
 
@@ -49,7 +49,7 @@
 
 ## ของประกอบเรื่อง · 600 รายการใหม่
 
-ค้นด้วย `object_` ใน [ตาราง props](../index.md#props-1200)
+ค้นด้วย `object_` ใน [ตาราง props](../index.md#props-1243)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../props_25.png) · [แผ่นทั้งหมด](./props.md)
 
@@ -75,7 +75,7 @@
 
 ## สถานที่และบรรยากาศแสง · 600 รายการใหม่
 
-ค้นด้วย `atlas_` ใน [ตาราง locations](../index.md#locations-1200)
+ค้นด้วย `atlas_` ใน [ตาราง locations](../index.md#locations-1370)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../locations_31.png) · [แผ่นทั้งหมด](./locations.md)
 
@@ -88,7 +88,7 @@
 
 ## เอฟเฟกต์ภาพเคลื่อนไหว · 600 รายการใหม่
 
-ค้นด้วย `visual_` ใน [ตาราง effects](../index.md#effects-1200)
+ค้นด้วย `visual_` ใน [ตาราง effects](../index.md#effects-1223)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../effects_31.png) · [แผ่นทั้งหมด](./effects.md)
 

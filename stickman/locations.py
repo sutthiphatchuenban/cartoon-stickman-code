@@ -217,15 +217,27 @@ def light_shafts(c, M, x, y, w, h, n=4, a=.07):
         c.move_to(xx, y); c.line_to(xx + w / n * .5, y); c.line_to(xx + w / n * .5 - 320, y + h); c.line_to(xx - 320, y + h); c.close_path()
         src(c, col, a); c.fill()
 
+def _var(M, salt=0):
+    """Seeded dressing for '<id>@N'. Returns None for the plain id so the original picture is unchanged."""
+    s = M.get("seed", 0)
+    return random.Random(s * 7919 + salt) if s else None
+
+def _pick(R, default, options):
+    return R.choice(options) if R else default
+
+CURTAINS = [(150, 70, 70), (80, 110, 140), (106, 139, 129), (190, 150, 80), (130, 90, 140), (200, 190, 170)]
+RUNNERS = [(125, 78, 63), (114, 70, 62), (70, 96, 120), (120, 110, 70), (96, 70, 100)]
+
 def lamp_pool(c, M, x, y, r=420, col=(255, 190, 110), a=.3):
     if M["lights"]:
         glow(c, x, y, r, col, a)
 
 # ================================================================ Location
 class Location:
-    def __init__(self, id, layout, mood, th, spec):
+    def __init__(self, id, layout, mood, th, spec, seed=0):
         self.id, self.layout, self.mood, self.th = id, layout, mood, th
-        self.M = MOODS[mood]
+        self.seed = seed
+        self.M = dict(MOODS[mood], seed=seed) if seed else MOODS[mood]
         self.k = self.M["k"]
         self.grade = self.M["grade"]
         self.floor_y = spec.get("floor", 640)
@@ -298,12 +310,22 @@ def layout(name, th, tags, floor=640, spots=None, amb=None, interior=False, adul
     return deco
 
 _cache = {}
+def split_variant(lid):
+    """'soi_alley_night@3' -> ('soi_alley_night', 3). Plain ids return seed 0."""
+    base, _, n = str(lid).partition("@")
+    return base, (int(n) if n.isdigit() else (None if n else 0))
+
+def exists(lid):
+    base, seed = split_variant(lid)
+    return base in REG and seed is not None
+
 def get(lid):
     if lid not in _cache:
-        if lid not in REG:
-            raise KeyError(f"unknown location '{lid}'. See catalog/index.md (locations)")
-        name, mood = REG[lid].params["layout"], REG[lid].params["mood"]
-        _cache[lid] = Location(lid, name, mood, REG[lid].th, LAYOUTS[name])
+        base, seed = split_variant(lid)
+        if base not in REG or seed is None:
+            raise KeyError(f"unknown location '{lid}'. See catalog/index.md (locations); variants look like 'soi_alley_night@3'")
+        name, mood = REG[base].params["layout"], REG[base].params["mood"]
+        _cache[lid] = Location(lid, name, mood, REG[base].th, LAYOUTS[name], seed)
     return _cache[lid]
 
 def release(keep=()):
@@ -342,10 +364,17 @@ def _(M):
         art.stilt_home(c,M,920,600,231,M["lights"])
         PR.REG.draw(c,"fence_bamboo",180,616,120,k=M["k"])
         art.stilt_home(c,M,380,640,349,M["lights"])
+        R = _var(M, 1)
         for x in (150, 700, 1100):
-            put(c, SC.REG, "banana_plant", x, 650 + (x % 3) * 10, 200, M, seed=x)
+            put(c, SC.REG, "banana_plant", x, 650 + (x % 3) * 10, 200, M, seed=x + (R.randint(1, 999) if R else 0))
         PR.REG.draw(c, "spirit_house", 1250, 660, 150, k=M["k"], t=0)
-        put(c, SC.REG, "clothesline", 700, 690, 140, M)
+        if not R or R.random() < .6:
+            put(c, SC.REG, "clothesline", 700, 690, 140, M)
+        if R:
+            kind = R.choice(["motorbike", "bicycle", "oxcart", "basket_bamboo", "water_jar", None])
+            if kind:
+                hh = {"motorbike": 120, "bicycle": 110, "oxcart": 150, "basket_bamboo": 70, "water_jar": 110}[kind]
+                PR.REG.draw(c, kind, 1620, 650, hh, k=M["k"], flip=R.random() < .5)
     def fg(c):
         r = random.Random(4)
         for x in range(X0, X1, 8):
@@ -370,7 +399,7 @@ def _(M):
         SC.REG.draw(c, "hut_field", 1650, 610, 220, k=M["k"])
         PR.REG.draw(c, "scarecrow", 520, 640, 200, k=M["k"])
         for i,(x,y,h) in enumerate([(130,725,70),(415,811,96),(1675,768,91),(1780,805,105),(2170,819,120)]):
-            SC.REG.draw(c,"rice_plants",x,y,h,k=M["k"],seed=i,gold=M is MOODS["dusk"])
+            SC.REG.draw(c,"rice_plants",x,y,h,k=M["k"],seed=i,gold=M.get("mood")=="dusk")
     def fg(c):
         SC.REG.draw(c, "grass_tall", -100, Y1, 260, k=M["k"], silhouette=lit((20, 26, 16), M["k"]))
         SC.REG.draw(c, "grass_tall", 2300, Y1, 240, k=M["k"], silhouette=lit((20, 26, 16), M["k"]), seed=3)
@@ -481,13 +510,20 @@ def _(M):
         spots=dict(bed=(960, 700), window=(1530, 660), door=(380, 660), left=(600, 700), right=(1350, 700)), amb=AMB_INT)
 def _(M):
     def back(c):
-        room(c, M, (130, 96, 70), (110, 80, 56), 660)
-        window(c, M, 1400, 170, 260, 260, curtain=(150, 70, 70))
+        R = _var(M, 2)
+        room(c, M, _pick(R, (130, 96, 70), [(130, 96, 70), (150, 120, 86), (120, 100, 90), (160, 140, 110)]), (110, 80, 56), 660)
+        window(c, M, 1400, 170, 260, 260, curtain=_pick(R, (150, 70, 70), CURTAINS))
         PR.REG.draw(c, "door_wood", 380, 660, 420, k=M["k"])
         PR.REG.draw(c, "photo_frame", 800, 330, 110, k=M["k"])
         PR.REG.draw(c, "calendar", 1050, 350, 120, k=M["k"])
         PR.REG.draw(c, "wardrobe_mirror", 2000, 660, 420, k=M["k"])
-        art.runner(c,M,956,662,730,100,(125,78,63))
+        art.runner(c,M,956,662,730,100,_pick(R,(125,78,63),RUNNERS))
+        if R:
+            kind = R.choice(["fan_stand", "basket_bamboo", "cardboard_box", "suitcase", "radio_old", None])
+            if kind:
+                PR.REG.draw(c, kind, 1720, 690, {"fan_stand": 190, "basket_bamboo": 80, "cardboard_box": 90, "suitcase": 90, "radio_old": 60}[kind], k=M["k"], t=0)
+            if R.random() < .5:
+                PR.REG.draw(c, "wall_clock", 1250, 260, 80, k=M["k"], time_=R.randint(0, 719))
         PR.REG.draw(c, "bed_wood", 960, 689, 240, k=M["k"])
         PR.REG.draw(c, "mat_mattress", 960, 606, 143, k=M["k"])
         PR.REG.draw(c, "mosquito_net", 960, 690, 380, k=M["k"])
@@ -512,14 +548,19 @@ def _(M):
         art.cabinet(c,M,220,662,586,147,((130,98,66),(190,161,115)))
         for y in (261,355):
             art.shelf(c,M,306,y,474)
-        for i,(asset,h) in enumerate([("rice_pot",76),("sticky_rice_basket",74),("bowl_rice",52),("bottle_liquor",88)]):
+        R = _var(M, 3)
+        goods = [("rice_pot",76),("sticky_rice_basket",74),("bowl_rice",52),("bottle_liquor",88)]
+        if R:
+            goods = [R.choice([("rice_pot",76),("sticky_rice_basket",74),("bowl_rice",52),("bottle_liquor",88),("pinto",80),("water_jar",70)]) for _ in range(4)]
+        for i,(asset,h) in enumerate(goods):
             PR.REG.draw(c,asset,365+i*110,255,h,k=M["k"],t=0)
         for j in range(4):PR.REG.draw(c,"plate_food",398+j*91,349,44,k=M["k"])
         PR.REG.draw(c, "rice_pot", 520, 510, 187, k=M["k"], fire=True, steam=False, t=0)
         PR.REG.draw(c, "bench_bamboo", 1260, 700, 120, k=M["k"])
         PR.REG.draw(c, "bowl_rice", 1180, 648, 50, k=M["k"]); PR.REG.draw(c, "sticky_rice_basket", 1350, 648, 70, k=M["k"])
         PR.REG.draw(c, "water_jar", 1750, 690, 200, k=M["k"])
-        PR.REG.draw(c, "basket_bamboo", 800, 690, 90, k=M["k"])
+        kind = _pick(R, "basket_bamboo", ["basket_bamboo", "gas_cylinder", "plastic_crate", "ice_chest", "bucket"])
+        PR.REG.draw(c, kind, 800, 690, {"basket_bamboo": 90, "gas_cylinder": 110, "plastic_crate": 80, "ice_chest": 80, "bucket": 70}[kind], k=M["k"])
         PR.REG.draw(c, "door_slat_thai", 2050, 660, 420, k=M["k"])
         lamp_pool(c, M, 1100, 300, 700, a=.2)
     return [(1.0, back)]
@@ -528,18 +569,20 @@ def _(M):
         spots=dict(tv=(500, 690), sofa=(1100, 700), altar=(1700, 600), door=(2150, 660), center=(960, 700)), amb=AMB_INT)
 def _(M):
     def back(c):
-        room(c, M, (190, 176, 150), (120, 96, 70), 660, "plaster")
-        window(c,M,645,142,298,216,shutters=False,curtain=(106,139,129))
-        art.runner(c,M,1120,663,817,132,(114,70,62))
+        R = _var(M, 4)
+        room(c, M, _pick(R, (190, 176, 150), [(190, 176, 150), (176, 190, 180), (200, 170, 160), (186, 180, 200)]), (120, 96, 70), 660, "plaster")
+        window(c,M,645,142,298,216,shutters=False,curtain=_pick(R,(106,139,129),CURTAINS))
+        art.runner(c,M,1120,663,817,132,_pick(R,(114,70,62),RUNNERS))
         art.cabinet(c,M,344,683,344,114,((115,77,51),(164,125,85)))
         PR.REG.draw(c, "tv_old", 500, 563, 230, k=M["k"], on=M["lights"], static=False)
         PR.REG.draw(c, "cabinet", 220, 690, 360, k=M["k"])
         art.settee(c,M,866,696,459)
         PR.REG.draw(c, "altar_buddha", 1700, 420, 200, k=M["k"], t=0)
-        PR.REG.draw(c, "photo_frame", 1200, 360, 130, k=M["k"]); PR.REG.draw(c, "wall_clock", 1050, 270, 100, k=M["k"], time_=600)
-        PR.REG.draw(c, "fan_stand", 1450, 690, 190, k=M["k"], on=False)
+        PR.REG.draw(c, "photo_frame", 1200, 360, 130, k=M["k"]); PR.REG.draw(c, "wall_clock", 1050, 270, 100, k=M["k"], time_=R.randint(0, 719) if R else 600)
+        kind = _pick(R, "fan_stand", ["fan_stand", "fan_stand", "ice_chest", "basket_bamboo", "radio_old"])
+        PR.REG.draw(c, kind, 1450, 690, {"fan_stand": 190, "ice_chest": 80, "basket_bamboo": 80, "radio_old": 60}[kind], k=M["k"], on=False)
         PR.REG.draw(c, "door_wood", 2150, 660, 420, k=M["k"])
-        window(c, M, 2380, 200, 200, 220, curtain=(80, 110, 140))
+        window(c, M, 2380, 200, 200, 220, curtain=_pick(R, (80, 110, 140), CURTAINS))
         if M["lights"]:
             PR.REG.draw(c, "bulb_hanging", 1000, 200, 300, k=(1, 1, 1))
             glow(c, 1000, 160, 800, (255, 210, 140), .18)
@@ -559,16 +602,21 @@ def _(M):
         art.fieldstone(c,M,X0,527,X1-X0,26,2)
         for y in (572,612,675,775,903):
             round_line(c,[(X0,y),(X1,y)],lit((149,131,108),M["k"]),2,.6)
+        R = _var(M, 5)
         for x in (65,668,1786,2262):
-            put(c,SC.REG,"bush_flower",x,567,78,M,seed=x)
+            put(c,SC.REG,"bush_flower",x,567,78,M,seed=x + (R.randint(1, 999) if R else 0))
         for i in range(-10, 30):
             round_line(c, [(i * 160, 520), (i * 160 * 1.6 - 600, Y1)], lit((150, 140, 124), M["k"]), 2, .5)
         SC.REG.draw(c, "temple_hall", 1300, 600, 520, k=M["k"])
-        SC.REG.draw(c, "tree_banyan", 380, 640, 560, k=M["k"])
+        SC.REG.draw(c, _pick(R, "tree_banyan", ["tree_banyan", "tree_rain", "tree_tamarind", "tree_mango"]), 380, 640, 560, k=M["k"])
         SC.REG.draw(c, "sala", 2250, 640, 300, k=M["k"])
         SC.REG.draw(c, "buddha_statue", 760, 650, 220, k=M["k"])
         SC.REG.draw(c, "tree_frangipani", 1850, 660, 280, k=M["k"])
         PR.REG.draw(c, "incense", 760, 690, 60, k=M["k"], t=0)
+        if R:
+            for x in R.sample([1560, 1640, 2050, 2450], R.randint(1, 3)):
+                kind = R.choice(["garland", "candle_group", "basket_bamboo", "stool_plastic", "pinto"])
+                PR.REG.draw(c, kind, x, 690, {"garland": 90, "candle_group": 80, "basket_bamboo": 100, "stool_plastic": 90, "pinto": 100}[kind], k=M["k"], t=0)
     def fg(c):
         SC.REG.draw(c, "tree_frangipani", -150, Y1 + 40, 700, k=M["k"], silhouette=lit((16, 18, 14), M["k"]))
     return [(.3, far), (1.0, mid), (1.3, fg)]
@@ -643,7 +691,11 @@ def _(M):
             put(c,SC.REG,"shophouse",x,y,h,M,lit_=M["lights"])
     def mid(c):
         ground(c, M, 640, (130, 126, 120), 31, speck=True)
-        for x,y,h,col in ((247,712,364,(170,73,53)),(700,680,307,(66,123,128)),(1292,653,240,(203,157,69)),(2050,704,365,(101,134,90))):
+        R = _var(M, 6)
+        cols = [(170,73,53),(66,123,128),(203,157,69),(101,134,90)]
+        if R:
+            cols = [R.choice([(170,73,53),(66,123,128),(203,157,69),(101,134,90),(150,70,120),(60,90,150),(214,120,60)]) for _ in cols]
+        for (x,y,h,_c0),col in zip(((247,712,364,0),(700,680,307,0),(1292,653,240,0),(2050,704,365,0)),cols):
             put(c,SC.REG,"market_stall",x,y,h,M,col=col)
         SC.REG.draw(c, "noodle_cart", 1720, 700, 230, k=M["k"], t=0)
         PR.REG.draw(c, "stool_plastic", 1850, 720, 70, k=M["k"])
@@ -681,7 +733,12 @@ def _(M):
             PR.REG.draw(c, "street_lamp", x + 60, 650, 520, k=M["k"], lit_=M["lights"], t=0)
         SC.REG.draw(c, "bus_stop", 1900, 690, 260, k=M["k"])
         PR.REG.draw(c, "trash_bin", 800, 700, 80, k=M["k"])
-        PR.REG.draw(c, "motorbike", 1350, 720, 140, k=M["k"])
+        R = _var(M, 7)
+        veh = _pick(R, "motorbike", ["motorbike", "car_sedan", "taxi_car", "tuk_tuk", "songthaew", "van_passenger"])
+        PR.REG.draw(c, veh, 1350, 720, {"motorbike": 140, "car_sedan": 150, "taxi_car": 150, "tuk_tuk": 160, "songthaew": 170, "van_passenger": 170}[veh], k=M["k"],
+                    flip=bool(R and R.random() < .5), lights=M["lights"], col=_pick(R, (180, 40, 40), [(180, 40, 40), (40, 80, 150), (220, 220, 214), (30, 30, 34), (90, 130, 90)]))
+        if R and R.random() < .6:
+            PR.REG.draw(c, R.choice(["vending_machine", "potted_plants_row", "plastic_crate"]), 640, 690, 150, k=M["k"], lit_=M["lights"])
     return [(.4, far), (1.0, mid)]
 
 @layout("classroom", "ห้องเรียน", ["interior", "school"], floor=660, interior=True,
@@ -701,16 +758,19 @@ def _(M):
         P=Pen(c,M["k"])
         P.line([(1024,374),(1090,250),(1164,374),(1024,374)],(198,202,166),3)
         P.line([(1090,250),(1090,374),(1104,374),(1104,360),(1090,360)],(157,178,151),2)
-        PR.REG.draw(c, "wall_clock", 1400, 190, 90, k=M["k"], time_=480)
+        R = _var(M, 9)
+        PR.REG.draw(c, "wall_clock", 1400, 190, 90, k=M["k"], time_=R.randint(420, 960) if R else 480)
         for x in (-150, 2300):
             window(c, M, x, 160, 260, 280, shutters=False)
         PR.REG.draw(c, "door_wood", 2000, 660, 430, k=M["k"], col=(90, 110, 140))
         for i in range(3):
-            PR.REG.draw(c, "fluorescent", 400 + i * 600, 57, 70, k=M["k"], lit_=M["lights"] or M is MOODS["day"], t=0)
+            PR.REG.draw(c, "fluorescent", 400 + i * 600, 57, 70, k=M["k"], lit_=M["lights"] or M.get("mood")=="day", t=0)
     def desks(c):
         for row in range(2):
             for i in range(4):
-                PR.REG.draw(c, "school_desk", 350 + i * 420 + row * 60, 790 + row * 120, 150 + row * 30, k=M["k"])
+                R = _var(M, 10 + row * 4 + i)
+                if not R or R.random() < .85:
+                    PR.REG.draw(c, "school_desk", 350 + i * 420 + row * 60 + (R.uniform(-25, 25) if R else 0), 790 + row * 120, 150 + row * 30, k=M["k"])
     return [(1.0, back), (1.15, desks)]
 
 @layout("school_yard", "หน้าโรงเรียน/สนาม", ["exterior", "school"], floor=660,
@@ -766,7 +826,7 @@ def _(M):
             P.rect(x-91,542,183,49,(174,178,167),False)
             P.line([(x-46,400),(x+21,296)],(195,211,197),8,.55)
         for i in range(4):
-            PR.REG.draw(c, "fluorescent", 200 + i * 650, 64, 70, k=M["k"], lit_=M is not MOODS["horror"], t=0)
+            PR.REG.draw(c, "fluorescent", 200 + i * 650, 64, 70, k=M["k"], lit_=M.get("mood")!="horror", t=0)
     return [(1.0, back)]
 
 @layout("rural_road", "ถนนลูกรังชนบท", ["exterior", "road", "village"], floor=660,
@@ -793,7 +853,11 @@ def _(M):
         for i, (x, y, h) in enumerate(((880, 520, 140), (760, 600, 280), (560, 720, 520))):
             SC.REG.draw(c, "electric_pole", x, y, h, k=M["k"])
         PR.REG.draw(c, "signpost_warning", 1700, 660, 160, k=M["k"])
-        SC.REG.draw(c, "tree_round", 2200, 640, 360, k=M["k"])
+        R = _var(M, 8)
+        if R:
+            veh = R.choice(["pickup_truck", "songthaew", "motorbike", "oxcart", "bicycle"])
+            PR.REG.draw(c, veh, 1120, 610, {"pickup_truck": 95, "songthaew": 105, "motorbike": 80, "oxcart": 95, "bicycle": 70}[veh], k=M["k"], flip=R.random() < .5, lights=M["lights"])
+        SC.REG.draw(c, _pick(R, "tree_round", ["tree_round", "tree_mango", "tree_tamarind", "tree_rain"]), 2200, 640, 360, k=M["k"])
         SC.REG.draw(c, "bush", 1500, 640, 90, k=M["k"])
     return [(.3, far), (1.0, mid)]
 
@@ -901,6 +965,8 @@ for mood,base,label,colors,tint,fog,sky_body in [
         lid=f"{name}_{mood}"
         item=REG.add(lid,f"{spec['th']} ({label})",[*spec["tags"],mood],None,dict(layout=name,mood=mood),aspect=W/H)
         item.thumb=lambda c,w,h,_lid=lid: get(_lid).thumb(c,w,h)
+for _name,_mood in MOODS.items():
+    _mood["mood"]=_name
 from .story_worlds import WORLDS
 
 def _world_layout(world,label,col,outdoor,fixtures):
@@ -1003,4 +1069,7 @@ def _hero_base(team,title,col,i,j):
 for team,(title,col,i,j) in TEAMS.items(): _hero_base(team,title,col,i,j)
 from . import story_atlas
 story_atlas.register()
+import sys as _sys
+from .thai_life_sets import install as _install_thai_life
+_install_thai_life(_sys.modules[__name__])
 REG_COUNT = len(REG)

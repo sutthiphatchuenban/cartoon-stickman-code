@@ -33,11 +33,61 @@ cannot judge whether a design reads well in a scene.
 | effect | `fx=` | `fog_low`, `rain_heavy`, `flash_white`, `peek_floor_gap`, `pinwheel_amber` |
 | sound | `sfx=`, `amb=`, `MUSIC` | `sting_boom`, `door_creak`, `heartbeat`, `amb_crickets_night`, `music_memory_pluck` |
 
-Locations: 120 layouts × 10 moods. The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
+Locations: 137 layouts × 10 moods. The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
 bedroom, kitchen, living_room, temple, cemetery, river, market, city_street, classroom, school_yard, hospital,
 rural_road, mountain_view, abandoned_house, beach, museum, rail, arena, orbital, reef,
 bakery, theatre, weather, print, rescue`. Moods: `day`, `dusk`, `night`, `horror` (green, foggy),
 `memory` (sepia), `firstlight`, `overcast`, `golden`, `bluehour`, `misty`.
+The Thai life pack adds 17 hand-painted layouts with different camera geometry (see below).
+
+### Thai life pack: ชุดชีวิตไทยร่วมสมัย
+
+[ดูภาพทั้งชุด](../catalog/gallery/thai_life.md). These are distinct places, not recolours. Several are true one-point
+perspective sets, so the picture has depth instead of a flat stage.
+
+| layout | ฉาก | named spots |
+|---|---|---|
+| `soi_alley` | ซอยตึกแถว มุมลึกเข้าซอย (one-point) | `left center right deep shop_l shop_r` |
+| `night_market` | ตลาดนัดกลางคืน เต็นท์ ไฟระย้า โต๊ะพลาสติก | `left center right stall table far` |
+| `convenience_store` | ร้านสะดวกซื้อ 24 ชม. | `counter aisle fridge door center` |
+| `grocery_shop` | ร้านโชห่วยห้องแถวไม้ | `counter owner door center chest` |
+| `overpass` | บนสะพานลอย มีหลังคา วิวเมือง | `left center right stairs rail` |
+| `train_platform` | ชานชาลารถไฟ (one-point) | `left center edge bench far` |
+| `canal_houses` | คลองบ้านริมน้ำ เรือหางยาว (one-point) | `pier_left pier_right boat far center` |
+| `rooftop` | ดาดฟ้าตึก แท็งก์น้ำ ราวตากผ้า | `left center right edge tank` |
+| `temple_hall_inside` | ภายในวิหาร เสาแดง พระประธาน (one-point) | `aisle left right altar kneel` |
+| `funeral_sala` | ศาลาสวดอภิธรรม พวงหรีด | `coffin left right chairs monks` |
+| `hospital_ward` | หอผู้ป่วยรวม ม่านกั้นเตียง | `bed1 bed2 bed3 aisle door` |
+| `attic` | ห้องใต้หลังคา หน้าต่างกลม | `center window boxes trunk` |
+| `thai_bathroom` | ห้องน้ำบ้าน โอ่ง ขัน | `mirror jar center door` |
+| `roadside_gas_station` | ปั๊มน้ำมันริมทาง | `pump1 pump2 shop road center` |
+| `bus_interior` | ในรถเมล์ | `seat1 seat2 stand aisle driver` |
+| `office_floor` | ออฟฟิศวิวเมือง (actors at `desk*` stand behind the desks) | `desk1 desk2 window door center` |
+| `dorm_room` | ห้องหอพัก | `bed desk window door center` |
+
+**Dressing variants `@N`.** Append `@1`, `@2`, ... to a Thai life location id, e.g. `soi_alley_night@3`.
+Architecture and spots stay fixed, but parked bikes, signs, shutters, plants, laundry, colours and lit windows
+are re-chosen, so a story can return to the same soi without a copied frame. These older layouts also re-dress
+with `@N` (colours, curtains, rugs, vehicles, floor props, trees): `village bedroom kitchen living_room temple market
+city_street rural_road classroom`. Other older layouts accept `@N` but keep their picture. The plain id never changes.
+
+**New props (43):** vehicles `car_sedan taxi_car van_passenger city_bus songthaew longtail_boat wheelchair
+motorbike_helmet`; home and shop `fridge drink_fridge vending_machine ice_chest gas_cylinder rice_cooker ceiling_fan
+ac_unit ac_outdoor store_shelf cash_counter shop_shutter plastic_crate string_lights potted_plants_row laundry_rack
+water_tank_roof`; office `laptop desktop_computer office_desk office_chair locker_row newspaper`; street `traffic_light
+road_barrier metal_bench gas_pump plastic_table_round plastic_chair`; ritual and care `pinto funeral_wreath
+funeral_portrait bed_curtain_screen toilet_bowl wash_basin`.
+
+**New cast (38):** jobs and silhouettes missing before, such as `man_postman`, `man_rescue_volunteer`, `man_firefighter`,
+`woman_lottery_seller`, `woman_reporter`, `man_office_boss`, `man_programmer`, `woman_influencer`, `man_tuk_tuk_driver`,
+`man_rubber_tapper`, `man_forest_ranger`, `woman_morlam_singer`, `man_likay`, `woman_nun`, `elder_brahmin`, `elder_agong`,
+`elder_ama`, `elder_herbal_healer`, `kid_chubby_tank`, `teen_gamer`, `teen_vocational`.
+
+**Extras that never repeat:** `from stickman.cast_thai import random_cast` then
+`random_cast(seed, n, age=None|"child"|"teen"|"adult"|"elder", gender=None|"f"|"m")` returns n distinct spec
+dicts (stable per seed) for crowds, queues and passers-by. Use a different seed per scene.
+
+**Framings and new effects (23):** see §5 and §6.
 
 ### Story starters
 
@@ -136,6 +186,17 @@ instead draws in call order: a road drawn last can paint across a shrine roof.
 | Elder warns | elder `act="stern_warn"`, `speaker=<id>`, child `act="uneasy"`, cam push-in to `zoom 1.6` |
 | Jump scare | fx `flash_white` + `shake` + sfx `sting_boom` at the same time ref |
 | Ending | fx `fade_black` from `"end-2"` or `fade_out=2.2`, last line pause 2.0, sfx `sting_boom` low |
+| Someone is watched / spied on | fx `frame_doorway`, `frame_curtain_peek`, `frame_fence_slats`, `frame_keyhole` or `frame_foliage`; the watched actor stays in the open centre |
+| Looking from far away | fx `frame_binoculars`; place the subject near the centre of one lens |
+| Two people talking | alternate `frame_over_shoulder` with `side=-1` and `side=1`, and move `cam` toward each speaker |
+| Filming / live stream / found clip | fx `frame_phone_screen` (or the older `rec_camera`, `cctv`) |
+| Riding in a car / bus | `loc=bus_interior_*` or any road set with fx `frame_car_window` |
+| Ghost in the mirror | fx `frame_mirror` + creature `alpha` fade-in |
+| Flashback | `*_memory` location + fx `flashback_frame`; cut in and out with `whip_pan` or `flash_white` |
+| Phone call between two places | fx `split_divider`; the two actors stand either side of it, `look` toward the divider |
+| Comedy beats | positional fx `idea_bulb`, `dizzy_stars`, `gloom_cloud`, `shock_lines`, `focus_lines` with `{"x":..,"y":..}` above the head |
+| Rainy-night mood indoors | fx `rain_on_glass` + `window_light`, or `leaf_shadow_dapple` for a calm day |
+| A crowd that should not look cloned | actors from `random_cast(seed, n)`; vary `look` and `act`, step `y` by 10–20 px |
 
 ## 6. Camera grammar
 
@@ -143,6 +204,11 @@ instead draws in call order: a road drawn last can paint across a shrine roof.
 - Alternate wide (establishing) → medium (action) → close (reaction).
 - After every scary line: cut to a reaction close-up or hold a still frame with a slow push.
 - Never let the focus point leave the screen. Keep faces in the upper-middle third (subtitles are in the bottom bar, not over the picture).
+- **Vary the picture.** Do not reuse an identical frame. Between shots in one place, change at least one of these:
+  camera size (wide/medium/close), camera side (`dx`, `cam` x), a `frame_*` foreground, the mood, or the `@N` dressing variant.
+  Spend part of a film in transit or insert places (`bus_interior`, `soi_alley`, `canal_houses`, `rooftop`).
+  Use one-point sets (`soi_alley`, `train_platform`, `canal_houses`, `temple_hall_inside`) for depth and walk-toward-camera shots.
+  `make.py check` warns when consecutive shots repeat place + camera + framing + cast, or when one layout fills most of a film.
 
 ## 7. Drawing assets yourself (inside `draw=` or new modules)
 

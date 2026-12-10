@@ -985,6 +985,37 @@ def make_subs(story, tl=None, path=None, scale=1.0):
     return path
 
 # ================================================================ checks
+def _framing(s):
+    """What makes two shots look different: place, camera, foreground framing and cast."""
+    frames = sorted(str((list(e) if isinstance(e, (list, tuple)) else [e])[0]) for e in s.get("fx", []))
+    frames = [f for f in frames if f.startswith("frame_")]
+    who = sorted(str(a.get("who")) for a in s.get("actors", []))
+    return (s.get("loc"), repr(s.get("cam", (960, 400, 1.0))), tuple(frames), tuple(who))
+
+def variety_warnings(shots):
+    """Warn when a film keeps showing the same picture: one layout for most shots, or back-to-back
+    shots with the same place, camera, framing and cast."""
+    warns = []
+    for a, b in zip(shots, shots[1:]):
+        if a.get("loc") and _framing(a) == _framing(b):
+            warns.append(f"shots {a['id']} -> {b['id']}: same place, camera and cast; change cam= (closer/wider/dx), add a "
+                         "frame_* fx (frame_doorway, frame_over_shoulder...), or cut to another angle")
+    layouts = []
+    for s in shots:
+        if s.get("loc") and LOC.exists(s["loc"]):
+            base, _ = LOC.split_variant(s["loc"])
+            layouts.append(LOC.REG[base].params["layout"])
+    if len(layouts) >= 10:
+        from collections import Counter
+        name, n = Counter(layouts).most_common(1)[0]
+        if n / len(layouts) > .6:
+            warns.append(f"{n}/{len(layouts)} shots use the '{name}' layout; vary with other moods, '@N' dressing variants "
+                         "(e.g. soi_alley_night@2), frame_* fx, or a second location")
+        if len(set(layouts)) < 3 and len(layouts) >= 16:
+            warns.append(f"only {len(set(layouts))} locations in {len(layouts)} shots; consider an insert or transit place "
+                         "(bus_interior, soi_alley, canal_houses, rooftop...)")
+    return warns
+
 def check_story(story):
     errs, warns = [], []
     ids = [s["id"] for s in story.SHOTS]
@@ -1004,7 +1035,7 @@ def check_story(story):
     for s in story.SHOTS:
         if s["id"] not in shots_with_lines and not s.get("dur"):
             errs.append(f"shot {s['id']} has no lines and no dur= (silent shots need dur)")
-        if s.get("loc") and s["loc"] not in LOC.REG:
+        if s.get("loc") and not LOC.exists(s["loc"]):
             errs.append(f"shot {s['id']}: unknown loc {s['loc']}")
         for a in s.get("actors", []):
             try:
@@ -1041,6 +1072,7 @@ def check_story(story):
     for c in story.MUSIC:
         if c[0] not in SND.REG:
             errs.append(f"music: unknown sound '{c[0]}'")
+    warns += variety_warnings(story.SHOTS)
     est = 0.0
     for s in story.SHOTS:
         ls = [r for r in story.LINES if r[1] == s["id"]]

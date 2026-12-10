@@ -18,7 +18,9 @@ Check every row:
 | Shot does not show what the narration says | change the shot (see recipes in 04-assets.md) |
 | Thing invisible in a `peek_floor_gap` shot | keep it between screen y 250-560 (world y ≈ 420-560 at zoom 1) |
 | Too dark | use the `night` mood instead of `horror`, or add a light (`oil_lamp`, `candle_glow_screen`) |
-| Same composition 3 shots in a row | change zoom/angle: wide → medium → close |
+| Same composition 3 shots in a row | change zoom/angle: wide → medium → close, add a `frame_*` fx, or use an `@N` dressing variant |
+| Every shot looks like the same flat stage | cut to a one-point set (`soi_alley`, `train_platform`, `canal_houses`, `temple_hall_inside`) or an insert place (`bus_interior`, `rooftop`) |
+| A crowd of identical people | build extras with `random_cast(seed, n)` (04 §2, Thai life pack) |
 | Text overlaps / unreadable | subtitles are in the bottom bar automatically; long lines need spaces |
 
 Single frame check: `& $PY make.py frame 58.0` → `build/frame_0058.00.png`.

@@ -1,6 +1,6 @@
 ---
 name: cartoon-stickman-code
-description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 9,604 selectable assets and presets across eight categories. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
+description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 9,878 selectable assets and presets across eight categories. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
 metadata:
   example-prompt: ทำการ์ตูนเรื่องกระสือ 3 นาที แบบเล่าเรื่องสยองขวัญ
 ---
@@ -84,15 +84,21 @@ finished parts if interrupted (parts are cached in `build\parts_100`).
 
 | Category | Count | Module | Sheets |
 |---|---|---|---|
-| Characters, including nisio, the presenter mascot (`chibi_blazer_host`) | 1204 | `stickman/characters.py` | `catalog/characters_*.png` |
+| Characters, including nisio, the presenter mascot (`chibi_blazer_host`), plus 38 Thai everyday jobs | 1242 | `stickman/characters.py` | `catalog/characters_*.png` |
 | Acting presets (body gesture plus facial reaction) | 1200 | `stickman/acting.py` | `catalog/acting_*.png` |
 | Creatures: ghosts, animals, groups and field birds | 1200 | `stickman/creatures.py` | `catalog/creatures_*.png` |
-| Props: objects, arrangements and story clues | 1200 | `stickman/props.py` | `catalog/props_*.png` |
+| Props: objects, arrangements, story clues, modern vehicles and appliances | 1243 | `stickman/props.py` | `catalog/props_*.png` |
 | Scenery: pieces, grounded combinations and workstations | 1200 | `stickman/scenery.py` | `catalog/scenery_*.png` |
-| Locations: 120 layouts x 10 lighting moods | 1200 | `stickman/locations.py` | `catalog/locations_*.png` |
-| Effects: weather, particles, transitions and story markers | 1200 | `stickman/effects.py` | `catalog/effects_*.png` |
+| Locations: 137 layouts x 10 lighting moods (`@N` dressing variants on the Thai life sets) | 1370 | `stickman/locations.py` | `catalog/locations_*.png` |
+| Effects: weather, particles, transitions, story markers and shot framings | 1223 | `stickman/effects.py` | `catalog/effects_*.png` |
 | Sounds: ambience, score, event and rhythmic foley cues | 1200 | `stickman/sounds.py` | `catalog/sounds_all_preview.mp3` |
 | Film engine (TTS, timeline, render, mix, subs, QA) | — | `stickman/engine.py` | — |
+
+**Keep films visually varied.** The [Thai life pack](catalog/gallery/thai_life.md) adds 17 distinct sets (one-point soi, canal,
+platform, temple hall; shop, bus, office and dorm interiors), modern props, 38 Thai jobs, `random_cast(seed, n)` for
+extras that never repeat, `@N` dressing variants (`soi_alley_night@3`) and `frame_*` foreground framings. Between shots
+in one place, change the camera size or side, a framing, the mood or the variant; `make.py check` warns about repeats.
+See `references/04-assets.md` (Thai life pack, recipes, camera grammar).
 
 ## Reference files (load the one you need)
 
