@@ -73,7 +73,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 | 7 | Voices + timeline + mix + subtitles | `& PY make.py tts` (cached; internet for first MakHam download or Edge fallback) | `references/06-sound-and-voice.md` |
 | 8 | Look at stills | `& PY make.py stills` then `view` `build\stills\sheet_*.jpg` | `references/07-qa-troubleshooting.md` |
 | 9 | Fix staging/camera, re-run 8 (and 7 only if text changed) | edit `story.py` | `references/04-assets.md` §staging |
-| 10 | Final render (1080p60, ~4-5 min per minute of film on 6 cores) | `& PY make.py render` (runs QA at the end) | — |
+| 10 | Optional timing check, then final render (1080p60, ~10-11 min for a 3-min film on 6 cores; GPU encoder used automatically when it works) | `& PY make.py preview` (720p30; add shot ids for one scene), then `& PY make.py render` (runs QA at the end) | `references/01-quickstart.md` |
 | 11 | Check 3-4 frames of the final MP4 with `view`, confirm QA = ALL PASS | `ffmpeg -ss T -i file.mp4 -frames:v 1 x.png` | — |
 | 12 | Report: MP4 path, length, what is in it, anything you could not do | final message | — |
 

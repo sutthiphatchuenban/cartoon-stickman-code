@@ -1,7 +1,7 @@
 ﻿# -*- coding: utf-8 -*-
 r"""Project runner. Do not edit (except SKILL if the skill folder moved).
 Usage (always with the skill's python):
-    <skill>\.venv\Scripts\python.exe make.py check | tts | stills | frame 12.5 | preview | render | qa | all
+    <skill>\.venv\Scripts\python.exe make.py check | tts | stills | frame 12.5 | preview [720|540|1080] [S05 [S08]] | render | qa | all
 """
 import os, sys
 SKILL = r"__SKILL__"

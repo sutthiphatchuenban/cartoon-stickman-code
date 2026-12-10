@@ -12,6 +12,7 @@ LINES = [...]             # all spoken lines, in order
 SHOTS = [...]             # all shots, in order
 MUSIC = [...]             # music cues over several shots
 MIX = {}                  # optional overall SFX/ambience/music balance (see section 5)
+ENCODER = "auto"          # optional: auto (GPU if one works, else CPU) | cpu | amf | nvenc | qsv
 ```
 
 ## 1. VOICES
@@ -25,7 +26,7 @@ VOICES = {
 ```
 | key | meaning |
 |---|---|
-| `provider` / `local_voice` | Default `pythaitts`: `newvoice_male`, `newvoice_female`, or bundled `paradee`. Explicit `edge` bypasses local synthesis. |
+| `provider` / `local_voice` | Default `pythaitts`: `newvoice_male`, `newvoice_female`, or bundled `paradee`. Explicit `edge` bypasses local synthesis. `elevenlabs` uses `voice_id` (and optional `model`, `settings`) with the key from `$env:ELEVENLABS_API_KEY`; see `06-sound-and-voice.md`. |
 | `voice` | Edge voice for online fallback, e.g. `th-TH-NiwatNeural` or `th-TH-PremwadeeNeural`. If no local voice is specified, female Thai Edge presets select MakHam female; otherwise MakHam male. |
 | `rate` / `pitch` | edge-tts strings, e.g. `"-12%"`, `"-4Hz"` |
 | `style` | post-processing: `narrator, normal, whisper, ghost, memory, phone, old_woman, woman, child, old_man, monster` |
