@@ -60,7 +60,7 @@ class Layer:
         if self.surf is None:
             self.build()
         ctx.save(); ctx.translate(self.box[0], self.box[1]); ctx.scale(1 / self._ss, 1 / self._ss)
-        ctx.set_source_surface(self.surf, 0, 0); ctx.get_source().set_filter(cairo.FILTER_GOOD)
+        ctx.set_source_surface(self.surf, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR)
         if alpha < 1:
             ctx.paint_with_alpha(alpha)
         else:

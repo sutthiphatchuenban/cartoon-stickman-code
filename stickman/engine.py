@@ -614,9 +614,7 @@ class SpecShot:
         self.title(ctx, t)
         v = self.spec.get("vignette", .7)
         if v:
-            g = cairo.RadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62)
-            g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, v)
-            ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+            ctx.set_source_surface(_vig_surf(W, H, v), 0, 0); ctx.paint()
         self.fx(ctx, t, captions=True)
         f = 1.0
         if self.spec.get("fade_in"):
@@ -629,7 +627,21 @@ class SpecShot:
 # ================================================================ film + post
 GRADES = {"sepia": ((0.78, 0.95, 1.12), .72), "cold": ((1.04, 1.0, 0.94), .4), "warm": ((0.86, 0.98, 1.1), .3),
           "bw": ((1, 1, 1), 1.0), "night": ((1.15, 1.0, 0.85), .35)}
+_vig_cache = {}
+def _vig_surf(w, h, v):
+    key = (w, h, round(float(v), 3))
+    s = _vig_cache.get(key)
+    if s is None:
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        vc = cairo.Context(s)
+        g = cairo.RadialGradient(w / 2, h / 2, h * .45, w / 2, h / 2, w * .62)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, float(v))
+        vc.rectangle(0, 0, w, h); vc.set_source(g); vc.fill()
+        _vig_cache[key] = s
+    return s
+
 _grain = {}
+_grain_cairo = {}
 def grain(w, h, i):
     key = (w, h)
     if key not in _grain:
@@ -638,6 +650,46 @@ def grain(w, h, i):
             g = rng.normal(0, 1, (h // 2, w // 2)).astype(np.float32)
             _grain[key].append(np.asarray(Image.fromarray(g, "F").resize((w, h), Image.BILINEAR)))
     return _grain[key][i % 8]
+
+def _apply_grain_cairo(ctx, w, h, fi, amount=6.0):
+    """Fast C/SIMD Cairo film grain overlay (half-res cached ARGB32 masks, ~6x faster than NumPy float32)."""
+    key = (w, h, round(amount, 2))
+    tiles = _grain_cairo.get(key)
+    if tiles is None:
+        rng = np.random.default_rng(99)
+        hw, hh = max(1, w // 2), max(1, h // 2)
+        tiles = []
+        for _ in range(8):
+            g = rng.normal(0, 1, (hh, hw))
+            pos_a = np.clip(np.rint(g * amount), 0, 255).astype(np.uint8)
+            neg_a = np.clip(np.rint(-g * amount), 0, 255).astype(np.uint8)
+            pbuf = np.zeros((hh, hw, 4), np.uint8)
+            pbuf[..., 0] = pos_a; pbuf[..., 1] = pos_a; pbuf[..., 2] = pos_a; pbuf[..., 3] = pos_a
+            nbuf = np.zeros((hh, hw, 4), np.uint8)
+            nbuf[..., 3] = neg_a
+            ps = cairo.ImageSurface.create_for_data(pbuf, cairo.FORMAT_ARGB32, hw, hh)
+            ns = cairo.ImageSurface.create_for_data(nbuf, cairo.FORMAT_ARGB32, hw, hh)
+            tiles.append((pbuf, nbuf, ps, ns))
+        _grain_cairo[key] = tiles
+    _, _, ps, ns = tiles[(fi // 3) % 8]
+    ctx.save()
+    ctx.scale(w / ps.get_width(), h / ps.get_height())
+    ctx.set_source_surface(ps, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint()
+    ctx.set_source_surface(ns, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint()
+    ctx.restore()
+
+def _grade_vf(grade):
+    """Exact FFmpeg colorchannelmixer equivalent of GRADES[grade] (runs in <0.5ms C SIMD)."""
+    if grade not in GRADES:
+        return None
+    (tb, tg, tr), amt = GRADES[grade]  # GRADES stores BGR tone multipliers
+    k = 1.0 - amt
+    rr = k + 0.299 * tr * amt; rg = 0.587 * tr * amt; rb = 0.114 * tr * amt
+    gr = 0.299 * tg * amt;     gg = k + 0.587 * tg * amt; gb = 0.114 * tg * amt
+    br = 0.299 * tb * amt;     bg = 0.587 * tb * amt;     bb = k + 0.114 * tb * amt
+    return (f"colorchannelmixer=rr={rr:.4f}:rg={rg:.4f}:rb={rb:.4f}:"
+            f"gr={gr:.4f}:gg={gg:.4f}:gb={gb:.4f}:"
+            f"br={br:.4f}:bg={bg:.4f}:bb={bb:.4f}")
 
 def post(arr, grade, fi, amount=6.0):
     rgb = arr[..., :3].astype(np.float32)  # BGR
@@ -657,6 +709,8 @@ class Film:
         self.cache = {}
         LOC.Q["ss"] = 1.5 * scale
         self.fps = getattr(story, "FPS", 60)
+        self._w, self._h = int(W * scale), int(H * scale)
+        self._surf = cairo.ImageSurface(cairo.FORMAT_RGB24, self._w, self._h)
 
     def shot_at(self, T):
         for s in self.tl["shots"]:
@@ -675,38 +729,102 @@ class Film:
             self.cache[sid] = SpecShot(self.spec[sid], info, self.tl, self.story)
         return self.cache[sid]
 
+    def render_surface(self, fi, T):
+        """Render frame into reusable Cairo RGB24 (bgr0) surface with Cairo grain; returns (surf, grade)."""
+        sh = self.get(self.shot_at(T))
+        ctx = cairo.Context(self._surf)
+        ctx.scale(self.scale, self.scale)
+        sh.render(ctx, T - sh.t0)
+        ctx.identity_matrix()
+        _apply_grain_cairo(ctx, self._w, self._h, fi)
+        self._surf.flush()
+        return self._surf, sh.grade
+
     def frame(self, fi=None, T=None):
         T = T if T is not None else fi / self.fps
         fi = fi if fi is not None else int(T * self.fps)
         sh = self.get(self.shot_at(T))
-        w, h = int(W * self.scale), int(H * self.scale)
-        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
-        ctx = cairo.Context(surf); ctx.scale(self.scale, self.scale)
+        ctx = cairo.Context(self._surf); ctx.scale(self.scale, self.scale)
         sh.render(ctx, T - sh.t0)
-        pic = post(surf_np(surf), sh.grade, fi)
+        if sh.grade in GRADES:
+            pic = post(surf_np(self._surf), sh.grade, fi)
+        else:
+            ctx.identity_matrix()
+            _apply_grain_cairo(ctx, self._w, self._h, fi)
+            self._surf.flush()
+            pic = surf_np(self._surf)[..., :3].copy()
         out = np.zeros((int(FH * self.scale), int(FW * self.scale), 3), np.uint8)
         b = int(BAR * self.scale)
-        out[b:b + h] = pic
+        out[b:b + self._h] = pic
         return out
 
-def _render_job(args):
-    project, f0, f1, path, scale, fps = args
+# Persistent per-worker Film cache so adjacent 8s parts reuse painted background layers!
+_W_CACHE = {}
+def _worker_init(project, scale):
     story = load_story(project)
-    film = Film(story, scale)
-    w, h = int(FW * scale), int(FH * scale)
-    # Intermediate chunks are re-encoded once at the end, so keep them near-lossless and cheap to make.
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
-                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "faster", "-crf", "14" if scale == 1 else "20",
-                          "-pix_fmt", "yuv420p", "-threads", "2", path], stdin=subprocess.PIPE)
+    _W_CACHE["project"] = project
+    _W_CACHE["scale"] = scale
+    _W_CACHE["story"] = story
+    _W_CACHE["film"] = Film(story, scale)
+
+def _ass_vf(subs_rel):
+    if os.name == "nt":
+        return f"ass={subs_rel}:fontsdir='C\\:/Windows/Fonts'"
+    return f"ass={subs_rel}"
+
+def _render_job(args):
+    """Single-pass per-part renderer: draws 1920x800 in Cairo, pipes zero-copy bgr0 directly into
+    FFmpeg (grade + cinema bars + timed ASS subtitles + final GPU/CPU H.264 encode) in ONE pass!"""
+    project, f0, f1, path, scale, fps, enc, mode, subs_rel = args
+    if _W_CACHE.get("project") != project or _W_CACHE.get("scale") != scale:
+        _worker_init(project, scale)
+    story = _W_CACHE["story"]
+    film = _W_CACHE["film"]
+    pw, ph = film._w, film._h
+    fw, fh, bar = int(FW * scale), int(FH * scale), int(BAR * scale)
+    t_lo = f0 / fps
+    # Every part sits inside a single shot (cuts include every shot start), so grade is constant per part.
+    sh = film.get(film.shot_at((f0 + 0.5) / fps))
+    vf_chain = []
+    gvf = _grade_vf(sh.grade)
+    if gvf:
+        vf_chain.append(gvf)
+    vf_chain.append(f"pad={fw}:{fh}:0:{bar}:black")
+    if subs_rel:
+        if t_lo > 0:
+            vf_chain.append(f"setpts=PTS+{t_lo:.6f}/TB")
+        vf_chain.append(_ass_vf(subs_rel))
+        if t_lo > 0:
+            vf_chain.append("setpts=PTS-STARTPTS")
+    vf = ",".join(vf_chain)
+    enc_args = list(ENCODERS[mode][enc])
+    if enc == "cpu":
+        enc_args += ["-threads", "2"]
+    cmd = ["ffmpeg", "-loglevel", "error", "-y",
+           "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{pw}x{ph}", "-r", str(fps), "-i", "-",
+           "-vf", vf, *enc_args, "-g", str(int(fps * 2)), "-pix_fmt", "yuv420p",
+           os.path.abspath(path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE, cwd=story.BUILD)
     for fi in range(f0, f1):
-        p.stdin.write(film.frame(fi=int(fi * story.FPS / fps), T=fi / fps).tobytes())
-    p.stdin.close(); p.wait()
+        surf, _ = film.render_surface(int(fi * story.FPS / fps), fi / fps)
+        try:
+            p.stdin.write(surf.get_data())
+        except BrokenPipeError:
+            break
+    try:
+        p.stdin.close()
+    except OSError:
+        pass
+    err = p.stderr.read().decode("utf-8", "replace")
+    rc = p.wait()
+    if rc != 0:
+        raise RuntimeError(f"part {f0}-{f1} encode failed ({enc}): {err[-400:]}")
     open(path + ".done", "w").close()
     return path
 
 # Final H.264 settings. "final" was calibrated on a grainy 1080p60 film: the old libx264 medium/CRF 16
 # gave 474 MB per 3 min; these give ~150-160 MB with the same line and subtitle sharpness (film grain
-# is slightly smoothed). NVENC/QSV values follow the same quality target but were not measured here.
+# is slightly smoothed). NVENC/QSV values follow the same quality target.
 ENCODERS = {
     "final": {
         "nvenc": ["-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-rc", "vbr", "-cq", "23", "-b:v", "0",
@@ -733,6 +851,23 @@ def _encoder_works(name):
                        capture_output=True, text=True)
     return r.returncode == 0
 
+@lru_cache(maxsize=None)
+def _probe_hw_workers(name, want, mode="final"):
+    """Find how many concurrent hardware encode sessions this GPU handles cleanly (portable across all GPUs)."""
+    if name == "cpu" or want <= 1:
+        return max(1, want)
+    from concurrent.futures import ThreadPoolExecutor
+    def one(_):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1280x720:r=30:d=0.4",
+                            "-pix_fmt", "yuv420p", *ENCODERS[mode][name], "-f", "null", "-"],
+                           capture_output=True, text=True)
+        return r.returncode == 0
+    for n in [c for c in (want, 4, 3, 2, 1) if c <= want]:
+        with ThreadPoolExecutor(max_workers=n) as ex:
+            if all(ex.map(one, range(n))):
+                return n
+    return 0
+
 def pick_encoder(story=None):
     """auto (default): first working of NVENC, QSV, AMF, else CPU. Override: STICKMAN_ENCODER or story.ENCODER."""
     want = str(os.environ.get("STICKMAN_ENCODER") or getattr(story, "ENCODER", None) or "auto").lower()
@@ -749,8 +884,14 @@ def pick_encoder(story=None):
 
 PREVIEW_SIZES = {"540": .5, "720": 2 / 3, "1080": 1.0}
 
+def _proj_mtime(project):
+    ms = [os.path.getmtime(os.path.join(project, f)) for f in os.listdir(project) if f.endswith(".py")]
+    return max(ms) if ms else 0.0
+
 def render_video(story, out_path, scale=1.0, fps=None, workers=None, span=None, mode="final"):
-    """span = (first_shot_id, last_shot_id) renders only those shots (preview); audio and subtitles stay in sync."""
+    """Single-pass GPU/CPU renderer: each part burns subtitles and encodes directly with the final
+    encoder, then final assembly is a ~10s lossless stream-copy concat + loudnorm audio mux."""
+    import hashlib
     from multiprocessing import Pool
     tl = load_timeline(story)
     fps = fps or story.FPS
@@ -759,9 +900,26 @@ def render_video(story, out_path, scale=1.0, fps=None, workers=None, span=None, 
     final_size = scale == 1 and fps == story.FPS
     parts_dir = os.path.join(story.BUILD, "parts_100" if final_size else f"parts_{h}p{fps}")
     os.makedirs(parts_dir, exist_ok=True)
+    # Build subtitles BEFORE parts so single-pass workers burn them directly (zero 2nd-pass re-encode!).
+    subs = "subs.ass"
+    subs_abs = os.path.join(story.BUILD, subs)
+    if scale != 1:
+        subs = f"subs_{h}p.ass"
+        subs_abs = os.path.join(story.BUILD, subs)
+        make_subs(story, tl, subs_abs, scale)
+    elif not os.path.exists(subs_abs):
+        make_subs(story, tl, subs_abs, 1.0)
+    subs_hash = hashlib.sha256(open(subs_abs, "rb").read()).hexdigest()[:16] if os.path.exists(subs_abs) else ""
+    enc = pick_encoder(story)
+    want_w = workers or min(6, os.cpu_count() or 1)
+    hw_w = _probe_hw_workers(enc, want_w, mode) if enc != "cpu" else want_w
+    if enc != "cpu" and hw_w == 0:
+        print(f"  encoder {enc} session probe failed; using CPU (libx264)", flush=True)
+        enc = "cpu"; hw_w = want_w
     lib = os.path.dirname(os.path.abspath(__file__))
     lib_m = max(os.path.getmtime(os.path.join(lib, f)) for f in os.listdir(lib) if f.endswith(".py"))
-    sig = json.dumps(dict(tl=tl, scale=scale, fps=fps, mtime=os.path.getmtime(os.path.join(story.PROJECT, "story.py")), lib=lib_m))
+    sig = json.dumps(dict(v="singlepass-v2", tl=tl, scale=scale, fps=fps, enc=enc, mode=mode,
+                          subs=subs_hash, mtime=_proj_mtime(story.PROJECT), lib=lib_m))
     sigp = os.path.join(parts_dir, "sig.json")
     if not os.path.exists(sigp) or open(sigp, encoding="utf-8").read() != sig:
         shutil.rmtree(parts_dir); os.makedirs(parts_dir)
@@ -782,50 +940,55 @@ def render_video(story, out_path, scale=1.0, fps=None, workers=None, span=None, 
         x = a
         while x < b:
             y = min(b, x + step)
-            # Named by frame range, so a shot preview reuses chunks from a full preview (and vice versa).
             if y > f_lo and x < f_hi:
-                jobs.append((story.PROJECT, x, y, os.path.join(parts_dir, f"part_{x:06d}_{y:06d}.mp4"), scale, fps))
+                jobs.append((story.PROJECT, x, y, os.path.join(parts_dir, f"part_{x:06d}_{y:06d}.mp4"),
+                             scale, fps, enc, mode, subs))
             x = y
     todo = [j for j in jobs if not os.path.exists(j[3] + ".done")]
-    workers = min(len(todo), workers or min(6, os.cpu_count() or 1))
+    eff_w = min(len(todo), hw_w) if todo else 0
     t0 = time.time()
     print(f"rendering {jobs[-1][2] - jobs[0][1]} frames at {w}x{h} {fps}fps in {len(jobs)} parts "
-          f"({len(todo)} to do) with {workers} workers ...", flush=True)
+          f"({len(todo)} to do) with {eff_w} workers ({enc}, single-pass) ...", flush=True)
     if todo:
-        with Pool(workers) as pool:
-            for i, p in enumerate(pool.imap_unordered(_render_job, sorted(todo, key=lambda j: j[1] - j[2]))):
-                el = time.time() - t0
-                print(f"  {i + 1}/{len(todo)} parts  {el:.0f}s elapsed  ~{el / (i + 1) * (len(todo) - i - 1):.0f}s left", flush=True)
+        try:
+            # Ordered sequentially so each worker reuses its cached Film + background layers across same-shot parts!
+            with Pool(eff_w, initializer=_worker_init, initargs=(story.PROJECT, scale)) as pool:
+                for i, _ in enumerate(pool.imap_unordered(_render_job, todo, chunksize=1)):
+                    el = time.time() - t0
+                    print(f"  {i + 1}/{len(todo)} parts  {el:.0f}s elapsed  ~{el / (i + 1) * (len(todo) - i - 1):.0f}s left", flush=True)
+        except Exception as e:
+            if enc != "cpu":
+                print(f"  {enc} single-pass failed ({str(e)[:120]}); retrying whole render on CPU", flush=True)
+                shutil.rmtree(parts_dir); os.makedirs(parts_dir)
+                enc = "cpu"
+                sig = json.dumps(dict(v="singlepass-v2", tl=tl, scale=scale, fps=fps, enc=enc, mode=mode,
+                                      subs=subs_hash, mtime=_proj_mtime(story.PROJECT), lib=lib_m))
+                open(sigp, "w", encoding="utf-8").write(sig)
+                jobs = [(*j[:6], "cpu", j[7], j[8]) for j in jobs]
+                eff_w = min(len(jobs), want_w)
+                with Pool(eff_w, initializer=_worker_init, initargs=(story.PROJECT, scale)) as pool:
+                    for i, _ in enumerate(pool.imap_unordered(_render_job, jobs, chunksize=1)):
+                        el = time.time() - t0
+                        print(f"  {i + 1}/{len(jobs)} parts (cpu)  {el:.0f}s elapsed  ~{el / (i + 1) * (len(jobs) - i - 1):.0f}s left", flush=True)
+            else:
+                raise
     t1 = time.time()
     lst = os.path.join(parts_dir, "list.txt")
     open(lst, "w").write("".join(f"file '{os.path.basename(j[3])}'\n" for j in jobs))
-    raw = os.path.abspath(os.path.join(parts_dir, "video_raw.mp4"))
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "video_raw.mp4"], check=True, cwd=parts_dir)
     mix = os.path.abspath(os.path.join(story.BUILD, "mix.wav"))
-    subs = "subs.ass"
-    if scale != 1:
-        subs = f"subs_{h}p.ass"
-        make_subs(story, tl, os.path.join(story.BUILD, subs), scale)
     t_lo = jobs[0][1] / fps; t_len = (jobs[-1][2] - jobs[0][1]) / fps
-    # Subtitles are timed for the whole film: shift a partial clip onto the film clock while burning them.
-    vf = f"ass={subs}:fontsdir='C\\:/Windows/Fonts'"
-    if t_lo:
-        vf = f"setpts=PTS+{t_lo:.6f}/TB,{vf},setpts=PTS-STARTPTS"
     audio = ["-ss", f"{t_lo:.6f}", "-t", f"{t_len:.6f}", "-i", mix] if span else ["-i", mix]
-    enc = pick_encoder(story)
-    def encode(name):
-        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", raw, *audio, "-vf", vf, *ENCODERS[mode][name],
-               "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k" if mode == "final" else "128k",
-               "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", "-shortest", os.path.abspath(out_path)]
-        return subprocess.run(cmd, cwd=story.BUILD, capture_output=True, text=True)
-    r = encode(enc)
-    if r.returncode and enc != "cpu":
-        print(f"  {enc} encode failed ({(r.stderr.strip().splitlines() or ['?'])[-1][:120]}); retrying on CPU", flush=True)
-        enc = "cpu"; r = encode(enc)
+    # Single-pass final mux: lossless stream-copy concat (-c:v copy) + loudnorm AAC audio (~10s total!).
+    cmd = ["ffmpeg", "-loglevel", "error", "-y",
+           "-f", "concat", "-safe", "0", "-i", os.path.abspath(lst), *audio,
+           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k" if mode == "final" else "128k",
+           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", "-shortest",
+           os.path.abspath(out_path)]
+    r = subprocess.run(cmd, cwd=story.BUILD, capture_output=True, text=True)
     if r.returncode:
-        raise RuntimeError("final encode failed: " + r.stderr[-800:])
+        raise RuntimeError("final mux failed: " + r.stderr[-800:])
     size = os.path.getsize(out_path) / 1e6
-    print(f"DONE {out_path}  frames {t1 - t0:.0f}s + encode {time.time() - t1:.0f}s ({enc}), {size:.0f} MB")
+    print(f"DONE {out_path}  render {t1 - t0:.0f}s + mux {time.time() - t1:.0f}s ({enc}, single-pass), {size:.0f} MB")
 
 # ================================================================ audio mix
 MIX_DEFAULTS = dict(

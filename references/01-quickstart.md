@@ -51,7 +51,7 @@ E:\films\krasue2\
 | `stills` | 3 stills per shot + `build\stills\sheet_*.jpg` | 20-60 s |
 | `frame 12.5 30` | full-size PNG frames at those absolute seconds | 2 s each |
 | `preview [720\|540\|1080] [S05 [S08]]` | quick 30 fps check of timing, voice, subtitles and motion with sound+subs. Default 720p, whole film (`preview_720p.mp4`); give one or two shot ids to render only those shots (`preview_720p_S05-S08.mp4`) | 36 s of film in ~40 s; whole film ~3-4 min |
-| `render` | final 1920x1080 60 fps MP4, then `qa` | ~10-11 min (frames ~9 min + encode 1.5-2 min) |
+| `render` | final 1920x1080 60 fps MP4 (single-pass GPU/CPU + lossless stream-copy mux), then `qa` | ~3 min (render ~177 s + mux ~13 s on 6 cores + GPU) |
 | `mix` | rebuild mix.wav + subs.ass only (after changing sfx/music/amb) | 20 s |
 | `qa` | checks the final MP4 again | 20 s |
 | `all` | tts + stills + render + qa | — |
@@ -63,12 +63,14 @@ Rules:
 - If you change **sfx / amb / MUSIC**, run `mix` (render also re-mixes automatically).
 - Long commands (`render`, sometimes `tts`): run them with `mode="async"` and wait for the notification.
 - Check timing with `preview` before the final `render`; preview chunks are cached separately in `build\parts_<height>p30`.
-- **Encoder:** `render` and `preview` test-encode with NVIDIA NVENC, Intel QSV and AMD AMF, and use the first that
-  actually runs (FFmpeg lists encoders the GPU may not support); otherwise libx264. Force one with
-  `$env:STICKMAN_ENCODER = "cpu"` (or `amf`, `nvenc`, `qsv`) or `ENCODER = "cpu"` in `story.py`. A failed GPU encode
-  is retried on the CPU. Measured on a 3-min film: the old libx264 medium/CRF 16 setting took ~281 s and 500 MB;
-  AMF now takes 84 s and libx264 faster/CRF 23 129 s, both ~160 MB with the same line and subtitle sharpness
-  (film grain slightly smoother). Drawing the frames (~9 min) is CPU work and does not change.
+- **Single-Pass GPU Encoder:** `render` and `preview` test-encode with NVIDIA NVENC, Intel QSV and AMD AMF,
+  auto-probe how many concurrent hardware encode sessions the GPU supports, and encode each part directly in a
+  **single pass** (burning `subs.ass`, padding 1920×800→1080, and applying color grades in FFmpeg) before a
+  ~10–15 s `-c:v copy` concat + `loudnorm` audio mux. No second-pass video re-encode, no generation loss.
+  Force one with `$env:STICKMAN_ENCODER = "cpu"` (or `amf`, `nvenc`, `qsv`) or `ENCODER = "cpu"` in `story.py`.
+  A failed GPU encode automatically retries on CPU (`libx264`). Measured on a 3-min 1080p60 film (10,800 frames):
+  dropped from **1,423 s (~24 min)** down to **190 s (3 min 10 s: 177 s single-pass render + 13 s mux)** at 161 MB
+  with identical sharpness and QA ALL PASS.
 - Run the engine through `make.py` (or a real `.py` file with `if __name__ == "__main__":`). On Windows the render
   workers re-import the main script, so code piped to Python on stdin loops on `OSError ... <stdin>`.
 

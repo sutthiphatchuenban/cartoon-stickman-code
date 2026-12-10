@@ -344,11 +344,37 @@ def hgrad(ctx, box, stops):
         g.add_color_stop_rgba(o, *C(c, a[0] if a else 1))
     ctx.rectangle(x0, y0, x1 - x0, y1 - y0); ctx.set_source(g); ctx.fill()
 
+_GLOW_CACHE = None
+
+def _default_glow_mask():
+    global _GLOW_CACHE
+    if _GLOW_CACHE is None:
+        sz = 256
+        yy, xx = np.mgrid[-1:1:sz * 1j, -1:1:sz * 1j]
+        rr = np.sqrt(xx * xx + yy * yy)
+        # Exact piecewise linear match for default stops: (0, 1), (0.25, .55), (0.6, .15), (1, 0)
+        a_f = np.interp(rr, [0.0, 0.25, 0.6, 1.0], [1.0, 0.55, 0.15, 0.0], left=1.0, right=0.0)
+        a8 = np.ascontiguousarray(np.rint(a_f * 255).astype(np.uint8))
+        surf = cairo.ImageSurface.create_for_data(a8, cairo.FORMAT_A8, sz, sz, sz)
+        pat = cairo.SurfacePattern(surf)
+        pat.set_filter(cairo.FILTER_BILINEAR)
+        _GLOW_CACHE = (a8, surf, pat, sz)
+    return _GLOW_CACHE
+
 def glow(ctx, x, y, r, c, a=1.0, falloff=None):
     if r <= 0 or a <= 0:
         return
+    if falloff is None:
+        _, _, pat, sz = _default_glow_mask()
+        ctx.save()
+        ctx.translate(x - r, y - r)
+        ctx.scale((2.0 * r) / sz, (2.0 * r) / sz)
+        ctx.set_source_rgba(*C(c, a))
+        ctx.mask(pat)
+        ctx.restore()
+        return
     g = cairo.RadialGradient(x, y, 0, x, y, r)
-    for o, kk in (falloff or ((0, 1), (0.25, .55), (0.6, .15), (1, 0))):
+    for o, kk in falloff:
         g.add_color_stop_rgba(o, *C(c, a * kk))
     ctx.set_source(g); ctx.arc(x, y, r, 0, TAU); ctx.fill()
 
