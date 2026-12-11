@@ -63,7 +63,7 @@ and [their plate](../catalog/scenery_2.png) as the reference. Build the front, s
 and top in the same projection; place roof courses, braces and steps on those planes.
 Leave openings transparent where the background should show through.
 
-For props and natural scenery, compare the [six before/after studies](../catalog/props_scenery_comparison.jpg).
+For props and natural scenery, compare the [six current material studies](../catalog/props_scenery_comparison.jpg).
 Draw the material on the form itself: woven strips narrow with a basket, bands
 curve around a jar, and veins and tears move with the banana leaf. Use `ObjectPen`
 for these assets and keep the original ground or hand anchor when adapting them.
@@ -93,8 +93,16 @@ def ghost_lantern(c, x, y, h, t=0.0, k=(1, 1, 1), flip=False, lit_=True, **_):
     c.restore(); c.restore()
 
 PR.REG.add("marsh_story_ghost_lantern", "โคมผี", ["light", "horror"], ghost_lantern, aspect=.7)
-# then use: things=[dict(id="marsh_story_ghost_lantern", x=900, y=600, h=120)]
+# declare real-world placement for staging (ratio of an adult height)
+from stickman import staging as STG
+STG.CEILING.add("marsh_story_ghost_lantern")     # or STG.NOMINAL[id]=.38 for floor pieces; STG.WALL.add(id)
+# then use: things=[dict(id="marsh_story_ghost_lantern", x=900, y=280, h=120)]
 ```
+A floor-standing original must declare `STG.NOMINAL[id] = height / adult_height` (e.g. a 1.2 m cart
+next to a 1.7 m adult ⇒ ≈0.7). Wall or ceiling pieces go in `STG.WALL` / `STG.CEILING` and are
+authored at their mount point (explicit y/h). Without a declaration the fallback is a waist-high
+floor prop (0.55), which will mis-scale a vehicle or a hanging lamp. The solid-width envelope is
+measured automatically from the drawing, so wheels/handles count.
 Same for creatures (`creatures.REG.add`) and scenery (`scenery.REG.add`).
 A new effect: `effects.REG.add(id, th, tags, fn, aspect=W/H)` with `fn(ctx, x, y, h, t=0, ..., **_)` drawing in
 screen space 1920×800.
@@ -111,9 +119,12 @@ rooftops/stairs/cliffs, `("eye", "reverse", "3q_l", "low")` for open exteriors, 
 for vehicles). The `mapped_*` pack specifically uses `eye`, `reverse`, `side_track`, `high`, all projected from one plan; this exact kit is not required of other maps. Pass custom angle layer painters via `angles=dict(reverse=..., doorway=..., high=...)` (or let
 [location_angles.py](../stickman/location_angles.py) generate theme-matched perspectives automatically), then
 verify all 4 views visually and with `python -m tools.check_angles`.
-Inside the layer painters, read `M.get("seed", 0)` to pick dressing (parked bikes, signs, laundry, lit windows) so
+Inside the layer painters, read `M.get("seed", 0)` to pick dressing (signs, laundry, plants, lit windows) so
 `myplace_night@2` gives a fresh arrangement without moving the architecture or the spots; test mood names with
-`M.get("mood") == "horror"`, not `M is MOODS[...]`. For deep one-point sets, copy the `Persp` camera from
+`M.get("mood") == "horror"`, not `M is MOODS[...]`. **Do not bake vehicles/carts into the mid layer near actor
+spots** — a real bike is wide enough to project across several silhouettes. Register them as `things`, or keep
+them in the outer/margin framing only. Every location must pass
+`& $PY tools\check_staging.py --layout myplace --mood night --angles all` before use. For deep one-point sets, copy the `Persp` camera from
 [thai_life_sets.py](../stickman/thai_life_sets.py): it projects walls, floors and props so a 330 px adult still
 stands on y=720.
 
@@ -126,7 +137,9 @@ PR.REG.draw(c,'marsh_story_ghost_lantern',400,460,400,t=1.0); s.write_to_png('as
 ```
 `view` the PNG. Checklist: outline present · colours match neighbours · sits on the ground (y) ·
 scale right next to a person (330 px) · looks OK at night tint `k=(.58,.68,.9)` · no crash with `flip=True`.
-Then run `make.py check` and inspect a frame of the intended action. Compare with an older asset in
+Then run `make.py check`, `make.py staging` and inspect annotated frames of the intended action.
+Declared `STG.NOMINAL` / `WALL` / `CEILING`? Solid width realistic beside an adult silhouette?
+Clear of the actor spot by ≥40 px? If it is a vehicle, does it sit in a lane/margin rather than on a mark? Compare with an older asset in
 the same lighting: stickmen have a round white head and exposed white skin; distinguish them by
 eyes, eyebrows, hair, silhouette, garment construction and actual tools. Pick a main cloth, a
 different-value underlayer and a small accent; don't tint every surface the same colour. A handle
@@ -148,7 +161,7 @@ scale in [the tamarind and banana study](../catalog/tamarind_banana_study.jpg).
 Inspect joins and material edges at catalog size: a blossom should meet its
 stem, ropes should meet a load-bearing branch, and broken masonry should not
 leave mortar lines in empty space. Keep sky previews free of ground shadows.
-See [sixteen scenery corrections](../catalog/scenery_audit_comparison.jpg).
+See [sixteen current scenery studies](../catalog/scenery_audit_comparison.jpg).
 
 For paired props, measure the solid extents rather than using a preview aspect
 ratio as collision geometry. Place floor companions clear of doors, stair treads

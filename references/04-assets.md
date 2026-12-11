@@ -14,6 +14,11 @@
 2. **Browse by category:** open the short hub `catalog/index.md`, then the split table `catalog/index/<category>.md`
    (with a `plate` column on every row; `locations.md` lists 500 layouts instead of 5,000 mood duplicates), or `grep` `catalog/assets.jsonl`.
    View the PNG sheets with the `view` tool. Example: `catalog/characters_2.png`.
+   Search rows print `cell rNcM`; crop exactly that cell with
+   `& $PY "$SK\tools\view_asset.py" <id>` (writes `.cache/view/<id>.png`) and **look at it before choosing**.
+   For a whole location, `view_asset.py <location_id>` shows the set, and
+   `& $PY "$SK\tools\staging_review.py" --layout <layout> --mood <mood>` shows all four real angles with
+   named spots (white circles) and baked hazards (orange boxes). Do this before writing a shot in that set.
 3. **Or search via Python registries:**
 ```powershell
 & $PY -c "import sys; sys.path.insert(0, r'$SK'); from stickman import characters, creatures, props, scenery, locations, effects, acting; print(props.REG.find('lamp'), creatures.REG.find('ghost','thai'))"
@@ -162,9 +167,19 @@ dicts (stable per seed) for crowds, queues and passers-by. Use a different seed 
 - Each location has `floor_y` (usually 640-680) = where a mid-distance person's feet stand.
 - **Put feet between `floor_y` and `floor_y + 120`** (e.g. y=690..780). Bigger y = closer = bigger.
 - Actor height is automatic: adult ≈ 330 px at `floor_y + 60`; child ×0.62, teen ×0.86, elder ×0.95.
-- Typical thing heights (h = px from ground to top):
-  person 330 · door 420 · table 100 · lamp 90 · dog 120 (aspect 1.5) · krasue 400-450 · ghost person 320 ·
-  house 300 · tree 400-600 · banana plant 220 · grave 120 · coffin 90 · title text 260-300.
+- **Real-world heights instead of token pixels.** `stickman/staging.py: NOMINAL` stores each common prop
+  as a ratio of an adult (1.0 ≈ 330 px at the floor line). Omit `h=` for a `thing`/actor and the engine
+  multiplies that ratio by `loc.height_at(y)` (or the mapped spot's adult height). Key ratios:
+  door 1.24 · adult 1.0 · motorbike 0.45 · bicycle 0.42 · car 0.55 · tuk-tuk 0.72 · songthaew 0.88 ·
+  noodle cart 0.58 · market stall 0.55 · spirit house 0.52 · table 0.32 · chair 0.40 · coffin 0.24 ·
+  fridge 0.82 · water jar 0.42 · spirit ghost 0.9–1.1 (creatures may set h explicitly).
+  An explicit `h=` outside 0.55–1.65× the expected value is a scale warning; delete the number instead.
+- Wall/ceiling pieces (windows, curtains, clocks, calendars, hanging bulbs, chains, ceiling fans) are
+  **mounted**: anchor them at the wall/ceiling point with an explicit y/h. Never auto-place them on the
+  floor line; a mounted piece anchored at floor height is reported as `mount-anchor`.
+- Typical thing heights (legacy pixel hints, only for mental scale): person 330 · door 420 · table 100 ·
+  lamp 90 · dog 120 · krasue 400–450 · ghost person 320 · house 300 · tree 400–600 · banana plant 220 ·
+  grave 120 · coffin 90 · title text 260–300.
 - **Proportion & Scale Rules (CRITICAL — always match character size to the set):**
   - **Prefer `spot=` or automatic perspective height** (omit `h=`) so characters automatically match the set's true scale (`loc.height_at(y)`).
   - **Car interior (`ang_car_interior_back_*`)**: ALWAYS use `spot="driver"` or `spot="passenger"` (`h=640, legs="sit", view="back"`) so the character sits properly behind the foreground seat backrest (`p=1.02`) with their head aligned to the headrest & steering wheel — never place a tiny `h=300` standing person in front of the dashboard!
@@ -195,6 +210,30 @@ instead draws in call order: a road drawn last can paint across a shrine roof.
 - Something **behind a window/net**: put it in `things` with `front=True` to draw it in front of everyone.
 - Background layers (location) are always behind; the location's foreground layer (grass, pillars) covers actors
   unless the actor has `front=True`.
+
+### Clearance & depth rules (the staging law)
+
+| Rule | Number / action |
+|---|---|
+| Actor body width for clearance | ≈ `0.52 × h` (adult ≈ 170 px); head ≈ `0.36 × h` wide, top 44% of body |
+| Air between an actor and a vehicle/cart/stall edge | **≥ 40 px** horizontal (plus the prop's wheel overhang; measured from actual ink) |
+| Wide prop **behind** an actor | must be clear horizontally (vehicle width > 1.25× body ⇒ no >20% overlap) or the wheels read through the body |
+| Prop **in front** of an actor | ≤22% body overlap fine; 22–40% warns; a vehicle/cart covering >40% or any piece covering >8% of the head is an ERROR |
+| Prop–prop overlap | >42% of the smaller ground prop warns (stacking must be explicit) |
+| Baked set vehicles vs spot | forbidden; `tools/check_staging.py` fails a layout if body overlap >12% |
+| Ground clutter | ≥4 ground props within 260×120 px warns; spread or cut one |
+| Intentional overlay | only `allow_overlap=True` (or `mosquito_net`/`curtain`); state why in a comment |
+
+**Commands (run from the skill root or the film folder):**
+```powershell
+& $PY make.py check                         # static errors + staging summary
+& $PY make.py staging                       # staging only, writes build/staging_report.txt
+& $PY tools\staging_review.py --project <folder> --at 0.2,0.5,0.8
+& $PY tools\check_staging.py --layout <layout> --mood night --angles all
+```
+The annotated project frames use green = actor body, cyan = head, magenta = thing (label shows
+`z=`), orange = baked hazard. A shot may only be approved after these images look clean at the
+chosen times, not merely because the text report is empty.
 
 ## 5. Staging recipes (copy these)
 

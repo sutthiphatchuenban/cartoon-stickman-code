@@ -138,9 +138,11 @@ def install(L):
             c.close_path()
 
     # ================================================================ 1. soi alley (true one-point street)
+    SOI_SPOTS = dict(left=(660, 720), center=(1000, 730), right=(1330, 720),
+                     deep=(1000, 600), shop_l=(640, 700), shop_r=(1360, 700))
+
     @layout("soi_alley", "ซอยตึกแถว (มุมมองลึกเข้าซอย)", ["exterior", "city", "street", "thai", "one-point"], floor=660,
-            spots=dict(left=(660, 720), center=(1000, 730), right=(1330, 720), deep=(1000, 600), shop_l=(640, 700), shop_r=(1360, 700)),
-            amb=AMB_CITY)
+            spots=SOI_SPOTS, amb=AMB_CITY)
     def _(M):
         V = Persp(1000, 470)
         HW = .536                       # half-width of the soi (about 2 m)
@@ -250,15 +252,14 @@ def install(L):
                     smooth_line(c, [(x0_, y0_ + k_ * 6), ((x0_ + x1_) / 2, max(y0_, y1_) + 40 + k_ * 14), (x1_, y1_ + k_ * 6)], lit((26, 26, 30), M["k"]), 2.4)
             for k_ in range(4):
                 smooth_line(c, [(X0, 40 + k_ * 30), tops[0], (tops[0][0] + 260, tops[0][1] + 60 + k_ * 20)], lit((26, 26, 30), M["k"]), 2.6)
-            # parked bikes and clutter hugging the walls
-            for i in range(R.randint(3, 5)):
-                side = R.choice((-1, 1)); z = R.uniform(1.5, 7)
-                X = side * (HW - .14)
-                x_, y_ = V.p(X, V.hc, z)
-                kind = R.choice(["motorbike", "motorbike", "bicycle", "potted_plants_row", "plastic_crate"])
-                sz = {"motorbike": .27, "bicycle": .25, "potted_plants_row": .15, "plastic_crate": .2}[kind]
-                PR.REG.draw(c, kind, x_, y_, V.size(sz, z), k=M["k"], flip=side > 0, seed=R.randint(1, 99),
-                            col=R.choice([(180, 40, 40), (40, 80, 150), (30, 30, 34), (220, 220, 214)]))
+            # NOTE: no parked vehicles/props are baked into this set.  The alley is
+            # only ~2 m wide, so any ground prop wide enough to read as a bike
+            # projects across the left/right/center actor spots; painted into the
+            # mid layer it showed wheels/fenders through characters' bodies.
+            # A story that needs a parked bike/cart adds it as a `things` entry,
+            # where the engine resolves its spot and checks clearance/overlap.
+            # (Narrow clutter was also tried at the wall gaps -- every candidate
+            # box still intersected a spot silhouette, so nothing is baked here.)
         def fg(c):
             PR.REG.draw(c, "potted_plants_row", 60, Y1 - 60, 220, k=M["k"], seed=M.get("seed", 0) + 4)
         return [(.3, far), (1.0, street), (1.25, fg)]
@@ -853,7 +854,9 @@ def install(L):
             P.rect(2170, 120, 160, 200, col); P.rect(2190, 140, 120, 60, (240, 240, 230), False)
             for q in range(3): P.rect(2190, 210 + q * 34, 120, 24, (30, 30, 34), False)
             if R.random() < .75:
-                PR.REG.draw(c, R.choice(["pickup_truck", "car_sedan", "van_passenger", "taxi_car"]), 760, 770, 160, k=M["k"], lights=lights,
+                # Parked between the pump islands and the shop, not on the center/
+                # pump/road marks (x=760/520/1000/960).
+                PR.REG.draw(c, R.choice(["pickup_truck", "car_sedan", "van_passenger", "taxi_car"]), 1250, 760, 160, k=M["k"], lights=lights,
                             flip=R.random() < .5)
         return [(.3, far), (1.0, mid)]
 

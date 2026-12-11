@@ -124,8 +124,14 @@ dict(who="teen_boy_spiky",           # character id (or a spec dict, see 05-new-
 ```
 - Moving `x`/`y` automatically gives a walk cycle with feet that do not slide (distance-based).
 - Depth: everything is drawn in order of `y` (further up the screen = further away = drawn first). Use
-  `z=` to override (smaller z = drawn earlier/behind).
+  `z=` to override (smaller z = drawn earlier/behind); `z=` supports keyframes.
 - `front=True` draws it after the location's foreground layer.
+- `spot=` is validated against `loc.spots` (including angle-prefixed marks on mapped sets). It fills
+  x/y/h from the spot, but explicit `x=`/`y=`/`h=` override it. Omit `h=` unless the spot data is
+  wrong — auto-perspective is safer than a guessed pixel value.
+- At equal depth (`z`), things draw **before** actors, so a prop on the same ground line ends up behind
+  the character. To place it in front, give the prop a bigger `y`/`z`, or `front=True` for a deliberate
+  foreground layer.
 - **Sitting on furniture**: with `legs="sit"` the seat surface (where the bottom rests) is at world y
   `characters.seat_y(who, y, h)`. Recipe: a bench prop drawn at ground `Y` with size `H` has its seat at `Y - 0.44*H`;
   put the actor's feet a little BEHIND that line so the hips land on the seat (kitchen example: bench at
@@ -139,9 +145,27 @@ dict(who="teen_boy_spiky",           # character id (or a spec dict, see 05-new-
 dict(id="krasue", x=[("K18", 1750), ("K19.end+1", 1000)], y=560, h=430,
      kw={"cover": [(0, 1.0), ("K21+2.2", 0.15)], "grin": 0.0},   # asset options (keyframes ok)
      alpha=[("K39", 0.0), ("K39+2", 1.0)],                        # fade in/out
-     flip=False, enter=None, exit=None, shadow=False, front=False, z=None)
+     flip=False, enter=None, exit=None, shadow=False, front=False, z=None,
+     allow_overlap=False)
+
+# preferred: use the set's named ground mark and let the engine size it
+dict(id="motorbike", spot="parking")          # h auto ≈ 0.45 × adult at that ground line
+dict(id="noodle_cart", spot="cart", flip=True)
+dict(id="spirit_house", x=1250, y=660)        # h auto from NOMINAL (0.52 adult units)
 ```
 `y` is the bottom of the asset (ground contact); floating things are drawn above it.
+- `spot=` works exactly like actor spots, including `#angle`-prefixed mapped marks. Explicit x/y win.
+- Omit `h=`: the engine applies the real-world ratio from `stickman/staging.py` (`NOMINAL`) ×
+  `loc.height_at(y)` (or the spot's adult height on mapped sets). A motorbike ≈0.45, car ≈0.55,
+  tuk-tuk ≈0.72, noodle cart ≈0.58, spirit house ≈0.52, door ≈1.24 adult heights. Unknown props fall
+  back to 0.55 (waist-high), never the old flat 200 px.
+- Wall/ceiling pieces (`wall_clock`, `curtain`, `window_*`, `bulb_hanging`, `chain_hanging`,
+  `ceiling_fan`, …) are **mounted**: anchor them at the wall/ceiling point with an explicit y and h;
+  they are not floor-scaled. A mounted piece anchored on the floor line is a staging warning.
+- `z=` defaults to the evaluated `y`. Give a thing a larger `y`/`z` to put it in front; a smaller one to
+  put it behind. At equal depth things draw behind actors.
+- `allow_overlap=True` suppresses overlap warnings **only** for deliberate compositions (e.g. a body
+  bag over a table). Do not use it to hide a fixable collision.
 
 ### 4c. fx (effects.py; screen space)
 
@@ -210,6 +234,7 @@ centre. The picture shows `1920/zoom x 800/zoom` world pixels.
   - Moves: `slow_push_in`, `slow_pull_out`, `pan_left_to_right`, `pan_right_to_left`, `tracking_follow`, `orbit_drift`
   - Horror / Dramatic: `crash_zoom_face`, `crash_zoom_thing`, `dolly_zoom_vertigo` (true Hitchcock background-vs-subject dolly-zoom!), `dutch_creep_left`, `dutch_creep_right`, `low_angle_loom`, `high_angle_dread`, `reveal_tilt_up`, `reveal_tilt_down`, `whip_pan_right`, `whip_pan_left`, `jumpscare_snap`, `ots_left_talk`, `ots_right_talk`
 - **Painted views and actor marks:** Each layout has four painted views; check its `angle_kit` rather than assuming every universal framing is a painted perspective. For `mapped_*`, the kit is `eye`, `reverse`, `side_track`, `high`. Keep `spot="approach"` or `spot="workside"` on the actor across cuts: these names resolve relative to the shot angle, so do not copy eye-view coordinates into the reverse shot.
+- **Staging is validated, not guessed:** `make.py check` / `make.py staging` report actor collisions, props covering faces/torsos, wide vehicles behind bodies, baked set hazards, out-of-scale explicit `h=`, floor-anchored wall pieces and clutter clusters. `tools/staging_review.py --project <folder>` renders annotated frames (actor body green, head cyan, things magenta, baked hazards orange) at three times per shot. Look at them before approving a shot.
 - **Universal Multi-Angle (`angle=` or `loc#angle`) — works on ALL 500 layouts**:
   - `eye` (normal), `reverse` (180° opposite wall/shot-reverse-shot), `low` (looming worm's-eye), `high` (vulnerable high-angle), `top_down` (true Bird's-Eye overhead floor view), `3q_l`/`3q_r` (3/4 angled depth + wall frame), `ots_l`/`ots_r` (over-the-shoulder silhouette), `dutch_l`/`dutch_r` (Dutch tilt).
 - **Handheld Drift (`handheld=0.6`)**, **Depth-of-Field / Rack Focus (`dof="bg"` or keyframed `dof=[(0, {"bg":0,"fg":7}), ("K05", {"bg":7,"fg":0})]`)**, and **Lens FX (`lens="anamorphic_flare"` or `dict(chromatic=True)`)** combine freely on any shot.

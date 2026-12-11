@@ -36,7 +36,7 @@ Browse 633 illustrated plates by category. The `mapped` pack adds 323 layouts (3
 คลังนี้ไม่จำกัดเนื้อเรื่อง ถ้าตรวจทั้งรหัสและภาพแล้วไม่พบตัวละคร ฉาก หรือของที่ทำหน้าที่ตามบท
 สกิลจะ[สร้างขึ้นใหม่ในโปรเจกต์หนัง](references/05-new-assets.md) โดยใช้ภาพชุดเก่าเทียบสไตล์ก่อนเรนเดอร์
 
-[เทียบชุดตัวละครก่อน–หลัง: หก ID เดิมในท่าและแสงเดียวกัน](catalog/wardrobe_comparison.jpg)
+[ชุดแต่งกายปัจจุบันของตัวละคร 6 ID ในท่าและแสงเดียวกัน (ภาพจากคลังล่าสุด)](catalog/wardrobe_comparison.jpg)
 
 [![ตัวอย่างชุด Story Atlas ทั้งตัวละครใหม่ ท่าทาง สัตว์ ของใช้ ชิ้นฉาก สถานที่ และเอฟเฟกต์](catalog/atlas_sampler.jpg)](catalog/gallery/atlas.md)
 

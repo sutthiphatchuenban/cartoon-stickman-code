@@ -44,17 +44,25 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
    If import or provider support is missing, explain what's needed; do not substitute another source without approval.
 2. **Original content only.** Write your own story and wording. Never copy a story/script from a video,
    book or the user's reference clip. **Never use tigers/big cats or the "เสือสมิง" story** (someone else's copyrighted work).
-3. **Cast for the story, not for the catalog.** For each shot, identify who or what must be
+3. **Cast for the story, and LOOK before you place.** For each shot, identify who or what must be
    recognizable and what action the viewer must understand. Search with `tools/search_catalog.py`
    (or `catalog/assets.jsonl` / `catalog/index/<category>.md`, starting from the short hub `catalog/index.md`)
-   by Thai name, English ID and tags; open the closest plate. Reuse an asset if it reads correctly in the shot.
+   by Thai name, English ID and tags. The search row prints `catalog/<plate>.png cell rNcM`; **open that
+   cell with `tools/view_asset.py <id>` (or the `view` tool) and judge the actual drawing before choosing it** —
+   never cast from an ID or Thai name alone. For a location, also run
+   `tools/staging_review.py --layout <layout> --mood <mood>` and look at the 4-angle blocking sheet
+   (named spots + baked hazards) before writing shots for that set.
    If a required character, object, location, creature, gesture, effect or sound is missing, **create
    the original asset inside the film project**. Do not rewrite the story to fit the stock, pass off a
    recolour as a missing subject, or wait for separate approval. Follow `references/05-new-assets.md`;
    compare the result beside an older approved asset at shot size before moving on. Before drawing a location, inspect an actual site photograph or plan and record the source and the spatial relationship it establishes; see [location design](references/08-location-design.md).
 4. **No hiss.** Never add continuous white noise. Ambience comes from `sounds.py` (tonal, filtered). QA checks it.
-5. **Verify by looking.** After `stills` and after `render`, open the contact sheets / frames with the `view`
+5. **Verify by looking — staging included.** After `stills` and after `render`, open the contact sheets / frames with the `view`
    tool and fix what looks wrong (faces cut off, characters hidden behind objects, empty frames).
+   Before stills/render, run `make.py staging` and `tools/staging_review.py --project <folder>`, open the
+   annotated sheets, and fix **every ERROR and every WARN** (overlap, scale, mount, baked prop, actor
+   collision, clutter) or set an explicit `allow_overlap=True` with a reason. A shot is not approved
+   because `check` is green; it is approved after its annotated frame reads correctly.
    Check ground contacts too: paths and roads must not cut across buildings, shrines or feet.
    Location/time labels are film-style captions (no boxes); pick a `pos` with clear sky/wall, away from faces and story details.
    Follow [the location depth checklist](references/04-assets.md#4-depth-who-covers-whom)
@@ -69,17 +77,35 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 | 2 | Plan the story: logline, beats, shot list sized to the length | write in your head / session notes | `references/02-story-writing.md` |
 | 3 | Create the project folder | `& PY "<SKILL>\new_project.py" "<folder>" --title <ascii_name> --seconds <N>` | `references/01-quickstart.md` |
 | 4 | Match assets to shot requirements; design, register and proof what is missing | open the index + plates; put originals in the project's `story.py` | `references/04-assets.md`, `references/05-new-assets.md` |
-| 5 | Write `<folder>\story.py` (VOICES, LINES, SHOTS, MUSIC) | edit the file | `references/03-story-py-format.md` + `examples/krasue_3min/story.py` |
-| 6 | Validate | `cd <folder>; & PY make.py check` -> fix every ERROR, consider WARNs | `references/07-qa-troubleshooting.md` |
+| 4b | **View the chosen cells and the location blocking sheet** | `& PY tools\view_asset.py <id>`; `& PY tools\staging_review.py --layout <layout> --mood <mood>`; open the PNGs with `view` | `references/04-assets.md` §1, §4 |
+| 5 | Write `<folder>\story.py` (VOICES, LINES, SHOTS, MUSIC) | edit the file; use `spot=` and omit `h=` for props/actors | `references/03-story-py-format.md` + `examples/krasue_3min/story.py` |
+| 6 | Validate | `cd <folder>; & PY make.py check` -> fix every ERROR and staging issue | `references/07-qa-troubleshooting.md` |
+| 6b | **Staging audit** (geometry, not vibes) | `& PY make.py staging`; `& PY tools\staging_review.py --project <folder>`; open `build\staging\*_sheet.jpg`; fix or document every WARN | `references/04-assets.md` §4, `references/07-qa-troubleshooting.md` |
 | 7 | Voices + timeline + mix + subtitles | `& PY make.py tts` (cached; internet for first MakHam download or Edge fallback) | `references/06-sound-and-voice.md` |
 | 8 | Look at stills | `& PY make.py stills` then `view` `build\stills\sheet_*.jpg` | `references/07-qa-troubleshooting.md` |
-| 9 | Fix staging/camera, re-run 8 (and 7 only if text changed) | edit `story.py` | `references/04-assets.md` §staging |
+| 9 | Fix staging/camera, re-run 6b/8 (and 7 only if text changed) | edit `story.py` | `references/04-assets.md` §4 |
 | 10 | Play the full preview and manually inspect decoded sheets and native frames for every shot. Fix defects, regenerate and review before final render. | `& PY make.py preview` (no shot IDs); only after review, `& PY make.py render` (1080p60 + QA) | [Decoded preview review](references/07-qa-troubleshooting.md#review-the-decoded-preview-before-final-render) |
 | 11 | Check 3-4 frames of the final MP4 with `view`, confirm QA = ALL PASS | `ffmpeg -ss T -i file.mp4 -frames:v 1 x.png` | — |
 | 12 | Report: MP4 path, length, what is in it, anything you could not do | final message | — |
 
 Long renders: run `make.py render` with `mode="async"` and wait for the notification. By default it starts at most six workers and no more than the number of outstanding parts. It resumes
 finished parts if interrupted (parts are cached in `build\parts_100`).
+
+## Staging law (applies to every story and every set)
+
+1. **Spot first, coordinates last.** Actors and things use `spot="<name>"` from `loc.spots` whenever one exists.
+   Named spots already carry the right ground line, perspective height and (for mapped sets) the active angle.
+2. **Never hand-type a token height.** Omit `h=` for props/things; the engine uses the real-world ratio table
+   (`stickman/staging.py: NOMINAL`) at the spot's ground line. A motorbike is ≈0.45 adult heights; a car ≈0.55;
+   a door ≈1.24. If `make.py check` warns about scale, delete the number instead of fighting it.
+3. **Depth is y (or z), not hope.** Bigger y = closer = drawn later. A prop behind a person must have a smaller
+   y/z; a prop allowed to cover them must be at a bigger y/z and is then audited for face/torso occlusion.
+4. **Clear silhouettes.** Leave ≈40 px of horizontal air between an actor's body and any vehicle/cart/stall edge.
+   Wide props behind a body read as wheels poking through it; move them aside or use a foreground layer deliberately.
+5. **Intentional overlap is opt-in.** Only `allow_overlap=True` on a thing (or a `mosquito_net`/`curtain` overlay)
+   may cross a character. Every other overlap must be fixed, not explained away.
+6. **No baked vehicles over spots.** A location may not paint a motorbike/car/truck where an actor spot stands;
+   stage such vehicles as `things`. Audit with `tools/check_staging.py` after touching any location.
 
 ## What is in the box
 
@@ -112,9 +138,9 @@ The [Thai life pack](catalog/gallery/thai_life.md) adds 17 distinct sets, modern
 - `references/01-quickstart.md`: setup, the commands, project folder layout, timings.
 - `references/02-story-writing.md`: **the storytelling style** (analysed from the user's approved reference): structure per length, hook, reveal, flashback, cliff-hanger, Thai narration rules, line counts.
 - `references/03-story-py-format.md`: every key of `story.py` with examples (time references, keyframes, actors, things, fx, sfx, music, title, camera focus).
-- `references/04-assets.md`: how to choose and place assets, sizes, depth order, camera framing, staging recipes.
-- `references/05-new-assets.md`: how to draw a NEW asset in the same style (Pen API, unit space, checklist).
+- `references/04-assets.md`: how to choose and place assets, real-world sizes, depth order, clearance rules, staging recipes.
+- `references/05-new-assets.md`: how to draw a NEW asset in the same style (Pen API, unit space, nominal size/mount, checklist).
 - `references/06-sound-and-voice.md`: voices, styles, female-voice fallback, ambience/sfx/music mixing, anti-hiss.
-- `references/07-qa-troubleshooting.md`: what to look for in stills, QA checks, common errors and fixes.
+- `references/07-qa-troubleshooting.md`: what to look for in stills, staging audit, QA checks, common errors and fixes.
 - `examples/krasue_3min/story.py`: a complete, rendered 3-minute horror story. **Copy its patterns.**
 - `template/story.py`: the 40-second demo every new project starts with.

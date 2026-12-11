@@ -1,5 +1,32 @@
 # 07: QA and troubleshooting
 
+## 0. Staging audit first (after `make.py check` / before stills)
+
+```powershell
+& $PY make.py staging
+& $PY tools\staging_review.py --project .
+& $PY tools\staging_review.py --layout soi_alley --mood night   # location blocking sheet
+& $PY tools\check_staging.py --layout <name> --mood day,night --angles all
+```
+Read `build\staging_report.txt` and open every `build\staging\*_sheet.jpg`: green = actor body,
+cyan = head, magenta = thing (`z=` in the label), orange = baked vehicle. Fix **every ERROR and every
+WARN** before looking at beauty stills:
+
+- `actor-collision` — two actors share a body space; move one to another spot.
+- `thing-covers-face` / `thing-covers-body` — a prop is in front of the face/torso; move it sideways or
+  set a smaller `z=` (behind) unless it is a deliberate foreground gag (`allow_overlap=True`).
+- `wide-prop-behind` — a vehicle/cart is wide and behind the actor; its wheels read through the body.
+  Move it ≥40 px clear or place it fully in front with occlusion intent.
+- `thing-scale` — explicit `h=` is far from the nominal real-world ratio; delete `h=` for auto-size.
+- `mount-anchor` — a wall/ceiling piece is anchored on the floor line; anchor it at the wall/ceiling.
+- `baked-prop` — the set paints a vehicle where an actor stands; fix the layout/spot, not the actor.
+- `clutter` — four or more loose ground props in one small patch; spread or cut one.
+- `actor-crossing` / `thing-overlap` — walk paths or props collide; stagger timing/depth or set `z=`.
+
+A clean text report is not enough: the annotated frame must read cleanly at early/middle/late times.
+`make.py stills` prints the same audit and `make.py render` refuses to start while any staging ERROR
+remains (WARNs are still your responsibility to fix or document).
+
 ## 1. Look at the stills (after `make.py stills`), with the `view` tool, every sheet
 
 Each sheet shows 3 frames per shot, the shot id, the time and the subtitle at that moment.
@@ -89,7 +116,8 @@ foreach($t in 5,60,95,170){ ffmpeg -hide_banner -loglevel error -y -ss $t -i <fi
 
 ## 5. Before you tell the user it is done
 
-- [ ] `make.py check` has no ERROR
+- [ ] `make.py check` has no ERROR (including the staging summary)
+- [ ] `make.py staging` clean or every WARN documented; annotated shot sheets opened
 - [ ] All stills sheets viewed and fixed
 - [ ] Decoded whole-preview sheets and native frames reviewed by shot; questionable movement checked in playback and fixes re-reviewed
 - [ ] `make.py render` finished with **QA: ALL PASS**

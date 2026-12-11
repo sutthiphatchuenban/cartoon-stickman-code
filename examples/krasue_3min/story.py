@@ -127,7 +127,8 @@ SHOTS = [
                  dict(who="woman_vendor", x=1450, y=690, act="talk_whisper", look="left"),
                  dict(who="man_headman", x=1650, y=690, act="arms_crossed_annoyed", look="left"),
                  dict(who="woman_mother_bun", x=[(0, 800), ("40%", 560)], y=700, act="walk_normal"),
-                 dict(who="kid_girl_pigtails", x=[(0, 900), ("40%", 660)], y=710, act="walk_normal")]),
+                 # foreground lane (y=750) so her walk never shares a plane with the aunt at y=720
+                 dict(who="kid_girl_pigtails", x=[(0, 900), ("40%", 660)], y=750, act="walk_normal")]),
     dict(id="S11", loc="bedroom_memory", lead=.8,
          cam=[(0, (960, 470, 1.4)), ("K35", (960, 470, 1.4)), ("end", (960, 520, 2.4))],
          actors=[dict(who=AUNT, x=960, y=720, act=[(0, "comb_hair"), ("K36+0.8", "smile")], look=[(0, "right"), ("K36+0.8", "camera")])]),

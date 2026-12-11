@@ -47,14 +47,18 @@ cartoon-stickman-code/
 │   ├── <cat>_<n>.png         # 633 illustrated plates (25 cells/plate; 20 for locations/effects)
 │   └── *.mp3 / *.jpg         # sounds_all_preview.mp3, location_scout.jpg, sampler previews
 ├── tools/
-│   ├── search_catalog.py     # Fast zero-cairo asset search over catalog/assets.jsonl
+│   ├── search_catalog.py     # Fast zero-cairo asset search over catalog/assets.jsonl (+ plate cell row/col)
+│   ├── view_asset.py         # Crops one catalog cell to .cache/view/<id>.png so agents LOOK before choosing
+│   ├── staging_review.py     # 4-angle location blocking sheets + annotated project shot sheets
+│   ├── check_staging.py      # Audits baked hazards vs named spots; project shot staging report
 │   ├── check_catalog.py      # Verifies JSONL, index/*.md, 633 PNG plates, all MD links, MP3s
 │   ├── check_faces.py        # Verifies neutral face distinctness, outline, blink, speech
 │   ├── check_vignettes.py    # Verifies Story Atlas ensemble/vignette silhouette & foot contact
 │   └── readme_art.py         # Rebuilds docs/readme/card_*.jpg (--cards) and hero/frames/demo
 └── stickman/                 # Python drawing & film engine package
-    ├── core.py               # Coordinate system (1920x800), Pen API, Look, Registry, libass text
-    ├── engine.py             # Film compiler: check, tts, timeline, stills, preview, render, mix, qa
+    ├── core.py               # Coordinate system (1920x800), Pen API, Look, Registry (draw capture), libass text
+    ├── engine.py             # Film compiler: check/staging, tts, timeline, stills, preview, render, mix, qa
+    ├── staging.py            # NOMINAL real-world ratios, wall/ceiling mounts, solid-width measurement, boxes
     ├── camera_cinema.py      # 24 camera presets, easing, handheld drift, Rack-Focus DoF, 12 angles
     ├── catalog.py            # Builds plates, catalog/index.md, index/*.md, assets.jsonl, galleries
     ├── characters.py, acting.py, creatures.py, props.py, scenery.py, locations.py, effects.py, sounds.py
@@ -79,7 +83,16 @@ Never scan raw PNGs blindly or read huge tables end-to-end. Use [tools/search_ca
 & $PY tools\search_catalog.py --pack ghosts --limit 25
 & $PY tools\search_catalog.py --plate teen_boy_spiky
 & $PY tools\search_catalog.py --cat sounds --tag rain --json
+& $PY tools\view_asset.py motorbike            # crop the exact plate cell to .cache/view/motorbike.png
+& $PY tools\view_asset.py soi_alley_night      # scenes too; LOOK before writing the shot
+& $PY tools\staging_review.py --layout soi_alley --mood night
 ```
+
+**Catalog-first rule:** the search row now prints the sheet cell (`cell r2c1`). Running
+`view_asset.py <id>` writes a single-cell PNG; open it and judge the actual drawing. Never select an
+asset or a set from its name alone — that habit caused props/vehicles to be placed through characters.
+For locations, `staging_review.py --layout ... --mood ...` renders the four real angles with named
+spots (white) and baked hazards (orange). Do this before writing shots in that set.
 
 **Visual style packs (`--pack`):**
 - `core` (2,401) + `thai_life` (274): **Best default for grounded Thai stories** (consistent silhouettes, modern Thai streets/shops/jobs, `@N` dressing, `frame_*` framings).
@@ -116,6 +129,13 @@ Always open the returned `catalog/<plate>.png` with the `view` tool before casti
 6. **Pack Classification ([stickman/catalog.py](stickman/catalog.py)):**
    - Keep `_pack_classifier()` importing all 8 category registries **before** reading pack tables such as `thai_life_sets.NAMES` (which are populated when `stickman.locations` registers them).
    - Match Story Atlas prefixes per-category (`dict(zip(CATS, ATLAS_PREFIX))[cat]`), never across all categories (avoids collisions like `effects/vignette_strong`).
+7. **Staging Geometry ([stickman/staging.py](stickman/staging.py)):**
+   - Floor pieces carry a real-world `NOMINAL` ratio (adult = 1.0). Omit `h=` in `story.py`; the engine multiplies the ratio by the location's perspective adult height (or mapped spot height). Wall/ceiling pieces are in `WALL`/`CEILING` and are never floor-scaled.
+   - Solid width comes from the actual ink extents (`RecordingSurface.ink_extents`), not the aspect hint, so wheel/handle overhang counts.
+   - Depth is `(z or y, kind)`: at equal depth things draw before actors. Overlaps are checked in the engine (`SpecShot.staging_issues`).
+   - **Never bake vehicles (motorbike/bicycle/car/truck/tuk-tuk/oxcart) into a mid layer where an actor spot stands.** A real vehicle spans several silhouettes; stage it as a `thing` instead. `location_angles.py` reverse/top-down painters and `thai_life_sets.py` are subject to the same rule.
+   - `Location.ensure_obstacles()` records every prop drawn while a layer is built (`core.record_draws`); keep this mechanism working when editing layers. Reset obstacle caches in `Location.free()`.
+   - After touching any location layer or spot, run `& $PY tools\check_staging.py --layout <name> --mood day,night --angles all` (must print ALL PASS).
 
 ---
 
@@ -132,6 +152,9 @@ Run from the skill root (`$SK`) using `$PY = .\.venv\Scripts\python.exe`:
 | Rebuild README category cards | `& $PY tools\readme_art.py --cards` | Whenever category asset counts or featured cells change |
 | **Verify catalog, JSONL, plates, links & MP3s** | `& $PY -m tools.check_catalog` | **Required** after any catalog, index, doc, or gallery edit |
 | **Verify all 500×4 real location angles** | `& $PY -m tools.check_angles` | **Required** after adding or editing any location layout or `location_angles.py` |
+| **Audit baked hazards vs actor spots** | `& $PY tools\check_staging.py --layout <name> --mood day,night --angles all` | **Required** after editing any location layer/spot or `location_angles.py` |
+| **Render blocking/annotated staging sheets** | `& $PY tools\staging_review.py --layout <name> --mood night` / `--project <folder>` | Before writing/approving shots; view the PNGs |
+| **Crop a catalog cell for review** | `& $PY tools\view_asset.py <asset_id>` | Every time you shortlist a character/prop/scene |
 | **Rebuild 4-angle visual showcase** | `& $PY -m stickman.catalog --angles-preview` | After updating perspective angle painters |
 | **Verify character faces** | `& $PY -m tools.check_faces` | **Required** after editing `characters.py`, `portrait.py`, `exp_characters.py`, `exp_ghosts.py` |
 | **Verify Story Atlas silhouettes & motion** | `& $PY -m tools.check_vignettes` | **Required** after editing `ensemble_*` or `vignette_*` |
@@ -149,7 +172,9 @@ Run from the skill root (`$SK`) using `$PY = .\.venv\Scripts\python.exe`:
 From a film project folder created by [new_project.py](new_project.py):
 
 ```powershell
-& $PY make.py check                     # Validate IDs, time refs, length vs TARGET (~2s)
+& $PY make.py check                     # Validate IDs, time refs, length vs TARGET + staging summary
+& $PY make.py staging                   # Placement audit only -> build\staging_report.txt
+& $PY tools\staging_review.py --project .   # Annotated frames: actor/thing/hazard boxes per shot
 & $PY make.py tts                       # PyThaiTTS -> Edge fallback -> timeline.json + mix.wav + subs.ass
 & $PY make.py stills                    # 3 stills/shot + build\stills\sheet_*.jpg (inspect EVERY sheet with view)
 & $PY make.py frame 12.5 58.0           # Full-res PNG frames at exact seconds
@@ -162,6 +187,7 @@ From a film project folder created by [new_project.py](new_project.py):
 
 - Set `$env:STICKMAN_ENCODER = "cpu"` (or `nvenc`, `qsv`, `amf`) if a GPU driver causes issues; GPU failures also auto-fallback to `libx264`.
 - Parts cache in `build\parts_100` (final) and `build\parts_720p30` (preview) so interrupted renders resume cleanly.
+- **Staging gate:** `make.py check`/`staging` must have no ERROR and every WARN must be fixed or explicitly documented (`allow_overlap=True` with a comment). `make.py render` refuses to start while a staging ERROR remains. Open `build\staging\*_sheet.jpg` for the shots you changed; actors are green/cyan, things magenta, baked hazards orange.
 - Before final render, manually review the full decoded preview, fix defects and review the regenerated preview as described in [07](references/07-qa-troubleshooting.md#review-the-decoded-preview-before-final-render). A shot-range preview only retests a fix.
 - Never deliver a film until `make.py render` finishes with **`QA: ALL PASS`** and 3–4 extracted frames from the final MP4 have been visually verified with `view`.
 

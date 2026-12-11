@@ -45,6 +45,7 @@ class Layer:
     def __init__(self, draw, p=1.0, box=(X0, Y0, X1, Y1), ss=None):
         self.draw_fn, self.p, self.box, self.ss = draw, p, box, ss
         self.surf = None
+        self.recorded = []          # catalog draws baked into this layer (id, x, y, h)
 
     def build(self, ss=None):
         ss = ss or self.ss or Q["ss"]
@@ -52,7 +53,9 @@ class Layer:
         self.surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int((x1 - x0) * ss), int((y1 - y0) * ss))
         c = cairo.Context(self.surf); c.scale(ss, ss); c.translate(-x0, -y0)
         old = Q["ss"]; Q["ss"] = ss
-        self.draw_fn(c)
+        self.recorded = []
+        with record_draws(self.recorded):
+            self.draw_fn(c)
         Q["ss"] = old
         self.surf.flush(); self._ss = ss
 
@@ -250,6 +253,7 @@ class Location:
         self._spec = spec
         self._layers = None
         self._angle_layers = {}
+        self._obstacles = {}
         from . import location_angles as LA
         self.angle_kit = LA.get_kit(layout, spec)
         self.fog_band = spec.get("fog_band", (self.floor_y - 260, self.floor_y + 160))
@@ -276,6 +280,47 @@ class Location:
         """Perspective: adult height at ground y (feet). Further up the screen = smaller."""
         base = base or self.adult_h
         return base * (1 + (y - self.floor_y - 60) / 520)
+
+    def ensure_obstacles(self, angle="eye"):
+        """Baked ground props in this view: [{x0,x1,y0,y1,label}, ...] world coords.
+
+        Built from the draw calls recorded while the background layers were painted,
+        so it sees wheel/fender overhang of the actual art rather than a guess.
+        Only prop-registry pieces standing on the actor ground band are kept.
+        """
+        cached = self._obstacles.get(angle)
+        if cached is not None:
+            return cached
+        from .staging import (solid_width, mount_for, screen_box, is_hazard,
+                              is_baked_hazard)
+        out, seen = [], set()
+        for L in self.layers_for(angle):
+            if L.p > 1.0:            # foreground layer paints in front of actors
+                continue
+            if L.surf is None:
+                L.build()
+            for id, x, y, h in getattr(L, "recorded", ()):
+                if h < 10:
+                    continue
+                if id in PR.REG:
+                    kind = "prop"
+                elif id in SC.REG and (is_hazard(id) or is_baked_hazard(id)):
+                    kind = "scenery"      # carts/stalls/shrines baked as scenery
+                else:
+                    continue
+                if not (self.floor_y - 70 <= y <= self.floor_y + 170):
+                    continue
+                if mount_for(id) != "floor":
+                    continue
+                key = (id, round(x, 1), round(y, 1), round(h, 1))
+                if key in seen:
+                    continue
+                seen.add(key)
+                reg = PR.REG if kind == "prop" else SC.REG
+                wu = solid_width(id, kind) or reg[id].aspect or .5
+                out.append(screen_box(x, y, h, wu, kind="obstacle", label=id))
+        self._obstacles[angle] = out
+        return out
 
     def overlay(self, ctx, t, cam=(960, 400, 1)):
         M = self.M
@@ -309,6 +354,7 @@ class Location:
     def free(self):
         self._layers = None
         self._angle_layers = {}
+        self._obstacles = {}
 
 REG = Registry()
 LAYOUTS = {}
@@ -401,11 +447,8 @@ def _(M):
         PR.REG.draw(c, "spirit_house", 1250, 660, 150, k=M["k"], t=0)
         if not R or R.random() < .6:
             put(c, SC.REG, "clothesline", 700, 690, 140, M)
-        if R:
-            kind = R.choice(["motorbike", "bicycle", "oxcart", "basket_bamboo", "water_jar", None])
-            if kind:
-                hh = {"motorbike": 120, "bicycle": 110, "oxcart": 150, "basket_bamboo": 70, "water_jar": 110}[kind]
-                PR.REG.draw(c, kind, 1620, 650, hh, k=M["k"], flip=R.random() < .5)
+        # NOTE: @N variants no longer bake a vehicle at x=1620 next to the `far`
+        # spot (x=1700); parked vehicles are staged as checked `things` instead.
     def fg(c):
         r = random.Random(4)
         for x in range(X0, X1, 8):
@@ -766,7 +809,10 @@ def _(M):
         PR.REG.draw(c, "trash_bin", 800, 700, 80, k=M["k"])
         R = _var(M, 7)
         veh = _pick(R, "motorbike", ["motorbike", "car_sedan", "taxi_car", "tuk_tuk", "songthaew", "van_passenger"])
-        PR.REG.draw(c, veh, 1350, 720, {"motorbike": 140, "car_sedan": 150, "taxi_car": 150, "tuk_tuk": 160, "songthaew": 170, "van_passenger": 170}[veh], k=M["k"],
+        # Parked in the gap between the center (960) and right (1450) actor spots,
+        # not on top of the right spot.  Vehicles that would not fit the gap are
+        # still checked by the engine when a story places them as `things`.
+        PR.REG.draw(c, veh, 1206, 720, {"motorbike": 140, "car_sedan": 150, "taxi_car": 150, "tuk_tuk": 160, "songthaew": 170, "van_passenger": 170}[veh], k=M["k"],
                     flip=bool(R and R.random() < .5), lights=M["lights"], col=_pick(R, (180, 40, 40), [(180, 40, 40), (40, 80, 150), (220, 220, 214), (30, 30, 34), (90, 130, 90)]))
         if R and R.random() < .6:
             PR.REG.draw(c, R.choice(["vending_machine", "potted_plants_row", "plastic_crate"]), 640, 690, 150, k=M["k"], lit_=M["lights"])
@@ -887,7 +933,9 @@ def _(M):
         R = _var(M, 8)
         if R:
             veh = R.choice(["pickup_truck", "songthaew", "motorbike", "oxcart", "bicycle"])
-            PR.REG.draw(c, veh, 1120, 610, {"pickup_truck": 95, "songthaew": 105, "motorbike": 80, "oxcart": 95, "bicycle": 70}[veh], k=M["k"], flip=R.random() < .5, lights=M["lights"])
+            # Far up the road between the center (960) and right (1450) spots,
+            # never on the `far` mark (1000,600).
+            PR.REG.draw(c, veh, 1220, 610, {"pickup_truck": 95, "songthaew": 105, "motorbike": 80, "oxcart": 95, "bicycle": 70}[veh], k=M["k"], flip=R.random() < .5, lights=M["lights"])
         SC.REG.draw(c, _pick(R, "tree_round", ["tree_round", "tree_mango", "tree_tamarind", "tree_rain"]), 2200, 640, 360, k=M["k"])
         SC.REG.draw(c, "bush", 1500, 640, 90, k=M["k"])
     return [(.3, far), (1.0, mid)]

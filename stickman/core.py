@@ -11,7 +11,7 @@ Coordinate rules used by EVERY asset in this package
   y goes UP as negative numbers (top of asset is y = -1).
 * k = light tint (r, g, b multipliers). (1,1,1) = daylight. Night ~ (.62,.72,.9).
 """
-import math, os, random, subprocess
+import contextlib, contextvars, math, os, random, subprocess
 import numpy as np
 import cairo
 from PIL import Image, ImageFilter
@@ -470,6 +470,19 @@ def sweat_drop(ctx, x, y, s, k, a=1.0):
     ctx.restore()
 
 # ----------------------------------------------------------------- registry
+# While a location layer is painted we record every catalog asset it draws, so the
+# engine can keep actors/things out of the furniture already baked into the set.
+_DRAW_SINK = contextvars.ContextVar("stickman_draw_sink", default=None)
+
+@contextlib.contextmanager
+def record_draws(sink):
+    """Collect (id, x, y, h) for every Registry.draw() inside the block."""
+    token = _DRAW_SINK.set(sink)
+    try:
+        yield sink
+    finally:
+        _DRAW_SINK.reset(token)
+
 class Asset:
     """One catalog entry. fn(ctx, x, y, h, t=0, k=(1,1,1), flip=False, **params)."""
     def __init__(self, id, th, tags, fn, params=None, aspect=1.0, note=""):
@@ -495,6 +508,9 @@ class Registry(dict):
     def draw(self, ctx, id, x=None, y=None, h=None, **kw):
         if id not in self:
             raise KeyError(f"unknown asset '{id}'. Look in catalog/index.md")
+        sink = _DRAW_SINK.get()
+        if sink is not None and x is not None and y is not None and h is not None:
+            sink.append((id, float(x), float(y), float(h)))
         return self[id].draw(ctx, x, y, h, **kw)
 
     def find(self, *words):

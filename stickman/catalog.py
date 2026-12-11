@@ -340,7 +340,7 @@ def galleries():
         if os.path.exists(card):
             page[1:1] = ["", f'<img src="../../docs/readme/card_{cat}.jpg" alt="{en}" width="560">']
         if cat=="characters":
-            page += ["[เทียบชุดตัวละครก่อน–หลัง ในท่าและแสงเดียวกัน](../wardrobe_comparison.jpg)", "",
+            page += ["[ชุดแต่งกายปัจจุบันของตัวละคร 6 ID ในท่าและแสงเดียวกัน (ภาพจากคลังล่าสุด)](../wardrobe_comparison.jpg)", "",
                      "## หัวกลมทรงเดียวกัน เทียบเฉพาะตา คิ้ว จมูก และปาก", "",
                      "![Neutral casting study](../face_study.jpg)", ""]
         page += ["[Story Atlas · โดดไปยังชุดใหม่](atlas.md)", ""]

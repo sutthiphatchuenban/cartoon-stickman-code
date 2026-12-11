@@ -1602,11 +1602,8 @@ def _alley_plan(loc):
                 for dy in range(24,210,30): slab(28,116,dy,8,(224,206,168))
                 slab(195,273,38,55,(211,208,192)); p.circ(edge+side*234,y+65,18,(103,109,108))
                 slab(-9,0,0,236,(89,88,83))
-            for y in ((215,540) if side<0 else (354,)):
-                x = edge-side*68
-                c.save(); c.translate(x,y); c.rotate(.23*side)
-                p.rect(-10,-71,20,143,(47,46,45),r=8); p.rect(-21,-51,42,102,(168,75,57),r=16)
-                p.rect(-15,-1,30,42,(63,60,58),r=8); p.line([(-30,-37),(30,-37)],(68,70,70),6); c.restore()
+            # NOTE: no motorbikes baked into the top-down plan; parked vehicles are
+            # authored as checked `things` so they cannot cross actor positions.
         for dy in (0,11,22):
             p.line([(570,74+dy),(925,180+dy),(1360,245+dy)],(55,55,55),3,smooth_=True)
     return [(1.,plan)]
@@ -1636,8 +1633,8 @@ def _alley_return(loc):
                         bay(back+.01,front-.01,h,h+7,(196,166,119))
                 else:
                     for h in (-50,-15,20,55,90,125,160): bay(back+.01,front-.01,h,h+4,(153,149,139))
-            x,y = at(1.0 if side<0 else .62,220)
-            PR.REG.draw(c,'motorbike',x-side*60,y,118 if side<0 else 75,k=M['k'],flip=side>0)
+            # NOTE: this reverse angle used to bake a motorbike at the left/right
+            # actor line; it is intentionally left clean (add bikes as `things`).
         for dy in (0,13,26):
             p.line([(X0,dy),(420,128+dy),(822,178+dy),(1380,74+dy),(X1,-130+dy)],(43,43,46),4,smooth_=True)
     return [(.4,lambda c: _paint_outdoor_vista(c,M,_theme(loc.layout,loc._spec),455,True)),(1.,street)]

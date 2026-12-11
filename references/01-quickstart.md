@@ -46,7 +46,8 @@ E:\films\krasue2\
 
 | command | what it does | time (3-min film, 6 CPU cores) |
 |---|---|---|
-| `check` | validates ids, time refs, speakers, estimates length vs TARGET | 2 s |
+| `check` | validates ids, time refs, speakers, estimates length vs TARGET, plus a staging summary | 2-5 s |
+| `staging` | placement audit only (overlaps, scale, mounts, baked hazards, clutter) and `build\staging_report.txt` | 2-5 s |
 | `tts` | PyThaiTTS first, online Edge fallback; cached voices, timeline.json, mix.wav, subs.ass | depends on CPU; first MakHam use downloads weights |
 | `stills` | 3 stills per shot + `build\stills\sheet_*.jpg` | 20-60 s |
 | `frame 12.5 30` | full-size PNG frames at those absolute seconds | 2 s each |
@@ -58,6 +59,9 @@ E:\films\krasue2\
 
 Rules:
 - If you change **text or voices** in LINES, run `tts` again (only changed lines are re-generated).
+- Before `stills`, run `staging` and open the annotated frames from
+  `& $PY tools\staging_review.py --project .`; every ERROR/WARN must be fixed or deliberately marked
+  `allow_overlap=True`. This catches vehicles/carts crossing bodies before you spend time on beauty frames.
 - If you change only **SHOTS** visuals, `stills`/`render` are enough (render detects the change and redoes parts).
 - If you edit any library file in `<SKILL>\stickman\` (e.g. you added an asset), `render` also redoes all parts.
 - If you change **sfx / amb / MUSIC**, run `mix` (render also re-mixes automatically).

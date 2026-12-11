@@ -101,6 +101,16 @@ def parse_packs(raw_list, known_packs):
     return out
 
 
+def plate_cell(rec):
+    """(plate_path, row, col) for a catalog sheet cell, or None for sounds/missing."""
+    if rec["cat"] == "sounds" or not rec.get("plate") or not rec.get("n"):
+        return None
+    per = 20 if rec["cat"] in ("locations", "effects") else 25
+    cols = 4 if rec["cat"] in ("locations", "effects") else 5
+    k = (rec["n"] - 1) % per
+    return CATALOG_DIR / rec["plate"], k // cols + 1, k % cols + 1
+
+
 def format_row(rec, extra_note=""):
     tags = ", ".join(rec.get("tags", []))
     pack = rec.get("pack", "-")
@@ -108,7 +118,8 @@ def format_row(rec, extra_note=""):
         loop = " loop" if rec.get("loop") else ""
         tail = f"{rec.get('dur', '')}s{loop}"
     else:
-        tail = f"catalog/{rec['plate']}"
+        cell = plate_cell(rec)
+        tail = f"catalog/{rec['plate']}" + (f" cell r{cell[1]}c{cell[2]}" if cell else "")
         if rec.get("angles"):
             tail += f" | angles: {','.join(rec['angles'])}"
     id_str = rec["id"] + (f" {extra_note}" if extra_note else "")
@@ -144,8 +155,12 @@ def cmd_plate(records, target_id, as_json):
         return
     for r in matches:
         print(format_row(r))
-        if "plate" in r:
-            print(f"  plate_path: {CATALOG_DIR / r['plate']}")
+        cell = plate_cell(r)
+        if cell:
+            print(f"  plate_path: {cell[0]}")
+            print(f"  cell: row {cell[1]}, col {cell[2]}  (read this cell before using the asset)")
+        if not as_json and r.get("cat") == "locations" and r.get("layout"):
+            print(f"  staging review: py tools/staging_review.py --layout {r['layout']} --mood {r.get('mood', 'day')}")
 
 
 def main(argv=None):
