@@ -80,5 +80,6 @@ Split it into chapters with `chapter_card` fx: 1) hook + title, 2) life before, 
 - [ ] The rule/warning and the temptation.
 - [ ] The reveal in 3 beats, and the cliff-hanger line.
 - [ ] Shot list: for each shot: location id + mood, who is in it, what visibly changes, camera move, key sound.
+- [ ] For a location you must draw, inspect a real photograph or plan first. Note the source, where the actor can walk and which landmark stays fixed across cuts ([location design](08-location-design.md)).
 - [ ] Lines per shot so the total fits the length (use section B).
 - [ ] Every location/character/creature exists in the catalog, or you plan to create it (`05-new-assets.md`).

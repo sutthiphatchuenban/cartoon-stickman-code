@@ -2,7 +2,7 @@
 
 <img src="../../docs/readme/card_props.jpg" alt="Story props" width="560">
 
-[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md#props-1543)
+[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index/props.md)
 
 <sub>[Characters](characters.md) · [Acting and expressions](acting.md) · [Creatures and animals](creatures.md) · [Story props](props.md) · [Scenery and set pieces](scenery.md) · [Locations and lighting moods](locations.md) · [Animated visual effects](effects.md) · [Procedural sounds and music](sounds.md)</sub>
 

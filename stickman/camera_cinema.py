@@ -313,12 +313,15 @@ def eval_preset(shot, name, t, opts=None):
 ANGLES = {
     "eye": "มุมระดับสายตาปกติ (Eye-Level)",
     "front": "มุมด้านหน้าปกติ (Front)",
-    "reverse": "มุมย้อนกลับ 180° (Reverse Shot สำหรับตัดสลับบทสนทนา)",
-    "low": "มุมต่ำเงยขึ้น (Low-Angle / Worm's-Eye ทำให้ตัวละคร/ผีดูสูงข่ม)",
-    "high": "มุมสูงมองลง (High-Angle ทำให้ตัวละครดูตัวเล็ก/ถูกจ้องมอง)",
-    "top_down": "มุมบนสุดมองดิ่งลงพื้น (Bird's-Eye / God's-Eye Top-Down)",
-    "3q_l": "มุมเฉียง 3/4 ด้านซ้าย (มีเสา/ขอบผนังหน้ากล้องเพิ่มมิติลึก)",
-    "3q_r": "มุมเฉียง 3/4 ด้านขวา (มีเสา/ขอบผนังหน้ากล้องเพิ่มมิติลึก)",
+    "reverse": "มุมย้อนกลับ 180° ผนัง/ฝั่งตรงข้ามจริง (True Reverse Shot สำหรับตัดสลับบทสนทนา)",
+    "doorway": "มุมแง้มประตู / มองลอดกรอบประตู (Threshold / Doorway Peek POV)",
+    "low": "มุมต่ำเงยขึ้น (True Low-Angle / Worm's-Eye ทำให้ตัวละคร/ผีดูสูงข่ม)",
+    "high": "มุมสูงมองลง / มุมเพดาน (True High-Angle / Corner CCTV ทำให้ตัวละครดูตัวเล็ก/ถูกจ้องมอง)",
+    "side_track": "มุมด้านข้างตามแนวทางเดิน/ถนน (Lateral Side-Tracking สำหรับตัวละครเดินคุย)",
+    "top_down": "มุมบนสุดมองดิ่งลงพื้น (Bird's-Eye / God's-Eye Top-Down Floor Plan)",
+    "3q_l": "มุมเฉียง 3/4 ด้านซ้าย (Oblique 3/4 พร้อมกรอบฉากหน้าซ้าย)",
+    "3q_r": "มุมเฉียง 3/4 ด้านขวา (Oblique 3/4 พร้อมกรอบฉากหน้าขวา)",
+    "dash_rev": "มุมย้อนจากคอนโซลหน้ารถ/กระจกมองหลัง (Dashboard Reverse POV มองผู้โดยสาร)",
     "ots_l": "มุมข้ามไหล่ฝั่งซ้าย (Over-the-Shoulder ซ้าย)",
     "ots_r": "มุมข้ามไหล่ฝั่งขวา (Over-the-Shoulder ขวา)",
     "dutch_l": "มุมเอียงดัตช์ซ้าย (Dutch Angle -7° เพิ่มความไม่สบายใจ)",
@@ -326,8 +329,8 @@ ANGLES = {
 }
 
 
-def angle_cam_adjust(angle, cam):
-    """Apply subtle camera zoom/roll/vertical adjustments needed by a universal shot angle."""
+def angle_cam_adjust(angle, cam, real_angle=False):
+    """Apply subtle camera zoom/roll/vertical adjustments needed by a shot angle."""
     if not angle or angle in ("eye", "front"):
         return cam
     cx, cy, z, rot = cam[:4]
@@ -338,24 +341,25 @@ def angle_cam_adjust(angle, cam):
     elif angle == "dutch_r":
         rot += 0.125
         z = max(z, 1.14)
-    elif angle == "low":
-        cy -= 42.0 / max(z, 1.0)
-        z = max(z, 1.10)
-    elif angle == "high":
-        cy += 48.0 / max(z, 1.0)
-        z = max(z, 1.10)
-    elif angle == "3q_l":
-        cx += 55.0 / max(z, 1.0)
-        z = max(z, 1.08)
-    elif angle == "3q_r":
-        cx -= 55.0 / max(z, 1.0)
-        z = max(z, 1.08)
     elif angle == "ots_l":
         cx += 90.0 / max(z, 1.0)
         z = max(z, 1.24)
     elif angle == "ots_r":
         cx -= 90.0 / max(z, 1.0)
         z = max(z, 1.24)
+    elif not real_angle:
+        if angle == "low":
+            cy -= 42.0 / max(z, 1.0)
+            z = max(z, 1.10)
+        elif angle == "high":
+            cy += 48.0 / max(z, 1.0)
+            z = max(z, 1.10)
+        elif angle == "3q_l":
+            cx += 55.0 / max(z, 1.0)
+            z = max(z, 1.08)
+        elif angle == "3q_r":
+            cx -= 55.0 / max(z, 1.0)
+            z = max(z, 1.08)
     return (cx, cy, z, rot, bgm)
 
 
@@ -491,15 +495,18 @@ def draw_ots_character(ctx, side, who, k=(1, 1, 1), t=0.0, blur=4.2):
     ctx.paint_with_alpha(0.96)
 
 
-def draw_angle_foreground(ctx, angle, k=(1, 1, 1), ots_who=None, t=0.0, ots_blur=4.2):
-    """Draw foreground framing cues that reinforce the chosen universal angle."""
-    if not angle or angle in ("eye", "front", "reverse", "dutch_l", "dutch_r"):
+def draw_angle_foreground(ctx, angle, k=(1, 1, 1), ots_who=None, t=0.0, ots_blur=4.2, real_angle=False):
+    """Draw foreground framing cues that reinforce the chosen camera angle."""
+    if not angle or angle in ("eye", "front", "reverse", "dutch_l", "dutch_r", "doorway", "side_track", "dash_rev"):
         return
     if angle in ("ots_l", "ots_r"):
         s = -1 if angle == "ots_l" else 1
         # Render actual character back-view with real hair/clothes + soft cinema foreground DoF!
         who = ots_who if ots_who is not None else "man_office"
         draw_ots_character(ctx, s, who, k=k, t=t, blur=ots_blur)
+    elif real_angle:
+        # True architectural angle layers already include their own perspective foreground & lighting.
+        return
     elif angle in ("3q_l", "3q_r"):
         # Near foreground architectural wall/pillar frame for 3/4 depth
         x0 = 0 if angle == "3q_l" else W - 185

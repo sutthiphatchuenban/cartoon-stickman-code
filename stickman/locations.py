@@ -249,6 +249,9 @@ class Location:
         self.tags = spec.get("tags", [])
         self._spec = spec
         self._layers = None
+        self._angle_layers = {}
+        from . import location_angles as LA
+        self.angle_kit = LA.get_kit(layout, spec)
         self.fog_band = spec.get("fog_band", (self.floor_y - 260, self.floor_y + 160))
 
     @property
@@ -256,6 +259,18 @@ class Location:
         if self._layers is None:
             self._layers = [Layer(fn, p) for p, fn in self._spec["layers"](self.M)]
         return self._layers
+
+    def has_real_angle(self, angle):
+        from . import location_angles as LA
+        return bool(angle) and (angle in LA.REAL_PAINTED_ANGLES or angle in (self._spec.get("angles") or {}))
+
+    def layers_for(self, angle="eye"):
+        if not angle or angle in ("eye", "front") or not self.has_real_angle(angle):
+            return self.layers
+        if angle not in self._angle_layers:
+            from . import location_angles as LA
+            self._angle_layers[angle] = [Layer(fn, p) for p, fn in LA.build_layers(self, angle)]
+        return self._angle_layers[angle]
 
     def height_at(self, y, base=None):
         """Perspective: adult height at ground y (feet). Further up the screen = smaller."""
@@ -276,11 +291,11 @@ class Location:
         if self.mood in ("night", "horror") and not self.interior and "forest" in self.tags + [self.layout]:
             fireflies(ctx, t, 14, 9, (190, 255, 170) if self.mood == "horror" else (220, 255, 170))
 
-    def thumb(self, c, w, h, ss=.3):
+    def thumb(self, c, w, h, ss=.3, angle="eye"):
         sc = w / W
         c.save(); c.scale(sc, h / H)
         c.translate(W / 2, H / 2); c.translate(-960, -400)
-        for L in self.layers:
+        for L in self.layers_for(angle):
             if L.surf is None or getattr(L, "_ss", 0) < ss:
                 L.build(ss)
             L.paint(c)
@@ -293,14 +308,23 @@ class Location:
 
     def free(self):
         self._layers = None
+        self._angle_layers = {}
 
 REG = Registry()
 LAYOUTS = {}
 
-def layout(name, th, tags, floor=640, spots=None, amb=None, interior=False, adult_h=330, fog_band=None):
+def angle_kit(layout_name):
+    from . import location_angles as LA
+    return LA.get_kit(layout_name, LAYOUTS.get(layout_name))
+
+def layout(name, th, tags, floor=640, spots=None, amb=None, interior=False, adult_h=330, fog_band=None,
+           angles=None, angle_kit=None):
     def deco(fn):
         LAYOUTS[name] = dict(layers=fn, floor=floor, spots=spots or {}, amb=amb or {}, interior=interior, adult_h=adult_h,
-                             tags=tags, th=th, **({"fog_band": fog_band} if fog_band else {}))
+                             tags=tags, th=th,
+                             **({"fog_band": fog_band} if fog_band else {}),
+                             **({"angles": angles} if angles else {}),
+                             **({"angle_kit": tuple(angle_kit)} if angle_kit else {}))
         for mood, M in MOODS.items():
             lid = f"{name}_{mood}"
             REG.pop(lid, None); _cache.pop(lid, None)   # allow re-definition (story.py is re-loaded by render workers)
@@ -1083,4 +1107,6 @@ from .exp_locations import install as _install_exp_locs
 _install_exp_locs(_sys.modules[__name__])
 from .exp_angles import install as _install_exp_angles
 _install_exp_angles(_sys.modules[__name__])
+from .mapped_paint import install as _install_mapped
+_install_mapped(_sys.modules[__name__])
 REG_COUNT = len(REG)

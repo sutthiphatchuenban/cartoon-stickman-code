@@ -99,9 +99,18 @@ Same for creatures (`creatures.REG.add`) and scenery (`scenery.REG.add`).
 A new effect: `effects.REG.add(id, th, tags, fn, aspect=W/H)` with `fn(ctx, x, y, h, t=0, ..., **_)` drawing in
 screen space 1920×800.
 
+**Before drawing a location**, open an actual site photograph or plan. Record its title, source URL and one visible relationship (for example, which side of the pier is walkable). Use that relationship to place landmarks and actor marks; do not trace the image or invent measurements. See [location design](08-location-design.md).
+
 A new location: copy a `@layout(...)` block from `locations.py` into your story (import `locations as LOC`,
-decorate your function with `LOC.layout("myplace", "ชื่อ", ["exterior"], floor=660, spots={...})`).
+decorate your function with `LOC.layout("myplace", "ชื่อ", ["exterior"], floor=660, spots={...}, angles={...}, angle_kit=(...))`).
 It automatically gets all 10 moods (`myplace_day`, `myplace_night`, `myplace_firstlight`, ...).
+**Mandatory 4 angles per map:** every new or edited location MUST support **4 real painted angles** (`eye` + 3
+perspectives matched to its space — e.g. `("eye", "reverse", "doorway", "high")` for rooms,
+`("eye", "reverse", "side_track", "top_down")` for streets/corridors, `("eye", "low", "high", "reverse")` for
+rooftops/stairs/cliffs, `("eye", "reverse", "3q_l", "low")` for open exteriors, `("eye", "dash_rev", "side_track", "low")`
+for vehicles). The `mapped_*` pack specifically uses `eye`, `reverse`, `side_track`, `high`, all projected from one plan; this exact kit is not required of other maps. Pass custom angle layer painters via `angles=dict(reverse=..., doorway=..., high=...)` (or let
+[location_angles.py](../stickman/location_angles.py) generate theme-matched perspectives automatically), then
+verify all 4 views visually and with `python -m tools.check_angles`.
 Inside the layer painters, read `M.get("seed", 0)` to pick dressing (parked bikes, signs, laundry, lit windows) so
 `myplace_night@2` gives a fresh arrangement without moving the architecture or the spots; test mood names with
 `M.get("mood") == "horror"`, not `M is MOODS[...]`. For deep one-point sets, copy the `Persp` camera from

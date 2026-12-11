@@ -10,7 +10,7 @@
 
 ## ตัวละคร · 602 รายการใหม่
 
-ค้นด้วย `ensemble_` ใน [ตาราง characters](../index.md#characters-1542)
+ค้นด้วย `ensemble_` ใน [ตาราง characters](../index/characters.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../characters_25.png) · [แผ่นทั้งหมด](./characters.md)
 
@@ -23,7 +23,7 @@
 
 ## ท่าทางและสีหน้า · 600 รายการใหม่
 
-ค้นด้วย `vignette_` ใน [ตาราง acting](../index.md#acting-1500)
+ค้นด้วย `vignette_` ใน [ตาราง acting](../index/acting.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../acting_25.png) · [แผ่นทั้งหมด](./acting.md)
 
@@ -36,7 +36,7 @@
 
 ## สิ่งมีชีวิตและสัตว์ · 600 รายการใหม่
 
-ค้นด้วย `fauna_` ใน [ตาราง creatures](../index.md#creatures-1500)
+ค้นด้วย `fauna_` ใน [ตาราง creatures](../index/creatures.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../creatures_25.png) · [แผ่นทั้งหมด](./creatures.md)
 
@@ -49,7 +49,7 @@
 
 ## ของประกอบเรื่อง · 600 รายการใหม่
 
-ค้นด้วย `object_` ใน [ตาราง props](../index.md#props-1543)
+ค้นด้วย `object_` ใน [ตาราง props](../index/props.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../props_25.png) · [แผ่นทั้งหมด](./props.md)
 
@@ -62,7 +62,7 @@
 
 ## ต้นไม้ ฉาก และองค์ประกอบ · 600 รายการใหม่
 
-ค้นด้วย `setpiece_` ใน [ตาราง scenery](../index.md#scenery-1500)
+ค้นด้วย `setpiece_` ใน [ตาราง scenery](../index/scenery.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../scenery_25.png) · [แผ่นทั้งหมด](./scenery.md)
 
@@ -75,7 +75,7 @@
 
 ## สถานที่และบรรยากาศแสง · 600 รายการใหม่
 
-ค้นด้วย `atlas_` ใน [ตาราง locations](../index.md#locations-1670)
+ค้นด้วย `atlas_` ใน [ตาราง locations](../index/locations.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../locations_31.png) · [แผ่นทั้งหมด](./locations.md)
 
@@ -88,7 +88,7 @@
 
 ## เอฟเฟกต์ภาพเคลื่อนไหว · 600 รายการใหม่
 
-ค้นด้วย `visual_` ใน [ตาราง effects](../index.md#effects-1523)
+ค้นด้วย `visual_` ใน [ตาราง effects](../index/effects.md)
 
 [เปิดเพลตแรกที่มีชุดใหม่](../effects_31.png) · [แผ่นทั้งหมด](./effects.md)
 
@@ -101,7 +101,7 @@
 
 ## เสียงประกอบและดนตรี · 600 รายการใหม่
 
-ค้นด้วย `audio_` ใน [ตาราง sounds](../index.md#sounds-1500)
+ค้นด้วย `audio_` ใน [ตาราง sounds](../index/sounds.md)
 
 - `audio_score_lost_letter_suspension` — จดหมายที่หาย — ค้างเสียง
 - `audio_rhythm_bamboo_steps_breaks` — ก้าวไม้ไผ่ — เว้นห้อง

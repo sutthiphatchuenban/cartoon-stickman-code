@@ -25,6 +25,31 @@ Check every row:
 
 Single frame check: `& $PY make.py frame 58.0` → `build/frame_0058.00.png`.
 
+### Review the decoded preview before final render
+
+Run `& $PY make.py preview` from the film folder after staging edits. For a fast retest use `& $PY make.py preview 540 S05 S08` (inclusive); review the whole film before delivery. The command decodes the muxed MP4 with FFmpeg and prints a fresh directory under `build/preview_review/`. To review an existing engine preview without re-rendering, use the matching timeline and the **same span** (omit `--span` for a whole film):
+
+```powershell
+& $PY "$SK/tools/preview_review.py" preview_540p_S05-S08.mp4 build/timeline.json --span S05 S08
+```
+
+Open every `sheet_*.jpg` for shot order, then the labelled `frame_*.png` at native preview resolution for each shot. Each row samples early, middle and late frames where available; film and clip times differ for spans. Check the **encoded** subtitles, bars, crop and transitions, not just the renderer stills. Play the clip through cuts, walks and camera moves: samples cannot prove continuity.
+
+- Trace the floor, road or waterline into depth. Do feet land on a walkable surface? Do seats support hips and do props rest on the intended plane?
+- Compare bodies to doors, vehicles, steps and furniture at the same depth. Look for implausible scale jumps across angles, pasted-on figures, mismatched horizons or a reverse view that breaks screen geography.
+- Follow foreground edges as subjects move. Rails, walls and doorframes should hide the correct body parts, not cut through faces or reveal a person through a solid wall. Check for exposed paint boundaries during pans.
+- Record shot ID, film time, what reads wrong and the fix (or why an unusual composition is intentional). Rebuild the affected preview and inspect the new evidence. No image statistic or technical QA pass approves staging.
+
+### Map proofs (skill root, no film or TTS needed)
+
+```powershell
+& $PY -m tools.map_review --offset 0 --limit 8
+& $PY -m tools.map_review --offset 8 --limit 8
+& $PY -m tools.map_review                     # all registered layouts in sorted order
+```
+
+Each `build/map_review/<layout>_<mood>.jpg` groups the four kit angles through the film camera, with the same teen as a scale reference (driver spot where available, otherwise floor-relative auto height). Use `--mood night` or `--out <folder>` as needed. Reruns replace only the selected proofs. Inspect each panel for believable landmarks, perspective, occlusion and actor scale; the fixed test position is a probe, not a recommended blocking mark for every set. These are not catalog thumbnails or an automatic verdict.
+
 ## 2. The QA report (end of `make.py render`)
 
 ```
@@ -66,6 +91,7 @@ foreach($t in 5,60,95,170){ ffmpeg -hide_banner -loglevel error -y -ss $t -i <fi
 
 - [ ] `make.py check` has no ERROR
 - [ ] All stills sheets viewed and fixed
+- [ ] Decoded whole-preview sheets and native frames reviewed by shot; questionable movement checked in playback and fixes re-reviewed
 - [ ] `make.py render` finished with **QA: ALL PASS**
 - [ ] 3-4 frames of the final MP4 viewed
 - [ ] Report: path of the MP4, length, short summary of the story, voices used (mention any fallback voice), anything not done

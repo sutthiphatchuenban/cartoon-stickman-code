@@ -7,7 +7,7 @@
 
 <p>
 <img alt="Output 1920×1080 at 60 fps" src="https://img.shields.io/badge/output-1920%C3%971080%20%C2%B7%2060%20fps-e9c07c?style=flat-square&labelColor=11181c">
-<img alt="9,878 assets" src="https://img.shields.io/badge/library-9%2C878%20assets-e9c07c?style=flat-square&labelColor=11181c">
+<img alt="15,658 assets" src="https://img.shields.io/badge/library-15%2C658%20assets-e9c07c?style=flat-square&labelColor=11181c">
 <img alt="Voice: PyThaiTTS, no API key" src="https://img.shields.io/badge/voice-PyThaiTTS%20%C2%B7%20no%20API%20key-e9c07c?style=flat-square&labelColor=11181c">
 <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-e9c07c?style=flat-square&labelColor=11181c">
 </p>
@@ -29,9 +29,9 @@
 
 <img src="docs/readme/frames.jpg" alt="Six frames from the finished film, with Thai subtitles in the lower cinema bar" width="100%">
 
-## 🧰 The library · คลังสำเร็จรูป 9,878 ชิ้น
+## 🧰 The library · คลังสำเร็จรูป 15,658 ชิ้น
 
-Click a card to see every plate and ID. · กดการ์ดเพื่อดูภาพทุกแผ่นพร้อมรหัส
+Browse 633 illustrated plates by category. The `mapped` pack adds 323 layouts (3,230 mood IDs), each showing the same ground plan from `eye`, `reverse`, `side_track` and `high`. Every layout must have four painted views; other packs use kits suited to their settings. · กดการ์ดเพื่อดูภาพทุกแผ่นพร้อมรหัส
 
 คลังนี้ไม่จำกัดเนื้อเรื่อง ถ้าตรวจทั้งรหัสและภาพแล้วไม่พบตัวละคร ฉาก หรือของที่ทำหน้าที่ตามบท
 สกิลจะ[สร้างขึ้นใหม่ในโปรเจกต์หนัง](references/05-new-assets.md) โดยใช้ภาพชุดเก่าเทียบสไตล์ก่อนเรนเดอร์
@@ -48,20 +48,20 @@ Click a card to see every plate and ID. · กดการ์ดเพื่อ�
 
 <table>
 <tr>
-<td width="50%"><a href="catalog/gallery/characters.md"><img src="docs/readme/card_characters.jpg" alt="Characters: 1242"></a></td>
-<td width="50%"><a href="catalog/gallery/acting.md"><img src="docs/readme/card_acting.jpg" alt="Acting and expressions: 1200"></a></td>
+<td width="50%"><a href="catalog/gallery/characters.md"><img src="docs/readme/card_characters.jpg" alt="Characters: 1592"></a></td>
+<td width="50%"><a href="catalog/gallery/acting.md"><img src="docs/readme/card_acting.jpg" alt="Acting and expressions: 1500"></a></td>
 </tr>
 <tr>
-<td><a href="catalog/gallery/creatures.md"><img src="docs/readme/card_creatures.jpg" alt="Creatures and animals: 1200"></a></td>
-<td><a href="catalog/gallery/props.md"><img src="docs/readme/card_props.jpg" alt="Story props: 1243"></a></td>
+<td><a href="catalog/gallery/creatures.md"><img src="docs/readme/card_creatures.jpg" alt="Creatures and animals: 1500"></a></td>
+<td><a href="catalog/gallery/props.md"><img src="docs/readme/card_props.jpg" alt="Story props: 1543"></a></td>
 </tr>
 <tr>
-<td><a href="catalog/gallery/scenery.md"><img src="docs/readme/card_scenery.jpg" alt="Scenery and set pieces: 1200"></a></td>
-<td><a href="catalog/gallery/locations.md"><img src="docs/readme/card_locations.jpg" alt="Locations: 1370"></a></td>
+<td><a href="catalog/gallery/scenery.md"><img src="docs/readme/card_scenery.jpg" alt="Scenery and set pieces: 1500"></a></td>
+<td><a href="catalog/gallery/locations.md"><img src="docs/readme/card_locations.jpg" alt="Locations: 5000"></a></td>
 </tr>
 <tr>
-<td><a href="catalog/gallery/effects.md"><img src="docs/readme/card_effects.jpg" alt="Visual effects: 1223"></a></td>
-<td><a href="catalog/gallery/sounds.md"><img src="docs/readme/card_sounds.jpg" alt="Sounds and music: 1200"></a></td>
+<td><a href="catalog/gallery/effects.md"><img src="docs/readme/card_effects.jpg" alt="Visual effects: 1523"></a></td>
+<td><a href="catalog/gallery/sounds.md"><img src="docs/readme/card_sounds.jpg" alt="Sounds and music: 1500"></a></td>
 </tr>
 </table>
 
@@ -73,9 +73,9 @@ Turn a premise into a finished, narrated short: a **1080p60 MP4** with cinema ba
 
 | Feature | What you get |
 |---|---|
-| 🎭 **Readable acting** | 1200 gesture and facial-expression presets, with eye-lines and contact with props |
-| 🏡 **Layered worlds** | 137 locations × 10 lighting moods, with parallax depth, fog, dust and film grain; one-point Thai streets, canals and platforms with `@N` dressing variants |
-| 🎥 **Film-style editing** | Camera moves, focus, transitions, title cards, unboxed location captions, and doorway / over-the-shoulder / binocular framings |
+| 🎭 **Readable acting** | 1,500 gesture and facial-expression presets, with eye-lines and contact with props |
+| 🏡 **Layered worlds** | 500 layouts × 10 lighting moods, with parallax depth, fog, dust and film grain; one-point Thai streets, canals and platforms with `@N` dressing variants and 12 universal camera angles |
+| 🎥 **Film-style editing** | 24 cinematic camera presets, handheld drift, rack-focus DoF, transitions, title cards, unboxed location captions, and doorway / over-the-shoulder / binocular framings |
 | 🗣️ **Thai voice, no key** | PyThaiTTS on your machine first; Edge TTS only as a fallback |
 | 🔊 **Balanced mix** | Tonal ambience without hiss; music and effects dip under narration |
 | ✅ **Built-in QA** | Still sheets for review and automatic checks on the final render |
@@ -101,8 +101,10 @@ Then, in VS Code Copilot Chat, ask for **cartoon-stickman-code**, giving your pr
 | **1 · Story** | Goal, obstacle, clues, reveal and ending, paced for the requested length |
 | **2 · World** | Match catalog assets to the shot; [create missing subjects in the film project](examples/folio_rescue/story.py) |
 | **3 · Shots** | Each shot gets clear action, camera framing, narration and Thai subtitles |
-| **4 · Review** | Narration and preview stills are generated; unclear shots are fixed |
+| **4 · Review** | Inspect stills, then play the full encoded preview and inspect decoded frames from every shot. Fix problems and review the new preview before final render. |
 | **5 · Render** | The 1080p60 MP4 is rendered, then the final frames and QA results are checked |
+
+Before drawing a new location, inspect an actual site photo or plan and record what it establishes about the actor’s route; see [location design](references/08-location-design.md).
 
 Read the [skill guide](SKILL.md) for the full workflow, plus [story structure](references/02-story-writing.md), [shot and asset staging](references/04-assets.md), [the story.py format](references/03-story-py-format.md), [voice and sound](references/06-sound-and-voice.md) and [visual and render QA](references/07-qa-troubleshooting.md).
 
@@ -118,9 +120,9 @@ PyThaiTTS runs locally and needs **no API key**. Its MakHam model is downloaded 
 
 | จุดเด่น | ได้อะไรบ้าง |
 |---|---|
-| 🎭 **การแสดงอ่านง่าย** | ท่าทางและสีหน้า 1200 แบบ ทิศสายตา และการสัมผัสสิ่งของ |
-| 🏡 **โลกที่มีมิติ** | 137 สถานที่ × 10 บรรยากาศแสง มีพารัลแลกซ์ หมอก ฝุ่น และเกรนฟิล์ม ฉากมุมลึกอย่างซอย คลอง ชานชาลา และสุ่มของตกแต่งด้วย `@N` |
-| 🎥 **ตัดต่อแบบหนัง** | กล้องเคลื่อน โฟกัส ทรานสิชัน การ์ดชื่อเรื่อง ไตเติลสถานที่แบบไม่มีกรอบ และมุมมองผ่านประตู ข้ามไหล่ กล้องส่องทางไกล |
+| 🎭 **การแสดงอ่านง่าย** | ท่าทางและสีหน้า 1,500 แบบ ทิศสายตา และการสัมผัสสิ่งของ |
+| 🏡 **โลกที่มีมิติ** | 500 ผังสถานที่ × 10 บรรยากาศแสง มีพารัลแลกซ์ หมอก ฝุ่น และเกรนฟิล์ม ฉากมุมลึกอย่างซอย คลอง ชานชาลา สุ่มของตกแต่งด้วย `@N` และมุมกล้อง 12 มุมทุกฉาก |
+| 🎥 **ตัดต่อแบบหนัง** | พรีเซ็ตกล้อง 24 แบบ กล้องถือมือ โฟกัสตื้น ทรานสิชัน การ์ดชื่อเรื่อง ไตเติลสถานที่แบบไม่มีกรอบ และมุมมองผ่านประตู ข้ามไหล่ กล้องส่องทางไกล |
 | 🗣️ **เสียงไทย ไม่ต้องใช้คีย์** | ใช้ PyThaiTTS ในเครื่องก่อน และใช้ Edge TTS เมื่อจำเป็นเท่านั้น |
 | 🔊 **มิกซ์เสียงสมดุล** | เสียงบรรยากาศไม่มีเสียงซ่า ดนตรีและเสียงประกอบลดลงเองเมื่อมีเสียงพากย์ |
 | ✅ **ตรวจงานในตัว** | มีภาพรวมช็อตให้ตรวจ และระบบเช็กคลิปสุดท้ายอัตโนมัติ |
@@ -146,7 +148,7 @@ cd "$HOME\.agents\skills\cartoon-stickman-code"
 | **1 · เรื่อง** | วางเป้าหมาย อุปสรรค เบาะแส จุดเฉลย และตอนจบ ให้พอดีกับความยาว |
 | **2 · โลก** | เลือกของที่ตรงบท ถ้าคลังไม่มีก็[สร้างตัวละครหรือของเฉพาะเรื่อง](examples/folio_rescue/story.py)ในสไตล์เดิม |
 | **3 · ช็อต** | ทุกช็อตมีการกระทำชัด มุมกล้อง คำบรรยาย และซับไทย |
-| **4 · ตรวจ** | สร้างเสียงพากย์และภาพตัวอย่าง แล้วแก้ช็อตที่ยังอ่านไม่ชัด |
+| **4 · ตรวจ** | ดูภาพนิ่ง เล่นคลิปตัวอย่างทั้งเรื่อง และตรวจเฟรมที่ถอดจากคลิปทุกช็อต แก้ปัญหาแล้วตรวจคลิปใหม่ก่อนเรนเดอร์จริง |
 | **5 · เรนเดอร์** | สร้าง MP4 1080p60 แล้วเช็กเฟรมจริงกับผล QA |
 
 อ่าน [คู่มือวิธีทำทั้งหมด](SKILL.md), [วิธีวางโครงเรื่อง](references/02-story-writing.md), [การจัดวางฉากและตัวละคร](references/04-assets.md), [รูปแบบไฟล์ story.py](references/03-story-py-format.md), [เสียงพากย์และเสียงประกอบ](references/06-sound-and-voice.md) และ [วิธีตรวจงาน](references/07-qa-troubleshooting.md)

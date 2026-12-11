@@ -83,7 +83,7 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 |---|---|
 | `id` | unique shot id (`S01`...) |
 | `loc` | location id from the catalog (`<layout>_<mood>`), optionally with `@N` dressing (`soi_alley_night@3`) and/or `#angle` universal camera angle (`village_night#reverse`, `soi_alley_night#low`, `temple_hall_inside_night#top_down`), or `None` for plain `bg` |
-| `angle` | universal multi-angle view for ANY of the 177 locations: `eye` (default), `reverse` (180° reverse shot), `low`, `high`, `top_down` (Bird's-Eye overhead), `3q_l`, `3q_r`, `ots_l`, `ots_r` (renders ACTUAL foreground character in `view="back"` with soft DoF blur!), `dutch_l`, `dutch_r` |
+| `angle` | universal multi-angle view for ANY of the 500 layouts: `eye` (default), `reverse` (180° reverse shot), `low`, `high`, `top_down` (Bird's-Eye overhead), `3q_l`, `3q_r`, `ots_l`, `ots_r` (renders ACTUAL foreground character in `view="back"` with soft DoF blur!), `dutch_l`, `dutch_r` |
 | `ots_who` | optional character id, spec dict, or actor index (e.g. `ots_who="man_office"` or `ots_who=1`) rendered in real `view="back"` close-up foreground when `angle="ots_l"` / `"ots_r"`; if omitted with ≥2 actors, `actors[1]` is promoted automatically so there is never a weird generic black silhouette |
 | `cam_preset` | shorthand for one of 24 built-in cinematic camera presets (or pass string/dict directly to `cam=`; see §6) |
 | `cam_ease` | default easing for `cam` keyframes (`ease_io`, `linear`, `ease_out`/`snap`, `ease_in`, `overshoot`, `step`, `vertigo`); individual keyframes also accept 3-tuples `(time, val, "snap")` |
@@ -209,7 +209,8 @@ centre. The picture shows `1920/zoom x 800/zoom` world pixels.
   - Coverage: `establishing_wide`, `medium_two_shot`, `closeup_face`, `extreme_closeup_eyes`
   - Moves: `slow_push_in`, `slow_pull_out`, `pan_left_to_right`, `pan_right_to_left`, `tracking_follow`, `orbit_drift`
   - Horror / Dramatic: `crash_zoom_face`, `crash_zoom_thing`, `dolly_zoom_vertigo` (true Hitchcock background-vs-subject dolly-zoom!), `dutch_creep_left`, `dutch_creep_right`, `low_angle_loom`, `high_angle_dread`, `reveal_tilt_up`, `reveal_tilt_down`, `whip_pan_right`, `whip_pan_left`, `jumpscare_snap`, `ots_left_talk`, `ots_right_talk`
-- **Universal Multi-Angle (`angle=` or `loc#angle`) — works on ALL 177 locations**:
+- **Painted views and actor marks:** Each layout has four painted views; check its `angle_kit` rather than assuming every universal framing is a painted perspective. For `mapped_*`, the kit is `eye`, `reverse`, `side_track`, `high`. Keep `spot="approach"` or `spot="workside"` on the actor across cuts: these names resolve relative to the shot angle, so do not copy eye-view coordinates into the reverse shot.
+- **Universal Multi-Angle (`angle=` or `loc#angle`) — works on ALL 500 layouts**:
   - `eye` (normal), `reverse` (180° opposite wall/shot-reverse-shot), `low` (looming worm's-eye), `high` (vulnerable high-angle), `top_down` (true Bird's-Eye overhead floor view), `3q_l`/`3q_r` (3/4 angled depth + wall frame), `ots_l`/`ots_r` (over-the-shoulder silhouette), `dutch_l`/`dutch_r` (Dutch tilt).
 - **Handheld Drift (`handheld=0.6`)**, **Depth-of-Field / Rack Focus (`dof="bg"` or keyframed `dof=[(0, {"bg":0,"fg":7}), ("K05", {"bg":7,"fg":0})]`)**, and **Lens FX (`lens="anamorphic_flare"` or `dict(chromatic=True)`)** combine freely on any shot.
 - Zoom guide: 1.0 wide · 1.3-1.6 medium · 2.0-2.6 close-up · 3+ extreme close-up.

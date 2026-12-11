@@ -6,7 +6,7 @@
     py -m stickman.catalog --gallery       # only rewrite catalog/gallery/*.md from existing sheets
 Sheets: catalog/<category>_<n>.png  (25 assets per sheet, ID printed under each cell)
 """
-import os, sys, math, importlib
+import os, sys, math, json, re, importlib
 import cairo
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -14,7 +14,19 @@ from .core import *
 
 ROOT = os.path.abspath(os.path.join(PKG, ".."))
 OUT = os.path.join(ROOT, "catalog")
+INDEX_DIR = os.path.join(OUT, "index")
+ASSETS_JSONL = os.path.join(OUT, "assets.jsonl")
 CATS = ["characters", "acting", "creatures", "props", "scenery", "locations", "effects", "sounds"]
+
+
+def _per_plate(cat):
+    return 20 if cat in ("locations", "effects") else 25
+
+
+def _plate_for(cat, idx):
+    if cat == "sounds":
+        return None
+    return f"{cat}_{idx // _per_plate(cat) + 1}.png"
 
 def _font(size):
     for f in (r"C:\Windows\Fonts\tahoma.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
@@ -157,7 +169,7 @@ def atlas_gallery():
         wide=cat in ("locations","effects")
         cw,ch,cols=(480,200,4) if wide else (384,384,5);per=cols*5
         page += [f"## {th} · {len(entries):,} รายการใหม่", "",
-                 f"ค้นด้วย `{prefix}` ใน [ตาราง {cat}](../index.md#{cat}-{len(mod.REG)})", ""]
+                 f"ค้นด้วย `{prefix}` ใน [ตาราง {cat}](../index/{cat}.md)", ""]
         if cat!="sounds":
             first=entries[0][0]//per+1
             page += [f"[เปิดเพลตแรกที่มีชุดใหม่](../{cat}_{first}.png) · [แผ่นทั้งหมด](./{cat}.md)", ""]
@@ -259,10 +271,22 @@ def _plates(cat):
     return [f for _, f in sorted(found)]
 
 def _index_counts():
-    import re
+    if os.path.exists(ASSETS_JSONL):
+        counts = {}
+        with open(ASSETS_JSONL, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    cat = json.loads(line)["cat"]
+                    counts[cat] = counts.get(cat, 0) + 1
+        if counts:
+            return counts
     p = os.path.join(OUT, "index.md")
     txt = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
-    return {m.group(1): int(m.group(2)) for m in re.finditer(r"^## (\w+) \((\d+)\)", txt, re.M)}
+    found = {m.group(1): int(m.group(2)) for m in re.finditer(r"^## (\w+) \((\d+)\)", txt, re.M)}
+    if found:
+        return found
+    return {m.group(1): int(m.group(2).replace(",", ""))
+            for m in re.finditer(r"^\| `(\w+)` \| ([\d,]+) \|", txt, re.M)}
 
 def face_study():
     """Keep styling, age, light and expression identical so anatomy can be judged alone."""
@@ -309,7 +333,7 @@ def galleries():
                 + (f'<img src="{img}" alt="{en}">' if img else f"<b>{en}</b>")
                 + f'</a><br><sub><a href="{cat}.md"><b>{en} · {th}</b></a> — {info}</sub></td>')
         hub += (["<tr>"] if i % 2 == 0 else []) + [cell] + (["</tr>"] if i % 2 == 1 else [])
-        anchor = f"../index.md#{cat}-{n}"
+        anchor = f"../index/{cat}.md"
         page = [f"# {en} · {th} ({n})", "",
                 f"[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย]({anchor})", "",
                 f"<sub>{nav}</sub>", ""]
@@ -323,6 +347,8 @@ def galleries():
         if cat == "locations":
             from .locations import LAYOUTS
             page += [f"## Overview: {len(LAYOUTS)} layouts · ภาพรวม {len(LAYOUTS)} แบบ", "",
+                     "[Compare mapped and legacy locations across four angles](../location_angles_preview.jpg)", "",
+                     "Find the new layouts with `tools/search_catalog.py --pack mapped`.", "",
                      "![Location layouts](../location_scout.jpg)", "",
                      "Each layout comes in 10 lighting moods, shown below. · แต่ละแบบมีแสง 10 บรรยากาศ ดูด้านล่าง", ""]
         if cat == "sounds":
@@ -348,13 +374,316 @@ def galleries():
     hub += ["</table>", ""]
     open(os.path.join(gdir, "README.md"), "w", encoding="utf-8").write("\n".join(hub))
 
+_CAT_NOTES = {
+    "characters": "base cast, `chibi_blazer_host`, 38 Thai jobs, `exp_*`, `ensemble_*`, 50 ghosts",
+    "acting": "body gesture + facial reaction presets, `vignette_*`, `mission_*`, `exp_*`",
+    "creatures": "ghosts, animals, folklore, fantasy beasts, `fauna_*`, `exp_*`",
+    "props": "objects, story clues, modern Thai vehicles/appliances, `object_*`, `exp_*`",
+    "scenery": "trees, buildings, grounded setpieces, landmarks, `setpiece_*`, `exp_*`",
+    "locations": "{layouts} layouts × {moods} moods (`@N` dressing, `atlas_*`, `ang_*`, `mapped_*`)",
+    "effects": "weather, particles, transitions, `frame_*` framings, `visual_*`, `exp_*`",
+    "sounds": "tonal ambience, score, event & foley cues (`audio_*`, `exp_*`, no hiss)",
+}
+
+
+_PACK_NOTES = {
+    "core": "Original hand-crafted Thai stickman library (best baseline for Thai stories)",
+    "thai_life": "Modern Thai everyday sets (`@N` dressing), 43 props, 38 jobs, `frame_*` framings",
+    "hero": "Workshop / Hero teams (`tide_*`, `ember_*`, `grove_*`, `echo_*`, `dune_*`, `frost_*`, `chibi_blazer_host`)",
+    "atlas": "Story Atlas stylized worldbuilding (`ensemble_`, `vignette_`, `fauna_`, `object_`, `setpiece_`, `atlas_`, `visual_`, `audio_`)",
+    "exp": "Genre expansion packs (300/category: modern, horror, period, fantasy, sci-fi)",
+    "ghosts": "50 Thai & international ghosts with horror face overlays",
+    "angles": "10 dedicated multi-angle perspective sets (`ang_*`)",
+    "mapped": "Mapped location layouts (`mapped_*`), with lighting moods and four painted views",
+}
+
+
+def _pack_classifier():
+    """Return classify(cat, asset) -> pack name. Imports registries first so pack tables are populated."""
+    import inspect
+    for cat in CATS:
+        importlib.import_module("stickman." + cat)
+    from . import (thai_life_sets, cast_thai, city_life_props, framing_fx,
+                   exp_ghosts, exp_characters, exp_acting, exp_creatures,
+                   exp_props, exp_scenery, exp_effects, exp_sounds)
+
+    def _ids_in(mod, deco):
+        return set(re.findall(deco + r'\("([a-z0-9_]+)"', inspect.getsource(mod)))
+
+    thai_life_ids = {
+        "characters": {c[0] for c in cast_thai.CAST},
+        "props": _ids_in(city_life_props, "@prop"),
+        "locations": set(thai_life_sets.NAMES),
+        "effects": _ids_in(framing_fx, "@effect"),
+    }
+    exp_ids = {
+        "characters": {x[0] for x in exp_characters.CHARACTERS_300},
+        "acting": {x[0] for x in exp_acting.ACTING_300},
+        "creatures": {x[0] for x in exp_creatures.CREATURES_300},
+        "props": {x[0] for x in exp_props.PROPS_300},
+        "scenery": {x[0] for x in exp_scenery.SCENERY_300},
+        "effects": {x[0] for x in exp_effects.EFFECTS_300},
+        "sounds": {x[0] for x in exp_sounds.SOUNDS_300},
+    }
+    ghost_ids = {x[0] for x in exp_ghosts.GHOSTS_50}
+    atlas_by_cat = dict(zip(CATS, ATLAS_PREFIX))
+    hero_teams = tuple(f"{a}_{b}_" for a in ("tide", "ember", "grove", "echo", "dune", "frost")
+                       for b in ("loom", "reed", "lens", "coil", "vane"))
+
+    def classify(cat, a):
+        aid = a.id
+        if cat == "characters" and aid in ghost_ids:
+            return "ghosts"
+        if cat == "locations":
+            lay = a.params.get("layout", "")
+            if lay.startswith("mapped_"):
+                return "mapped"
+            if lay.startswith("ang_"):
+                return "angles"
+            if lay.startswith("exp_"):
+                return "exp"
+            if lay in thai_life_ids["locations"]:
+                return "thai_life"
+            if lay.startswith(atlas_by_cat["locations"]):
+                return "atlas"
+            if any(aid.startswith(p) for p in hero_teams):
+                return "hero"
+            return "core"
+        if aid in thai_life_ids.get(cat, ()):
+            return "thai_life"
+        if aid in exp_ids.get(cat, ()):
+            return "exp"
+        if aid.startswith(atlas_by_cat[cat]):
+            return "atlas"
+        if aid == "chibi_blazer_host" or aid.startswith("mission_") or any(aid.startswith(p) for p in hero_teams):
+            return "hero"
+        return "core"
+
+    return classify
+
+
+def write_indexes():
+    """Write lightweight AI-friendly catalog hub (catalog/index.md), per-category tables
+    (catalog/index/<cat>.md), and machine-readable index (catalog/assets.jsonl)."""
+    os.makedirs(INDEX_DIR, exist_ok=True)
+    classify = _pack_classifier()
+    title_map = {cat: (en, th) for cat, en, th, _ in GALLERY}
+    nav = " · ".join(f"[{cat}]({cat}.md)" for cat in CATS)
+    counts = {}
+    pack_counts = {}
+    plate_counts = {}
+    jsonl_lines = []
+    location_moods = []
+
+    for cat in CATS:
+        mod = importlib.import_module("stickman." + cat)
+        items = list(mod.REG.values())
+        counts[cat] = len(items)
+        en, th = title_map[cat]
+        plates = _plates(cat)
+        plate_counts[cat] = len(plates)
+
+        for i, a in enumerate(items):
+            plate = _plate_for(cat, i)
+            pack = classify(cat, a)
+            pack_counts[pack] = pack_counts.get(pack, 0) + 1
+            rec = {"cat": cat, "n": i + 1, "id": a.id, "pack": pack, "th": a.th, "tags": list(a.tags)}
+            if plate:
+                rec["plate"] = plate
+            if cat == "locations":
+                rec["layout"] = a.params.get("layout")
+                rec["mood"] = a.params.get("mood")
+                rec["angles"] = list(mod.angle_kit(rec["layout"]))
+            elif cat == "sounds":
+                rec["dur"] = a.dur
+                rec["loop"] = bool(a.loop)
+            jsonl_lines.append(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
+
+        if cat == "locations":
+            layouts = []
+            seen = {}
+            for i, a in enumerate(items):
+                lay = a.params.get("layout")
+                mood = a.params.get("mood")
+                if mood and mood not in location_moods:
+                    location_moods.append(mood)
+                base_th = a.th.rsplit(" (", 1)[0] if a.th.endswith(")") else a.th
+                if lay not in seen:
+                    seen[lay] = {"n": len(layouts) + 1, "layout": lay, "pack": classify(cat, a),
+                                 "angles": list(mod.angle_kit(lay)),
+                                 "th": base_th, "tags": [t for t in a.tags if t != mood],
+                                 "day_plate": _plate_for(cat, i)}
+                    layouts.append(seen[lay])
+                elif mood == "day":
+                    seen[lay]["th"] = base_th
+                    seen[lay]["day_plate"] = _plate_for(cat, i)
+            mood_list = ", ".join(f"`{m}`" for m in location_moods)
+            lines = [
+                f"# Locations · {th} ({len(layouts)} layouts × {len(location_moods)} moods = {len(items):,} IDs · 4 real angles each)",
+                "",
+                f"[← Catalog hub](../index.md) · [Visual gallery](../gallery/{cat}.md) · [Overview scout](../location_scout.jpg) · [4-angle preview](../location_angles_preview.jpg)",
+                "",
+                f"<sub>{nav}</sub>",
+                "",
+                f"- **ID pattern:** `<layout>_<mood>` where mood is one of {mood_list}.",
+                "- **Dressing variants:** append `@1`, `@2`, ... (e.g. `soi_alley_night@3`).",
+                f"- **4 real angles per map ({sum(len(row['angles']) for row in layouts):,} painted views):** append `#<angle>` or pass `angle=` using the layout's 4-angle kit below (plus universal `#ots_l`, `#ots_r`, `#dutch_l`, `#dutch_r`, `#3q_r`).",
+                "- **Plates:** live in `catalog/<plate>` (20 entries per plate). Full mood-level plate mapping is in `catalog/assets.jsonl`.",
+                "",
+                "| # | layout | pack | angles (4 real views) | ชื่อไทย | tags | day plate |",
+                "|---|---|---|---|---|---|---|",
+            ]
+            for row in layouts:
+                angs = ", ".join(f"`{ag}`" for ag in row["angles"])
+                lines.append(
+                    f"| {row['n']} | `{row['layout']}` | `{row['pack']}` | {angs} | {row['th']} | {', '.join(row['tags'])} | `{row['day_plate']}` |"
+                )
+        elif cat == "sounds":
+            lines = [
+                f"# Sounds · {th} ({len(items):,})",
+                "",
+                f"[← Catalog hub](../index.md) · [Visual gallery](../gallery/{cat}.md) · [▶ Preview MP3](../sounds_all_preview.mp3)",
+                "",
+                f"<sub>{nav}</sub>",
+                "",
+                "Listen in table order via [sounds_all_preview.mp3](../sounds_all_preview.mp3).",
+                "",
+                "| # | id | pack | ชื่อไทย | sec | loop | tags |",
+                "|---|---|---|---|---|---|---|",
+            ]
+            for i, a in enumerate(items):
+                lines.append(
+                    f"| {i + 1} | `{a.id}` | `{classify(cat, a)}` | {a.th} | {a.dur} | {'yes' if a.loop else ''} | {', '.join(a.tags)} |"
+                )
+        else:
+            lines = [
+                f"# {en} · {th} ({len(items):,})",
+                "",
+                f"[← Catalog hub](../index.md) · [Visual gallery ({len(plates)} plates)](../gallery/{cat}.md)",
+                "",
+                f"<sub>{nav}</sub>",
+                "",
+                f"Plates live in `catalog/<plate>` ({_per_plate(cat)} assets per plate). "
+                "Search fast with `python tools/search_catalog.py --cat " + cat + " <query>`.",
+                "",
+                "| # | id | pack | ชื่อไทย | tags | plate |",
+                "|---|---|---|---|---|---|",
+            ]
+            for i, a in enumerate(items):
+                lines.append(
+                    f"| {i + 1} | `{a.id}` | `{classify(cat, a)}` | {a.th} | {', '.join(a.tags)} | `{_plate_for(cat, i)}` |"
+                )
+        lines.append("")
+        with open(os.path.join(INDEX_DIR, f"{cat}.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(lines))
+
+    with open(ASSETS_JSONL, "w", encoding="utf-8") as f:
+        f.write("\n".join(jsonl_lines) + "\n")
+
+    total = sum(counts.values())
+    hub = [
+        f"# Stickman Asset Catalog ({total:,} assets)",
+        "",
+        "Every asset is drawn by Python code (`pycairo`). This hub replaces the single 13k-line index with",
+        "per-category tables (`catalog/index/<category>.md`) and a fast searchable index (`catalog/assets.jsonl`).",
+        "",
+        "## Fast search (recommended for AI & scripts)",
+        "",
+        "```powershell",
+        "python tools/search_catalog.py ผี --cat creatures,characters",
+        "python tools/search_catalog.py --cat locations --pack core,thai_life ตลาด กลางคืน",
+        "python tools/search_catalog.py --cat loc --pack mapped",
+        "python tools/search_catalog.py --plate teen_boy_spiky",
+        "```",
+        "",
+        "- **Instant text/grep search:** search `catalog/assets.jsonl` (1 JSON object per line with `cat`, `id`, `pack`, `th`, `tags`, `plate`).",
+        "- **Visual inspection:** open `catalog/<plate>` with the `view` tool (IDs are printed under every cell).",
+        "- **Drawing API:** `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` — see [references/04-assets.md](../references/04-assets.md).",
+        "",
+        "## Categories",
+        "",
+        "| category | count | plates | index table | visual gallery | highlights |",
+        "|---|---:|---:|---|---|---|",
+    ]
+    for cat in CATS:
+        pinfo = str(plate_counts[cat]) if cat != "sounds" else "MP3"
+        hub.append(
+            f"| `{cat}` | {counts[cat]:,} | {pinfo} | [index/{cat}.md](index/{cat}.md) | "
+            f"[gallery/{cat}.md](gallery/{cat}.md) | {_CAT_NOTES[cat].format(layouts=len(layouts), moods=len(location_moods))} |"
+        )
+    hub += [
+        "",
+        "## Visual style packs (filter with `--pack`)",
+        "",
+        "| pack | count | style & recommended use |",
+        "|---|---:|---|",
+    ]
+    for pack, note in _PACK_NOTES.items():
+        if pack in pack_counts:
+            hub.append(f"| `{pack}` | {pack_counts[pack]:,} | {note} |")
+    hub += [
+        "",
+        "## Curated packs & shortcuts",
+        "",
+        "- [Thai life pack · ชุดชีวิตไทยร่วมสมัย](gallery/thai_life.md) — 17 modern Thai locations, 43 props, 38 jobs, `frame_*` framings, `@N` dressing",
+        "- [Story Atlas · ชุดขยาย 8 หมวด](gallery/atlas.md) — prefixes `ensemble_`, `vignette_`, `fauna_`, `object_`, `setpiece_`, `atlas_`, `visual_`, `audio_`",
+        "- [Story starters · เลือกชุดจากพล็อตเรื่อง](../references/04-assets.md#story-starters)",
+        "- [Location scout overview · ภาพรวมสถานที่](location_scout.jpg) · [Sound preview MP3 · ตัวอย่างเสียงทั้งหมด](sounds_all_preview.mp3)",
+        "",
+        "## Location modifiers",
+        "",
+        "- **10 moods:** `day`, `dusk`, `night`, `horror`, `memory`, `firstlight`, `overcast`, `golden`, `bluehour`, `misty`",
+        "- **Dressing variants:** `<loc_id>@1`, `@2`, ... (e.g. `soi_alley_night@3`)",
+        f"- **4 real painted angles per location ({len(layouts)} × 4 = {sum(len(row['angles']) for row in layouts):,} views):** see each layout's 4-angle kit in [index/locations.md](index/locations.md) (`#reverse`, `#doorway`, `#high`, `#low`, `#side_track`, `#top_down`, `#3q_l`, `#dash_rev`), plus `#ots_l`, `#ots_r`, `#dutch_l`, `#dutch_r`",
+        "- **4-angle visual showcase:** [location_angles_preview.jpg](location_angles_preview.jpg)",
+        "",
+    ]
+    with open(os.path.join(OUT, "index.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(hub))
+    print(f"Wrote catalog/index.md, {len(CATS)} category tables in catalog/index/, and {total:,} records in catalog/assets.jsonl.")
+    return counts
+
+
+def location_angles_preview():
+    """Render a 4-column visual contact sheet showing 8 iconic locations x their 4 real angles."""
+    from . import locations as L
+    samples = [
+        ("bedroom_night", "Room (Thai Wood)"),
+        ("mapped_delta_seed_exchange_day", "Mapped"),
+        ("mapped_rail_lost_luggage_night", "Mapped"),
+        ("soi_alley_night", "Corridor (Alley)"),
+        ("mapped_craft_silk_dryers_dusk", "Mapped"),
+        ("rooftop_dusk", "Vertical (Rooftop)"),
+        ("temple_golden", "Open (Temple)"),
+        ("bus_interior_night", "Vehicle (Bus)"),
+    ]
+    cw, ch, pad, hdr, ftr = 460, 192, 16, 66, 34
+    im = Image.new("RGB", (pad * 2 + cw * 4, hdr + len(samples) * (ch + ftr) + pad), (22, 31, 36))
+    d = ImageDraw.Draw(im)
+    d.text((pad, 14), f"4 REAL ANGLES PER LOCATION  /  {len(L.LAYOUTS)} LAYOUTS x 4 VIEWS",
+           font=_font(26), fill=(245, 214, 155))
+    fnt = _font(16)
+    for row, (lid, label) in enumerate(samples):
+        loc = L.get(lid)
+        y0 = hdr + row * (ch + ftr)
+        for col, ang in enumerate(loc.angle_kit):
+            x0 = pad + col * cw
+            surf = cairo.ImageSurface(cairo.FORMAT_RGB24, cw - 8, ch)
+            c = cairo.Context(surf)
+            loc.thumb(c, cw - 8, ch, ss=.45, angle=ang)
+            tile = Image.fromarray(surf_np(surf)[..., :3][..., ::-1])
+            im.paste(tile, (x0 + 4, y0))
+            cap = f"{loc.layout}  #{ang}" if col else f"{label}: {lid}  (#{ang})"
+            d.text((x0 + 8, y0 + ch + 5), cap, font=fnt, fill=(238, 234, 220) if col else (245, 214, 155))
+        loc.free()
+    out = os.path.join(OUT, "location_angles_preview.jpg")
+    im.save(out, quality=92)
+    print("Wrote", out)
+    return out
+
+
 def build(cats=None):
     cats = cats or CATS
-    index = ["# Stickman asset catalog", "",
-             "Every asset is drawn by code. Open the PNG sheets to SEE them; IDs are printed under each picture.",
-             "Use: `REG.draw(ctx, id, x, y_ground, height_px, t=t, k=light)` (see references/04-assets.md).", "",
-             "[เลือกชุดจากพล็อตเรื่อง / Story starters](../references/04-assets.md#story-starters)", "",
-             "[ชุดชีวิตไทยร่วมสมัย: ซอย ตลาดนัด ชานชาลา คลอง ร้านสะดวกซื้อ มุมกล้องผ่านกรอบ / Thai life pack](gallery/thai_life.md)", ""]
     for cat in cats:
         mod = importlib.import_module("stickman." + cat)
         reg = mod.REG
@@ -383,39 +712,25 @@ def build(cats=None):
                 import subprocess
                 subprocess.run([sys.executable, "-m", "stickman.sounds", "--all-mp3", os.path.join(OUT, "sounds_all_preview.mp3")],
                                check=True, cwd=ROOT)
-                index.append("Listen to every sound in order: [sounds_all_preview.mp3](sounds_all_preview.mp3) (same order as the table).")
-        index.append(f"## {cat} ({len(items)})")
-        index.append("")
-        for f in files:
-            index.append(f"![{os.path.basename(f)}]({os.path.basename(f)})")
-        index.append("")
-        if cat == "sounds":
-            index.append("| # | id | ชื่อไทย | default sec | loop | tags |")
-            index.append("|---|---|---|---|---|---|")
-            for i, a in enumerate(items):
-                index.append(f"| {i + 1} | `{a.id}` | {a.th} | {a.dur} | {'yes' if a.loop else ''} | {', '.join(a.tags)} |")
-            index.append("")
-            print(cat, len(items), "assets")
-            continue
-        index.append("| # | id | ชื่อไทย | tags |")
-        index.append("|---|---|---|---|")
-        for i, a in enumerate(items):
-            index.append(f"| {i + 1} | `{a.id}` | {a.th} | {', '.join(a.tags)} |")
-        index.append("")
-        print(cat, len(items), "assets ->", len(files), "sheets")
+        print(cat, len(items), "assets" + (f" -> {len(files)} sheets" if files else ""))
     if set(cats) == set(CATS):
         workshop_preview()
-        open(os.path.join(OUT, "index.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
+        write_indexes()
     galleries()
     if set(cats)==set(CATS):
         atlas_gallery()
         thai_life_pack()
-    return index
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--gallery"]:
         galleries()
     elif sys.argv[1:] == ["--pack"]:
         thai_life_pack()
+    elif sys.argv[1:] == ["--index"]:
+        location_angles_preview()
+        write_indexes()
+        galleries()
+    elif sys.argv[1:] == ["--angles-preview"]:
+        location_angles_preview()
     else:
         build(sys.argv[1:] or None)

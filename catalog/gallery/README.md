@@ -2,7 +2,7 @@
 
 # Visual catalog · แคตตาล็อกภาพ
 
-**12,428 code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด 12,428 ชิ้นใน 8 หมวด**
+**15,658 code-drawn assets in 8 categories · ของที่วาดด้วยโค้ด 15,658 ชิ้นใน 8 หมวด**
 
 [ดูชุดใหม่ Story Atlas ทั้งแปดหมวด](atlas.md) · [ชุดชีวิตไทยร่วมสมัย (สถานที่ ของใช้ ตัวละคร มุมกล้อง)](thai_life.md)
 
@@ -28,7 +28,7 @@ Click a card to see every plate. IDs are printed under each picture.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="scenery.md"><img src="../../docs/readme/card_scenery.jpg" alt="Scenery and set pieces"></a><br><sub><a href="scenery.md"><b>Scenery and set pieces · ต้นไม้ ฉาก และองค์ประกอบ</b></a> — 1500 assets · 60 plates</sub></td>
-<td width="50%" valign="top"><a href="locations.md"><img src="../../docs/readme/card_locations.jpg" alt="Locations and lighting moods"></a><br><sub><a href="locations.md"><b>Locations and lighting moods · สถานที่และบรรยากาศแสง</b></a> — 1770 assets · 89 plates</sub></td>
+<td width="50%" valign="top"><a href="locations.md"><img src="../../docs/readme/card_locations.jpg" alt="Locations and lighting moods"></a><br><sub><a href="locations.md"><b>Locations and lighting moods · สถานที่และบรรยากาศแสง</b></a> — 5000 assets · 250 plates</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="effects.md"><img src="../../docs/readme/card_effects.jpg" alt="Animated visual effects"></a><br><sub><a href="effects.md"><b>Animated visual effects · เอฟเฟกต์ภาพเคลื่อนไหว</b></a> — 1523 assets · 77 plates</sub></td>

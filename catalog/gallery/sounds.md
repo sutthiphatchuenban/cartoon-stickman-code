@@ -2,7 +2,7 @@
 
 <img src="../../docs/readme/card_sounds.jpg" alt="Procedural sounds and music" width="560">
 
-[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index.md#sounds-1500)
+[← All categories · ทุกหมวด](README.md) · [IDs, Thai names and tags · รหัสและชื่อไทย](../index/sounds.md)
 
 <sub>[Characters](characters.md) · [Acting and expressions](acting.md) · [Creatures and animals](creatures.md) · [Story props](props.md) · [Scenery and set pieces](scenery.md) · [Locations and lighting moods](locations.md) · [Animated visual effects](effects.md) · [Procedural sounds and music](sounds.md)</sub>
 
@@ -14,7 +14,7 @@ All 1500 sounds play in table order in one preview file. GitHub cannot play audi
 
 [▶ sounds_all_preview.mp3](../sounds_all_preview.mp3)
 
-[Sound IDs, lengths and tags · รายการรหัสเสียง](../index.md#sounds-1500)
+[Sound IDs, lengths and tags · รายการรหัสเสียง](../index/sounds.md)
 
 ---
 

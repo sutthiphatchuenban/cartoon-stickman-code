@@ -62,7 +62,7 @@ Rules:
 - If you edit any library file in `<SKILL>\stickman\` (e.g. you added an asset), `render` also redoes all parts.
 - If you change **sfx / amb / MUSIC**, run `mix` (render also re-mixes automatically).
 - Long commands (`render`, sometimes `tts`): run them with `mode="async"` and wait for the notification.
-- Check timing with `preview` before the final `render`; preview chunks are cached separately in `build\parts_<height>p30`.
+- Before `render`, run `make.py preview` without shot IDs. Play the full MP4 and inspect every decoded sheet and each shot’s native frames in `build/preview_review/`. Record issues by shot and time, fix them, then regenerate and review the full preview. A shot range is useful for retesting, not final approval. See [the manual review checklist](07-qa-troubleshooting.md#review-the-decoded-preview-before-final-render). Preview chunks are cached separately in `build\parts_<height>p30`.
 - **Single-Pass GPU Encoder:** `render` and `preview` test-encode with NVIDIA NVENC, Intel QSV and AMD AMF,
   auto-probe how many concurrent hardware encode sessions the GPU supports, and encode each part directly in a
   **single pass** (burning `subs.ass`, padding 1920×800→1080, and applying color grades in FFmpeg) before a

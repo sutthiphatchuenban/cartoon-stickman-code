@@ -1,6 +1,6 @@
 ---
 name: cartoon-stickman-code
-description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 12,428 selectable assets and presets across eight categories plus 24 cinematic camera presets, universal multi-angle staging (12 angles on every scene), handheld drift, and rack-focus DoF. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
+description: Make Thai narrated stickman cartoon videos (1920x1080 60fps, cinema bars, Thai subtitles, PyThaiTTS with Edge TTS fallback, procedural sound) entirely with code from a story, a synopsis or just a title. Includes 15,658 selectable assets and presets across eight categories plus 24 cinematic camera presets, universal multi-angle staging (12 angles on every scene), handheld drift, and rack-focus DoF. Use when the user asks for a cartoon/animation/การ์ตูน/คลิปเล่าเรื่อง/เรื่องผี/นิทาน in the stickman style, or invokes this skill.
 metadata:
   example-prompt: ทำการ์ตูนเรื่องกระสือ 3 นาที แบบเล่าเรื่องสยองขวัญ
 ---
@@ -45,12 +45,13 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 2. **Original content only.** Write your own story and wording. Never copy a story/script from a video,
    book or the user's reference clip. **Never use tigers/big cats or the "เสือสมิง" story** (someone else's copyrighted work).
 3. **Cast for the story, not for the catalog.** For each shot, identify who or what must be
-   recognizable and what action the viewer must understand. Search `catalog/index.md` by Thai name,
-   English ID and tags; open the closest plate. Reuse an asset if it reads correctly in the shot.
+   recognizable and what action the viewer must understand. Search with `tools/search_catalog.py`
+   (or `catalog/assets.jsonl` / `catalog/index/<category>.md`, starting from the short hub `catalog/index.md`)
+   by Thai name, English ID and tags; open the closest plate. Reuse an asset if it reads correctly in the shot.
    If a required character, object, location, creature, gesture, effect or sound is missing, **create
    the original asset inside the film project**. Do not rewrite the story to fit the stock, pass off a
    recolour as a missing subject, or wait for separate approval. Follow `references/05-new-assets.md`;
-   compare the result beside an older approved asset at shot size before moving on.
+   compare the result beside an older approved asset at shot size before moving on. Before drawing a location, inspect an actual site photograph or plan and record the source and the spatial relationship it establishes; see [location design](references/08-location-design.md).
 4. **No hiss.** Never add continuous white noise. Ambience comes from `sounds.py` (tonal, filtered). QA checks it.
 5. **Verify by looking.** After `stills` and after `render`, open the contact sheets / frames with the `view`
    tool and fix what looks wrong (faces cut off, characters hidden behind objects, empty frames).
@@ -73,7 +74,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
 | 7 | Voices + timeline + mix + subtitles | `& PY make.py tts` (cached; internet for first MakHam download or Edge fallback) | `references/06-sound-and-voice.md` |
 | 8 | Look at stills | `& PY make.py stills` then `view` `build\stills\sheet_*.jpg` | `references/07-qa-troubleshooting.md` |
 | 9 | Fix staging/camera, re-run 8 (and 7 only if text changed) | edit `story.py` | `references/04-assets.md` §staging |
-| 10 | Optional timing check, then final render (1080p60, ~3 min for a 3-min film on 6 cores; single-pass GPU encoder + auto session probe) | `& PY make.py preview` (720p30; add shot ids for one scene), then `& PY make.py render` (runs QA at the end) | `references/01-quickstart.md` |
+| 10 | Play the full preview and manually inspect decoded sheets and native frames for every shot. Fix defects, regenerate and review before final render. | `& PY make.py preview` (no shot IDs); only after review, `& PY make.py render` (1080p60 + QA) | [Decoded preview review](references/07-qa-troubleshooting.md#review-the-decoded-preview-before-final-render) |
 | 11 | Check 3-4 frames of the final MP4 with `view`, confirm QA = ALL PASS | `ffmpeg -ss T -i file.mp4 -frames:v 1 x.png` | — |
 | 12 | Report: MP4 path, length, what is in it, anything you could not do | final message | — |
 
@@ -89,16 +90,22 @@ finished parts if interrupted (parts are cached in `build\parts_100`).
 | Creatures: ghosts, animals, groups, field birds, folklore, fantasy beasts, mechs & aliens (`exp_creatures.py`) | 1500 | `stickman/creatures.py` | `catalog/creatures_*.png` |
 | Props: objects, arrangements, story clues, modern vehicles, appliances & 300 expansion items (`exp_props.py`) | 1543 | `stickman/props.py` | `catalog/props_*.png` |
 | Scenery: pieces, grounded combinations, workstations & 300 architectural landmarks (`exp_scenery.py`) | 1500 | `stickman/scenery.py` | `catalog/scenery_*.png` |
-| Locations: 177 layouts x 10 moods (`@N` dressing, universal `#angle`/`angle=` 12-angle rig, 30 expansion sets `exp_locations.py` + 10 dedicated multi-angle sets `exp_angles.py`) | 1770 | `stickman/locations.py` | `catalog/locations_*.png` |
+| Locations: 500 layouts x 10 moods (`@N` dressing, universal `#angle`/`angle=` 12-angle rig, 30 expansion sets `exp_locations.py` + 10 dedicated multi-angle sets `exp_angles.py`) | 5000 | `stickman/locations.py` | `catalog/locations_*.png` |
 | Effects: weather, particles, transitions, story markers, shot framings & 300 expansion FX (`exp_effects.py`) | 1523 | `stickman/effects.py` | `catalog/effects_*.png` |
 | Sounds: ambience, score, event, rhythmic foley & 300 anti-hiss expansion cues (`exp_sounds.py`) | 1500 | `stickman/sounds.py` | `catalog/sounds_all_preview.mp3` |
 | Film engine & Cinematic Camera Rig (TTS, timeline, render, 24 cam presets, multi-curve easing, handheld, Rack-Focus DoF, 12 universal angles) | — | `stickman/engine.py`, `stickman/camera_cinema.py` | — |
 
-**Keep films visually varied.** The [Thai life pack](catalog/gallery/thai_life.md) adds 17 distinct sets (one-point soi, canal,
-platform, temple hall; shop, bus, office and dorm interiors), modern props, 38 Thai jobs, `random_cast(seed, n)` for
-extras that never repeat, `@N` dressing variants (`soi_alley_night@3`) and `frame_*` foreground framings. Between shots
-in one place, change the camera size or side, a framing, the mood or the variant; `make.py check` warns about repeats.
-See `references/04-assets.md` (Thai life pack, recipes, camera grammar).
+**Keep films visually varied (4 real angles on every map).** Every one of the 500 location layouts has **4 real painted camera angles** (`loc.angle_kit` — see `catalog/index/locations.md` and `catalog/location_angles_preview.jpg`), not just a single flat view:
+- `mapped` pack: 323 layouts × 10 moods = 3,230 IDs. Its fixed kit projects the same ground plan into `#eye`, `#reverse`, `#side_track` and `#high`. The following are examples of other layouts’ kits:
+- Rooms/interiors: `#eye`, `#reverse` (true opposite wall), `#doorway` (doorway peek), `#high` (corner CCTV/high)
+- Corridors/streets/canals: `#eye`, `#reverse` (looking back), `#side_track` (walk-and-talk side), `#top_down` (Bird's-Eye)
+- Elevated/vertical (rooftop/stairs/under_house): `#eye`, `#low`, `#high`, `#reverse`
+- Open exteriors (village/temple/forest/market): `#eye`, `#reverse`, `#3q_l`, `#low`
+- Vehicles (bus/car): `#eye`, `#dash_rev`, `#side_track`, `#low`
+
+Between shots in the same place, actively cut across the map's 4 real angles (e.g. `bedroom_night` → `bedroom_night#reverse` → `bedroom_night#doorway` → `bedroom_night#high`), plus `#ots_l`/`#ots_r`, `@N` dressing variants (`soi_alley_night@3`), and `frame_*` framings. Do NOT keep every shot on the default `#eye` view.
+When adding or editing ANY location map, always deliver **all 4 real angles** (`eye` + 3 tailored perspectives via `angles=` in `@layout` or `stickman/location_angles.py`) and verify them visually with `tools/check_angles.py`.
+The [Thai life pack](catalog/gallery/thai_life.md) adds 17 distinct sets, modern props, 38 Thai jobs, and `random_cast(seed, n)` for extras that never repeat. See `references/04-assets.md`.
 
 ## Reference files (load the one you need)
 

@@ -2,20 +2,31 @@
 
 ## 1. Find an asset
 
-1. Open `catalog/index.md` (tables: id, Thai name, tags) and the PNG sheets (pictures with ids).
-   View the sheets with the `view` tool. Example: `catalog/characters_2.png`.
-2. Or search in Python:
+1. **Fastest search (recommended for AI & scripts):** run `tools/search_catalog.py` (reads `catalog/assets.jsonl`
+   without importing `cairo`, and returns matching IDs with their `pack` style and exact `catalog/<plate>.png` path).
+   Use `--pack core,thai_life` to keep a consistent Thai stickman visual style across a story (packs: `core`, `thai_life`, `hero`, `atlas`, `exp`, `ghosts`, `angles`, `mapped`):
+```powershell
+& $PY "$SK\tools\search_catalog.py" ผี --cat creatures,characters
+& $PY "$SK\tools\search_catalog.py" --cat loc --pack core,thai_life ตลาด กลางคืน
+& $PY "$SK\tools\search_catalog.py" --pack ghosts --limit 20
+& $PY "$SK\tools\search_catalog.py" --plate teen_boy_spiky
+```
+2. **Browse by category:** open the short hub `catalog/index.md`, then the split table `catalog/index/<category>.md`
+   (with a `plate` column on every row; `locations.md` lists 500 layouts instead of 5,000 mood duplicates), or `grep` `catalog/assets.jsonl`.
+   View the PNG sheets with the `view` tool. Example: `catalog/characters_2.png`.
+3. **Or search via Python registries:**
 ```powershell
 & $PY -c "import sys; sys.path.insert(0, r'$SK'); from stickman import characters, creatures, props, scenery, locations, effects, acting; print(props.REG.find('lamp'), creatures.REG.find('ghost','thai'))"
 Push-Location $SK
 try { & $PY -m stickman.sounds --list } finally { Pop-Location }
 ```
-3. Hear the sounds: `catalog/sounds_all_preview.mp3` (same order as the table in index.md).
-4. If the closest candidate has the wrong identity, silhouette, material or action for the shot,
+4. Hear the sounds: `catalog/sounds_all_preview.mp3` (same order as the table in `catalog/index/sounds.md`).
+5. If the closest candidate has the wrong identity, silhouette, material or action for the shot,
    [make the missing asset inside this project](05-new-assets.md). Keep the requested subject;
    use existing assets that fit for the rest of the shot.
 
-Maintainers: from the skill root, run `python -m stickman.catalog` after changing the library,
+Maintainers: from the skill root, run `python -m stickman.catalog` after changing the library
+(or `python -m stickman.catalog --index` to rebuild only `catalog/index.md`, `catalog/index/*.md`, `catalog/assets.jsonl` and `catalog/gallery/*.md`),
 then `python -m tools.check_catalog`, `python -m tools.check_faces` and `python -m tools.check_vignettes`
 with the skill interpreter before publishing. Open the regenerated plates as well; these checks
 cannot judge whether a design reads well in a scene.
@@ -33,7 +44,17 @@ cannot judge whether a design reads well in a scene.
 | effect | `fx=` | `fog_low`, `rain_heavy`, `flash_white`, `peek_floor_gap`, `pinwheel_amber` |
 | sound | `sfx=`, `amb=`, `MUSIC` | `sting_boom`, `door_creak`, `heartbeat`, `amb_crickets_night`, `music_memory_pluck` |
 
-Locations: 177 layouts × 10 moods = 1,770 IDs (every layout also accepts universal camera angles via `angle=` or `#reverse/#low/#high/#top_down/#ots_l/#ots_r/#3q_l/#3q_r/#dutch_l/#dutch_r`). The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
+Locations: 500 layouts × 10 moods = 5,000 IDs, and **every layout has 4 real painted camera angles** (`500 × 4 = 2,000` architectural perspective views, NOT 2D mirror flips — preview in [catalog/location_angles_preview.jpg](../catalog/location_angles_preview.jpg)).
+Use `loc="<id>#<angle>"` or `angle="<angle>"` in `story.py` — actively switch across the map's 4 angles during a scene instead of staying on `#eye`:
+- **Mapped pack** (`--cat loc --pack mapped`): 323 layouts × 10 moods = 3,230 IDs. All use `eye`, `reverse`, `side_track`, `high` on the same ground plan. Actor spots `approach` and `workside` follow the shot angle automatically. For an original set, [inspect a real site reference before drawing](08-location-design.md).
+- **Rooms/interiors (non-mapped examples):** `eye`, `reverse` (true opposite wall), `doorway` (doorway peek), `high` (corner CCTV/high)
+- **Corridors/streets/canals:** `eye`, `reverse` (looking back), `side_track` (walk-and-talk lateral), `top_down` (Bird's-Eye)
+- **Vertical (rooftop/stairs/under_house/cliffs):** `eye`, `low`, `high`, `reverse`
+- **Open exteriors (village/temple/forest/market):** `eye`, `reverse`, `3q_l`, `low`
+- **Vehicles (bus/car):** `eye`, `dash_rev` (dashboard looking back), `side_track` (side windows), `low` (ceiling/straps)
+- Plus universal overlays on any map: `ots_l`, `ots_r`, `dutch_l`, `dutch_r`, `3q_r`.
+
+The original 30 layouts are `village, rice_field, forest_path, deep_forest, under_house,
 bedroom, kitchen, living_room, temple, cemetery, river, market, city_street, classroom, school_yard, hospital,
 rural_road, mountain_view, abandoned_house, beach, museum, rail, arena, orbital, reef,
 bakery, theatre, weather, print, rescue`. Moods: `day`, `dusk`, `night`, `horror` (green, foggy),

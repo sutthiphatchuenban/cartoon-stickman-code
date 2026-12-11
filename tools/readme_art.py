@@ -77,16 +77,22 @@ def demo_clip(mp4, start=74.5, dur=7.0):
 
 # ---------------------------------------------------------------- category cards
 CW, CH, STRIP = 800, 440, 290
-CARDS = [  # (category, item numbers from catalog/index.md (1-based), EN, TH, count)
-    ("characters", (717, 301, 1114), "Characters", "ตัวละคร ทีมฮีโร่ และนักเล่าเรื่อง", 1242),
-    ("acting", (68, 724, 1086), "Acting & expressions", "ท่าทาง สีหน้า และจังหวะเข้าฉาก", 1200),
-    ("creatures", (63, 782, 1073), "Creatures & animals", "สัตว์ ผี และสิ่งมีชีวิตในโลกนิทาน", 1200),
-    ("props", (81, 778, 1127), "Story props", "ของใช้ เครื่องมือ และเบาะแส", 1243),
-    ("scenery", (6, 794, 1110), "Scenery & set pieces", "ชิ้นฉากและสิ่งปลูกสร้าง", 1200),
-    ("locations", (1, 606, 918, 1096), "Locations", "137 สถานที่ × 10 บรรยากาศแสง", 1370),
-    ("effects", (8, 705, 922, 1184), "Visual effects", "ปรากฏการณ์ แสง และเอฟเฟกต์เล่าเรื่อง", 1223),
+CARDS = [  # (category, item numbers from catalog/index/<cat>.md (1-based), EN, TH)
+    ("characters", (717, 301, 1114), "Characters", "ตัวละคร ทีมฮีโร่ และนักเล่าเรื่อง"),
+    ("acting", (68, 724, 1086), "Acting & expressions", "ท่าทาง สีหน้า และจังหวะเข้าฉาก"),
+    ("creatures", (63, 782, 1073), "Creatures & animals", "สัตว์ ผี และสิ่งมีชีวิตในโลกนิทาน"),
+    ("props", (81, 778, 1127), "Story props", "ของใช้ เครื่องมือ และเบาะแส"),
+    ("scenery", (6, 794, 1110), "Scenery & set pieces", "ชิ้นฉากและสิ่งปลูกสร้าง"),
+    ("locations", ("village_day", "soi_alley_night", "mapped_delta_seed_exchange_day", "mapped_craft_silk_dryers_dusk"),
+         "Locations", "{layouts} สถานที่ × {moods} บรรยากาศแสง"),
+    ("effects", (8, 705, 922, 1184), "Visual effects", "ปรากฏการณ์ แสง และเอฟเฟกต์เล่าเรื่อง"),
 ]
 WIDE = {"locations", "effects"}  # 4 x 5 cells of 480 x 200; others are 5 x 5 cells of 384 x 384
+
+
+def _live_count(cat):
+    import importlib
+    return len(importlib.import_module("stickman." + cat).REG)
 
 def _cell(cat, n):
     per = 20 if cat in WIDE else 25
@@ -108,7 +114,14 @@ def _card_base(title, sub, count):
     card.paste(Image.new("RGB", (64, 3), GOLD), (32, STRIP + 14))
     return card
 
-def card(name, cells, title, sub, count):
+def card(name, cells, title, sub, count=None):
+    count = _live_count(name) if count is None else count
+    if name == "locations":
+        from stickman.locations import REG
+        numbers = {key: i for i, key in enumerate(REG, 1)}
+        cells = [numbers[key] for key in cells]
+        sub = sub.format(layouts=len({a.params['layout'] for a in REG.values()}),
+                         moods=len({a.params['mood'] for a in REG.values()}))
     c = _card_base(title, sub, count)
     if len(cells) == 3:
         w = CW // 3
@@ -124,8 +137,9 @@ def card(name, cells, title, sub, count):
             c.paste(im.crop((0, top, w, top + h)), ((k % 2) * w, (k // 2) * h))
     c.save(os.path.join(OUT, f"card_{name}.jpg"), quality=90)
 
-def sound_card():
-    c = _card_base("Sounds & music", "บรรยากาศ ดนตรี และเสียงประกอบสังเคราะห์", 1200)
+def sound_card(count=None):
+    count = _live_count("sounds") if count is None else count
+    c = _card_base("Sounds & music", "บรรยากาศ ดนตรี และเสียงประกอบสังเคราะห์", count)
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(CAT, "sounds_all_preview.mp3"),
                           "-ac", "1", "-ar", "4000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
     s = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
@@ -144,10 +158,16 @@ def sound_card():
     c.save(os.path.join(OUT, "card_sounds.jpg"), quality=90)
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    project, mp4 = map(os.path.abspath, sys.argv[1:])
     os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1:] == ["--cards"]:
+        for args in CARDS:
+            card(*args)
+        sound_card()
+        print("README cards ->", OUT)
+        sys.exit(0)
+    if len(sys.argv) != 3:
+        sys.exit(__doc__ + "\nOr regenerate category cards only:\n    .venv\\Scripts\\python.exe tools\\readme_art.py --cards\n")
+    project, mp4 = map(os.path.abspath, sys.argv[1:])
     for args in CARDS:
         card(*args)
     sound_card()
