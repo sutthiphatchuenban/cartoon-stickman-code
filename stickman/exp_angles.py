@@ -83,7 +83,8 @@ def install(L):
     # 2. Thai wooden staircase LOW-ANGLE (looking UP from bottom of dark stairs!)
     @layout("ang_thai_house_stairs_low", "บันไดเรือนไทยมุมเงยต่ำ", ["thai", "interior", "angle", "low", "horror"],
             floor=710, interior=True, amb="amb_room_night",
-            spots=dict(bottom=(960, 745), mid=(960, 510), top=(960, 295), left=(540, 725), right=(1380, 725)))
+            spots=dict(bottom=dict(x=960, y=755, h=380), mid=dict(x=960, y=515, h=305),
+                       top=dict(x=960, y=315, h=265), left=dict(x=540, y=735, h=365), right=dict(x=1380, y=735, h=365)))
     def _(M):
         def back(c):
             P = Pen(c, M["k"], ol=2.4)
@@ -115,7 +116,8 @@ def install(L):
     # 3. Thai wooden staircase HIGH-ANGLE (looking DOWN from upper landing!)
     @layout("ang_thai_house_stairs_high", "บันไดเรือนไทยมุมสูงมองลง", ["thai", "interior", "angle", "high", "horror"],
             floor=650, interior=True, amb="amb_room_night",
-            spots=dict(top=(960, 690), mid=(960, 490), bottom=(960, 270), left=(500, 670), right=(1420, 670)))
+            spots=dict(top=dict(x=960, y=695, h=340), mid=dict(x=960, y=490, h=250),
+                       bottom=dict(x=960, y=275, h=165), left=dict(x=500, y=680, h=330), right=dict(x=1420, y=680, h=330)))
     def _(M):
         def back(c):
             P = Pen(c, M["k"], ol=2.4)
@@ -147,7 +149,8 @@ def install(L):
     # 4. Extreme deep 1-point corridor (hospital / dorm / hotel horror hallway!)
     @layout("ang_corridor_deep_pov", "ทางเดินยาวมุมลึก 1-Point", ["modern", "interior", "angle", "corridor", "horror"],
             floor=680, interior=True, amb="amb_room_night",
-            spots=dict(near=(960, 755), mid=(960, 620), far=(960, 495), left=(580, 710), right=(1340, 710)))
+            spots=dict(near=dict(x=960, y=760, h=375), mid=dict(x=960, y=625, h=255),
+                       far=dict(x=960, y=505, h=155), left=dict(x=580, y=715, h=335), right=dict(x=1340, y=715, h=335)))
     def _(M):
         R = rng("ang_corridor_deep_pov", M)
         def back(c):
@@ -189,10 +192,11 @@ def install(L):
                     glow(c, vx, ly + 18, 90 + u * 220, (176, 236, 212), .26)
         return [(1.0, back)]
 
-    # 5. Bird's-Eye Top-Down Thai Alley / Street
+    # 5. Bird's-Eye Top-Down Thai Alley / Street (realistic smaller overhead human scale!)
     @layout("ang_street_topdown", "ซอยไทยมุมสูง Bird's-Eye", ["modern", "thai", "city", "angle", "top_down"],
-            floor=520, amb="amb_city_night",
-            spots=dict(top=(960, 240), center=(960, 440), bottom=(960, 680), left=(580, 460), right=(1340, 460)))
+            floor=520, adult_h=195, amb="amb_city_night",
+            spots=dict(top=dict(x=960, y=240, h=180), center=dict(x=960, y=460, h=195),
+                       bottom=dict(x=960, y=680, h=210), left=dict(x=580, y=460, h=195), right=dict(x=1340, y=460, h=195)))
     def _(M):
         R = rng("ang_street_topdown", M)
         def back(c):
@@ -222,10 +226,11 @@ def install(L):
                     glow(c, 1440, ly + 120, 260, (255, 208, 118), .34)
         return [(1.0, back)]
 
-    # 6. Bird's-Eye Top-Down Thai Courtyard / Temple Yard
+    # 6. Bird's-Eye Top-Down Thai Courtyard / Temple Yard (realistic overhead human scale!)
     @layout("ang_courtyard_topdown", "ลานวัด/ลานบ้านมุมสูง Bird's-Eye", ["thai", "temple", "village", "angle", "top_down", "horror"],
-            floor=520, amb="amb_crickets_night",
-            spots=dict(top=(960, 240), center=(960, 460), bottom=(960, 680), left=(580, 480), right=(1340, 480)))
+            floor=520, adult_h=195, amb="amb_crickets_night",
+            spots=dict(top=dict(x=960, y=240, h=180), center=dict(x=960, y=460, h=195),
+                       bottom=dict(x=960, y=680, h=210), left=dict(x=580, y=480, h=195), right=dict(x=1340, y=480, h=195)))
     def _(M):
         def back(c):
             P = Pen(c, M["k"], ol=2.4)
@@ -248,10 +253,15 @@ def install(L):
                 glow(c, 960, 420, 460, (176, 214, 198), .22)
         return [(1.0, back)]
 
-    # 7. Car Interior Backseat POV looking forward through windshield onto road
+    # 7. Car Interior Backseat POV (true 3-layer depth: road -> dash/wheel -> FOREGROUND seat backs!)
     @layout("ang_car_interior_back", "ในรถมุมเบาะหลังมองหน้ารถ", ["modern", "transport", "interior", "angle", "pov"],
-            floor=700, interior=True, amb="amb_city_night",
-            spots=dict(driver=(1220, 665), passenger=(690, 665), road=(960, 360), center=(960, 720)))
+            floor=980, adult_h=640, interior=True, amb="amb_city_night",
+            spots=dict(
+                driver=dict(x=1360, y=915, h=600, legs="sit", view="back"),
+                passenger=dict(x=560, y=915, h=600, legs="sit", view="back"),
+                road=dict(x=960, y=495, h=195),
+                center=dict(x=960, y=915, h=580),
+            ))
     def _(M):
         def outside_road(c):
             sky(c, M, 340)
@@ -264,31 +274,39 @@ def install(L):
                 yy = 320 + 320 * u
                 P.rect(960 - (4 + u * 10), yy, 8 + u * 20, 14 + u * 34, (236, 202, 72), False)
             if is_night(M):
-                # Headlight beams fanning down the road!
                 glow(c, 960, 480, 420, (255, 240, 186), .26)
-        def cabin(c):
+        def cabin_mid(c):
             P = Pen(c, M["k"], ol=2.8)
             # Car roof liner, A-pillars & dark door frames
-            P.rect(X0, Y0, X1 - X0, 120 - Y0, (34, 36, 42))
+            P.rect(X0, Y0, X1 - X0, 118 - Y0, (34, 36, 42))
             P.poly([(X0, 100), (260, 100), (120, 560), (X0, 560)], (28, 30, 36))
             P.poly([(X1, 100), (1660, 100), (1800, 560), (X1, 560)], (28, 30, 36))
-            # Dashboard & glowing instrument cluster (right-hand drive Thai car!)
-            P.poly([(X0, 500), (X1, 500), (X1, Y1), (X0, Y1)], (30, 32, 38))
-            P.rect(1120, 515, 250, 70, (20, 24, 32), r=8)
-            P.circ(1190, 550, 24, (54, 186, 236), False)
-            P.circ(1290, 550, 24, (54, 186, 236), False)
-            # Steering wheel (right side for Thailand!)
-            P.circ(1240, 560, 92, None, (22, 24, 28))
-            P.circ(1240, 560, 76, None, (46, 48, 56))
+            # Dashboard & glowing instrument cluster aligned cleanly with driver seat (x=1360, right-hand drive!)
+            P.poly([(X0, 505), (X1, 505), (X1, Y1), (X0, Y1)], (30, 32, 38))
+            P.rect(1210, 518, 290, 74, (20, 24, 32), r=10)
+            P.circ(1300, 555, 26, (54, 186, 236), False)
+            P.circ(1415, 555, 26, (54, 186, 236), False)
+            # Steering wheel directly in front of driver (x=1360)
+            P.circ(1360, 575, 104, None, (20, 22, 26))
+            P.circ(1360, 575, 86, None, (46, 48, 56))
             # Rearview mirror hanging top center
             P.line([(960, 115), (960, 168)], (24, 24, 28), 6)
             P.rect(860, 164, 200, 52, (24, 26, 30), r=8)
             P.rect(870, 172, 180, 36, (108, 128, 146), r=4)
-            # Front seat backs & headrests framing bottom-left & bottom-right
-            for sx in (420, 1500):
-                P.rect(sx - 180, 620, 360, 340, (44, 46, 52), r=28, shade=.45)
-                P.rect(sx - 92, 485, 184, 125, (52, 54, 62), r=26, shade=.4)
-        return [(.72, outside_road), (1.0, cabin)]
+        def seats_fg(c):
+            # FOREGROUND layer (p=1.02 > 1.0): front seat backs sit IN FRONT of seated driver/passenger
+            # so their legs & lower back tuck naturally inside the car seat while head & shoulders rise above!
+            P = Pen(c, M["k"], ol=2.8)
+            for sx in (560, 1360):
+                # Seat backrest (y=635..960) cleanly covers torso/legs from backseat POV
+                P.rect(sx - 185, 635, 370, 330, (42, 44, 52), r=32, shade=.45)
+                P.line([(sx - 120, 650), (sx - 120, 940)], (30, 32, 38), 4)
+                P.line([(sx + 120, 650), (sx + 120, 940)], (30, 32, 38), 4)
+                # Metal headrest rods & low sculpted neck rest (keeps driver head cleanly visible above!)
+                P.line([(sx - 44, 610), (sx - 44, 642)], (124, 128, 136), 7)
+                P.line([(sx + 44, 610), (sx + 44, 642)], (124, 128, 136), 7)
+                P.rect(sx - 84, 575, 168, 44, (50, 52, 60), r=18, shade=.4)
+        return [(.72, outside_road), (1.0, cabin_mid), (1.02, seats_fg)]
 
     # 8. Angled 3/4 Noir Interrogation / Briefing Room
     @layout("ang_interrogation_ots", "ห้องสอบสวนมุมเฉียง 3/4", ["modern", "mystery", "detective", "interior", "angle"],

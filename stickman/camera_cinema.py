@@ -465,25 +465,41 @@ def draw_topdown_floor(ctx, loc, t=0.0):
     glow(ctx, W * 0.5, H * 0.5, 620, (255, 224, 166) if (loc and loc.M.get("lights")) else (176, 208, 226), 0.22)
 
 
-def draw_angle_foreground(ctx, angle, k=(1, 1, 1)):
+def draw_ots_character(ctx, side, who, k=(1, 1, 1), t=0.0, blur=4.2):
+    """Render an ACTUAL stickman character facing away (`view='back'`) in close-up foreground
+    with natural dark foreground lighting and soft cinema Depth-of-Field blur.
+    Replaces generic black silhouettes with real character hair, collar, clothes, and proportions.
+    """
+    from . import characters as CH
+    from .core import Look
+    cx = 250.0 if side < 0 else (W - 250.0)
+    # Close-up foreground adult scale: head centered around y=485, shoulders sloping off bottom edge
+    h = 920.0
+    foot_y = 1225.0
+    fg_k = tuple(clamp(v * 0.62, 0.12, 1.0) for v in k)
+
+    s_ots = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c_ots = cairo.Context(s_ots)
+    CH.draw(
+        c_ots, who, cx, foot_y, h,
+        t=t, k=fg_k, look=Look(t=t), pose="neutral",
+        flip=(side > 0), view="back",
+    )
+    if blur and blur >= 0.6:
+        s_ots = blur_cairo_surface(s_ots, blur)
+    ctx.set_source_surface(s_ots, 0, 0)
+    ctx.paint_with_alpha(0.96)
+
+
+def draw_angle_foreground(ctx, angle, k=(1, 1, 1), ots_who=None, t=0.0, ots_blur=4.2):
     """Draw foreground framing cues that reinforce the chosen universal angle."""
     if not angle or angle in ("eye", "front", "reverse", "dutch_l", "dutch_r"):
         return
-    P = Pen(ctx, k, ol=3)
     if angle in ("ots_l", "ots_r"):
         s = -1 if angle == "ots_l" else 1
-        cx = 220 if s < 0 else W - 220
-        # Soft blurred dark over-the-shoulder foreground silhouette
-        ctx.save()
-        for r_off, a in ((28, 0.22), (14, 0.36), (0, 0.88)):
-            src(ctx, (10, 12, 16), a)
-            # Head
-            ctx.arc(cx, 445, 165 + r_off, 0, TAU); ctx.fill()
-            # Broad shoulders sloping off bottom edge
-            ctx.move_to(cx - 320 - r_off, H + 40)
-            ctx.curve_to(cx - 260, 560 - r_off, cx + 260, 560 - r_off, cx + 320 + r_off, H + 40)
-            ctx.close_path(); ctx.fill()
-        ctx.restore()
+        # Render actual character back-view with real hair/clothes + soft cinema foreground DoF!
+        who = ots_who if ots_who is not None else "man_office"
+        draw_ots_character(ctx, s, who, k=k, t=t, blur=ots_blur)
     elif angle in ("3q_l", "3q_r"):
         # Near foreground architectural wall/pillar frame for 3/4 depth
         x0 = 0 if angle == "3q_l" else W - 185

@@ -372,9 +372,36 @@ class SpecShot:
         self.k = spec.get("k") or (self.loc.k if self.loc else (1, 1, 1))
         self.grade = spec.get("grade", self.loc.grade if self.loc else None)
         self.lines = [l for l in tl["lines"] if l["shot"] == self.id]
+        self.actors = [self._resolve_actor_spot(a) for a in spec.get("actors", [])]
+        self._ots_who, self._ots_skip_idx = self._resolve_ots(spec)
         self.walk = {}
-        for i, a in enumerate(spec.get("actors", [])):
+        for i, a in enumerate(self.actors):
             self.walk[i] = self._precompute_walk(a)
+
+    def _resolve_actor_spot(self, a):
+        out = dict(a)
+        sp_name = out.get("spot")
+        if sp_name and self.loc and sp_name in self.loc.spots:
+            sp = self.loc.spots[sp_name]
+            if isinstance(sp, dict):
+                for k_, v_ in sp.items():
+                    out.setdefault(k_, v_)
+            elif isinstance(sp, (tuple, list)) and len(sp) >= 2:
+                out.setdefault("x", sp[0]); out.setdefault("y", sp[1])
+                if len(sp) >= 3: out.setdefault("h", sp[2])
+        return out
+
+    def _resolve_ots(self, spec):
+        if self.angle not in ("ots_l", "ots_r"):
+            return None, None
+        ow = spec.get("ots_who")
+        if isinstance(ow, int) and 0 <= ow < len(self.actors):
+            return self.actors[ow]["who"], ow
+        if ow is not None:
+            return ow, None
+        if len(self.actors) >= 2:
+            return self.actors[1]["who"], 1
+        return None, None
 
     def T(self, ref):
         return tref(ref, self.sh, self.tl)
@@ -406,7 +433,7 @@ class SpecShot:
             return tuple(v) + ((0.0,) if len(v) == 3 else ())
         z = v.get("zoom", 1.5)
         if "face" in v or "actor" in v:
-            a = self.spec["actors"][v.get("face", v.get("actor"))]
+            a = self.actors[v.get("face", v.get("actor"))]
             x = kf(a.get("x", 960), t, self.sh, self.tl)
             y = kf(a.get("y", (self.loc.floor_y + 60) if self.loc else 700), t, self.sh, self.tl)
             h = self._height(a, y)
@@ -574,7 +601,9 @@ class SpecShot:
 
     def world(self, ctx, t, cam, front):
         items = []
-        for i, a in enumerate(self.spec.get("actors", [])):
+        for i, a in enumerate(self.actors):
+            if i == self._ots_skip_idx:
+                continue
             if bool(a.get("front", False)) == front:
                 y = kf(a.get("y", 700), t, self.sh, self.tl)
                 items.append((a.get("z", y), 1, i, a))
@@ -681,7 +710,7 @@ class SpecShot:
             ctx.save(); self.cam_tf(ctx, cam); self.world(ctx, t, cam, True); ctx.restore()
         if self.loc and self.spec.get("loc_overlay", True):
             self.loc.overlay(ctx, t, cam[:4])
-        CAM.draw_angle_foreground(ctx, self.angle, self.k)
+        CAM.draw_angle_foreground(ctx, self.angle, self.k, ots_who=self._ots_who, t=t, ots_blur=self.spec.get("ots_blur", 4.2))
         CAM.draw_lens_fx(ctx, self.spec.get("lens"), t, self.k)
         self.fx(ctx, t)
         self.title(ctx, t)
@@ -1282,11 +1311,31 @@ def check_story(story):
         _cp = s.get("cam_preset") or (s.get("cam") if isinstance(s.get("cam"), str) else None)
         if _cp and _cp not in CAM.PRESET_META:
             errs.append(f"shot {s['id']}: unknown cam preset '{_cp}' (see camera_cinema.PRESET_META)")
-        for a in s.get("actors", []):
+        _loc_obj = LOC.get(LOC.split_angle(s["loc"])[0]) if (s.get("loc") and LOC.exists(LOC.split_angle(s["loc"])[0])) else None
+        _ow = s.get("ots_who")
+        if isinstance(_ow, int):
+            if not (0 <= _ow < len(s.get("actors", []))):
+                errs.append(f"shot {s['id']}: ots_who index {_ow} out of range")
+        elif _ow is not None:
             try:
-                CH.resolve(a["who"])
+                CH.resolve(_ow)
             except KeyError as e:
-                errs.append(f"shot {s['id']}: {e}")
+                errs.append(f"shot {s['id']}: ots_who {e}")
+        for _ai, a in enumerate(s.get("actors", [])):
+            try:
+                _cspec = CH.resolve(a["who"])
+            except KeyError as e:
+                errs.append(f"shot {s['id']}: {e}"); _cspec = {}
+            if a.get("spot") and _loc_obj and a["spot"] not in _loc_obj.spots:
+                errs.append(f"shot {s['id']}: unknown spot '{a['spot']}' for {_loc_obj.layout} (valid: {', '.join(_loc_obj.spots)})")
+            if _loc_obj and a.get("h") and not a.get("spot") and not a.get("scale_ok") and isinstance(a.get("h"), (int, float)):
+                _ay = a.get("y", _loc_obj.floor_y + 60)
+                if isinstance(_ay, (int, float)):
+                    _exp_h = _loc_obj.height_at(_ay) * AGE_SCALE.get(_cspec.get("age", "adult"), 1.0)
+                    if _exp_h > 40 and (a["h"] < _exp_h * 0.50 or a["h"] > _exp_h * 1.85):
+                        warns.append(f"shot {s['id']} actor #{_ai}: h={a['h']} looks out of scale for {_loc_obj.layout} (expected ~{_exp_h:.0f} at y={_ay:.0f}); use spot= or omit h= for auto-perspective")
+            if _loc_obj and _loc_obj.layout == "ang_car_interior_back" and not a.get("spot") and not a.get("scale_ok") and isinstance(a.get("h", 330), (int, float)) and a.get("h", 330) < 460:
+                warns.append(f"shot {s['id']} actor #{_ai}: in ang_car_interior_back use spot='driver'/'passenger' (h~640) so the character sits properly in the car seat")
             acts = a.get("act", "neutral")
             for v in ([x[1] for x in acts] if is_kf(acts) else [acts]):
                 if v not in ACTM.ACT and v not in CH.POSES:

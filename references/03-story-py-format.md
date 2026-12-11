@@ -83,7 +83,8 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 |---|---|
 | `id` | unique shot id (`S01`...) |
 | `loc` | location id from the catalog (`<layout>_<mood>`), optionally with `@N` dressing (`soi_alley_night@3`) and/or `#angle` universal camera angle (`village_night#reverse`, `soi_alley_night#low`, `temple_hall_inside_night#top_down`), or `None` for plain `bg` |
-| `angle` | universal multi-angle view for ANY of the 177 locations: `eye` (default), `reverse` (180° reverse shot), `low`, `high`, `top_down` (Bird's-Eye overhead), `3q_l`, `3q_r`, `ots_l`, `ots_r`, `dutch_l`, `dutch_r` |
+| `angle` | universal multi-angle view for ANY of the 177 locations: `eye` (default), `reverse` (180° reverse shot), `low`, `high`, `top_down` (Bird's-Eye overhead), `3q_l`, `3q_r`, `ots_l`, `ots_r` (renders ACTUAL foreground character in `view="back"` with soft DoF blur!), `dutch_l`, `dutch_r` |
+| `ots_who` | optional character id, spec dict, or actor index (e.g. `ots_who="man_office"` or `ots_who=1`) rendered in real `view="back"` close-up foreground when `angle="ots_l"` / `"ots_r"`; if omitted with ≥2 actors, `actors[1]` is promoted automatically so there is never a weird generic black silhouette |
 | `cam_preset` | shorthand for one of 24 built-in cinematic camera presets (or pass string/dict directly to `cam=`; see §6) |
 | `cam_ease` | default easing for `cam` keyframes (`ease_io`, `linear`, `ease_out`/`snap`, `ease_in`, `overshoot`, `step`, `vertigo`); individual keyframes also accept 3-tuples `(time, val, "snap")` |
 | `handheld` | natural organic camera-operator drift (`0.0..1.0` or `dict(amp=10, speed=1.0, roll=0.009, breath=True)`) |
@@ -104,6 +105,7 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 
 ```python
 dict(who="teen_boy_spiky",           # character id (or a spec dict, see 05-new-assets.md)
+     spot=None,                      # optional named spot from loc.spots (auto-sets x, y, h, legs, view to match scene proportions!)
      x=960, y=730,                   # feet position in WORLD coords (keyframes allowed)
      h=None,                         # height px; default = automatic perspective size from y and age
      scale=1.0,                      # multiply the automatic size

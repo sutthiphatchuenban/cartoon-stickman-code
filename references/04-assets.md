@@ -144,7 +144,14 @@ dicts (stable per seed) for crowds, queues and passers-by. Use a different seed 
 - Typical thing heights (h = px from ground to top):
   person 330 · door 420 · table 100 · lamp 90 · dog 120 (aspect 1.5) · krasue 400-450 · ghost person 320 ·
   house 300 · tree 400-600 · banana plant 220 · grave 120 · coffin 90 · title text 260-300.
-- Named spots exist per location (`locations.get("village_night").spots`): e.g. `house_door`, `center`, `left`.
+- **Proportion & Scale Rules (CRITICAL — always match character size to the set):**
+  - **Prefer `spot=` or automatic perspective height** (omit `h=`) so characters automatically match the set's true scale (`loc.height_at(y)`).
+  - **Car interior (`ang_car_interior_back_*`)**: ALWAYS use `spot="driver"` or `spot="passenger"` (`h=640, legs="sit", view="back"`) so the character sits properly behind the foreground seat backrest (`p=1.02`) with their head aligned to the headrest & steering wheel — never place a tiny `h=300` standing person in front of the dashboard!
+  - **Bird's-Eye / Top-Down (`ang_street_topdown_*`, `ang_courtyard_topdown_*`)**: `adult_h=195` is built in so characters stay realistically proportioned against rooftops and cars (~180–210 px).
+  - **Doorways & furniture**: an adult standing next to a door should be **0.75–0.85× the door height** (e.g. door `h=400`, adult `h=330`); next to a `car_sedan` (`h=220`), adult `h=300–330`.
+  - **Over-the-Shoulder (`angle="ots_l"` / `"ots_r"`)**: ALWAYS pass `ots_who=<character_id_or_index>` (or include the 2nd actor in `actors=[subject, listener]`) so the foreground back-view person is rendered as the **actual blurred character (`view="back"`)** with real hair & clothes — never an anonymous black blob!
+  - `make.py check` automatically warns if an actor's manual `h=` looks out of proportion for the location or if a car-interior actor is undersized.
+- Named spots exist per location (`locations.get("village_night").spots`): e.g. `house_door`, `center`, `left`, `driver`, `passenger`, `far`, `mid`, `near`. Spots may be `(x, y)` or rich `dict(x, y, h, legs, view)` applied automatically via `spot=`.
 
 ## 4. Depth (who covers whom)
 
