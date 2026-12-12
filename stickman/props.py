@@ -9,13 +9,16 @@ import math, random
 from .core import *
 from .built_scenery import box, roof, posts
 
+from .studio_art import StudioPen
+
 REG = Registry()
 
 def prop(id, th, tags, aspect=1.0):
     def deco(fn):
+        detailed = len(REG) >= 499
         def wrap(c, x, y, h, t=0.0, k=(1, 1, 1), flip=False, **kw):
             asset_frame(c, x, y, h, flip)
-            fn(c, ObjectPen(c, k, ol=.009), t, k, **kw)
+            fn(c, StudioPen(c, k, ol=.011) if detailed else ObjectPen(c, k, ol=.009), t, k, **kw)
             c.restore()
         REG.add(id, th, tags, wrap, aspect=aspect)
         return fn

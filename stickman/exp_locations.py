@@ -49,6 +49,21 @@ def install(L):
         P.poly([(X1, Y0), (bx1, by0), (bx1, by1), (X1, Y1)], shade(wall_c, .9), shade=.35)
         # Back wall
         P.rect(bx0, by0, bw, bh, shade(wall_c, .76))
+        # Recessed wall panels follow the same corners as the corridor.
+        for x0,xe in ((bx0,X0),(bx1,X1)):
+            for j in range(8):
+                u=(j/8)**1.65
+                v=((j+.91)/8)**1.65
+                def point(q,h):
+                    return (x0+(xe-x0)*q,by0+(Y0-by0)*q+(bh+(Y1-Y0-bh)*q)*h)
+                P.poly([point(u,.1),point(v,.1),point(v,.87),point(u,.87)],shade(wall_c,.79),False)
+                P.poly([point(u,.14),point(v,.14),point(v,.81),point(u,.81)],shade(wall_c,.95),False)
+                for k in range(4):
+                    P.line([point(u,.19+k*.16),point(v,.19+k*.16)],shade(wall_c,.74),2.6)
+            P.line([(x0,by1),(xe,Y1)],shade(wall_c,.43),14)
+            P.line([(x0,by0),(xe,Y0)],shade(wall_c,.51),11)
+        c.save()
+        c.move_to(X0,Y1);c.line_to(X1,Y1);c.line_to(bx1,by1);c.line_to(bx0,by1);c.close_path();c.clip()
         # Floor perspective grid
         tc = tile_col or shade(floor_c, .78)
         for u in (.08, .20, .36, .56, .78, 1.0):
@@ -56,6 +71,8 @@ def install(L):
             P.line([(X0, yy), (X1, yy)], tc, 1.8)
         for k in range(-6, 7):
             P.line([(vx + k * 42, by1), (vx + k * 280, Y1)], tc, 1.8)
+
+        c.restore()
 
     def neon_sign(c, M, x, y, w, h, col):
         P = Pen(c, M["k"], ol=2)
@@ -452,6 +469,14 @@ def install(L):
         def back(c):
             persp_corridor(c, M, (86, 80, 74), (72, 68, 64), (54, 50, 48), vx=960, vy=390, bw=280, bh=220, tile_col=(48, 44, 42))
             P = Pen(c, M["k"], ol=2.4)
+            P.rect(877,334,166,166,(36,32,36),False)
+            P.circ(960,334,83,(36,32,36),False)
+            for x in range(896,1030,26):
+                P.line([(x,312),(x,498)],(17,18,22),6)
+            for j in range(12):
+                a=j*math.pi/12
+                b=a+.244
+                P.poly([(960+r*math.cos(v),334-r*math.sin(v)) for r,v in ((84,a),(116,a),(116,b),(84,b))],(108,96,83))
             # Stone arches receding
             for u in (.15, .45, .82):
                 w0 = 280 + u * 1160

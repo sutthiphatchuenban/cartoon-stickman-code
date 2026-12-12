@@ -1,7 +1,9 @@
-# 02: Story writing (the approved storytelling style)
+# 02 Story writing by genre
+
+Start with [scene direction](09-scene-direction.md). Sections A and B describe a horror example only. Even horror needs no fixed title break. Other genres use their own structure.
 
 This style was analysed from the user's reference clip, a 42-minute Thai narrated horror cartoon.
-**Copy the techniques, never the story.** The measurements below come from that analysis.
+Use individual techniques only where appropriate. The measurements below come from that analysis.
 
 ## A. What the reference does (and what we copy)
 
@@ -55,7 +57,8 @@ narrator's choice (does he obey the rule?) before the twist.
 Split it into chapters with `chapter_card` fx: 1) hook + title, 2) life before, 3) first strange events (3 clues),
 4) the warning, 5) the night (long build-up), 6) confrontation, 7) aftermath + twist.
 
-### Other genres (same skeleton, different flavour)
+### Other genres (independent structures and optional examples)
+- **โรแมนติก**: let a small action change the relationship. Hold a look or a reply. Keep a confession in its actual setting, without cutting to a graphic.
 - **ลึกลับ/สืบสวน**: hook = a question about a mystery object. Clues = objects (`old_photo`, `letter`, `key_old`). Twist = who did it.
 - **ดราม่า**: hook = "ถ้าย้อนเวลาได้...". Flashback-heavy. Ending = bittersweet line + `music_sad`.
 - **ตลก**: hook = an absurd premise. Fast shots (6-8 s), comic fx (`exclamation`, `sweat_marks`, `impact_burst`), `comic_*` sounds. The twist is a punchline.
@@ -76,10 +79,10 @@ Split it into chapters with `chapter_card` fx: 1) hook + title, 2) life before, 
 
 ## D. Planning checklist (do this BEFORE writing story.py)
 
-- [ ] Logline (1 sentence): who, wants what, what goes wrong, twist.
-- [ ] The rule/warning and the temptation.
-- [ ] The reveal in 3 beats, and the cliff-hanger line.
+- [ ] Logline (1 sentence): who, wants what, what changes, and why it matters.
+- [ ] What does the character want, and how does the relationship or situation change?
+- [ ] Choose a closing action or line that fits the story. Twists and cliff-hangers are optional.
 - [ ] Shot list: for each shot: location id + mood, who is in it, what visibly changes, camera move, key sound.
 - [ ] For a location you must draw, inspect a real photograph or plan first. Note the source, where the actor can walk and which landmark stays fixed across cuts ([location design](08-location-design.md)).
-- [ ] Lines per shot so the total fits the length (use section B).
+- [ ] Time the actual lines and actions. Leave space for reactions.
 - [ ] Every location/character/creature exists in the catalog, or you plan to create it (`05-new-assets.md`).

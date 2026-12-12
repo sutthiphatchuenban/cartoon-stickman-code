@@ -9,6 +9,7 @@ Every painter operates in unit space (bottom-centre at (0,0), top around y=-1)
 with opaque solid geometry so both scene placement and catalog auto-framing work cleanly.
 """
 import math
+from .studio_art import prop_art
 from .core import glow, mix, shade, INK, TAU
 
 WOOD = (132, 90, 56); METAL = (152, 158, 166); DARK = (42, 44, 52)
@@ -754,5 +755,7 @@ def install(prop):
     for pid, th, tags, aspect, fn_name, kw in PROPS_300:
         fn = _DISPATCH[fn_name]
         @prop(pid, th, tags, aspect)
-        def _paint(c, P, t, k, _fn=fn, _kw=kw, **_):
+        def _paint(c, P, t, k, _fn=fn, _kw=kw, _id=pid, **_):
+            if prop_art(P, _id, t, **_kw):
+                return
             _fn(c, P, t, **_kw)

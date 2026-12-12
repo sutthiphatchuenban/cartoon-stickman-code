@@ -30,25 +30,25 @@
 ## 2. Timeline fitting
 
 `tts` measures every line, then scales all pauses/leads/tails (factor 0.5..3.0) so the film is exactly `TARGET`.
-- `WARNING ... TOO SHORT` → add lines or silent shots (title card, establishing shots with `dur=`).
+- `WARNING ... TOO SHORT` → extend meaningful action or reactions in the scene. Never add a title card as filler.
 - `WARNING ... TOO LONG` → cut lines. Never speed the voice above `-6%`.
 - A pause factor (printed `pause scale`) between 0.8 and 1.6 feels natural.
 
 ## 3. Ambience (bed under each shot)
 
 `amb="auto"` uses the location's default (`amb_crickets_night`, `amb_room_day`, `amb_river_day`...).
-Set `amb="amb_night_dead_silence"` for the "everything went silent" moment, `amb="none"` for title cards.
+Use `amb="none"` for actual silence. `amb_night_dead_silence` contains a low horror tone.
 `amb_gain` default 0.3. Ambience crossfades between shots automatically.
 
 ## 4. Sound effects
 
 Put them on the exact story moment: `sfx=[("door_creak", "K10+0.5", 0.8)]`.
-Good habits:
+Follow [scene direction](09-scene-direction.md). The following scare cues are optional horror examples only.
 - Scare line = `sting_boom` (or `braam`) + `flash_white` + `shake`, all at the same time ref.
 - Reveal = `sting_reveal` after the line ends (`"K23.end"`).
 - Tension = `heartbeat` with `bpm` rising (`{"bpm": 72, "bpm_end": 110, "dur": 10}`), `breath_fast`, `drone_rise`.
 - Footsteps under walking actors (`footsteps_wood_walk`, `footsteps_dirt`) with `{"dur": seconds}`.
-- Title card = `title_hit`.
+- Keep the existing room tone under titles. A title does not require an impact.
 
 ### Overall loudness balance
 

@@ -1,5 +1,6 @@
 """Short, spatially local sources shared by the story sound banks."""
 import math
+from .material_audio import texture
 import numpy as np
 
 TAU = 2 * math.pi
@@ -40,7 +41,7 @@ class Stage:
         elif voice == "bell":
             x = sum(a*exp(-b*u)*sin(k*p) for k,a,b in ((1,.8,2),(2.71,.42,4),(4.13,.27,6),(5.4,.15,9)))
         elif voice == "skin":
-            q = p + TAU*hz*.027*(1-exp(-45*t))
+            q = p + TAU*hz*.003*(1-exp(-45*t))
             x = exp(-5*u)*(sin(q)+.31*exp(-8*u)*sin(1.62*q))
         elif voice == "wood":
             x = exp(-7*u)*sin(p) + .6*exp(-18*u)*sin(2.86*p) + .24*exp(-32*u)*sin(4.2*p)
@@ -56,10 +57,10 @@ class Stage:
             teeth = np.mod((8*u+9*u*u),1)
             x = exp(-8*teeth) * arch**.45 * (sin(p)+.5*sin(2.5*p))
         elif voice == "motor":
-            q = p * (.73+.4*u) + .28*sin(44*t)
+            q = p * (.98+.026*u) + .08*sin(44*t)
             x = arch**.55 * (.68*sin(q)+.38*sin(2*q)+.25*sin(5*q))*(.8+.2*sin(q/5))
         elif voice == "rub":
-            q = p + 2.6*sin(TAU*(9*t+2*u*u)) + .7*sin(p*.495)
+            q = p + .24*sin(TAU*(6*t+2*u*u))
             x = arch*(sin(q)+.35*sin(3*q))*(.7+.3*sin(47*u))
         elif voice == "spring":
             q = p + 2.8*exp(-2.8*u)*sin(47*u)
@@ -78,6 +79,15 @@ class Stage:
             x = exp(-17*u)*(sin(p*(1.4-.7*u))+.8*sin(p*2.81)+.4*sin(p*4.33))
         else:
             raise KeyError(voice)
+        if voice in ("wood","skin","snap","ratchet"):
+            contact=texture(r,n,280,3900)
+            if voice=="ratchet":
+                x=.29*x+.72*contact*exp(-11*teeth)*arch
+            else:
+                x=.64*x+.52*contact*exp(-t/.011)
+        elif voice in ("rub","wheel","motor"):
+            friction=texture(r,n,130,1150 if voice=="rub" else 640)
+            x=.28*x+.34*friction*arch
         edge = np.minimum(1, (t + .5/self.sr)/min(.004,length*.18))
         edge *= np.minimum(1, (length-t)/min(.025,length*.25))
         x *= edge*gain

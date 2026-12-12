@@ -157,8 +157,13 @@ def drying(d, m, s, t):
         x = -41+j*20; y = ht+7-abs(x)*.115; h = 23+(m*8+j*4)%24
         a = 1.8*math.sin(t*1.5+j)
         if m in (1, 3):
+            d.poly(WOOD,(x-2,y-4),(x+2,y-5),(x+1,y+6),(x-2,y+5))
             for f in range(4):
                 xx = x+f*2-3
+                for side in (-1,1):
+                    v=y+h*(.37+.11*f)+side*3
+                    d.soft(GREEN if m==1 else BRASS,(xx,v),(xx+side*4,v+1),
+                           (xx+side*6,v+7),(xx+side*2,v+5))
                 d.arc(GREEN if m==1 else BRASS, 2.6, (x, y+2), (xx, y+h*.5), (xx+f-2+a, y+h-f))
         else:
             if m==2:

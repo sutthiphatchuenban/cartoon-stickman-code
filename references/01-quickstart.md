@@ -24,7 +24,7 @@ It creates `<SKILL>\.venv` with: pycairo, numpy, pillow, scipy, PyThaiTTS and ed
 & $PY "$SK\new_project.py" "E:\films\krasue2" --title krasue2 --seconds 180
 cd E:\films\krasue2
 ```
-`--title` must be ASCII (it becomes the file name). The Thai title goes in the title card (`title=dict(text=...)`).
+`--title` must be ASCII (it becomes the file name). A visible Thai title is optional. Follow [scene direction](09-scene-direction.md).
 
 The project folder:
 ```

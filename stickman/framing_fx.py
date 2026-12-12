@@ -92,15 +92,31 @@ def install(effect):
 
     @effect("frame_keyhole", "มองผ่านรูกุญแจ", ["frame", "framing", "pov", "mystery", "horror"])
     def _(c, t, a, x=None, y=None, s=1.0, **_):
-        x = x or W / 2; y = y or H * .46
-        surf_ = cairo.ImageSurface(cairo.FORMAT_A8, W, H); m = cairo.Context(surf_)
-        m.set_source_rgba(0, 0, 0, 1); m.paint(); m.set_operator(cairo.OPERATOR_CLEAR)
-        m.arc(x, y - 60 * s, 170 * s, 0, TAU); m.fill()
-        m.move_to(x - 70 * s, y + 40 * s); m.line_to(x + 70 * s, y + 40 * s); m.line_to(x + 140 * s, y + 330 * s); m.line_to(x - 140 * s, y + 330 * s); m.close_path(); m.fill()
-        src(c, (6, 6, 8), a); c.mask_surface(surf_, 0, 0)
-        g = cairo.RadialGradient(x, y, 80 * s, x, y, 420 * s)
-        g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .6 * a)
-        c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
+        if s<=0:return
+        c.translate(W/2 if x is None else x,H*.46 if y is None else y)
+        c.scale(s,s)
+        def aperture(radius,neck,base):
+            yy=-58+math.sqrt(radius*radius-neck*neck)
+            angle=math.acos(neck/radius)
+            c.new_sub_path()
+            c.arc(0,-58,radius,math.pi-angle,math.tau+angle)
+            c.line_to(base,308);c.line_to(-base,308)
+            c.line_to(-neck,yy);c.close_path()
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        c.rectangle(-4000/s,-2400/s,8000/s,4800/s)
+        aperture(183,62,128)
+        src(c,(13,13,22),a);c.fill()
+        aperture(188,66,134)
+        src(c,(129,86,54),a);c.set_line_width(10);c.stroke()
+        for radius,start,end in ((189,3.44,4.96),(195,5.32,6.12),(180,2.37,3.08)):
+            c.arc(0,-58,radius,start,end)
+            src(c,(248,191,103),.82*a);c.set_line_width(3.6);c.stroke()
+        for side in (-1,1):
+            c.move_to(side*74,128);c.line_to(side*124,290)
+            src(c,(236,175,107),.56*a);c.set_line_width(4);c.stroke()
+        g=cairo.RadialGradient(0,-44,97,0,-44,410)
+        g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(1,0,0,0,.52*a)
+        c.set_source(g);c.paint()
 
     @effect("frame_binoculars", "มองผ่านกล้องส่องทางไกล", ["frame", "framing", "pov", "mystery"])
     def _(c, t, a, **_):

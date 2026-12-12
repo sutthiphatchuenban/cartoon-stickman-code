@@ -6,7 +6,7 @@
 
 <sub>[Characters](characters.md) · [Acting and expressions](acting.md) · [Creatures and animals](creatures.md) · [Story props](props.md) · [Scenery and set pieces](scenery.md) · [Locations and lighting moods](locations.md) · [Animated visual effects](effects.md) · [Procedural sounds and music](sounds.md)</sub>
 
-[เทียบชุดตัวละครก่อน–หลัง ในท่าและแสงเดียวกัน](../wardrobe_comparison.jpg)
+[ชุดแต่งกายปัจจุบันของตัวละคร 6 ID ในท่าและแสงเดียวกัน (ภาพจากคลังล่าสุด)](../wardrobe_comparison.jpg)
 
 ## หัวกลมทรงเดียวกัน เทียบเฉพาะตา คิ้ว จมูก และปาก
 

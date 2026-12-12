@@ -168,6 +168,8 @@ def landing(p,power,v,col,light,dark):
             fill_ellipse(p.c,x,y,2+(n%3),2+(power=="ember")*2,light if n%3 else dark,1-v*.7)
 
 
+from . import ink_fx as ink
+
 def elemental_cue(effect,world,title,col,mode,label):
     power,crest=world.split("_")
     material,highlight=MEDIA[power]
@@ -179,7 +181,9 @@ def elemental_cue(effect,world,title,col,mode,label):
         c.translate(W/2 if x is None else x,H/2 if y is None else y)
         # Bound group allocation on full-resolution frames; composite once for linear opacity.
         c.rectangle(-350,-310,700,600);c.clip();c.push_group()
-        p=Pen(c,ol=1.2)
+        size=1.29-.32*(1-u)**9*cos(16*u)
+        c.scale(size,size)
+        p=Pen(c,ol=1.8)
         for n in range(total):
             delay=.035*n
             if mode=="countdown":delay=.11*n
@@ -205,7 +209,13 @@ def elemental_cue(effect,world,title,col,mode,label):
             if end-start<.002:continue
             pts=[spine(mode,crest,start+(end-start)*j/18,n,total,u) for j in range(19)]
             if strength<1:c.push_group()
+            ink.stroke(c,[(px+2,py+4) for px,py in pts],ink.INK,14,.65)
             material(p,pts,v,n,col,light,dark)
+            ink.stroke(c,pts,light,3.8,.82)
+            if power in ("frost","echo","ember"):
+                ink.spark(c,*pts[-1],7+5*sin(pi*v),light,.91,v*pi)
+            else:
+                p.ell(*pts[-1],4,3,light)
             if strength<1:c.pop_group_to_source();c.paint_with_alpha(strength)
         if mode=="pin" and u>.58:
             landing(p,power,(u-.58)/.42,col,light,dark)

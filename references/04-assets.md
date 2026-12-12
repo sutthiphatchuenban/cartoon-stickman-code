@@ -246,13 +246,13 @@ chosen times, not merely because the text report is empty.
 | A reaction close-up | `cam={"face": 0, "zoom": 2.6}`, act `terrified`/`hold_breath`/`teary`, `loc_overlay=False`, fx `heartbeat_vignette` |
 | A creature appears | thing x keyframes from off-screen (x 1800+) to centre, slow (3-5 s), sfx `sting_boom` at the reveal line |
 | Reveal face | `cam={"thing": 0, "at": .72, "zoom": 2.4}`, kw `cover` from 1 to 0.1 over 2 s, then `grin` |
-| Title card | `loc=None, bg=(4,14,8), dur=8, title=dict(...)`, fx `fog_green` or `embers`, sfx `title_hit`, `amb="none"` |
+| Optional title | Keep the real setting and its ambience. Choose a quiet area for lettering. Omit an unrelated impact or background. |
 | Walking to somewhere | actor `x=[(0, 500), ("end", 1300)]`, act `walk_normal`/`walk_scared`, sfx `footsteps_dirt` |
 | Gossip / crowd | 3-5 actors at y 680-720, acts `talk_gossip`, `talk_whisper`, `arms_crossed_annoyed`, `look` at the subject |
 | Memory / flashback | `*_memory` locations (sepia), music `music_memory_pluck`, warm acts (`smile`, `cook_stir`) |
 | Elder warns | elder `act="stern_warn"`, `speaker=<id>`, child `act="uneasy"`, cam push-in to `zoom 1.6` |
 | Jump scare | fx `flash_white` + `shake` + sfx `sting_boom` at the same time ref |
-| Ending | fx `fade_black` from `"end-2"` or `fade_out=2.2`, last line pause 2.0, sfx `sting_boom` low |
+| Ending | fx `fade_black` from `"end-2"` or `fade_out=2.2`, let the final line breathe and continue the room tone |
 | Someone is watched / spied on | fx `frame_doorway`, `frame_curtain_peek`, `frame_fence_slats`, `frame_keyhole` or `frame_foliage`; the watched actor stays in the open centre |
 | Looking from far away | fx `frame_binoculars`; place the subject near the centre of one lens |
 | Two people talking | alternate `frame_over_shoulder` with `side=-1` and `side=1`, and move `cam` toward each speaker |

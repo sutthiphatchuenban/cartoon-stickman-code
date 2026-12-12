@@ -17,6 +17,7 @@ from functools import lru_cache
 import numpy as np
 import cairo
 from .core import *
+from . import ink_fx as ink
 
 REG = Registry()
 
@@ -26,9 +27,23 @@ def effect(id, th, tags, dur=None):
             dd = d or dur or 1.0
             if u is None:
                 u = clamp((t - start) / dd) if dur else 0.0
+            if a<=0:return
             c.save()
-            fn(c, t=t, u=u, a=a, x=x, y=y, start=start, dur=dd, **kw)
-            c.restore()
+            try:
+                c.set_line_join(cairo.LINE_JOIN_ROUND)
+                c.set_line_cap(cairo.LINE_CAP_ROUND)
+                # Preserve cue boundaries and the centre of a cut.
+                if dur:
+                    u=u+.045*math.sin(TAU*u)
+                elif not id.startswith("fx_"):
+                    t=t*.93+.036*math.sin(t*1.62)
+                opts=dict(t=t,u=u,a=clamp(a),x=x,y=y,start=start,dur=dd,**kw)
+                if not id.startswith("fx_") and ("frame" in tags or id.startswith("frame_")):
+                    ink.framing(c,fn,opts)
+                else:
+                    fn(c,**opts)
+            finally:
+                c.restore()
         REG.add(id, th, ["effect"] + tags, wrap, aspect=W / H)
         REG[id].default_dur = dur
         REG[id].thumb = (lambda c, w, h_, _id=id: _thumb(c, w, h_, _id))
@@ -66,7 +81,8 @@ def dust_motes(c, t, n, seed, col, box=(0, 0, W, H), size=(1.0, 2.2), vel=(3, -4
         tw = .55 + .45 * math.sin(t * (1.5 + sp) + ph * 3)
         if glowing:
             glow(c, x, y, sz * 7, col, a * tw * .5)
-        fill_ellipse(c, x, y, sz, sz, col, a * tw)
+        if i%4==0:ink.spark(c,x,y,sz*2.1,col,a*tw,ph+t*.55)
+        else:fill_ellipse(c,x,y,sz*(.68+.28*math.sin(ph+t)),sz*1.4,col,a*tw)
 
 def fireflies(c, t, n, seed, col=(210, 255, 160)):
     dust_motes(c, t, n, seed, col, (0, 200, W, H), (1.6, 2.6), (5, -2), 40, .8, glowing=True)
@@ -108,26 +124,17 @@ def _thumb(c, w, h, id):
     kw = dict(t=e.default_dur*phase if e.default_dur else active_time.get(id,1.3),
               u=phase, start=0.0)
     if "positional" in e.tags:
-        kw.update(x=820,y=322)
+        kw.update(x=1180,y=348)
     if id in ("possession_aura","aura_gold","halo_light_beam"):kw.update(x=705,y=495)
     if id in ("ripple","sacred_circle"):kw.update(x=705,y=716)
     if id=="mist_breath":kw.update(x=730,y=400)
+    if id=="frame_keyhole":kw.update(x=705,y=440)
     e.draw(c, **kw)
     c.restore()
 
 # ================================================================ weather (16)
 def rain(c, t, n, speed, length, col=(200, 215, 230), a=.5, wind=.15, seed=1):
-    r = random.Random(seed)
-    c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for i in range(n):
-        x0 = r.uniform(-200, W + 200); y0 = r.uniform(0, H); sp = r.uniform(.8, 1.2)
-        depth=r.uniform(.46,1.4); ln=length*depth
-        y = (y0 + t * speed * sp * depth) % (H + ln) - ln
-        x = (x0+y*wind+200)%(W+400)-200
-        c.move_to(x,y); c.line_to(x+ln*wind,y+ln)
-        src(c,col,a*depth*.54); c.set_line_width(1.55*depth); c.stroke()
-        if depth>1.12:
-            fill_ellipse(c,x+ln*wind,y+ln,depth*.77,depth*1.55,col,a*.82)
+    ink.rain(c,t,n,speed,length,col,a,wind,seed)
 
 @effect("rain_light", "ฝนปรอยๆ", ["weather", "rain"])
 def _(c, t, a, **_): rain(c, t, 160, 900, 22, a=.35 * a)
@@ -222,13 +229,13 @@ def _(c, t, a, x=None, **_):
 @effect("moonbeam_window", "แสงจันทร์ลอดหน้าต่าง", ["light", "night"])
 def _(c, t, a, x=None, **_):
     x = x or 1300
-    for i in range(4):
-        xx = x + i * 70
-        c.move_to(xx, 0); c.line_to(xx + 34, 0); c.line_to(xx - 380, H); c.line_to(xx - 420, H); c.close_path(); src(c, (170, 200, 240), .08 * a); c.fill()
+    ink.shafts(c,x+90,t,a,True)
 @effect("spotlight", "สปอตไลต์วงกลม", ["light", "stage"], )
 def _(c, t, a, x=None, y=None, **_):
     x = x or 960; y = y or 520
-    g = cairo.RadialGradient(x, y, 60, x, y, 420); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .85 * a)
+    ink.shape(c,[(x-45,0),(x+45,0),(x+268,y),(x-268,y)],ink.PAPER,a*.10)
+    fill_ellipse(c,x,y,267,54,ink.PAPER,.16*a)
+    g = cairo.RadialGradient(x, y, 132, x, y, 480); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .85 * a)
     c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
 @effect("lamp_flicker", "ไฟกะพริบ (ห้องมืดลง)", ["light", "horror"])
 def _(c, t, a, **_):
@@ -236,7 +243,7 @@ def _(c, t, a, **_):
     if f < -.25:
         src(c, (0, 0, 0), .65 * a); c.paint()
 @effect("blackout", "ไฟดับ (มืดทั้งจอ)", ["light", "horror"], dur=.4)
-def _(c, t, u, a, **_): src(c, (0, 0, 0), .93 * a * smooth(u * 3)); c.paint()
+def _(c, t, u, a, **_): src(c, (0, 0, 0), .93 * a * smooth(u * 2.28)); c.paint()
 @effect("flash_white", "แฟลชขาว (ตกใจ)", ["light", "shock", "transition"], dur=.6)
 def _(c, t, u, a, **_): src(c, (255, 255, 255), a * (1 - smooth(u))); c.paint()
 @effect("flash_red", "แฟลชแดง", ["light", "shock", "horror"], dur=.6)
@@ -244,7 +251,7 @@ def _(c, t, u, a, **_): src(c, (200, 20, 20), .7 * a * (1 - smooth(u))); c.paint
 @effect("lightning_flash", "ฟ้าแลบ (สว่างวาบเป็นจังหวะ)", ["light", "storm"])
 def _(c, t, a, **_):
     ph = t % 5.0
-    v = (ph < .1) * 1 + (.18 < ph < .26) * .6
+    v = max(0,1-ph/.16)**2 + .38*max(0,1-abs(ph-.24)/.077)
     if v:
         src(c, (230, 236, 255), .75 * a * v); c.paint()
 @effect("police_lights", "ไฟตำรวจแดงน้ำเงิน", ["light", "city"])
@@ -254,16 +261,21 @@ def _(c, t, a, **_):
     col = (1, .1, .1) if on else (.1, .3, 1)
     g.add_color_stop_rgba(0, *col, .35 * a); g.add_color_stop_rgba(1, *col, 0); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
 @effect("warm_glow", "แสงอุ่น (ย้อนความทรงจำ)", ["light", "memory", "tint"])
-def _(c, t, a, **_): glow(c, W * .5, H * .4, W * .7, (255, 200, 120), .25 * a)
+def _(c, t, a, **_): glow(c,W*.24,H*.18,W*.67,(255,193,108),.32*a)
 @effect("cold_tint", "โทนเย็นหม่น", ["tint", "sad"])
-def _(c, t, a, **_): src(c, (30, 60, 100), .22 * a); c.paint()
+def _(c, t, a, **_): ink.grade(c,(114,156,182),(27,42,76),a)
 @effect("green_tint", "โทนเขียวหลอน", ["tint", "horror"])
-def _(c, t, a, **_): src(c, (20, 80, 40), .25 * a); c.paint()
+def _(c, t, a, **_): ink.grade(c,(104,152,95),(12,53,52),a)
 @effect("red_tint", "โทนแดงอันตราย", ["tint", "danger"])
-def _(c, t, a, **_): src(c, (120, 10, 10), .25 * a); c.paint()
+def _(c, t, a, **_): ink.grade(c,(204,73,48),(78,13,31),a)
 @effect("night_vision", "ภาพกล้องอินฟราเรด", ["tint", "camera"])
 def _(c, t, a, **_):
-    c.set_operator(cairo.OPERATOR_MULTIPLY); src(c, (120, 255, 140), a); c.paint()
+    c.set_operator(cairo.OPERATOR_MULTIPLY); src(c,(114,237,143),a);c.paint()
+    c.set_operator(cairo.OPERATOR_OVER)
+    for y in range(0,H,8):
+        c.rectangle(0,y,W,2)
+    src(c,ink.INK,.24*a);c.fill()
+    glow(c,945,390,670,(181,236,109),.13*a)
 @effect("candle_glow_screen", "แสงเทียนกระเพื่อม", ["light", "night"])
 def _(c, t, a, x=None, y=None, **_):
     x = x or 960; y = y or 500
@@ -271,7 +283,7 @@ def _(c, t, a, x=None, y=None, **_):
     glow(c, x, y, 600 * fl, (255, 170, 80), .25 * a)
 @effect("vignette_strong", "ขอบมืดหนัก", ["light", "mood"])
 def _(c, t, a, **_):
-    g = cairo.RadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .6)
+    g = cairo.RadialGradient(W / 2, H / 2, H * .27, W / 2, H / 2, W * .52)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .9 * a); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
 
 # ================================================================ horror (16)
@@ -324,7 +336,7 @@ def _(c, t, a, **_):
         taper(c, [(x + math.sin(ang) * 50, 340), (x + math.sin(ang) * 120, 160 + abs(ang) * 60)], 30, 18, (0, 0, 0), .55 * a)
 @effect("chromatic_split", "ภาพแยกสี (มึนงง)", ["horror", "dizzy"])
 def _(c, t, a, **_):
-    for dx, col in ((-6, (255, 0, 0)), (6, (0, 120, 255))):
+    for dx, col in ((-146, (252, 58, 77)), (146, (42, 188, 234))):
         g = cairo.RadialGradient(W / 2 + dx, H / 2, H * .3, W / 2 + dx, H / 2, W * .6)
         g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, *C(col, .18 * a)); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
 @effect("ghost_afterimage", "ภาพซ้อนหลอน", ["horror"])
@@ -360,7 +372,12 @@ def _(c, t, a, x=None, y=None, **_):
         pts = [(x, y)]
         for j in range(4):
             pts.append((pts[-1][0] + math.cos(ang + r.uniform(-.3, .3)) * ln / 4, pts[-1][1] + math.sin(ang + r.uniform(-.3, .3)) * ln / 4))
-        round_line(c, pts, (240, 246, 250), 2, .8 * a)
+        ink.stroke(c,pts,ink.INK,7,.8*a)
+        round_line(c,pts,(240,246,250),2,.86*a)
+        for j in (1,2):
+            xx,yy=pts[j]
+            theta=ang+.56*(-1)**j
+            ink.stroke(c,[(xx,yy),(xx+42*math.cos(theta),yy+42*math.sin(theta)),(xx+86*math.cos(theta+.22),yy+86*math.sin(theta+.22))],ink.PAPER,3,a)
 @effect("tv_scanlines", "เส้นสแกนจอทีวีเก่า", ["retro", "tv", "camera"])
 def _(c, t, a, **_):
     for y in range(0, H, 4):
@@ -382,9 +399,9 @@ def _(c, t, u, a, **_): src(c, (255, 255, 255), smooth(u) * a); c.paint()
 @effect("dip_black", "จุ่มดำแล้วกลับ", ["transition"], dur=1.0)
 def _(c, t, u, a, **_): src(c, (0, 0, 0), math.sin(math.pi * u) * a); c.paint()
 @effect("wipe_left", "ปาดจอไปซ้าย", ["transition"], dur=.6)
-def _(c, t, u, a, **_): c.rectangle(W * (1 - smooth(u)), 0, W, H); src(c, (0, 0, 0), a); c.fill()
+def _(c, t, u, a, **_): ink.wipe(c,u,a,-1)
 @effect("wipe_right", "ปาดจอไปขวา", ["transition"], dur=.6)
-def _(c, t, u, a, **_): c.rectangle(0, 0, W * smooth(u), H); src(c, (0, 0, 0), a); c.fill()
+def _(c, t, u, a, **_): ink.wipe(c,u,a,1)
 @effect("iris_close", "วงกลมปิด", ["transition", "comic"], dur=.8)
 def _(c, t, u, a, x=None, y=None, **_):
     x = x or W / 2; y = y or H / 2
@@ -396,7 +413,7 @@ def _(c, t, u, a, x=None, y=None, **_):
 @effect("blur_edges_dream", "ขอบฝันเบลอขาว", ["transition", "memory", "dream"])
 def _(c, t, a, **_):
     g = cairo.RadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .6)
-    g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(1, 1, .97, .9, .75 * a); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
+    g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(.55,1,.83,.65,.18*a); g.add_color_stop_rgba(1, 1, .97, .9, .88 * a); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
 @effect("bars_in", "แถบดำเลื่อนเข้า (โหมดภาพยนตร์)", ["transition", "cinema"], dur=1.0)
 def _(c, t, u, a, **_):
     hh = 90 * smooth(u)
@@ -535,6 +552,8 @@ def _(c, t, u, a, text="บทที่ 1", **_):
 def _(c, t, a, x=None, y=None, text="!", **_):
     x = x or 960; y = y or 250
     P = Pen(c, (1, 1, 1), ol=3)
+    P.ol=5
+    y+=4*math.sin(2.36*t)
     P.curve([(x-109,y-30),(x-66,y-55),(x+53,y-57),(x+113,y-27),(x+118,y+18),
              (x+68,y+52),(x+7,y+56),(x-55,y+93),(x-35,y+53),(x-104,y+34),(x-121,y)],
             (251,246,225),True,a=a,tension=.65)
@@ -601,12 +620,7 @@ def _(c, t, a, x=None, y=None, **_):
         fill_ellipse(c, nx, ny, 12, 9, (40, 40, 44), a * (1 - v)); round_line(c, [(nx + 10, ny), (nx + 10, ny - 40), (nx + 28, ny - 32)], (40, 40, 44), 4, a * (1 - v))
 @effect("speed_lines", "เส้นความเร็ว", ["comic", "action"])
 def _(c, t, a, **_):
-    r = random.Random(301)
-    for i in range(60):
-        ang=r.uniform(0,TAU); v=(r.random()+t*r.uniform(.8,1.55))%1
-        radius=r.uniform(270,450)+v*450
-        pts=[(W*.5+math.cos(ang)*rr,H*.5+math.sin(ang)*rr) for rr in (radius,radius+110,radius+280)]
-        taper(c,pts,.6,r.uniform(4,10),(252,245,225),.62*a*math.sin(math.pi*v))
+    ink.streaks(c,t,a)
 @effect("impact_burst", "ระเบิดกระแทก (ปัง!)", ["comic", "action", "positional"], dur=.5)
 def _(c, t, u, a, x=None, y=None, **_):
     x = x or 960; y = y or 400
@@ -621,7 +635,8 @@ def _(c, t, u, a, x=None, y=None, **_):
 # ================================================================ memory / retro (8)
 @effect("sepia_overlay", "โทนซีเปีย (ทับภาพ)", ["memory", "tint"])
 def _(c, t, a, **_):
-    c.set_operator(cairo.OPERATOR_MULTIPLY); src(c, (240, 210, 160), a); c.paint()
+    c.set_operator(cairo.OPERATOR_MULTIPLY); src(c, (238, 205, 166), a); c.paint()
+    c.set_operator(cairo.OPERATOR_OVER);ink.grade(c,(221,166,87),(81,44,26),.48*a)
 @effect("film_scratches", "รอยขีดข่วนฟิล์มเก่า", ["memory", "retro"])
 def _(c, t, a, **_):
     r = random.Random(139)
@@ -660,6 +675,10 @@ def _(c, t, a, **_):
     c.set_operator(cairo.OPERATOR_MULTIPLY); src(c, (190, 200, 190), a); c.paint(); c.set_operator(cairo.OPERATOR_OVER)
     for y in range(0, H, 3):
         c.rectangle(0, y, W, 1); src(c, (0, 0, 0), .2 * a); c.fill()
+    for dx,dy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+        xx=960+dx*886;yy=400+dy*320
+        round_line(c,[(xx-dx*60,yy),(xx,yy),(xx,yy-dy*48)],ink.PAPER,4,.7*a)
+    fill_ellipse(c,1810,48,10,10,(245,71,56),a*(.56+.36*math.cos(t*5)))
     c.select_font_face("Tahoma"); c.set_font_size(30); src(c, (255, 255, 255), .8 * a); c.move_to(40, 60); c.show_text("CAM 02")
 
 # ================================================================ magic / spiritual (10)
@@ -729,6 +748,7 @@ def _(c, t, a, x=None, **_):
     g = cairo.LinearGradient(x - 160, 0, x + 160, 0)
     g.add_color_stop_rgba(0, 1, .95, .8, 0); g.add_color_stop_rgba(.5, 1, .95, .8, .3 * a); g.add_color_stop_rgba(1, 1, .95, .8, 0)
     c.rectangle(x - 160, 0, 320, H); c.set_source(g); c.fill()
+    ink.shafts(c,x,t,a,False)
 @effect("dark_portal", "ช่องมิติมืด", ["magic", "horror", "positional"])
 def _(c, t, a, x=None, y=None, **_):
     x = x or 960; y = y or 420
@@ -812,7 +832,7 @@ def _particle_cue(form,label,palette,thai,col,accent):
         x=W*.5 if x is None else x;y=H*.5 if y is None else y
         alpha=a*math.sin(math.pi*u)**.7
         for i in range(24):
-            ang=TAU*i/24; z=(i*17%31)/31
+            ang=TAU*i/24+.071*math.sin(i*7+col[0]); z=(i*17%31)/31
             def path(v):
                 if form=="pinwheel": r=(45+145*v)*(1-.38*z); theta=ang+v*3.7
                 elif form=="halo": r=90+34*math.sin(math.pi*v)+9*z;theta=ang+v*.56
@@ -825,10 +845,17 @@ def _particle_cue(form,label,palette,thai,col,accent):
                 elif form=="ripple_arc": return x+math.cos(ang)*(30+180*v),y+math.sin(ang)*(16+67*v)
                 else: r=32+(185-75*z)*v;theta=ang
                 return x+r*math.cos(theta),y+r*math.sin(theta)
-            pt=path(u);tail=path(max(0,u-.08-.045*z));ink=accent if i%4==0 else col
-            round_line(c,[tail,pt],ink,2+3*z,alpha*.72)
-            glow(c,*pt,11+7*z,ink,alpha*.43)
-            fill_ellipse(c,*pt,2+2*z,2+2*z,ink,alpha)
+            v=clamp((u-.125*z)/(1-.16*z))
+            if not 0<v<1:continue
+            v=1-(1-v)**1.34
+            pigment=accent if i%4==0 else col
+            tail=max(0,v-.105-.095*z)
+            pts=[path(tail+(v-tail)*j/9) for j in range(10)]
+            strength=alpha*min(1,v*10,(1-v)*9)
+            ink.stroke(c,pts,mix(col,ink.INK,.44),9+9*z,strength*.7)
+            ink.stroke(c,pts,pigment,6+8*z,strength)
+            if i%3==0:ink.spark(c,*pts[-1],9+11*z,accent,strength,ang+v)
+            else:fill_ellipse(c,*pts[-1],3+4*z,4+4*z,accent,strength)
 
 for form,label in [("pinwheel","ประกายกังหัน"),("halo","วงแสงหมุน"),("inrush","แสงรวมศูนย์"),
                    ("bloom","ประกายกลีบดอก"),("fountain","สายแสงพุ่งโค้ง"),("weave","ริ้วแสงถัก"),
@@ -851,12 +878,15 @@ def _story_marker(world,theme,col,icon,mode,label):
         if u<=0 or u>=1 or a<=0:return
         x=W*.50 if x is None else x;y=H*.50 if y is None else y
         c.save();c.translate(x,y);c.push_group()
-        p=Pen(c,(1,1,1),ol=2);p.ell(0,0,78,63,(44,50,58),False,a=.78)
-        c.save();c.translate(0,32);c.scale(83,83)
+        size=1.16*(1-.36*math.exp(-u*11)*math.cos(u*22))
+        c.scale(size,size);c.rotate(-.053+.027*math.sin(TAU*u))
+        p=Pen(c,(1,1,1),ol=3)
+        ink.marker(c,u,col,mode)
+        c.save();c.translate(0,39);c.scale(99,99)
         object_art(Pen(c,(1,1,1),ol=.009),icon,col,t);c.restore()
-        fg=mix(col,(255,242,201),.62);v=min(1,u*2)
+        fg=mix(col,ink.INK,.64);v=1-(1-min(1,u*2))**3
         if mode=="scan":
-            yy=-53+106*u;p.line([(-91,yy),(91,yy)],fg,4)
+            yy=-61+122*u;ink.stroke(c,[(-108+j*12,yy+3*math.sin(j*.35)) for j in range(19)],fg,9)
         elif mode=="lock":
             for sx in (-1,1):
                 for sy in (-1,1):

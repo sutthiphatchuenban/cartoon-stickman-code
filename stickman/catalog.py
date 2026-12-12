@@ -580,6 +580,12 @@ def write_indexes():
     with open(ASSETS_JSONL, "w", encoding="utf-8") as f:
         f.write("\n".join(jsonl_lines) + "\n")
 
+    template = os.path.join(PKG, "catalog_browser.html")
+    with open(template, encoding="utf8") as source:
+        browser = source.read().replace("__ROWS__", "[" + ",\n".join(jsonl_lines).replace("<", "\\u003c") + "]")
+    with open(os.path.join(OUT, "browse.html"), "w", encoding="utf8") as dest:
+        dest.write(browser)
+
     total = sum(counts.values())
     hub = [
         f"# Stickman Asset Catalog ({total:,} assets)",
@@ -587,6 +593,7 @@ def write_indexes():
         "Every asset is drawn by Python code (`pycairo`). This hub replaces the single 13k-line index with",
         "per-category tables (`catalog/index/<category>.md`) and a fast searchable index (`catalog/assets.jsonl`).",
         "",
+        "[Browse by category and tag](browse.html)", "",
         "## Fast search (recommended for AI & scripts)",
         "",
         "```powershell",

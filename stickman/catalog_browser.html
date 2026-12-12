@@ -1,0 +1,137 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังภาพและเสียง • Stickman</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#193833;font:16px Tahoma,sans-serif}
+header{background:#123d38;color:white;padding:25px 5%}h1{margin:0 0 16px;font-size:25px}small,code{font-size:12px;overflow-wrap:anywhere}small{color:#a5deca;letter-spacing:2px}
+input,select,button{font:inherit;padding:9px 13px;border:1px solid #ccd7cf;background:white;color:inherit;border-radius:9px;cursor:pointer}
+input{width:min(100%,520px);color:#163932;cursor:text}main{margin:20px 5%}nav,section,footer{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.active,button:hover{background:#186650;color:white}article{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,100%),1fr));gap:16px}
+.wide{grid-template-columns:repeat(auto-fill,minmax(min(335px,100%),1fr))}
+.card{text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+span{display:block;padding:12px;overflow-wrap:anywhere}code{display:block;margin-top:6px;opacity:.8}
+svg{width:100%;display:block;background:#e2e9e4}dialog{width:min(620px,96vw);border:0;border-radius:16px;color:inherit}dialog::backdrop{background:#09251fbb}dialog svg{max-height:50vh}footer{justify-content:center}button:disabled{opacity:.4;cursor:default}select{max-width:100%}
+dialog.location{width:min(920px,96vw)}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.moods button{padding:2px;overflow:hidden;font-size:14px}
+.moods svg{margin-bottom:4px}
+.location h3{margin:8px 0 2px}
+.location>svg{max-height:38vh}
+.location footer{margin:9px 0 3px}
+@media(max-width:690px){.moods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><small>STICKMAN / ASSET LIBRARY</small><h1>คลังภาพและเสียง</h1>
+<input id="query" type="search" placeholder="ค้นหาทุกหมวดด้วยชื่อไทย ID หรือแท็ก" aria-label="ค้นหาทุกหมวด"></header>
+<main><nav id="cats"></nav><section id="filters"></section><div id="summary"></div><p></p><article id="cards"></article><footer id="pages"></footer></main>
+<dialog id="detail"></dialog>
+<script>
+const rows=__ROWS__;
+const $=id=>document.getElementById(id)
+const names={characters:'ตัวละคร',acting:'ท่าทาง',creatures:'สัตว์และอสูร',props:'สิ่งของ',scenery:'องค์ประกอบฉาก',locations:'สถานที่',effects:'เอฟเฟกต์',sounds:'เสียง'}
+const labels={child:'เด็ก',teen:'วัยรุ่น',adult:'ผู้ใหญ่',elder:'ผู้สูงอายุ',superhero:'ซูเปอร์ฮีโร่',ensemble:'ตัวละครหมู่',vignette:'การแสดงชุด',animal:'สัตว์',fauna:'สัตว์ธรรมชาติ',familiar:'สัตว์คู่หู',fantasy:'แฟนตาซี',scifi:'ไซไฟ',modern:'ยุคปัจจุบัน',period:'ย้อนยุค',horror:'สยองขวัญ',ghost:'ผี',mystery:'ลึกลับ',interior:'ภายใน',exterior:'ภายนอก',weather:'สภาพอากาศ',tree:'ต้นไม้',building:'อาคาร',furniture:'เฟอร์นิเจอร์',house:'บ้าน',food:'อาหาร',vehicle:'ยานพาหนะ',ambience:'เสียงบรรยากาศ',music:'ดนตรี',foley:'เสียงการกระทำ',rhythm:'จังหวะ',daily:'ชีวิตประจำวัน',day:'กลางวัน',night:'กลางคืน',thai_life:'วิถีไทย',core:'ชุดหลัก',hero:'ชุดฮีโร่',exp:'ชุดเสริม',ghosts:'ภูตผี',mapped:'แผนผัง',angles:'หลายมุม',boy:'เด็กชาย',girl:'เด็กหญิง',male:'ชาย',female:'หญิง'}
+Object.assign(labels,{dusk:'โพล้เพล้',memory:'ความทรงจำ',firstlight:'แสงแรก',overcast:'ฟ้าครึ้ม',golden:'แดดสีทอง',bluehour:'หลังตะวันตก',misty:'เช้าหมอกลง'})
+function group(r){
+ let [a,b,c]=r.tags
+ if(a==='mapped')return r.th.split(' · ')[0]
+ if(a==='atlas'||a==='effect')return r.pack==='hero'?'superhero':b
+ if(a==='ensemble'||a==='vignette')return c||a
+ if(r.pack==='hero'&&['props','scenery','acting'].includes(r.cat))return b
+ if(a==='familiar')return c
+ return a
+}
+for(const r of rows){
+ r.group=group(r)||'ทั่วไป'
+ r.key=[r.id,r.th,r.pack,...r.tags,...r.tags.map(t=>labels[t]),names[r.cat]].join(' ').toLowerCase()
+}
+let cat='characters',sub='',pack='',tag='',mood='',page=0
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function btn(title,fn,active=false){
+ let el=document.createElement('button');el.textContent=title;el.onclick=fn;if(active)el.className='active';return el
+}
+function picture(r){
+ if(!r.plate)return '<span>♫　'+r.dur+' วินาที'+(r.loop?' · วนซ้ำ':'')+'</span>'
+ let wide=['effects','locations'].includes(r.cat),w=wide?480:384,h=wide?200:384,n=wide?4:5,k=(r.n-1)%(n*5)
+ return '<svg viewBox="'+[16+k%n*w,80+Math.floor(k/n)*(h+38),w,h].join(' ')+'"><image width="1952" height="'+(wide?1286:2206)+'" href="'+esc(r.plate)+'"/></svg>'
+}
+const player=new Audio()
+player.preload='none'
+player.src='sounds_all_preview.mp3'
+let cursor=0, stopAt=0
+for(const row of rows.filter(x=>x.cat==='sounds')){
+ row.start=cursor/48000
+ row.preview=Math.floor(Math.min(row.dur,6)*48000)/48000
+ cursor+=Math.floor(Math.min(row.dur,6)*48000)+28800
+}
+player.ontimeupdate=()=>{if(!player.seeking && player.currentTime>=stopAt)player.pause()}
+$('detail').onclose=()=>player.pause()
+function show(r){
+ let d=$('detail')
+ d.classList.toggle('location',!!r.layout)
+ d.innerHTML=picture(r)+'<h3>'+esc(r.th)+'</h3><code>'+esc(r.id)+'</code><p>'+esc([names[r.cat],r.pack,...r.tags].join(' · '))+'</p>'
+ if(r.layout){
+  let variations=document.createElement('div')
+  variations.className='moods'
+  const order=['firstlight','day','golden','dusk','bluehour','night','overcast','misty','memory','horror']
+  for(let x of rows.filter(x=>x.layout===r.layout).sort((a,b)=>order.indexOf(a.mood)-order.indexOf(b.mood))){
+   let choice=btn('',()=>show(x),x===r)
+   choice.innerHTML=picture(x)+esc(labels[x.mood]||x.mood)
+   choice.title=x.id
+   choice.setAttribute('aria-pressed',String(x===r))
+   variations.append(choice)
+  }
+  d.append(variations)
+ }
+ let bar=document.createElement('footer')
+ if(r.cat==='sounds'){
+  const play=btn('▶ ฟังตัวอย่าง '+r.preview+' วินาที',async()=>{
+   if(!player.paused){player.pause();return}
+   stopAt=r.start+r.preview
+   player.currentTime=r.start
+   try{await player.play()}catch{play.textContent='เปิดเสียงไม่ได้ ลองใหม่'}
+  })
+  player.onplaying=()=>play.textContent='■ หยุด'
+  player.onpause=()=>play.textContent='▶ ฟังอีกครั้ง'
+  bar.append(play)
+ }
+ bar.append(btn('คัดลอก ID',async e=>{let b=e.target;try{await navigator.clipboard.writeText(r.id);b.textContent='คัดลอกแล้ว'}catch{prompt('คัดลอก ID',r.id)}}),btn('ปิด',()=>d.close()))
+ d.append(bar);if(!d.open)d.showModal();d.scrollTop=0
+}
+function draw(){
+ let terms=$('query').value.trim().toLowerCase().split(/\s+/)
+ let hits=rows.filter(r=>terms.every(t=>r.key.includes(t)))
+ $('cats').replaceChildren()
+ for(let c of Object.keys(names)){
+ let count=hits.filter(r=>r.cat===c).length
+ $('cats').append(btn(names[c]+' '+count,()=>{cat=c;sub=pack=tag=mood='';page=0;draw()},cat===c))
+ }
+ let result=hits.filter(r=>r.cat===cat)
+ $('filters').replaceChildren()
+ function facet(title,get,val,set){
+ let counts=new Map()
+ for(let r of result)for(let v of new Set(get(r)))if(v)counts.set(v,(counts.get(v)||0)+1)
+ let s=document.createElement('select');s.ariaLabel=title;s.add(new Option(title,''))
+ for(let [v,n] of [...counts].sort((a,b)=>b[1]-a[1]))s.add(new Option((labels[v]||v)+' ('+n+')',v))
+ s.value=val;s.onchange=()=>{set(s.value);page=0;draw()};$('filters').append(s)
+ if(val)result=result.filter(r=>get(r).includes(val))
+ }
+ facet('ทุกหมวดย่อย',r=>[r.group],sub,v=>{sub=v;pack=tag=mood=''})
+ facet('ทุกชุด',r=>[r.pack],pack,v=>{pack=v;tag=mood=''})
+ facet('ทุกแท็ก',r=>r.tags,tag,v=>{tag=v;mood=''})
+ if(cat==='locations')facet('ทุกบรรยากาศ',r=>[r.mood],mood,v=>mood=v)
+ $('filters').append(btn('ล้างตัวกรอง',()=>{$('query').value=sub=pack=tag=mood='';page=0;draw()}))
+ let total=result.length
+ if(cat==='locations')result=[...new Map(result.slice().reverse().map(r=>[r.layout,r])).values()].reverse()
+ $('summary').textContent=total? (cat==='locations'?result.length+' สถานที่ · คลิกภาพเพื่อเลือกบรรยากาศ · ':'')+total+' รายการ':'ไม่พบรายการในหมวดนี้ ลองดูจำนวนผลลัพธ์ในหมวดอื่น'
+ if(cat==='sounds')$('summary').insertAdjacentHTML('beforeend',' · <a href="sounds_all_preview.mp3">ฟังตัวอย่างรวม</a>')
+ let grid=$('cards');grid.className=['locations','effects'].includes(cat)?'wide':''
+ grid.replaceChildren()
+ for(let r of result.slice(page*20,page*20+20)){
+ let b=btn('',()=>show(r));b.className='card';b.innerHTML=picture(r)+'<span>'+esc(r.th)+'<code>'+esc(r.id)+'</code></span>';grid.append(b)
+ }
+ let last=Math.ceil(result.length/20)
+ let back=btn('← ก่อนหน้า',()=>{page--;draw();scrollTo(0,0)}),next=btn('ถัดไป →',()=>{page++;draw();scrollTo(0,0)})
+ back.disabled=!page;next.disabled=page+1>=last
+ $('pages').replaceChildren(back,(last?page+1:0)+' / '+last,next)
+}
+$('query').oninput=()=>{sub=pack=tag=mood='';page=0;draw()}
+draw()
+</script></html>

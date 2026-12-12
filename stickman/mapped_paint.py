@@ -2,7 +2,8 @@
 from math import cos, sin, tau, hypot
 import cairo
 
-from .core import src, lit, shade, mix
+from .core import src, lit, shade, mix, fill_ellipse
+from . import place_art
 from .mapped_plans import Plan, VIEWS
 from .mapped_sites import sites
 from .mapped_fixtures import fixture, NEIGHBOURS
@@ -65,7 +66,13 @@ class Painter:
         if width is not None:
             h = min(h,width/span(reg,asset))
         px, py = self.v.point(x, z, elevation)
-        reg.draw(self.c, asset, px, py, self.v.scale(x,z)*h, k=self.m['k'])
+        height=self.v.scale(x,z)*h
+        if elevation<.2 and asset not in ('pond','stream','sc_cargo_ship','sc_yacht_white','sc_cruise_ship'):
+            w=height*min(1.5,span(reg,asset))*.44
+            shadow=self.m['shade_ink']
+            fill_ellipse(self.c,px,py,w,max(2,w*.12),shadow,.33)
+            fill_ellipse(self.c,px,py,w*.76,max(1,w*.066),shadow,.29)
+        reg.draw(self.c, asset, px, py, height, k=self.m['k'])
 
     def floor(self):
         c, m, v, p = self.c, self.m, self.v, self.p
@@ -74,23 +81,57 @@ class Painter:
         for off, col in m['sky']:
             sky.add_color_stop_rgb(off, *(n/255 for n in col))
         c.set_source(sky); c.paint()
+        place_art.panorama(c,m,v,p)
         ground = cairo.LinearGradient(0, horizon, 0, 960)
-        for off, col in ((0,mix(base,m['haze'],.72)), (.4,base), (1,shade(base,.86))):
+        for off, col in ((0,mix(base,m['haze'],.49)), (.23,base), (1,mix(base,m['shade_ink'],.43))):
             ground.add_color_stop_rgb(off, *(n/255 for n in col))
         c.rectangle(-320,horizon,3040,960-horizon); c.set_source(ground); c.fill()
+        place_art.surface(c,m,horizon,m["place_seed"],p.ground)
+        if not p.moored or v.c<-.90:
+            place_art.outskirts(c,m,v,p)
+        if p.moored:
+            # Project the actual wet half-plane z >= 6 in each lens.
+            # At depth d, scale = 1800/(distance+d) = (screen_y-horizon)/alt.
+            def wet(x,y):
+                return 1800*v.c-v.s*(x-960)-(6+v.distance*v.c)*(y-horizon)/v.alt
+            area=[(-320,horizon),(2720,horizon),(2720,960),(-320,960)]
+            edge=[]
+            for start,end in zip(area,area[1:]+area[:1]):
+                f,g=wet(*start),wet(*end)
+                if f>=0:edge.append(start)
+                if (f>=0)!=(g>=0):
+                    edge.append(tuple(a+(b-a)*f/(f-g) for a,b in zip(start,end)))
+            if edge:
+                c.save()
+                c.move_to(*edge[0])
+                for pt in edge[1:]:c.line_to(*pt)
+                c.close_path();c.clip()
+                place_art.block(c,-320,horizon,3040,960-horizon,lit(WATER,m['k']))
+                from random import Random
+                ripple=Random(363)
+                for j in range(245):
+                    xx=ripple.uniform(-320,2650)
+                    yy=ripple.uniform(max(0,horizon),960)
+                    place_art.block(c,xx,yy,15+j%10*7,2,m['key_light'],.39)
+                c.restore()
         # A fixed perimeter: the same tree line / skyline is seen from its other side.
         east, north, west = NEIGHBOURS[p.family]
         backdrop = [(east,24,3,5.8), (north,-5,19,5.0), (west,-22,-2,5.6),
                     (p.fixture,7,-23,3.8), (p.marker,15,18,2.9), (p.fixture,-16,15,2.8),
                     (west,-18,-18,2.7), (p.marker,19,-19,3.0)]
         for asset,x,z,h in sorted(backdrop,key=lambda item:-v.depth(item[1],item[2])):
-            if p.moored and asset == 'sc_cargo_ship':
+            if p.moored and (asset == 'sc_cargo_ship' or (z>6 and asset!=north)):
                 continue  # Both marina vessels belong to the wet side, not the district skyline.
             if v.depth(x,z) > 5:
-                self.sprite(asset,x,z,0,h)
+                if p.moored and z>6:
+                    self.slab(x,z,3.4,2.4,0,.25,STEEL)
+                    self.sprite(asset,x,z,.25,h)
+                else:
+                    self.sprite(asset,x,z,0,h)
         paving = MATERIAL[p.paving]; rim = shade(paving,.74)
         if p.form == 'bank':
-            self.face(rect(0,8.5,20,5), WATER)
+            if not p.moored:
+                self.face(rect(0,8.5,20,5), WATER)
             for i in range(18):
                 x = -9 + i%7*2.7; z = 6.5 + (i*7%13)*.31
                 self.strip((x,z),(x+.85,z+.04),.06,(169,210,199))
@@ -124,6 +165,25 @@ class Painter:
             for z in (-11.55,-10.45): self.face(rect(0,z,21,.1),STEEL)
         for extra, col in ((.2,rim),(0,paving)):
             for a,b,w in p.lanes(): self.strip(a,b,w+extra,col)
+        # Set the finish of the public path in ground coordinates.
+        for a,b,w in p.lanes():
+            dx,dz=b[0]-a[0],b[1]-a[1]
+            length=hypot(dx,dz)
+            if length<.01:continue
+            for side in (-1,1):
+                u,vv=-dz/length*w*.46*side,dx/length*w*.46*side
+                self.strip((a[0]+u,a[1]+vv),(b[0]+u,b[1]+vv),.047,
+                           mix(paving,(255,234,186),.42) if side>0 else shade(paving,.78))
+            if p.paving in ("brick","plank","stone","metal"):
+                step={"brick":.42,"plank":.33,"stone":.82,"metal":1.5}[p.paving]
+                for j in range(1,int(length/step)):
+                    x,z=a[0]+dx*j*step/length,a[1]+dz*j*step/length
+                    u,vv=-dz/length*w*.445,dx/length*w*.445
+                    self.strip((x-u,z-vv),(x+u,z+vv),.021,shade(paving,.77))
+                    if p.paving=="brick":
+                        for offset in ((-.5,.5) if j%2 else (0,)):
+                            xx,zz=x+offset*u,z+offset*vv
+                            self.strip((xx,zz),(xx+step*dx/length,zz+step*dz/length),.017,shade(paving,.78))
         # Small joints, rather than a screen-space texture, reveal the ground plane.
         for a,b,w in p.lanes():
             dx,dz=b[0]-a[0],b[1]-a[1]; length=hypot(dx,dz)
@@ -135,7 +195,8 @@ class Painter:
     def objects(self):
         p,s = self.p,self.p.survey
         def vessel(asset,x,z,height,width):
-            self.sprite(asset,x,z,0,height,width)
+            px,py=self.v.point(x,z)
+            place_art.marina_ship(self.c,self.m,px,py,self.v.scale(x,z)*width,asset=="sc_cargo_ship")
             # A short surface ripple touches the bottom of the hull in every projection.
             self.strip((x-.55,z),(x+.55,z),.11,(170,208,201))
 
@@ -154,6 +215,9 @@ class Painter:
             else:
                 self.slab(x,z,3.8,2.4,0,.12,MATERIAL[p.paving]); self.sprite(asset,x,z,.12,3.55,3.8)
         def station(x,z):
+            px,py=self.v.point(x,z)
+            size=self.v.scale(x,z)
+            fill_ellipse(self.c,px,py,size*1.32,size*.17,self.m["shade_ink"],.28)
             on_floor = p.prop in FLOOR_ITEMS
             parts, level = fixture(p.station,on_floor)
             direction = 1 if z > 0 else -1

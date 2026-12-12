@@ -14,11 +14,11 @@ def lerp(a,b,u):
     return a+(b-a)*u
 
 
-PAPER=(.96,.89,.73)
-GRAPHITE=(.16,.19,.23)
-CLAY=(.82,.42,.29)
+PAPER=(1,.93,.79)
+GRAPHITE=(.115,.114,.164)
+CLAY=(.85,.355,.236)
 BRASS=(.93,.74,.38)
-TEAL=(.24,.59,.63)
+TEAL=(.19,.52,.51)
 PALE=(.72,.87,.88)
 SPECTRUM=((.96,.46,.39),(.98,.70,.42),(.94,.86,.55),(.57,.84,.71),(.49,.71,.88),(.69,.58,.82))
 
@@ -26,12 +26,13 @@ SPECTRUM=((.96,.46,.39),(.98,.70,.42),(.94,.86,.55),(.57,.84,.71),(.49,.71,.88),
 class Brush:
     def __init__(self,c,m,score,u):
         self.c,self.m,self.score,self.u=c,m,score,u
-        self.n=(6,9,7,12,8,11)[m]
+        self.u=u+.038*sin(tau*u)+.012*sin(2*tau*u)
+        self.n=(5,8,7,11,6,10)[m]
         self.pitch=(1,.76,1.22,.84,1.08,.94)[m]
 
     def phase(self,z):
         """Different parts of a surface lead, follow or resonate with their neighbours."""
-        u=self.u
+        u=self.u+.024*sin(7*z+self.m)*sin(pi*self.u)
         if self.score==0: return u*(.65+.35*z)+.22*z
         if self.score==1: return u*(1.15-.3*z)+.5*abs(2*z-1)
         if self.score==2: return u+.29*sin(tau*(z-u))
@@ -43,20 +44,35 @@ class Brush:
         for pt in pts[1:]: c.line_to(*pt)
         c.set_source_rgba(*col,clip(alpha))
         if width is None:
-            c.close_path(); c.fill()
+            c.close_path(); c.fill_preserve()
+            c.set_source_rgba(*GRAPHITE,.62*clip(alpha))
+            c.set_line_width(1.22); c.stroke()
         else:
-            c.set_line_width(width); c.stroke()
+            if width>1.15 and alpha>.28:
+                c.set_source_rgba(*GRAPHITE,.55*clip(alpha))
+                c.set_line_width(width+1.6);c.stroke_preserve()
+                c.set_source_rgba(*col,clip(alpha))
+            c.set_line_width(width*1.17); c.stroke()
 
     def wash(self,pts,start,end,stops):
         g=cairo.LinearGradient(*start,*end)
-        for offset,tone,opacity in stops:g.add_color_stop_rgba(offset,*tone,opacity)
+        for offset,tone,opacity in stops:
+            g.add_color_stop_rgba(offset,*tone,opacity)
+            if offset<.7:g.add_color_stop_rgba(offset+.074,*tone,opacity)
         c=self.c;c.new_path();c.move_to(*pts[0])
         for pt in pts[1:]:c.line_to(*pt)
         c.close_path();c.set_source(g);c.fill()
 
     def oval(self,x,y,rx,ry,col,alpha=1):
         c=self.c; c.save(); c.translate(x,y); c.scale(max(.025,rx),max(.025,ry))
-        c.new_path(); c.arc(0,0,1,0,tau); c.set_source_rgba(*col,clip(alpha)); c.fill(); c.restore()
+        c.new_path()
+        c.move_to(-1,.04);c.curve_to(-.95,-1.24,.72,-1.41,1,-.09)
+        c.curve_to(1.22,1.12,-.93,1.45,-1,.04)
+        c.set_source_rgba(*col,clip(alpha));c.fill_preserve()
+        if min(rx,ry)>3:
+            c.set_source_rgba(*GRAPHITE,.68*clip(alpha));c.set_line_width(1.4/max(rx,ry));c.stroke()
+        else:c.new_path()
+        c.restore()
 
     def ribbon(self,spine,offset,col,alpha=1):
         top=[]; bottom=[]
@@ -79,7 +95,8 @@ def ice_halo(b):
             elif b.m==4: y+=47*cos(3*a)
             elif b.m==5: x*=.82; y+=22*abs(sin(4*a))
             pts.append((x,y+94))
-        b.path(pts,col,.045,15);b.path(pts,col,.15,7);b.path(pts,col,.42,2.4)
+        b.ribbon(pts,lambda z:(.45*sin(z*pi),2.6*sin(pi*z)**.45),col,.78)
+        if j in (0,5):b.path(pts,PAPER,.54,1.12)
         if j==2:
             for idx in (9,44):
                 x,y=pts[idx];r=14+4*sin(tau*v)
@@ -295,7 +312,8 @@ def _front(b,z):
     elif b.score==2: delay=.5+.5*cos(z*2*pi)
     elif b.score==3: delay=abs(2*z-1)
     else: delay=(z*2.73)%1
-    return clip(cover*(1.75+.3*sin(pi*z))-.72*delay)
+    v=clip(cover*(1.45+.11*sin(pi*z))-.44*delay)
+    return v*v*(3-2*v)
 
 
 def roller_shade(b):
@@ -305,7 +323,8 @@ def roller_shade(b):
         if not k: continue
         edge=sign*(-482+k*964)
         x0=-482*sign
-        b.path([(x0,y),(edge,y),(edge,y+height+1),(x0,y+height+1)],GRAPHITE)
+        b.path([(x0,y),(edge,y),(edge+sign*9*sin(k*pi),y+height*.6),(edge,y+height+1),(x0,y+height+1)],GRAPHITE if j%2 else (.18,.18,.24))
+        if k<1:b.path([(edge-sign*13,y),(edge-sign*13,y+height)],PAPER,.67,1.5)
         if k<1: b.path([(edge,y),(edge,y+height)],BRASS,.9,3+5*sin(pi*k))
 
 
@@ -340,7 +359,7 @@ def patchwork(b):
             if not k: continue
             w,h=964/nx,404/ny; x,y=-482+(i+.5)*w,-202+(j+.5)*h
             hw=(w+1)*k*.5; hh=(h+1)*min(1,k*(1+.3*((i+j)%2)))*.5
-            color=(GRAPHITE,TEAL,(.52,.26,.26),(.72,.53,.31))[(i+j*3+b.m)%4]
+            color=(GRAPHITE,(.25,.37,.38),(.52,.26,.26),(.72,.53,.31))[(i+j*3+b.m)%4]
             b.wash([(x-hw,y-hh),(x+hw,y-hh),(x+hw,y+hh),(x-hw,y+hh)],
                    (x-hw,y-hh),(x+hw,y+hh),((0,tuple(lerp(v,1,.19) for v in color),1),
                    (.72,color,1),(1,tuple(v*.77 for v in color),1)))
@@ -418,6 +437,9 @@ def _draw(fn,category,m,score,default,c,x=None,y=None,h=None,t=0,k=(1,1,1),flip=
             # opaque pieces meet. Seat the matte on an opaque bed at the cut.
             c.rectangle(-482,-202,964,404)
             c.set_source_rgba(*GRAPHITE,1-abs(progress-.5)*40); c.fill()
+        if not scene:
+            swell=1+.072*sin(pi*progress)*sin(tau*progress+.4*m)
+            c.scale(swell,swell)
         fn(Brush(c,m,score,progress))
         c.pop_group_to_source()
         strength=1 if scene else min(1,progress*8,(1-progress)*8)

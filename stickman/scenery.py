@@ -11,6 +11,8 @@ import cairo
 from . import built_scenery
 from .core import *
 
+from .studio_art import StudioPen
+
 REG = Registry()
 
 class SilPen(Pen):
@@ -33,9 +35,10 @@ class SilPen(Pen):
 
 def scene(id, th, tags, aspect=1.0):
     def deco(fn):
+        detailed = len(REG) >= 499
         def wrap(c, x, y, h, t=0.0, k=(1, 1, 1), flip=False, silhouette=None, seed=0, **kw):
             asset_frame(c, x, y, h, flip)
-            P = SilPen(c, k, silhouette) if silhouette else ObjectPen(c, k, ol=.005)
+            P = SilPen(c, k, silhouette) if silhouette else StudioPen(c, k, ol=.009) if detailed else ObjectPen(c, k, ol=.005)
             fn(c, P, t, k, seed=seed, **kw)
             c.restore()
         REG.add(id, th, tags, wrap, aspect=aspect)

@@ -18,6 +18,7 @@ import cairo
 from .core import *
 from . import scenery as SC, props as PR
 from . import set_paint as art
+from . import place_art
 
 X0, X1, Y0, Y1 = -320, 2720, -160, 960
 Q = dict(ss=1.5)            # texture resolution used while building layers (lower = faster previews)
@@ -81,7 +82,9 @@ def sky(c, M, y1=700, seed=11):
             fill_ellipse(c, x, y, s, s, (220, 228, 240), r.uniform(.2, .8) * (1 - (y - Y0) / (y1 - Y0)) ** .5)
     ce = M["celestial"]
     if ce == "sun":
-        glow(c, 1900, 40, 500, (255, 240, 200), .35); fill_ellipse(c, 1900, 40, 46, 46, (255, 246, 214))
+        sx=420+M.get("place_seed",0)%1160
+        glow(c,sx,108,500,(255,240,200),.28)
+        fill_ellipse(c,sx,108,46,46,(255,246,214))
     elif ce == "sunset":
         glow(c, 1500, y1 - 230, 800, (255, 170, 100), .35); fill_ellipse(c, 1500, y1 - 230, 70, 70, (255, 200, 130))
     elif ce == "moon":
@@ -95,7 +98,7 @@ def sky(c, M, y1=700, seed=11):
     paint_noise(c,(X0,110/.34,X1,(y1*.67)/.34),mix(M["haze"],M["sky"][-1][1],.5),
                 230,.37,46,gamma=1.7,ss=.18)
     c.restore()
-    art.cloudbank(c,M,seed,180 if y1>550 else 125)
+    art.cloudbank(c,M,seed+M.get("place_seed",0),180 if y1>550 else 125)
 
 def far_col(M, base=(40, 60, 50), amt=.55):
     return mix(lit(base, M["k"]), M["haze"], amt)
@@ -111,6 +114,7 @@ def ground(c, M, y0, col, seed=1, y1=Y1, tuft_col=None, speck=True):
         mask_speckles(c, (X0, y0, X1, y1), .012, mix(base, (255, 255, 255), .3), seed + 1, .45, 1, 2, .2, .9, Q["ss"])
         mask_speckles(c, (X0, y0, X1, y1), .012, shade(base, .55), seed + 2, .45, 1, 2, .2, .9, Q["ss"])
     c.restore()
+    if "place_seed" in M:place_art.surface(c,M,y0,seed+M["place_seed"],"grass" if tuft_col else "earth")
     if tuft_col:
         r = random.Random(seed)
         tc = lit(tuft_col, k)
@@ -186,6 +190,8 @@ def room(c, M, wall=(150, 112, 80), floor=(120, 86, 60), fy=650, kind="planks", 
         P.rect(170,fy-156,1660,5,shade(wc,.7),False)
     vgrad(c,(X0,86,X1,265),[(0,(38,31,29),.21),(1,(38,31,29),0)])
 
+    if "place_seed" in M:place_art.room_trim(c,M,fy,wc,kind)
+
 def window(c, M, x, y, w, h, bars=0, shutters=True, curtain=None):
     k = M["k"]
     c.save(); c.rectangle(x, y, w, h); c.clip()
@@ -240,7 +246,7 @@ class Location:
     def __init__(self, id, layout, mood, th, spec, seed=0):
         self.id, self.layout, self.mood, self.th = id, layout, mood, th
         self.seed = seed
-        self.M = dict(MOODS[mood], seed=seed) if seed else MOODS[mood]
+        self.M = place_art.palette(MOODS[mood],layout,mood,seed)
         self.k = self.M["k"]
         self.grade = self.M["grade"]
         self.floor_y = spec.get("floor", 640)
@@ -258,10 +264,22 @@ class Location:
         self.angle_kit = LA.get_kit(layout, spec)
         self.fog_band = spec.get("fog_band", (self.floor_y - 260, self.floor_y + 160))
 
+    def painted_layers(self, specs):
+        layers=[Layer(fn,p) for p,fn in specs]
+        back=next(layer for layer in reversed(layers) if layer.p<=1)
+        draw=back.draw_fn
+        def paint(c):
+            c.save()
+            draw(c)
+            c.restore()
+            place_art.finish(c,self.M,self.interior)
+        back.draw_fn=paint
+        return layers
+
     @property
     def layers(self):
         if self._layers is None:
-            self._layers = [Layer(fn, p) for p, fn in self._spec["layers"](self.M)]
+            self._layers = self.painted_layers(self._spec["layers"](self.M))
         return self._layers
 
     def has_real_angle(self, angle):
@@ -273,7 +291,7 @@ class Location:
             return self.layers
         if angle not in self._angle_layers:
             from . import location_angles as LA
-            self._angle_layers[angle] = [Layer(fn, p) for p, fn in LA.build_layers(self, angle)]
+            self._angle_layers[angle] = self.painted_layers(LA.build_layers(self, angle))
         return self._angle_layers[angle]
 
     def height_at(self, y, base=None):

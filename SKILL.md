@@ -25,7 +25,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
    - เรื่อง/ชื่อเรื่อง (title or topic)
    - รายละเอียด: เรื่องย่อ หรือ เรื่องเต็ม (synopsis or full story; may be empty = you invent it)
    - ความยาว (length): suggest 1, 3, 5, 10 minutes; default 3
-   - แนวเรื่อง (genre): สยองขวัญ / ลึกลับ / ดราม่า / ตลก / นิทานสอนใจ / อื่นๆ
+   - แนวเรื่อง (genre): โรแมนติก / ครอบครัว / ชีวิตประจำวัน / แฟนตาซี / สยองขวัญ / ลึกลับ / ดราม่า / ตลก / นิทานสอนใจ / อื่นๆ
    - เสียงพากย์: confirm the voice source before starting; tone or gender alone does not select a source.
    Do not ask anything else unless truly blocked. Then work autonomously to the finished MP4.
    Copy this form exactly (`requestedSchema`):
@@ -34,7 +34,7 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
      "title":   {"type": "string", "title": "ชื่อเรื่อง / หัวข้อ", "description": "เช่น กระสือ, บ้านร้างท้ายซอย"},
      "details": {"type": "string", "title": "รายละเอียดเรื่อง", "description": "เรื่องย่อ หรือ เรื่องเต็ม (เว้นว่างได้ = ให้ AI แต่งเอง)"},
      "minutes": {"type": "string", "title": "ความยาว (นาที)", "enum": ["1", "3", "5", "10"], "default": "3"},
-     "genre":   {"type": "string", "title": "แนวเรื่อง", "enum": ["สยองขวัญ", "ลึกลับ", "ดราม่า", "ตลก", "นิทานสอนใจ"], "default": "สยองขวัญ"},
+     "genre":   {"type": "string", "title": "แนวเรื่อง", "enum": ["โรแมนติก", "ครอบครัว", "ชีวิตประจำวัน", "แฟนตาซี", "สยองขวัญ", "ลึกลับ", "ดราม่า", "ตลก", "นิทานสอนใจ", "อื่นๆ"]},
      "voice_source": {"type": "string", "title": "ต้องการใช้เสียงพากย์แบบไหนครับ?", "enum": ["ใช้เสียงฟรี (PyThaiTTS ก่อน ถ้าใช้ไม่ได้จึงใช้ Edge TTS ออนไลน์)", "ใช้เสียงที่มีอยู่แล้ว (ไฟล์เสียงหรือบริการ API)"]}
    }}
    ```
@@ -68,6 +68,11 @@ If that python does not exist, run `<SKILL>\setup.ps1` first.
    Follow [the location depth checklist](references/04-assets.md#4-depth-who-covers-whom)
    before approving a new set or camera move.
 6. **Finish with QA = ALL PASS**, then give the user the MP4 path. Do not stop at a preview.
+
+## Direct each scene from the story
+
+For every film, read [scene direction](references/09-scene-direction.md) before planning. Use the user's genre and the actual emotional turn of each scene. Write GENRE and shot tone in story.py. Do not carry the demo or horror example into another film. Open on the action by default. Omit standalone title cards, chapter breaks and title hits unless requested or narratively motivated. Use a real story location for a title when possible. Preserve the selected voice source.
+Review the picture, dialogue, ambience, effects and music together at each cut. Resolve tone warnings before final render. If a contrast is intentional, explain its story purpose in tone_reason.
 
 ## The workflow (do these steps in order)
 
@@ -142,5 +147,5 @@ The [Thai life pack](catalog/gallery/thai_life.md) adds 17 distinct sets, modern
 - `references/05-new-assets.md`: how to draw a NEW asset in the same style (Pen API, unit space, nominal size/mount, checklist).
 - `references/06-sound-and-voice.md`: voices, styles, female-voice fallback, ambience/sfx/music mixing, anti-hiss.
 - `references/07-qa-troubleshooting.md`: what to look for in stills, staging audit, QA checks, common errors and fixes.
-- `examples/krasue_3min/story.py`: a complete, rendered 3-minute horror story. **Copy its patterns.**
+- `examples/krasue_3min/story.py`: horror-specific example only. Reuse syntax, choose the pacing and cues afresh.
 - `template/story.py`: the 40-second demo every new project starts with.

@@ -9,6 +9,7 @@ Every painter draws grounded at (0,0) up to y=-1 in unit space with solid planes
 shading, depth details, and subtle motion where fitting (wheels, windmills, crystals, portals).
 """
 import math
+from .studio_art import scenery
 from .core import glow, mix, shade, INK, TAU
 
 WOOD = (130, 88, 56); STONE = (138, 140, 144); METAL = (146, 152, 162)
@@ -551,5 +552,7 @@ def install(scene):
     for sid, th, tags, aspect, fn_name, kw in SCENERY_300:
         fn = _DISPATCH[fn_name]
         @scene(sid, th, tags, aspect)
-        def _paint(c, P, t, k, _fn=fn, _kw=kw, **_):
+        def _paint(c, P, t, k, _fn=fn, _kw=kw, _id=sid, **_):
+            if scenery(P, _id, t, **_kw):
+                return
             _fn(c, P, t, **_kw)

@@ -96,6 +96,10 @@ def tool(p,team,part,t):
             p.line([(0,-.9),(0,-.45)],WOOD,.026)
             if key=="reel":p.poly([(0,-.52),(.16,-.27),(0,-.035),(-.16,-.26)],STEEL)
             else:
+                p.circ(0,-.87,.066,BRASS)
+                p.circ(0,-.87,.029,INK)
+                p.rect(-.06,-.56,.12,.18,STEEL,r=.023)
+                for y in (-.53,-.47,-.41):p.rect(-.072,y,.144,.028,BRASS)
                 for d in (-1,1):p.line([(0,-.57),(d*.05,-.21),(d*.21,-.12),(d*.28,-.33)],STEEL,.066,smooth_=True)
         else:
             for x in (-.36,.30):p.poly([(x-.12,-.03),(x+.15,-.03),(x+.025,-.55)],WOOD)
@@ -110,7 +114,13 @@ def tool(p,team,part,t):
         elif key=="auger" and not part:
             p.line([(-.30,-.75),(-.30,-.89),(.05,-.89),(.05,-.09)],STEEL,.05)
             pts=[(.055+.14*math.cos(n*.22),-.64+n*.0075) for n in range(71)]
+            p.rect(-.343,-.875,.086,.18,WOOD,r=.028)
+            p.rect(-.015,-.75,.134,.103,STEEL,r=.018)
+            p.poly([(.0,-.137),(.1,-.137),(.05,-.014)],STEEL)
             p.line(pts,GLASS,.040)
+            for n in range(3):
+                y=-.63+n*.17
+                p.poly([(-.08,y),(.184,y+.062),(.172,y+.115),(-.084,y+.04)],GLASS)
         else:
             p.line([(-.27,-.88),(.15,-.31)],WOOD,.052)
             if key=="paddle":

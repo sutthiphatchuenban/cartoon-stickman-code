@@ -12,6 +12,7 @@ animates smoothly with `t`, and works cleanly with `effects._thumb`.
 """
 import math, random
 import cairo
+from . import ink_fx as ink
 from .core import W, H, TAU, src, glow, mix, shade
 
 
@@ -114,12 +115,17 @@ def _fx_particles(c, t, a, col=(255, 224, 134), acc=(255, 255, 255), style="peta
             x = (x0 + t * 90 * sp + math.sin(t * 2 + i) * 35) % (W + 80) - 40
             y = (y0 + t * 75 * sp) % (H + 80) - 40
             c.save(); c.translate(x, y); c.rotate(t * 1.4 + i)
-            c.scale(sz, sz * .55); c.arc(0, 0, 1, 0, TAU); src(c, col if i % 2 == 0 else acc, .78 * a); c.fill(); c.restore()
+            c.scale(sz*1.33,sz*(.32+.52*abs(math.cos(i+t*sp))))
+            c.move_to(-1,0);c.curve_to(-.6,-1.3,.81,-.83,1,-.24)
+            c.line_to(.68,0);c.line_to(.97,.32);c.curve_to(.59,.91,-.64,1.04,-1,0)
+            src(c,col if i%2==0 else acc,.94*a);c.fill()
+            ink.stroke(c,[(-.9,0),(-.3,-.11),(.62,0)],ink.PAPER,.13,a);c.restore()
         elif style == "rise":
             x = (x0 + math.sin(t * 2.2 + i) * 28) % W
             y = (y0 - t * 110 * sp) % (H + 80) - 40
-            glow(c, x, y, sz * 2.4, col, .35 * a)
-            src(c, acc, .85 * a); c.arc(x, y, sz * .35, 0, TAU); c.fill()
+            k=.45+.55*abs(math.sin(t*sp*2+i))
+            ink.stroke(c,[(x+math.sin(t*sp+j*.32)*6,y+sz*j*.34) for j in range(7)],col,sz*.48,k*a)
+            ink.spark(c,x,y,sz*k,acc,a*k,t*.42+i)
         elif style == "streak":
             x = (x0 - t * 560 * sp) % (W + 300) - 150
             y = (y0 + t * 240 * sp) % (H + 200) - 100
@@ -134,7 +140,8 @@ def _fx_particles(c, t, a, col=(255, 224, 134), acc=(255, 255, 255), style="peta
         elif style == "bubbles":
             x = (x0 + math.sin(t * 1.8 + i) * 22) % W
             y = (y0 - t * 65 * sp) % (H + 100) - 50
-            src(c, col, .28 * a); c.arc(x, y, sz * 1.1, 0, TAU); c.fill()
+            src(c,col,.14*a);c.arc(x,y,sz*1.1,0,TAU);c.fill()
+            src(c,ink.PAPER,.9*a);c.arc(x-sz*.33,y-sz*.47,sz*.23,0,TAU);c.fill()
             src(c, acc, .75 * a); c.set_line_width(2); c.arc(x, y, sz * 1.1, 0, TAU); c.stroke()
         elif style == "notes":
             x = (x0 + math.sin(t * 2 + i) * 30) % W
@@ -198,8 +205,12 @@ def _fx_light_atmo(c, t, a, col=(82, 236, 178), acc=(142, 118, 246), style="auro
     elif style == "rainbow":
         cols = [(236, 72, 72), (244, 152, 56), (246, 224, 72), (82, 206, 112), (72, 162, 242), (146, 92, 226)]
         for i, rc in enumerate(cols):
-            src(c, rc, .28 * a); c.set_line_width(18)
-            c.arc(W * .5, H + 120, 760 - i * 18, math.pi, TAU); c.stroke()
+            radius=760-i*17
+            pts=[(W*.5+math.cos(j*.038+3.28)*radius,H+120+math.sin(j*.038+3.28)*radius) for j in range(76)]
+            ink.stroke(c,pts,mix(rc,ink.PAPER,.20),20,.51*a)
+            if i==0:
+                for j in (17,49,61):
+                    ink.spark(c,*pts[j],12+6*math.sin(t*2+j),ink.PAPER,a,.14)
     elif style == "eclipse":
         cx, cy = W * .5, H * .32
         glow(c, cx, cy, 320, col, .55 * a)
@@ -230,7 +241,10 @@ def _fx_horror_glitch(c, t, a, col=(214, 42, 48), acc=(72, 236, 248), style="gli
     if style == "glitch":
         for _ in range(14):
             y = r.uniform(0, H); h = r.uniform(6, 36); x = r.uniform(0, W * .7); w = r.uniform(180, 680)
-            src(c, col if r.random() < .5 else acc, .42 * a); c.rectangle(x, y, w, h); c.fill()
+            pigment=col if r.random()<.5 else acc
+            for j in range(4):
+                cut=r.uniform(.28,1)
+                ink.shape(c,[(x,y+j*6),(x+w*cut,y+j*6),(x+w*cut-30,y+j*6+h*.23),(x+22,y+j*6+h*.23)],pigment,a*(.58-j*.105))
     elif style == "vhs":
         bar_y = (t * 240) % (H + 120) - 60
         src(c, (236, 242, 246), .26 * a); c.rectangle(0, bar_y, W, 42); c.fill()
@@ -292,31 +306,10 @@ def _fx_horror_glitch(c, t, a, col=(214, 42, 48), acc=(72, 236, 248), style="gli
 
 
 def _fx_comic_action(c, t, a, col=(255, 255, 255), acc=(246, 206, 62), style="speed_radial"):
-    if style == "speed_radial":
-        for k in range(44):
-            ang = k * TAU / 44 + math.sin(t * 8 + k) * .01
-            r0 = 320 + (k % 4) * 65
-            src(c, col, .72 * a); c.set_line_width(5 if k % 3 == 0 else 2.5)
-            c.move_to(W / 2 + math.cos(ang) * r0, H / 2 + math.sin(ang) * r0)
-            c.line_to(W / 2 + math.cos(ang) * 1150, H / 2 + math.sin(ang) * 1150); c.stroke()
-    elif style == "speed_horiz":
-        for k in range(28):
-            y = k * (H / 28) + 12
-            x0 = (t * 1400 + k * 213) % (W + 400) - 400
-            src(c, col, .68 * a); c.set_line_width(4 if k % 3 == 0 else 2)
-            c.move_to(x0, y); c.line_to(x0 + 360 + (k % 3) * 120, y); c.stroke()
-    elif style == "slash":
-        glow(c, W / 2, H / 2, 420, col, .35 * a)
-        c.move_to(260, 620); c.curve_to(780, 340, 1240, 220, 1680, 140)
-        c.curve_to(1280, 320, 820, 460, 260, 620); c.close_path()
-        src(c, col, .92 * a); c.fill()
-        src(c, acc, .95 * a); c.set_line_width(6)
-        c.move_to(320, 580); c.line_to(1620, 170); c.stroke()
-    elif style == "cross_slash":
-        for pts in (((300, 140), (1620, 660)), ((300, 660), (1620, 140))):
-            glow(c, W / 2, H / 2, 320, col, .28 * a)
-            src(c, col, .88 * a); c.set_line_width(22); c.move_to(*pts[0]); c.line_to(*pts[1]); c.stroke()
-            src(c, acc, .95 * a); c.set_line_width(7); c.move_to(*pts[0]); c.line_to(*pts[1]); c.stroke()
+    if style in ("speed_radial","speed_horiz"):
+        ink.streaks(c,t,a,col,style=="speed_horiz")
+    elif style in ("slash","cross_slash"):
+        ink.slashes(c,t,a,col,acc,style=="cross_slash")
     elif style == "shockwave":
         for k in range(3):
             r0 = ((t * 420 + k * 220) % 720) + 60
@@ -357,7 +350,11 @@ def _fx_comic_action(c, t, a, col=(255, 255, 255), acc=(246, 206, 62), style="sp
 def _fx_magic_scifi(c, t, a, col=(92, 224, 252), acc=(246, 212, 92), style="magic_circle"):
     cx, cy = W / 2, H / 2
     if style == "magic_circle":
-        glow(c, cx, cy, 380, col, .32 * a)
+        for j in range(9):
+            ang=t*.28+j*TAU/9
+            pts=[(cx+math.cos(ang+k*.035)*(320+k*1.5),cy+math.sin(ang+k*.035)*(320+k*1.5)) for k in range(16)]
+            ink.stroke(c,pts,col,8,a)
+            ink.spark(c,*pts[-1],16,acc,a,ang)
         src(c, col, .88 * a); c.set_line_width(4)
         c.arc(cx, cy, 310, 0, TAU); c.stroke()
         c.arc(cx, cy, 275, 0, TAU); c.set_line_width(2); c.stroke()
@@ -790,5 +787,17 @@ def install(effect):
     for fid, th, tags, fn_name, kw in EFFECTS_300:
         fn = _DISPATCH[fn_name]
         @effect(fid, th, tags)
-        def _draw(c, t, a, _fn=fn, _kw=kw, **_):
-            _fn(c, t, a, **_kw)
+        def _draw(c,t,a,_fn=fn,_kw=kw,_id=fid,_family=fn_name,**_):
+            if _id=="fx_star_constellation":
+                return ink.constellation(c,t,a,_kw["col"],_kw["acc"])
+            phase=sum((j+1)*ord(v) for j,v in enumerate(_id))%53/53
+            t=t*(.72+.32*phase)+.074*math.sin(2.6*t+phase*TAU)
+            palette=dict(_kw)
+            palette["col"]=mix(palette.get("col",(235,219,181)),ink.INK,.095)
+            palette["acc"]=mix(palette.get("acc",(255,240,210)),ink.PAPER,.26)
+            if _family=="part":
+                palette["count"]=max(6,int(palette.get("count",65)*.71))
+            if _family=="frame":
+                ink.framing(c,_fn,dict(t=t,a=a,**palette))
+            else:
+                _fn(c,t,a,**palette)

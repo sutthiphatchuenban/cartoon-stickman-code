@@ -3,6 +3,8 @@
 Every asset is drawn by Python code (`pycairo`). This hub replaces the single 13k-line index with
 per-category tables (`catalog/index/<category>.md`) and a fast searchable index (`catalog/assets.jsonl`).
 
+[Browse by category and tag](browse.html)
+
 ## Fast search (recommended for AI & scripts)
 
 ```powershell

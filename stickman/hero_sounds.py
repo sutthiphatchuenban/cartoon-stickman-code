@@ -1,5 +1,6 @@
 """Original guardian calls: crest mechanisms excited by six different power cores."""
 import numpy as np
+from .material_audio import texture
 
 TAU = 2 * np.pi
 
@@ -155,7 +156,8 @@ def render(power, crest, action, d, seed, sr):
         body = _body(power,t,u,f,rng)
         if action=="finish" and last:
             body += .64*np.sin(TAU*f*.5*t)*np.exp(-2*u)
-        x = (voice + .54*body)*gain*np.minimum(1,t/.004)*np.minimum(1,(n-1-np.arange(n))/(.019*sr))
+        contact=texture(rng,n,510,4100)*np.exp(-t/.009)
+        x = (voice + .32*body + .24*contact)*gain*np.minimum(1,t/.004)*np.minimum(1,(n-1-np.arange(n))/(.019*sr))
         sweep = np.clip(pan+.17*hand*np.sin(np.pi*u),-.95,.95)
         out[start:start+n,0] += x*np.sqrt(.5*(1-sweep))
         out[start:start+n,1] += x*np.sqrt(.5*(1+sweep))

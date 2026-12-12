@@ -56,7 +56,7 @@ def _synth_fm(d, sr, seed, f0=180.0, f1=180.0, mod_r=2.0, mod_i=3.5, atk=.01, de
     mph = TAU * np.cumsum(freq * mod_r) / sr
     env = np.minimum(1.0, t / max(atk, .002)) * np.exp(-t / max(dec, .04))
     env *= np.minimum(1.0, (d - t) / .02)
-    sig = np.sin(ph + mod_i * np.exp(-t / max(dec * .7, .05)) * np.sin(mph)) * env
+    sig = np.sin(ph + min(mod_i,1.65) * np.exp(-t / max(dec * .7, .05)) * np.sin(mph)) * env
     return _pan(_lp(sig, sr, 4200), pan, 6.0, sr)
 
 
@@ -76,6 +76,9 @@ def _synth_modal(d, sr, seed, f0=220.0, ratios=((1, 1.0, .4), (2.76, .55, .22), 
         if buzz > 0:
             burst = _lp(rng.standard_normal(min(ln, int(.04 * sr))), sr, 1200) * np.exp(-np.arange(min(ln, int(.04 * sr))) / (.008 * sr))
             sig[:len(burst)] += burst * buzz
+        contact=min(ln,int(sr*.035))
+        sig[:contact]+=.43*_lp(rng.standard_normal(contact),sr,4200)*np.exp(-t[:contact]/.008)
+        sig*=np.minimum(1,t/.0006)
         out[i0:i0 + ln] += sig
     return _pan(_lp(out, sr, 4400), pan, 5.0, sr)
 
@@ -104,7 +107,7 @@ def _synth_rhythm(d, sr, seed, bpm=110, pattern=(1, 0, .6, 0, 1, 0, .8, .4), f_l
             ln = min(n - i0, int(.28 * sr))
             t = np.arange(ln) / sr
             if tone_mode == "drum":
-                f = f_lo * (1 + 1.8 * np.exp(-t / .025)) if k % 2 == 0 else f_hi
+                f = f_lo * (1 + .38 * np.exp(-t / .012)) if k % 2 == 0 else f_hi
                 sig = np.sin(TAU * np.cumsum(f * np.ones(ln) if np.isscalar(f) else f) / sr) * np.exp(-t / (.14 if k % 2 == 0 else .06)) * v
             elif tone_mode == "pluck":
                 f = f_lo * (1.0, 1.125, 1.25, 1.5, 1.667, 2.0)[k % 6]

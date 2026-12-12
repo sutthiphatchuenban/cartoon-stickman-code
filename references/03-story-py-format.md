@@ -98,7 +98,7 @@ dict(id="S05", loc="under_house_horror", lead=1.2, tail=0.3, dur=None,
 | `grade` | override colour grade: `sepia`, `cold`, `warm`, `bw`, `night` (default comes from the location mood) |
 | `loc_overlay` | False = switch off the location's moving fog/dust (good for close-ups) |
 | `amb` | ambience sound id, `"auto"` (location default), or `"none"` |
-| `title` | title card: `dict(text="กระสือ", at=0.8, size=300, col=(228,240,226), glow=(80,255,140), sub="ตอนที่ 1", y=380, flicker=True)` |
+| `title` | optional lettering over the scene `dict(text="วันนั้น", at=0.4, size=140, y=175)`. Glow and flicker default off. |
 | `draw` | advanced: `def f(ctx, t, shot)` custom drawing in world space (after actors; `draw_front=True` for front) |
 
 ### 4a. actors (people, from characters.py)
@@ -191,6 +191,8 @@ are foreground silhouettes over the whole shot: `("frame_over_shoulder", {"side"
 `whip_pan` is a 0.45 s transition (`("whip_pan", "end-0.45")`).
 
 ### 4d. sfx (sounds.py)
+
+Set GENRE and shot tone as in [scene direction](09-scene-direction.md). The example below is for horror only.
 
 ```python
 sfx=[("sting_boom", "K19", 0.8),                         # (sound id, time, gain)

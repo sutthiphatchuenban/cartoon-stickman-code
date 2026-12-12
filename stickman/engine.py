@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 from .core import *
 from . import characters as CH, acting as ACTM, creatures as CR, props as PR, scenery as SC, locations as LOC, effects as FX, sounds as SND, camera_cinema as CAM
 from . import staging as STG
+from . import story_tone
 
 ROOT = os.path.abspath(os.path.join(PKG, ".."))
 
@@ -884,12 +885,12 @@ class SpecShot:
         key = "title_" + str(abs(hash((ti["text"], ti.get("size", 260)))) % 10 ** 9)
         if not hasattr(self, "_title"):
             self._title = text_surface(ti["text"], ti.get("size", 260), ti.get("font", "Angsana New"), ti.get("col", (236, 232, 220)),
-                                       key=key, glow_col=ti.get("glow", (255, 160, 80)), glow_r=20)
+                                       key=key, glow_col=ti.get("glow"), glow_r=20)
             if ti.get("sub"):
                 self._sub = text_surface(ti["sub"], 60, "Leelawadee UI", (220, 216, 206), key=key + "s")
         s, g, w_, h_ = self._title
         sc = 1.05 - .05 * a
-        fl = 1 - .12 * (math.sin(t * 23) > .93) if ti.get("flicker", True) else 1
+        fl = 1 - .12 * (math.sin(t * 23) > .93) if ti.get("flicker", False) else 1
         ctx.save(); ctx.translate(960, ti.get("y", 380)); ctx.scale(sc, sc); ctx.translate(-w_ / 2, -h_ / 2)
         if g:
             ctx.set_source_surface(g, 0, 0); ctx.paint_with_alpha(.6 * a * fl)
@@ -1391,9 +1392,7 @@ def build_mix(story, tl=None):
     spec = {s["id"]: s for s in story.SHOTS}
     for s in tl["shots"]:
         sp = spec[s["id"]]; sh = dict(start=s["start"], dur=s["end"] - s["start"])
-        amb = sp.get("amb", "auto")
-        if amb == "auto":
-            amb = LOC.get(sp["loc"]).ambience if sp.get("loc") else "none"
+        amb = story_tone.ambience(story,sp)
         if amb and amb != "none":
             d = sh["dur"] + 1.2
             x = SND.make(amb, dur=d, seed=hash(s["id"]) % 1000)
@@ -1623,6 +1622,8 @@ def check_story(story):
         if c[0] not in SND.REG:
             errs.append(f"music: unknown sound '{c[0]}'")
     warns += variety_warnings(story.SHOTS)
+    if not errs:
+        warns += story_tone.review(story)
     est = 0.0
     for s in story.SHOTS:
         ls = [r for r in story.LINES if r[1] == s["id"]]

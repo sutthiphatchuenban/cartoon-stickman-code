@@ -13,6 +13,7 @@ RULES (learned the hard way - the user hates hiss):
 * Everything is peak-normalised to ~0.5 here; the mixer sets the real level.
 """
 import math, os, sys, wave
+from . import material_audio as materials
 import numpy as np
 
 SR = 48000
@@ -127,7 +128,7 @@ def make(id, dur=None, seed=0, **kw):
         f = min(int(.4 * SR), len(x) // 4)
         if f:
             x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
-    return norm(x).astype(np.float32)
+    return norm(materials.room(x,s.tags,s.loop)).astype(np.float32)
 
 def save(id_or_arr, path, **kw):
     x = make(id_or_arr, **kw) if isinstance(id_or_arr, str) else id_or_arr
@@ -347,22 +348,13 @@ def thump(f=70, d=.25, g=1.0, seed=0, click=.3):
     return x * g
 
 @sound("footstep_wood", "เดินบนพื้นไม้ (ก้าวเดียว)", ["foley", "footstep"], .4)
-def _(d, seed, **_): return reverb(thump(110, .3, 1, seed, .5), .2, .2)
+def _(d, seed, **kw): return materials.take("footstep_wood",d,seed,**kw)
 @sound("footsteps_wood_walk", "เดินบนพื้นไม้ (หลายก้าว)", ["foley", "footstep"], 4.0)
-def _(d, seed, rate=1.8, **_):
-    out = np.zeros(int(d * SR)); t = 0.1; i = 0
-    while t < d - .3:
-        place(out, thump(100 + (i % 2) * 15, .3, .9, seed + i, .5), t); t += 1 / rate; i += 1
-    return reverb(out, .3, .2)
+def _(d, seed, **kw): return materials.take("footsteps_wood_walk",d,seed,**kw)
 @sound("footsteps_dirt", "เดินบนดิน/ใบไม้แห้ง", ["foley", "footstep", "outdoor"], 4.0)
-def _(d, seed, rate=1.8, **_):
-    out = np.zeros(int(d * SR)); t = .1; i = 0
-    while t < d - .3:
-        n_ = int(.18 * SR)
-        place(out, lp(noise(n_, seed + i), 1800) * env(n_, .01, .05, .05) * .6 + thump(80, .18, .4, seed + i, 0)[:n_], t); t += 1 / rate; i += 1
-    return out
+def _(d, seed, **kw): return materials.take("footsteps_dirt",d,seed,**kw)
 @sound("footsteps_run", "วิ่ง", ["foley", "footstep", "action"], 3.0)
-def _(d, seed, **_): return make("footsteps_dirt", d, seed, rate=3.6)
+def _(d, seed, **kw): return materials.take("footsteps_run",d,seed,**kw)
 @sound("door_creak", "ประตูเอี๊ยด", ["foley", "door", "horror"], 2.2)
 def _(d, seed, **_):
     t = T(d)
@@ -371,13 +363,9 @@ def _(d, seed, **_):
     x = lp(pulses, 2400) * 3 + np.sin(TAU * np.cumsum(f * 2) / SR) * .05
     return reverb(x * env(len(t), .1, None, .4), .5, .35)
 @sound("door_slam", "ประตูปิดปัง", ["foley", "door", "impact"], 1.2)
-def _(d, seed, **_): return reverb(thump(60, .5, 1.2, seed, .8), .6, .4)
+def _(d, seed, **kw): return materials.take("door_slam",d,seed,**kw)
 @sound("door_knock", "เคาะประตู 3 ครั้ง", ["foley", "door"], 1.6)
-def _(d, seed, n=3, **_):
-    out = np.zeros(int(d * SR))
-    for i in range(n):
-        place(out, thump(180, .15, 1, seed + i, .9), i * .28)
-    return reverb(out, .3, .25)
+def _(d, seed, **kw): return materials.take("door_knock",d,seed,**kw)
 @sound("door_open_wood", "เปิดประตูไม้", ["foley", "door"], 1.2)
 def _(d, seed, **_):
     out = make("door_creak", d, seed).astype(np.float64) * .6
@@ -400,17 +388,11 @@ def _(d, seed, **_):
 def _(d, seed, **_):
     t = T(d); return lp(noise(len(t), seed), 500) * (.5 + .5 * np.sin(TAU * .5 * t)) * env(len(t), .5, None, .6) * .8
 @sound("water_splash", "น้ำกระเซ็น", ["foley", "water"], 1.0)
-def _(d, seed, **_):
-    n_ = int(.8 * SR); return lp(noise(n_, seed), 3000) * env(n_, .005, .12, .2)
+def _(d, seed, **kw): return materials.take("water_splash",d,seed,**kw)
 @sound("water_drip", "น้ำหยด (ติ๋ง)", ["foley", "water", "horror"], .6)
-def _(d, seed, **_):
-    t = T(.25); return np.sin(TAU * (900 + 1600 * np.exp(-t * 30)) * t) * np.exp(-t * 25) * .8
+def _(d, seed, **kw): return materials.take("water_drip",d,seed,**kw)
 @sound("water_drips_loop", "น้ำหยดเป็นจังหวะ", ["foley", "water", "loop"], 10, True)
-def _(d, seed, **_):
-    out = np.zeros(int(d * SR)); r = _rng(seed); t = .3
-    while t < d:
-        place(out, make("water_drip")[:, 0] * r.uniform(.4, 1), t); t += r.uniform(.8, 2.2)
-    return reverb(out, .7, .4)
+def _(d, seed, **kw): return materials.take("water_drips_loop",d,seed,**kw)
 @sound("glass_break", "แก้วแตก", ["foley", "impact"], 1.5)
 def _(d, seed, **_):
     t = T(1.2); x = np.zeros(len(t)); r = _rng(seed)
@@ -418,9 +400,9 @@ def _(d, seed, **_):
         place(x, np.sin(TAU * r.uniform(2500, 7000) * T(.15)) * np.exp(-T(.15) * 30) * r.uniform(.2, .6), r.uniform(0, .5))
     return x + hp(noise(len(t), seed), 3000) * np.exp(-t * 20) * .5
 @sound("body_fall", "คนล้มตึง", ["foley", "impact"], 1.0)
-def _(d, seed, **_): return reverb(thump(55, .6, 1.3, seed, .6), .4, .3)
+def _(d, seed, **kw): return materials.take("body_fall",d,seed,**kw)
 @sound("thud", "ของตกตุ้บ", ["foley", "impact"], .6)
-def _(d, seed, **_): return thump(85, .35, 1, seed, .4)
+def _(d, seed, **kw): return materials.take("thud",d,seed,**kw)
 @sound("paper_flip", "พลิกหน้ากระดาษ", ["foley", "paper"], .6)
 def _(d, seed, **_):
     n_ = int(.35 * SR); return bp(noise(n_, seed), 800, 4000) * env(n_, .02, None, .15) * .5
@@ -740,6 +722,15 @@ def _foley_bank(name,label,freq,harm,decay,glide,grain):
         def play(d,seed,_times=times,_act=action,**kw):
             out=np.zeros((int(d*SR),2));rng=_rng(seed+23)
             for j,at in enumerate(_times):
+                material={"display_latch":"latch","rail_clack":"rail","track_step":"shoe",
+                          "baking_tray":"tray","stage_block":"block","rain_on_tin":"tin","press_stamp":"door"}.get(name)
+                if material:
+                    gain=(.24+.76*at) if _act=="approach" else (1-.81*at) if _act=="depart" else rng.uniform(.69,1)
+                    place(out,stereo(materials.hit(material,rng),.6*(at-.45)),at*d,gain)
+                    if name in ("press_stamp","display_latch","rail_clack","track_step"):
+                        second="shoe" if name=="track_step" else "latch"
+                        place(out,stereo(materials.hit(second,rng)),at*d+.058,.37*gain)
+                    continue
                 n=int(SR*min(.7,decay*6));t=np.arange(n)/SR
                 f=freq*(1+rng.uniform(-.027,.027));phase=TAU*f*(t+glide*.035*(1-np.exp(-t/.035)))
                 wave=sum(g*np.sin(m*phase) for m,g in harm)*np.exp(-t/decay)
@@ -790,7 +781,10 @@ if __name__ == "__main__":
                                "-i","pipe:0","-b:a","128k",a.all_mp3],stdin=subprocess.PIPE) as encoder:
             with encoder.stdin as stream:
                 for s in REG.values():
-                    stream.write(make(s.id,dur=min(s.dur,6)).astype("<f4",copy=False).tobytes())
+                    clip=make(s.id,dur=min(s.dur,6))[:int(SR*min(s.dur,6))]
+                    if not np.isfinite(clip).all() or not np.any(clip):
+                        raise ValueError("Invalid preview: "+s.id)
+                    stream.write(clip.astype("<f4",copy=False).tobytes())
                     stream.write(bytes(int(.6*SR)*8))
             if encoder.wait():
                 raise RuntimeError("Sound preview encoder failed")
